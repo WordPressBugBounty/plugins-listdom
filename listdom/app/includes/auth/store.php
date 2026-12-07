@@ -114,7 +114,9 @@ class LSD_Auth_Store
         if ((int) get_option('lsd_db_version', 0) < 4) return;
         $wpdb->delete($wpdb->prefix . 'lsd_identities', ['user_id' => $user_id]);
         $wpdb->delete($wpdb->prefix . 'lsd_passkeys', ['user_id' => $user_id]);
-        if (get_userdata($user_id)) update_user_meta($user_id, '_lsd_security_epoch', wp_generate_password(32, false));
+
+        // The epoch is shared across the network; site removal must preserve other sites' proofs.
+        if (!is_multisite() && get_userdata($user_id)) update_user_meta($user_id, '_lsd_security_epoch', wp_generate_password(32, false));
     }
 
     public static function erase(string $email, int $page = 1): array

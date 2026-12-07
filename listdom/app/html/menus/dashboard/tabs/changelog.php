@@ -3,6 +3,28 @@
 defined('ABSPATH') || die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v6.6.0 <span>December 6th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Added contact inquiries to Listdom Free, with received and sent inquiries available in the Frontend Dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added a Submissions hub for reviewing content reports and managing inquiries, claims, bookings, auction offers, and job applications when their features are active.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added email send history under Notifications, with recipients and the result of each send attempt.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added native WordPress abilities to find businesses, preview search costs, and import selected results as drafts with duplicate checks.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added an option to use the first gallery image as the featured image when users submit or edit a listing from the Frontend Dashboard.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added mobile API support for account deletion requests, privacy policy access, content reports, and user blocking.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added private Webilia announcements to the Listdom inbox for eligible sites.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved content and responsive style controls for listing elements and dashboard widgets across Template Builder, the WordPress Block Editor, Elementor, Bricks, and Divi.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Grouped directory tools under Directory Builder and reorganized single-listing element settings to make related options easier to find.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved passkey management, social sign-in guidance, and the display of connected accounts.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved iPhone and iPad search filters with a translatable selection count and a searchable multi-select panel.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved compatibility with the upcoming WordPress 7.2 release and included social links for listing owners in REST API responses.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added bundled translations for 37 more locales and refreshed German, Spanish (Spain), French, Dutch, and Brazilian Portuguese.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed public search, sorting, and pagination to show only published listings.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed search radius filtering for missing locations, overlapping dropdowns, and Average Rate filters when Reviews is bundled with a toolkit.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed Half Map scrolling, booking summary overflow in map popups, and spacing between taxonomy terms on listing images.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed the Frontend Dashboard sign-in form and made dashboard tabs respect account permissions and visibility settings.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed repeated CSV import rows when imports run in batches.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed related-listing templates so content after the Related element still shows the original listing.', 'listdom'); ?></li>
+    </ul>
     <h2>v6.5.0 <span>November 21st, 2026</span></h2>
     <ul class="lsd-changelog">
         <li><?php esc_html_e('Added configurable account security with authenticator-based two-factor authentication, recovery codes, session management, email changes, and privacy requests.', 'listdom'); ?></li>

@@ -1,0 +1,1218 @@
+{
+  "id": "backbutton",
+  "label": {
+    "text": "Backbutton"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "button_style",
+        "label": {
+          "text": "Button Style"
+        },
+        "description": {
+          "text": "This element uses the Back Button settings from Listdom single listing settings.",
+          "domain": "listdom"
+        },
+        "options": {
+          "light": "Light",
+          "solid": "Solid",
+          "text": "Text"
+        },
+        "type": "choice"
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Used when there is no valid previous page."
+        },
+        "id": "fallback_page",
+        "label": {
+          "text": "Fallback Page"
+        },
+        "optionsProvider": "wordpress.pages",
+        "type": "choice",
+        "condition": {
+          "control": "target",
+          "operator": "eq",
+          "value": "default"
+        }
+      },
+      {
+        "id": "label",
+        "label": {
+          "text": "Button Label"
+        },
+        "type": "text"
+      },
+      {
+        "id": "selected_page",
+        "label": {
+          "text": "Selected Page"
+        },
+        "optionsProvider": "wordpress.pages",
+        "type": "choice",
+        "condition": {
+          "control": "target",
+          "operator": "eq",
+          "value": "page"
+        }
+      },
+      {
+        "id": "target",
+        "label": {
+          "text": "Back Page Option"
+        },
+        "options": {
+          "default": "Default",
+          "page": "Select Page"
+        },
+        "type": "choice"
+      }
+    ],
+    "style": [
+      {
+        "group": "button_border_compat",
+        "defaults": {
+          "nativeEquivalents": {
+            "elementor": {
+              "group": "border",
+              "element": "button",
+              "state": "normal",
+              "control": "button_border",
+              "preserveCss": true
+            },
+            "bricks": {
+              "group": "border",
+              "element": "button",
+              "state": "normal",
+              "control": "button_border",
+              "preserveCss": true
+            },
+            "divi4": {
+              "group": "borders",
+              "element": "button",
+              "state": "normal",
+              "control": "button_border",
+              "preserveCss": true
+            },
+            "divi5": {
+              "group": "border",
+              "element": "button",
+              "state": "normal",
+              "control": "button_border",
+              "preserveCss": true
+            },
+            "lsdtb": {
+              "group": "border",
+              "element": "button",
+              "state": "normal",
+              "control": "button_border",
+              "preserveCss": true
+            },
+            "block": {
+              "group": "border",
+              "element": "button",
+              "state": "normal",
+              "control": "button_border",
+              "preserveCss": true
+            }
+          }
+        },
+        "controls": {
+          "button_border_color": {
+            "label": {
+              "text": "Border Color"
+            },
+            "type": "color",
+            "target": "backbutton.button",
+            "css": {
+              "property": "border-color",
+              "value": "{{VALUE}} !important"
+            }
+          },
+          "button_border_style": {
+            "label": {
+              "text": "Border Style"
+            },
+            "options": {
+              "dashed": "Dashed",
+              "dotted": "Dotted",
+              "double": "Double",
+              "none": "None",
+              "solid": "Solid"
+            },
+            "type": "choice",
+            "target": "backbutton.button",
+            "css": {
+              "property": "border-style",
+              "value": "{{VALUE}} !important"
+            },
+            "nativeFormat": {
+              "divi4": {
+                "applyDefault": true
+              }
+            }
+          },
+          "button_border_width": {
+            "label": {
+              "text": "Border Width"
+            },
+            "type": "dimension",
+            "target": "backbutton.button",
+            "css": {
+              "property": "border-width",
+              "value": "{{VALUE}} !important"
+            },
+            "nativeFormat": {
+              "divi4": {
+                "applyDefault": true,
+                "units": [
+                  "px"
+                ]
+              }
+            },
+            "min": 0,
+            "max": 20,
+            "step": 1
+          }
+        }
+      },
+      {
+        "id": "background",
+        "label": {
+          "text": "Background"
+        },
+        "responsive": "devices",
+        "target": "backbutton.button",
+        "type": "color",
+        "css": {
+          "property": "background-color"
+        },
+        "cssByBuilder": {
+          "elementor": {
+            "property": "background",
+            "value": "{{VALUE}} !important"
+          },
+          "bricks": {
+            "property": "background",
+            "value": "{{VALUE}} !important"
+          },
+          "divi4": {
+            "property": "background",
+            "value": "{{VALUE}} !important"
+          }
+        }
+      },
+      {
+        "id": "button_alignment",
+        "label": {
+          "text": "Alignment"
+        },
+        "options": {
+          "center": "Center",
+          "flex-end": "Right",
+          "flex-start": "Left"
+        },
+        "responsive": "devices",
+        "target": "backbutton.alignment",
+        "type": "choice",
+        "css": {
+          "declarations": [
+            {
+              "property": "display",
+              "value": "flex"
+            },
+            {
+              "property": "justify-content",
+              "value": "{{VALUE}}"
+            }
+          ]
+        },
+        "nativeUi": {
+          "elementor": {
+            "type": "choose",
+            "icons": {
+              "flex-start": "eicon-text-align-left",
+              "center": "eicon-text-align-center",
+              "flex-end": "eicon-text-align-right"
+            },
+            "section": "style_section",
+            "order": 10
+          }
+        },
+        "nativeFormat": {
+          "divi4": {
+            "applyDefault": true
+          },
+          "bricks": {
+            "type": "justify-content"
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "id": "button_border",
+            "target": "backbutton.button",
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "borders",
+                "element": "button",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "border",
+                "element": "button",
+                "state": "normal"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 70,
+                "tab": "button_normal_tab"
+              },
+              "lsdtb": {
+                "section": "style_backbutton",
+                "order": 40
+              }
+            }
+          },
+          "radius": {
+            "id": "button_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "backbutton.button",
+            "units": [
+              "px",
+              "%",
+              "em",
+              "rem"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius",
+                "units": [
+                  "px",
+                  "%",
+                  "em",
+                  "rem"
+                ],
+                "important": true
+              },
+              "divi4": {
+                "type": "range",
+                "codec": "radius_uniform",
+                "units": [
+                  "px",
+                  "%"
+                ]
+              },
+              "bricks": {
+                "cssProperty": "border-radius",
+                "important": true
+              }
+            },
+            "nativeEquivalents": {
+              "bricks": {
+                "group": "border",
+                "element": "button",
+                "state": "normal",
+                "control": "button_border",
+                "preserveCss": true
+              },
+              "divi4": {
+                "group": "borders",
+                "element": "button",
+                "state": "normal",
+                "control": "button_border",
+                "preserveCss": true
+              },
+              "divi5": {
+                "group": "border",
+                "element": "button",
+                "state": "normal",
+                "control": "button_border"
+              },
+              "lsdtb": {
+                "group": "border",
+                "element": "button",
+                "state": "normal",
+                "control": "button_border"
+              },
+              "block": {
+                "group": "border",
+                "element": "button",
+                "state": "normal",
+                "control": "button_border"
+              }
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 80,
+                "tab": "button_normal_tab"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "button_hover_background_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "states": "hover",
+        "target": "backbutton.button_hover",
+        "type": "color",
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "button_hover_border_color",
+        "label": {
+          "text": "Border Color"
+        },
+        "states": "hover",
+        "target": "backbutton.button_hover",
+        "type": "color",
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "button_hover_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "states": "hover",
+        "target": "backbutton.text_hover",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "button_icon_gap",
+        "label": {
+          "text": "Icon Gap"
+        },
+        "responsive": "devices",
+        "target": "backbutton.button",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "rem"
+        ],
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "divi4": {
+            "units": [
+              "px"
+            ]
+          }
+        },
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "nativeUi": {
+          "elementor": {
+            "section": "style_section",
+            "order": 40
+          }
+        }
+      },
+      {
+        "preset": "compound_padding",
+        "overrides": {
+          "padding": {
+            "id": "button_padding",
+            "target": "backbutton.button",
+            "units": [
+              "px",
+              "em",
+              "rem",
+              "%"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "padding",
+                "units": [
+                  "px",
+                  "em",
+                  "rem",
+                  "%"
+                ],
+                "important": true
+              },
+              "bricks": {
+                "cssProperty": "padding",
+                "important": true
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "spacing",
+                "element": "button",
+                "state": "normal"
+              }
+            },
+            "states": null,
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 30
+              },
+              "lsdtb": {
+                "section": "style_backbutton",
+                "order": 50
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "button_typography",
+            "target": "backbutton.button",
+            "states": null,
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "style_backbutton",
+                "order": 10
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "target": "backbutton.text",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "cssByBuilder": {
+          "elementor": {
+            "property": "color",
+            "value": "{{VALUE}} !important"
+          },
+          "bricks": {
+            "property": "color",
+            "value": "{{VALUE}} !important"
+          },
+          "divi4": {
+            "property": "color",
+            "value": "{{VALUE}} !important"
+          }
+        }
+      }
+    ]
+  },
+  "targets": {
+    "backbutton.button": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-back-button-wrapper .lsd-back-button"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-back-button .lsd-back-button"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-back-button .lsd-back-button"
+      ],
+      "divi5": [
+        ".lsdadddiv-back-button .lsd-back-button"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-backbutton .lsd-back-button"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-back-button"
+      ]
+    },
+    "backbutton.alignment": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-back-button-wrapper"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-back-button"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-back-button"
+      ],
+      "divi5": [
+        ".lsdadddiv-back-button"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-backbutton"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "backbutton.button_hover": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-back-button-wrapper .lsd-back-button:hover"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-back-button .lsd-back-button:hover"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-back-button .lsd-back-button:hover"
+      ],
+      "divi5": [
+        ".lsdadddiv-back-button .lsd-back-button:hover"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-backbutton .lsd-back-button:hover"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-back-button:hover"
+      ]
+    },
+    "backbutton.text_hover": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-back-button-wrapper .lsd-back-button:hover, {{WRAPPER}} .lsd-back-button-wrapper .lsd-back-button:hover i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-back-button .lsd-back-button:hover, {{WRAPPER}} .lsdaddbrx-back-button .lsd-back-button:hover i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-back-button .lsd-back-button:hover, {{WRAPPER}} .lsdadddiv-back-button .lsd-back-button:hover i"
+      ],
+      "divi5": [
+        ".lsdadddiv-back-button .lsd-back-button:hover, .lsdadddiv-back-button .lsd-back-button:hover i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-backbutton .lsd-back-button:hover, {{WRAPPER}} .lsdtb-card-backbutton .lsd-back-button:hover i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-back-button:hover, {{WRAPPER}} .lsd-back-button:hover i"
+      ]
+    },
+    "backbutton.text": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-back-button-wrapper .lsd-back-button, {{WRAPPER}} .lsd-back-button-wrapper .lsd-back-button i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-back-button .lsd-back-button, {{WRAPPER}} .lsdaddbrx-back-button .lsd-back-button i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-back-button .lsd-back-button, {{WRAPPER}} .lsdadddiv-back-button .lsd-back-button i"
+      ],
+      "divi5": [
+        ".lsdadddiv-back-button .lsd-back-button, .lsdadddiv-back-button .lsd-back-button i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-backbutton .lsd-back-button, {{WRAPPER}} .lsdtb-card-backbutton .lsd-back-button i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-back-button, {{WRAPPER}} .lsd-back-button i"
+      ]
+    }
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content_section": "shared_content",
+        "style_section": {
+          "label": {
+            "text": "Button"
+          },
+          "tabs": {
+            "id": "button_style_tabs",
+            "items": {
+              "button_normal_tab": {
+                "id": "button_normal_tab",
+                "label": {
+                  "text": "Normal"
+                }
+              },
+              "button_hover_tab": {
+                "id": "button_hover_tab",
+                "label": {
+                  "text": "Hover"
+                }
+              }
+            }
+          }
+        }
+      },
+      "standardGroups": true
+    },
+    "lsdtb": {
+      "groups": {
+        "content_backbutton": {
+          "label": {
+            "text": "Options"
+          }
+        },
+        "style_backbutton": {
+          "label": {
+            "text": "Style"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "uiAssignments": {
+    "lsdtb": {
+      "content_backbutton": [
+        "label",
+        "target",
+        "selected_page",
+        "fallback_page",
+        "button_style"
+      ],
+      "style_backbutton": [
+        "button_typography",
+        "text_color",
+        "background",
+        "button_border",
+        {
+          "button_border_color": 1010
+        },
+        {
+          "button_border_style": 1020
+        },
+        {
+          "button_border_width": 1030
+        },
+        {
+          "button_alignment": 1040
+        },
+        {
+          "button_hover_background_color": 1060
+        },
+        {
+          "button_hover_border_color": 1070
+        },
+        {
+          "button_hover_text_color": 1080
+        },
+        {
+          "button_icon_gap": 1090
+        },
+        {
+          "button_padding": 1100
+        }
+      ]
+    },
+    "elementor": {
+      "content_section": [
+        "button_style",
+        {
+          "fallback_page": 1010
+        },
+        {
+          "label": 1020
+        },
+        {
+          "selected_page": 1030
+        },
+        {
+          "target": 1040
+        }
+      ],
+      "style_section|button_normal_tab": [
+        {
+          "text_color": 50
+        },
+        {
+          "background": 60
+        },
+        {
+          "button_border": 70
+        },
+        {
+          "button_border_radius": 80
+        },
+        {
+          "button_border_color": 1050
+        },
+        {
+          "button_border_style": 1060
+        },
+        {
+          "button_border_width": 1070
+        }
+      ],
+      "style_section|button_hover_tab": [
+        {
+          "button_hover_text_color": 90
+        },
+        {
+          "button_hover_background_color": 100
+        },
+        {
+          "button_hover_border_color": 110
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "background": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "legacyPaths": [
+          [
+            "settings",
+            "style",
+            "lsd_uwcs_backbutton_button_background_color"
+          ]
+        ],
+        "legacyCss": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      "bricks": {
+        "compact": "self",
+        "savedId": "button_background_color",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_background"
+          ]
+        ],
+        "legacyCss": {
+          "property": "background-color"
+        },
+        "label": {
+          "text": "Background Color"
+        }
+      },
+      "divi4": {
+        "compact": "self",
+        "savedId": "button_background_color",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_background"
+          ]
+        ],
+        "legacyCss": {
+          "property": "background-color"
+        },
+        "label": {
+          "text": "Background Color"
+        }
+      },
+      "elementor": {
+        "compact": "self",
+        "savedId": "button_background_color",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_background"
+          ]
+        ],
+        "legacyCss": {
+          "property": "background-color"
+        },
+        "label": {
+          "text": "Background Color"
+        }
+      },
+      "block": {
+        "ids": [
+          "lsd_uwcs_backbutton_background"
+        ],
+        "path": [
+          "lsd_uwcs_backbutton_background"
+        ],
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_button_background_color"
+          ]
+        ],
+        "legacyCss": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      "divi5": {
+        "ids": [
+          "lsd_uwcs_backbutton_background"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "lsd_uwcs_backbutton_background",
+          "desktop",
+          "value"
+        ],
+        "legacyPaths": [
+          [
+            "module",
+            "advanced",
+            "lsd_uwcs_backbutton_button_background_color",
+            "desktop",
+            "value"
+          ]
+        ],
+        "legacyCss": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      }
+    },
+    "button_alignment": {
+      "bricks": "self",
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "flex-start"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "flex-start"
+        ]
+      },
+      "elementor": "self"
+    },
+    "button_border": {
+      "bricks": "self",
+      "elementor": "self",
+      "lsdtb": {
+        "compact": "settings.style",
+        "savedId": "border"
+      },
+      "block": {
+        "ids": [
+          "lsd_uwcs_backbutton_border"
+        ],
+        "path": [
+          "lsd_uwcs_backbutton_border"
+        ]
+      }
+    },
+    "button_border_color": {
+      "divi4": "self"
+    },
+    "button_border_radius": {
+      "bricks": {
+        "compact": "self",
+        "responsive": {
+          "tablet": [
+            "button_border_radius:tablet_portrait"
+          ],
+          "phone": [
+            "button_border_radius:mobile_landscape"
+          ]
+        }
+      },
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "button_border_style": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "none"
+        ]
+      }
+    },
+    "button_border_width": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "0px"
+        ]
+      }
+    },
+    "button_hover_background_color": {
+      "bricks": "self",
+      "divi4": "self",
+      "elementor": "self"
+    },
+    "button_hover_border_color": {
+      "bricks": "self",
+      "divi4": "self",
+      "elementor": "self"
+    },
+    "button_hover_text_color": {
+      "bricks": "self",
+      "divi4": "self",
+      "elementor": "self"
+    },
+    "button_icon_gap": {
+      "bricks": "self",
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "button_padding": {
+      "bricks": {
+        "compact": "self",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_padding"
+          ]
+        ]
+      },
+      "divi4": {
+        "compact": "self",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_padding"
+          ]
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_padding"
+          ]
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.style",
+        "savedId": "padding",
+        "legacyPaths": [
+          [
+            "settings",
+            "style",
+            "lsd_uwcs_backbutton_button_padding"
+          ]
+        ]
+      },
+      "block": {
+        "ids": [
+          "lsd_uwcs_backbutton_button_padding"
+        ],
+        "path": [
+          "lsd_uwcs_backbutton_button_padding"
+        ],
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_padding"
+          ]
+        ]
+      }
+    },
+    "button_style": {
+      "block": {
+        "defaults": [
+          "text"
+        ],
+        "ids": [
+          "buttonStyle"
+        ],
+        "path": [
+          "buttonStyle"
+        ]
+      },
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "text"
+        ]
+      },
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "text"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "text"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "text"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "text"
+        ]
+      }
+    },
+    "button_typography": {
+      "bricks": "self",
+      "elementor": "self",
+      "lsdtb": {
+        "compact": "settings.style",
+        "savedId": "typography"
+      }
+    },
+    "fallback_page": {
+      "lsdtb": "settings.content"
+    },
+    "label": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "Back"
+        ]
+      }
+    },
+    "selected_page": {
+      "lsdtb": "settings.content"
+    },
+    "target": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "default"
+        ]
+      }
+    },
+    "text_color": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "legacyPaths": [
+          [
+            "settings",
+            "style",
+            "lsd_uwcs_backbutton_button_text_color"
+          ]
+        ],
+        "legacyCss": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      "bricks": {
+        "compact": "self",
+        "savedId": "button_text_color",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_text_color"
+          ]
+        ],
+        "legacyCss": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      "divi4": {
+        "compact": "self",
+        "savedId": "button_text_color",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_text_color"
+          ]
+        ],
+        "legacyCss": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      "elementor": {
+        "compact": "self",
+        "savedId": "button_text_color",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_text_color"
+          ]
+        ],
+        "legacyCss": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      "block": {
+        "ids": [
+          "lsd_uwcs_backbutton_text_color"
+        ],
+        "path": [
+          "lsd_uwcs_backbutton_text_color"
+        ],
+        "legacyPaths": [
+          [
+            "lsd_uwcs_backbutton_button_text_color"
+          ]
+        ],
+        "legacyCss": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      "divi5": {
+        "ids": [
+          "lsd_uwcs_backbutton_text_color"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "lsd_uwcs_backbutton_text_color",
+          "desktop",
+          "value"
+        ],
+        "legacyPaths": [
+          [
+            "module",
+            "advanced",
+            "lsd_uwcs_backbutton_button_text_color",
+            "desktop",
+            "value"
+          ]
+        ],
+        "legacyCss": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      }
+    }
+  }
+}

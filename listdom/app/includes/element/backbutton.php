@@ -14,6 +14,13 @@ class LSD_Element_Backbutton extends LSD_Element
         $this->label = esc_html__('Back Button', 'listdom');
     }
 
+    /**
+     * Build a Back Button using saved listing settings and explicit builder values.
+     *
+     * @param mixed $post_id Listing ID or null for the current post.
+     * @param array $args Explicit builder settings.
+     * @return string Back Button markup.
+     */
     public function get($post_id = null, array $args = [])
     {
         if (is_null($post_id))
@@ -25,23 +32,25 @@ class LSD_Element_Backbutton extends LSD_Element
         if (!$post_id) return '';
 
         $settings = LSD_Options::details_page();
-        $data = $settings['elements'][$this->key] ?? [];
+        $options = $settings['elements'][$this->key] ?? [];
 
-        $label = isset($data['label']) && trim($data['label'])
-            ? $data['label']
+        $label = isset($options['label']) && trim($options['label'])
+            ? $options['label']
             : esc_html__('Back', 'listdom');
+        if (isset($args['label']) && trim((string) $args['label'])) $label = trim((string) $args['label']);
 
-        $target = $data['target'] ?? 'default';
+        $target = $args['target'] ?? ($options['target'] ?? 'default');
         if ($target === 'search') $target = 'default';
         if (!in_array($target, ['default', 'page'], true)) $target = 'default';
 
-        $selected_page_id = isset($data['selected_page']) ? (int) $data['selected_page'] : 0;
-        $fallback_page_id = isset($data['fallback_page']) ? (int) $data['fallback_page'] : 0;
+        $selected_page_id = isset($args['selected_page']) ? (int) $args['selected_page'] : (isset($options['selected_page']) ? (int) $options['selected_page'] : 0);
+        $fallback_page_id = isset($args['fallback_page']) ? (int) $args['fallback_page'] : (isset($options['fallback_page']) ? (int) $options['fallback_page'] : 0);
 
         // Backward compatibility with the previous single page field.
-        if (!$selected_page_id && !$fallback_page_id && isset($data['page']))
+        if (!$selected_page_id && !$fallback_page_id && !array_key_exists('selected_page', $args)
+            && !array_key_exists('fallback_page', $args) && isset($options['page']))
         {
-            $legacy_page_id = (int) $data['page'];
+            $legacy_page_id = (int) $options['page'];
 
             if ($target === 'page') $selected_page_id = $legacy_page_id;
             else $fallback_page_id = $legacy_page_id;
@@ -132,60 +141,72 @@ class LSD_Element_Backbutton extends LSD_Element
         $selected_page_class = $target === 'page' ? '' : 'lsd-util-hide';
         $fallback_page_class = $target === 'default' ? '' : 'lsd-util-hide';
 
-        return '<div>
-        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_label">' . esc_html__('Button Label', 'listdom') . '</label>
-        ' . LSD_Form::text([
-                'class' => 'lsd-admin-input',
-                'id' => 'lsd_elements_' . esc_attr($this->key) . '_label',
-                'name' => 'lsd[elements][' . esc_attr($this->key) . '][label]',
-                'value' => $label,
-            ]) . '
-    </div>
-    <div>
-        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_target">' . esc_html__('Back Page Option', 'listdom') . '</label>
-        ' . LSD_Form::select([
-                'class' => 'lsd-admin-input lsd-trigger-select-options',
-                'id' => 'lsd_elements_' . esc_attr($this->key) . '_target',
-                'name' => 'lsd[elements][' . esc_attr($this->key) . '][target]',
-                'value' => $target,
-                'options' => [
-                    'default' => [
-                        'label' => esc_html__('Default', 'listdom'),
-                        'attributes' => [
-                            'data-lsd-show' => '#lsd_elements_' . esc_attr($this->key) . '_fallback_page_wrapper',
-                            'data-lsd-hide' => '#lsd_elements_' . esc_attr($this->key) . '_selected_page_wrapper',
-                        ],
-                    ],
-                    'page' => [
-                        'label' => esc_html__('Select Page', 'listdom'),
-                        'attributes' => [
-                            'data-lsd-show' => '#lsd_elements_' . esc_attr($this->key) . '_selected_page_wrapper',
-                            'data-lsd-hide' => '#lsd_elements_' . esc_attr($this->key) . '_fallback_page_wrapper',
-                        ],
-                    ],
-                ],
-            ]) . '
-    </div>
-    <div id="lsd_elements_' . esc_attr($this->key) . '_selected_page_wrapper" class="' . esc_attr($selected_page_class) . '">
-        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_selected_page">' . esc_html__('Selected Page', 'listdom') . '</label>
-        ' . LSD_Form::pages([
-                'class' => 'lsd-admin-input',
-                'id' => 'lsd_elements_' . esc_attr($this->key) . '_selected_page',
-                'name' => 'lsd[elements][' . esc_attr($this->key) . '][selected_page]',
-                'value' => $selected_page,
-                'show_empty' => true,
-            ]) . '
-    </div>
-    <div id="lsd_elements_' . esc_attr($this->key) . '_fallback_page_wrapper" class="' . esc_attr($fallback_page_class) . '">
-        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_fallback_page">' . esc_html__('Fallback Page', 'listdom') . '</label>
-        ' . LSD_Form::pages([
-                'class' => 'lsd-admin-input',
-                'id' => 'lsd_elements_' . esc_attr($this->key) . '_fallback_page',
-                'name' => 'lsd[elements][' . esc_attr($this->key) . '][fallback_page]',
-                'value' => $fallback_page,
-                'show_empty' => true,
-            ]) . '
-        <p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2">' . esc_html__('If Default is selected, this page is used when there is no valid previous page.', 'listdom') . '</p>
-    </div>';
+        return '<div class="lsd-elements-section">
+            <div class="lsd-elements-subsection">
+                <h4 class="lsd-m-0">' . esc_html__('Button', 'listdom') . '</h4>
+                <div class="lsd-elements-fields">
+                    <div>
+                        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_label">' . esc_html__('Button Label', 'listdom') . '</label>
+                        ' . LSD_Form::text([
+                                'class' => 'lsd-admin-input',
+                                'id' => 'lsd_elements_' . esc_attr($this->key) . '_label',
+                                'name' => 'lsd[elements][' . esc_attr($this->key) . '][label]',
+                                'value' => $label,
+                            ]) . '
+                    </div>
+                </div>
+            </div>
+            <div class="lsd-elements-subsection">
+                <h4 class="lsd-m-0">' . esc_html__('Destination', 'listdom') . '</h4>
+                <div class="lsd-elements-fields">
+                    <div>
+                        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_target">' . esc_html__('Back Page Option', 'listdom') . '</label>
+                        ' . LSD_Form::select([
+                                'class' => 'lsd-admin-input lsd-trigger-select-options',
+                                'id' => 'lsd_elements_' . esc_attr($this->key) . '_target',
+                                'name' => 'lsd[elements][' . esc_attr($this->key) . '][target]',
+                                'value' => $target,
+                                'options' => [
+                                    'default' => [
+                                        'label' => esc_html__('Default', 'listdom'),
+                                        'attributes' => [
+                                            'data-lsd-show' => '#lsd_elements_' . esc_attr($this->key) . '_fallback_page_wrapper',
+                                            'data-lsd-hide' => '#lsd_elements_' . esc_attr($this->key) . '_selected_page_wrapper',
+                                        ],
+                                    ],
+                                    'page' => [
+                                        'label' => esc_html__('Select Page', 'listdom'),
+                                        'attributes' => [
+                                            'data-lsd-show' => '#lsd_elements_' . esc_attr($this->key) . '_selected_page_wrapper',
+                                            'data-lsd-hide' => '#lsd_elements_' . esc_attr($this->key) . '_fallback_page_wrapper',
+                                        ],
+                                    ],
+                                ],
+                            ]) . '
+                    </div>
+                    <div id="lsd_elements_' . esc_attr($this->key) . '_selected_page_wrapper" class="' . esc_attr($selected_page_class) . '">
+                        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_selected_page">' . esc_html__('Selected Page', 'listdom') . '</label>
+                        ' . LSD_Form::pages([
+                                'class' => 'lsd-admin-input',
+                                'id' => 'lsd_elements_' . esc_attr($this->key) . '_selected_page',
+                                'name' => 'lsd[elements][' . esc_attr($this->key) . '][selected_page]',
+                                'value' => $selected_page,
+                                'show_empty' => true,
+                            ]) . '
+                    </div>
+                    <div id="lsd_elements_' . esc_attr($this->key) . '_fallback_page_wrapper" class="' . esc_attr($fallback_page_class) . '">
+                        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_fallback_page">' . esc_html__('Fallback Page', 'listdom') . '</label>
+                        ' . LSD_Form::pages([
+                                'class' => 'lsd-admin-input',
+                                'id' => 'lsd_elements_' . esc_attr($this->key) . '_fallback_page',
+                                'name' => 'lsd[elements][' . esc_attr($this->key) . '][fallback_page]',
+                                'value' => $fallback_page,
+                                'show_empty' => true,
+                            ]) . '
+                        <p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2">' . esc_html__('If Default is selected, this page is used when there is no valid previous page.', 'listdom') . '</p>
+                    </div>
+                </div>
+            </div>
+        </div>';
     }
 }

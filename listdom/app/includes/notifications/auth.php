@@ -3,11 +3,12 @@
 /** Email-only bearer notifications using the existing notification templates and sender. */
 class LSD_Notifications_Auth extends LSD_Notifications
 {
+    public const SEEDED_OPTION = 'lsd_native_auth_notifications_seeded';
+
     public function init(): void
     {
         add_filter('lsd_notification_hooks', [$this, 'hooks']);
         add_filter('lsd_notification_placeholders', [$this, 'register_placeholders']);
-        add_action('init', [$this, 'seed'], 20);
     }
 
     public static function definitions(): array
@@ -32,7 +33,7 @@ class LSD_Notifications_Auth extends LSD_Notifications
 
     public function seed(): void
     {
-        if (get_option('lsd_native_auth_notifications_seeded')) return;
+        if (get_option(self::SEEDED_OPTION)) return;
         foreach (self::definitions() as $definition)
         {
             if ($this->get($definition['hook'])) continue;
@@ -43,7 +44,7 @@ class LSD_Notifications_Auth extends LSD_Notifications
             update_post_meta($id, 'lsd_content', $content);
             update_post_meta($id, 'lsd_original_to', 1);
         }
-        update_option('lsd_native_auth_notifications_seeded', 1, false);
+        update_option(self::SEEDED_OPTION, 1, false);
     }
 
     public static function send(string $type, string $email, string $url): bool
@@ -62,6 +63,7 @@ class LSD_Notifications_Auth extends LSD_Notifications
             $content = $template ? get_post_meta($id, 'lsd_content', true) : $definition['message'] . "\n\n#confirmation_link#";
             // Bearer links never use custom recipients, CC, BCC or non-email channels.
             $sender = new LSD_Notifications_Email_Sender();
+            $sender->event = $definition['hook'];
             $sent = $sender->boot($id)->to($email)->cc('')->bcc('')->subject(strtr($subject, $plain))->content(strtr($content, $html))->render()->send() || $sent;
         }
         do_action('lsd_auth_mail_sent', $type, $sent);

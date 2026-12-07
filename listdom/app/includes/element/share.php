@@ -2,10 +2,30 @@
 
 class LSD_Element_Share extends LSD_Element
 {
+    private static $modal_ids = [];
+
     public $key = 'share';
     public $label;
     public $layout;
     public $args;
+
+    /**
+     * Build the modal element ID.
+     *
+     * @param mixed $id Control ID.
+     * @return string
+     */
+    public static function modal_dom_id($id): string
+    {
+        $base = 'lsd-share-modal-' . $id;
+        if (!isset(self::$modal_ids[$base]))
+        {
+            self::$modal_ids[$base] = 1;
+            return $base;
+        }
+
+        return $base . '-' . ++self::$modal_ids[$base];
+    }
 
     public function __construct(string $layout = 'full', array $args = [])
     {

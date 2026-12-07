@@ -1,0 +1,937 @@
+{
+  "id": "map",
+  "label": {
+    "text": "Map"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "group": "google_map_controls",
+        "defaults": {
+          "type": "choice",
+          "nativeFormat": {
+            "elementor": {
+              "field": {
+                "condition": {
+                  "provider": "googlemap"
+                }
+              }
+            },
+            "bricks": {
+              "field": {
+                "required": [
+                  "provider",
+                  "=",
+                  "googlemap"
+                ]
+              }
+            },
+            "block": {
+              "condition": {
+                "control": "provider",
+                "operator": "eq",
+                "value": "googlemap"
+              }
+            }
+          }
+        },
+        "controls": [
+          {
+            "id": "control_camera",
+            "label": {
+              "text": "Camera Control"
+            },
+            "options": [
+              "Disabled",
+              "Enabled"
+            ],
+            "nativeFormat": {
+              "elementor": {},
+              "bricks": {},
+              "block": {}
+            },
+            "nativeDefault": "0"
+          },
+          {
+            "id": "control_fullscreen",
+            "label": {
+              "text": "Fullscreen Control"
+            },
+            "options": [
+              "Disabled",
+              "Enabled"
+            ],
+            "nativeFormat": {
+              "elementor": {},
+              "bricks": {},
+              "block": {}
+            },
+            "nativeDefault": "1"
+          },
+          {
+            "id": "control_maptype",
+            "label": {
+              "text": "Map Type Control"
+            },
+            "optionsProvider": "listdom.map_control_positions",
+            "nativeFormat": {
+              "elementor": {},
+              "bricks": {},
+              "block": {}
+            },
+            "nativeDefault": "TOP_LEFT"
+          },
+          {
+            "id": "control_scale",
+            "label": {
+              "text": "Scale Control"
+            },
+            "options": [
+              "Disabled",
+              "Enabled"
+            ],
+            "nativeFormat": {
+              "elementor": {},
+              "bricks": {},
+              "block": {}
+            },
+            "nativeDefault": "0"
+          },
+          {
+            "id": "control_streetview",
+            "label": {
+              "text": "Street View Control"
+            },
+            "optionsProvider": "listdom.map_control_positions",
+            "nativeFormat": {
+              "elementor": {},
+              "bricks": {},
+              "block": {}
+            },
+            "nativeDefault": "RIGHT_BOTTOM"
+          },
+          {
+            "id": "control_zoom",
+            "label": {
+              "text": "Zoom Control"
+            },
+            "optionsProvider": "listdom.map_control_positions",
+            "nativeFormat": {
+              "elementor": {},
+              "bricks": {},
+              "block": {}
+            },
+            "nativeDefault": "RIGHT_BOTTOM"
+          }
+        ]
+      },
+      {
+        "id": "gplaces",
+        "label": {
+          "text": "Nearby Businesses"
+        },
+        "options": [
+          "Disabled",
+          "Enabled"
+        ],
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "provider": "googlemap"
+              }
+            }
+          },
+          "bricks": {
+            "field": {
+              "required": [
+                "provider",
+                "=",
+                "googlemap"
+              ]
+            }
+          }
+        },
+        "nativeDefault": "0"
+      },
+      {
+        "id": "infowindow",
+        "label": {
+          "text": "Info Window"
+        },
+        "options": [
+          "Disabled",
+          "Enabled"
+        ],
+        "type": "choice",
+        "nativeDefault": "0"
+      },
+      {
+        "id": "map_height",
+        "label": {
+          "text": "Map Height"
+        },
+        "type": "dimension",
+        "units": [
+          "px",
+          "vh"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "default": {
+                "value": 400,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "provider",
+        "label": {
+          "text": "Map Provider"
+        },
+        "optionsProvider": "listdom.map_providers",
+        "type": "choice"
+      },
+      {
+        "id": "style",
+        "label": {
+          "text": "Map Style"
+        },
+        "optionsProvider": "listdom.map_styles",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "provider": "googlemap"
+              }
+            }
+          },
+          "bricks": {
+            "field": {
+              "required": [
+                "provider",
+                "=",
+                "googlemap"
+              ]
+            }
+          }
+        },
+        "nativeDefault": ""
+      },
+      {
+        "id": "zoomlevel",
+        "label": {
+          "text": "Zoom Level"
+        },
+        "options": {
+          "10": "10",
+          "11": "11",
+          "12": "12",
+          "13": "13",
+          "14": "14",
+          "15": "15",
+          "16": "16",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9"
+        },
+        "type": "choice",
+        "nativeDefault": "14"
+      }
+    ],
+    "style": [
+      {
+        "id": "background",
+        "label": {
+          "text": "Background"
+        },
+        "responsive": "devices",
+        "target": "map.background",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "border",
+            "label": {
+              "text": "Border"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "map.background",
+            "type": "border",
+            "nativeFormat": {
+              "lsdtb": {
+                "field": {
+                  "radius_fallback": "border_radius",
+                  "nativeCss": true
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "frame_border",
+            "label": {
+              "text": "Frame Border"
+            },
+            "target": "map.frame_border",
+            "type": "border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "frame_radius",
+            "label": {
+              "text": "Frame Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "map.frame_border",
+            "type": "dimension",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "nativeCss": {
+                    "property": "border-radius",
+                    "value": "sides",
+                    "suffix": " overflow: hidden;"
+                  },
+                  "default": {
+                    "unit": "px",
+                    "top": "",
+                    "right": "",
+                    "bottom": "",
+                    "left": "",
+                    "isLinked": true
+                  }
+                }
+              },
+              "bricks": {
+                "type": "dimensions",
+                "cssProperty": "border-radius"
+              },
+              "lsdtb": {
+                "type": "corner_radius"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "overflow",
+        "label": {
+          "text": "Overflow"
+        },
+        "options": {
+          "hidden": "Hidden",
+          "visible": "Visible"
+        },
+        "target": "map.background",
+        "type": "choice",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "default": "hidden",
+              "nativeCss": "overflow"
+            }
+          }
+        },
+        "css": {
+          "property": "overflow",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_padding",
+        "overrides": {
+          "padding": {
+            "id": "padding",
+            "label": {
+              "text": "Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "map.background",
+            "type": "spacing",
+            "nativeFormat": {
+              "lsdtb": {
+                "field": {
+                  "nativeCss": true
+                },
+                "type": "padding"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content_section": "shared_content",
+        "googlemap_section": {
+          "label": {
+            "text": "Google Map Settings"
+          },
+          "nativeCondition": {
+            "provider": "googlemap"
+          }
+        },
+        "frame_style": "shared_frame_style"
+      },
+      "standardGroups": true
+    },
+    "lsdtb": {
+      "groups": {
+        "content_map": {
+          "label": {
+            "text": "Options"
+          }
+        },
+        "google_map": {
+          "label": {
+            "text": "Google Map Settings"
+          },
+          "nativeCondition": {
+            "provider": "googlemap"
+          }
+        },
+        "style_map": {
+          "label": {
+            "text": "Style"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "map.background": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-map"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-map"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-map"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-map"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-map"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "map.frame_border": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-map .lsd-map-canvas"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-map .lsd-map-canvas"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-map .lsd-map-canvas"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-map .lsd-map-canvas"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-map .lsd-map-canvas"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-map-canvas"
+      ]
+    }
+  },
+  "uiAssignments": {
+    "elementor": {
+      "googlemap_section": [
+        "style",
+        "gplaces",
+        "control_zoom",
+        "control_maptype",
+        "control_streetview",
+        "control_scale",
+        "control_camera",
+        "control_fullscreen"
+      ],
+      "content_section": [
+        "provider",
+        "infowindow",
+        "zoomlevel",
+        "map_height"
+      ],
+      "frame_style": [
+        "frame_border",
+        "frame_radius",
+        "background",
+        "border",
+        "padding",
+        "overflow"
+      ]
+    },
+    "lsdtb": {
+      "google_map": [
+        "style",
+        "gplaces",
+        "control_zoom",
+        "control_maptype",
+        "control_streetview",
+        "control_scale",
+        "control_camera",
+        "control_fullscreen"
+      ],
+      "content_map": [
+        "provider",
+        "infowindow",
+        "zoomlevel",
+        "map_height"
+      ],
+      "style_map": [
+        "background",
+        "border",
+        "frame_border",
+        "frame_radius",
+        "padding",
+        "overflow"
+      ]
+    }
+  },
+  "compatibility": {
+    "background": {
+      "lsdtb": "settings.style"
+    },
+    "border": {
+      "lsdtb": "settings.style"
+    },
+    "control_camera": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "off"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "0"
+        ]
+      }
+    },
+    "control_fullscreen": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "1"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "on"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "1"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "1"
+        ]
+      }
+    },
+    "control_maptype": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "TOP_LEFT"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "TOP_LEFT"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "TOP_LEFT"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "TOP_LEFT"
+        ]
+      }
+    },
+    "control_scale": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "off"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "0"
+        ]
+      }
+    },
+    "control_streetview": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      }
+    },
+    "control_zoom": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "RIGHT_BOTTOM"
+        ]
+      }
+    },
+    "frame_border": {
+      "elementor": "self"
+    },
+    "frame_radius": {
+      "elementor": "self"
+    },
+    "gplaces": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "off"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "0"
+        ]
+      }
+    },
+    "infowindow": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "0"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showInfowindow"
+        ],
+        "path": [
+          "showInfowindow"
+        ],
+        "type": "switch",
+        "label": {
+          "text": "Show Infowindow"
+        }
+      }
+    },
+    "map_height": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          {
+            "value": 400,
+            "unit": "px"
+          }
+        ]
+      }
+    },
+    "overflow": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "hidden"
+        ]
+      }
+    },
+    "padding": {
+      "lsdtb": "settings.style"
+    },
+    "provider": {
+      "bricks": "self",
+      "divi4": "self",
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.content",
+      "block": {
+        "defaults": [
+          "default"
+        ],
+        "ids": [
+          "mapProvider"
+        ],
+        "path": [
+          "mapProvider"
+        ],
+        "options": {
+          "default": "Site Default",
+          "leaflet": "Leaflet (OpenStreetMap)",
+          "googlemap": "Google Maps"
+        }
+      }
+    },
+    "style": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "zoomlevel": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "14"
+        ]
+      },
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "14"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "14"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "14"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "14"
+        ]
+      },
+      "block": {
+        "defaults": [
+          14
+        ],
+        "ids": [
+          "zoomLevel"
+        ],
+        "path": [
+          "zoomLevel"
+        ],
+        "type": "number"
+      }
+    }
+  }
+}

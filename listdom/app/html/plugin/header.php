@@ -8,9 +8,13 @@ defined('ABSPATH') || die();
 /** @var string|null $url */
 /** @var array $menus */
 $can_manage_options = current_user_can('manage_options');
+// The Connect status check can remove a revoked credential before the inbox reads it.
+$connect_connected = $can_manage_options && LSD_Webilia_Connect::isConnected();
 $announcements = $can_manage_options ? LSD_Announcements::instance() : null;
-$active_announcements = $announcements ? $announcements->active() : [];
-$dismissed_announcements = $announcements ? $announcements->dismissed() : [];
+$announce_reconnect = $can_manage_options && LSD_Webilia_Connect::consumeAnnouncementReconnect();
+$announcement_inbox = $announcements ? $announcements->inbox() : [];
+$active_announcements = $announcement_inbox[LSD_Announcements::STATE_ACTIVE] ?? [];
+$dismissed_announcements = $announcement_inbox[LSD_Announcements::STATE_DISMISSED] ?? [];
 $announcements_count = count($active_announcements);
 $announcement_icon_urls = [
     'info' => $this->lsd_asset_url('img/announcement-gear.svg'),
@@ -25,6 +29,10 @@ $render_announcement = function (array $announcement, string $tab) use ($announc
     $id = sanitize_key((string) ($announcement['id'] ?? ''));
     if ($id === '') return;
 
+    $private = ($announcement['source'] ?? '') === LSD_Announcements::SOURCE_PRIVATE;
+    $remaining_ms = $private ? (int) floor(($announcement['expires_at'] - microtime(true)) * 1000) : 0;
+    if ($private && $remaining_ms <= 0) return;
+
     $severity = sanitize_key((string) ($announcement['severity'] ?? 'info'));
     if (!isset($announcement_icon_urls[$severity])) $severity = 'info';
 
@@ -37,7 +45,7 @@ $render_announcement = function (array $announcement, string $tab) use ($announc
     $cta_label = trim((string) ($announcement['cta_label'] ?? ''));
     if ($url && $cta_label === '') $cta_label = esc_html__('Learn More', 'listdom');
     ?>
-    <article class="lsd-announcement-item lsd-announcement-item-<?php echo esc_attr($severity_class); ?>" data-lsd-announcement-id="<?php echo esc_attr($id); ?>" data-lsd-announcement-created-at="<?php echo esc_attr($created_at); ?>">
+    <article class="lsd-announcement-item lsd-announcement-item-<?php echo esc_attr($severity_class); ?>" data-lsd-announcement-id="<?php echo esc_attr($id); ?>" data-lsd-announcement-created-at="<?php echo esc_attr($created_at); ?>"<?php if ($private): ?> data-lsd-private-notice-ttl="<?php echo esc_attr($remaining_ms); ?>"<?php endif; ?>>
         <div class="lsd-announcement-item-content">
             <div class="lsd-announcement-item-heading">
                 <h3>
@@ -97,7 +105,6 @@ $render_announcement = function (array $announcement, string $tab) use ($announc
 
         <?php if ($can_manage_options): ?>
             <?php
-                $connect_connected = LSD_Webilia_Connect::enabled() && LSD_Webilia_Connect::isConnected();
                 $connect_return_url = admin_url('admin.php?page=listdom-connect&tab=connect');
                 $connect_url = $connect_connected ? $connect_return_url : LSD_Webilia_Connect::connectUrl($connect_return_url);
             ?>
@@ -112,7 +119,7 @@ $render_announcement = function (array $announcement, string $tab) use ($announc
 </div>
 <?php if ($can_manage_options): ?>
     <div class="lsd-announcements-overlay" data-lsd-announcements-close hidden></div>
-    <aside id="lsd-announcements-panel" class="lsd-announcements-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lsd-announcements-title" hidden>
+    <aside id="lsd-announcements-panel" class="lsd-announcements-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lsd-announcements-title" data-lsd-private-notice-site="<?php echo esc_attr(hash('sha256', get_site_url())); ?>"<?php if ($announce_reconnect): ?> data-lsd-private-notice-reconnect<?php endif; ?> hidden>
         <div class="lsd-announcements-panel-header">
             <div class="lsd-announcements-panel-heading">
                 <div class="lsd-announcements-panel-subject">
@@ -152,10 +159,17 @@ $render_announcement = function (array $announcement, string $tab) use ($announc
   <div class="lsd-header-submenu">
       <?php foreach ($menus as $menu): if (!isset($menu['title']) || !isset($menu['url'])) continue; ?>
       <?php $badge = isset($menu['badge']) ? (int) $menu['badge'] : 0; ?>
-      <a href="<?php echo esc_url($menu['url']); ?>" class="lsd-submenu-item<?php echo isset($menu['selected']) && $menu['selected'] ? ' selected' : ''; ?>">
+      <a href="<?php echo esc_url($menu['url']); ?>" class="lsd-submenu-item<?php echo !empty($menu['selected']) ? ' selected' : ''; ?>"<?php echo !empty($menu['selected']) ? ' aria-current="page"' : ''; ?>>
           <?php if (!empty($menu['icon'])): ?><i class="wui-icon <?php echo esc_attr($menu['icon']); ?>" aria-hidden="true"></i><?php endif; ?>
           <?php echo esc_html($menu['title']); ?>
-          <?php if ($badge > 0): ?><span class="update-plugins count-<?php echo esc_attr($badge); ?>"><span class="update-count"><?php echo esc_html($badge); ?></span></span><?php endif; ?>
+            <?php if ($badge > 0): ?>
+                <?php /* translators: %s: number of items needing attention. */
+                $badge_title = sprintf(_n('%s item needs attention', '%s items need attention', $badge, 'listdom'), number_format_i18n($badge)); ?>
+                <span class="update-plugins count-<?php echo esc_attr($badge); ?> lsd-tooltip lsd-tooltip-bottom" data-lsd-tooltip="<?php echo esc_attr($badge_title); ?>">
+                    <span class="update-count" aria-hidden="true"><?php echo esc_html($badge); ?></span>
+                    <span class="screen-reader-text"><?php echo esc_html($badge_title); ?></span>
+                </span>
+            <?php endif; ?>
       </a>
       <?php endforeach; ?>
   </div>

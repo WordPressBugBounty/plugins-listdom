@@ -18,6 +18,16 @@ class LSD_Template_Elements_Embed extends LSD_Template
         return esc_html__('Listing Embeds', 'listdom');
     }
 
+    /**
+     * Register the canonical Embeds controls in Template Builder.
+     *
+     * @return void
+     */
+    public function controls(): void
+    {
+        $this->register_widget('embeds');
+    }
+
     public function render(array $args = []): string
     {
         $listing_id = isset($args['listing_id']) ? (int) $args['listing_id'] : 0;

@@ -20,252 +20,7 @@ class LSD_Template_Elements_Cta extends LSD_Template
 
     public function controls(): void
     {
-        $this->start_controls_section('content_' . $this->key,
-            [
-                'label' => esc_html__('Options', 'listdom'),
-                'tab'   => self::TAB_CONTENT,
-            ]);
-
-        $this->add_control('text',
-            [
-                'type'    => 'text',
-                'class'       => 'lsd-admin-input',
-                'label'   => esc_html__('Button Text', 'listdom'),
-                'default' => esc_html__('Click Here', 'listdom'),
-            ]);
-
-        $this->add_control('target',
-            [
-                'type'    => 'select',
-                'class'   => 'lsd-admin-input',
-                'label'   => esc_html__('Button Action', 'listdom'),
-                'default' => 'details',
-                'options' => $this->target_options(),
-            ]);
-
-        $this->add_control('url',
-            [
-                'type'        => 'text',
-                'class'       => 'lsd-admin-input',
-                'label'       => esc_html__('Custom Link', 'listdom'),
-                'placeholder' => esc_attr__('https://example.com', 'listdom'),
-                'condition'   => [
-                    'target' => 'custom',
-                ],
-            ]);
-
-        $this->add_control('content',
-            [
-                'type'        => 'textarea',
-                'class'       => 'lsd-admin-input',
-                'label'       => esc_html__('Popup Content', 'listdom'),
-                'description' => esc_html__('HTML and shortcodes are supported.', 'listdom'),
-                'default'     => '',
-                'condition'   => [
-                    'target' => 'popup',
-                ],
-            ]);
-
-        $this->add_control('popup_width',
-            [
-                'type'        => 'text',
-                'class'       => 'lsd-admin-input',
-                'label'       => esc_html__('Popup Width', 'listdom'),
-                'description' => esc_html__('Any valid CSS width, for example 520px or 60%.', 'listdom'),
-                'default'     => '',
-                'condition'   => [
-                    'target' => 'popup',
-                ],
-            ]);
-
-        $this->add_control('alignment',
-            [
-                'type'    => 'select',
-                'class'   => 'lsd-admin-input',
-                'label'   => esc_html__('Alignment', 'listdom'),
-                'default' => 'left',
-                'options' => [
-                    'left'    => esc_html__('Left', 'listdom'),
-                    'center'  => esc_html__('Center', 'listdom'),
-                    'right'   => esc_html__('Right', 'listdom'),
-                    'stretch' => esc_html__('Stretch', 'listdom'),
-                ],
-            ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('box_' . $this->key,
-            [
-                'label'      => esc_html__('Box', 'listdom'),
-                'responsive' => true,
-                'tab'        => self::TAB_STYLE,
-            ]);
-
-        $this->add_control('box_background',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Background', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta' => 'background-color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta' => 'background-color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->add_control('box_padding',
-            [
-                'type'       => 'padding',
-                'label'      => esc_html__('Padding', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->add_control('box_margin',
-            [
-                'type'       => 'margin',
-                'label'      => esc_html__('Margin', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->add_control('box_border',
-            [
-                'type'            => 'border',
-                'label'           => esc_html__('Border', 'listdom'),
-                'responsive'      => true,
-                'radius_fallback' => 'box_border_radius',
-                'selectors'       => [
-                    '{{WRAPPER}} .lsd-template-element-cta' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('button_' . $this->key,
-            [
-                'label'      => esc_html__('Button', 'listdom'),
-                'responsive' => true,
-                'tab'        => self::TAB_STYLE,
-            ]);
-
-        $this->start_controls_tabs('button_style_tabs');
-
-        $this->start_controls_tab('button_normal_tab',
-            [
-                'label' => esc_html__('Normal', 'listdom'),
-            ]);
-
-        $this->add_control('button_typography',
-            [
-                'type'       => 'typography',
-                'label'      => esc_html__('Typography', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta a' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta a' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsd-template-element-cta button' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta button' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->add_control('button_color',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Text Color', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta a' => 'color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta a' => 'color:{{VALUE}};',
-                    '{{WRAPPER}} .lsd-template-element-cta button' => 'color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta button' => 'color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->add_control('button_background',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Background', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta a' => 'background-color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta a' => 'background-color:{{VALUE}};',
-                    '{{WRAPPER}} .lsd-template-element-cta button' => 'background-color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta button' => 'background-color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->add_control('button_padding',
-            [
-                'type'       => 'padding',
-                'label'      => esc_html__('Padding', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta a' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta a' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsd-template-element-cta button' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta button' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->add_control('button_border',
-            [
-                'type'            => 'border',
-                'label'           => esc_html__('Border', 'listdom'),
-                'responsive'      => true,
-                'radius_fallback' => 'button_border_radius',
-                'selectors'       => [
-                    '{{WRAPPER}} .lsd-template-element-cta a' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta a' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsd-template-element-cta button' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-cta button' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->end_controls_tab();
-
-        $this->start_controls_tab('button_hover_tab',
-            [
-                'label' => esc_html__('Hover', 'listdom'),
-            ]);
-
-        $this->add_control('button_hover_color',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Text Color', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta a:hover' => 'color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta a:hover' => 'color:{{VALUE}};',
-                    '{{WRAPPER}} .lsd-template-element-cta button:hover' => 'color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta button:hover' => 'color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->add_control('button_hover_background',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Background', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsd-template-element-cta a:hover' => 'background-color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta a:hover' => 'background-color:{{VALUE}};',
-                    '{{WRAPPER}} .lsd-template-element-cta button:hover' => 'background-color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-cta button:hover' => 'background-color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->end_controls_tab();
-
-        $this->end_controls_tabs();
-
-        $this->end_controls_section();
+        $this->register_widget('cta');
     }
 
     public function render(array $args = []): string
@@ -273,6 +28,7 @@ class LSD_Template_Elements_Cta extends LSD_Template
         $listing_id = isset($args['listing_id']) ? (int) $args['listing_id'] : 0;
         if (!$listing_id) return '';
 
+        // Get Content Values
         $settings = isset($args['settings']) && is_array($args['settings']) ? $args['settings'] : [];
         $content_settings = isset($settings['content']) && is_array($settings['content']) ? $settings['content'] : [];
 
@@ -289,6 +45,7 @@ class LSD_Template_Elements_Cta extends LSD_Template
 
         if (trim((string) $output) === '') return '';
 
+        // Apply the saved alignment and output filter.
         if ($alignment === 'stretch')
         {
             $output = $this->stretch_cta_output($output);
@@ -297,22 +54,6 @@ class LSD_Template_Elements_Cta extends LSD_Template
         $html = '<div class="lsd-template-element-cta lsdtb-card-cta lsd-template-element-cta-' . esc_attr($alignment) . '" style="' . esc_attr($this->get_alignment_style($alignment)) . '">' . $output . '</div>';
 
         return apply_filters('lsd_template_element_cta_output', $html, $this, $args);
-    }
-
-    private function target_options(): array
-    {
-        $targets = [
-            'details'  => esc_html__('Open listing details page', 'listdom'),
-            'lightbox' => esc_html__('Open listing details in lightbox', 'listdom'),
-            'custom'   => esc_html__('Open a custom link', 'listdom'),
-        ];
-
-        if (LSD_Base::isPro())
-        {
-            $targets['popup'] = esc_html__('Popup with custom content', 'listdom');
-        }
-
-        return $targets;
     }
 
     private function get_alignment(array $content_settings): string

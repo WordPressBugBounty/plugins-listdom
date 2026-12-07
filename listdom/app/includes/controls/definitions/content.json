@@ -1,0 +1,300 @@
+{
+  "id": "content",
+  "label": {
+    "text": "Content"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "auto_p",
+        "label": {
+          "text": "Auto Paragraph"
+        },
+        "type": "switch"
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Length in words"
+        },
+        "id": "content_length",
+        "label": {
+          "text": "Length"
+        },
+        "min": 0,
+        "max": 500,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "style": [
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "placeholder": "#000",
+        "responsive": "devices",
+        "target": "content.text",
+        "type": "color",
+        "css": {
+          "property": "color"
+        },
+        "nativeUi": {
+          "elementor": {
+            "section": "style_section",
+            "order": 20
+          },
+          "lsdtb": {
+            "section": "style_content",
+            "order": 20
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "target": "content.text",
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "fonts",
+                "element": "content",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "bodyFont",
+                "element": "content",
+                "state": "normal",
+                "component": "divi/font-body"
+              }
+            },
+            "states": null,
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 10
+              },
+              "lsdtb": {
+                "section": "style_content",
+                "order": 10
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "targets": {
+    "content.text": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-content"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-content"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-content"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-content"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-content",
+        "{{WRAPPER}} .lsdtb-card-content"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    }
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content_section": "shared_content",
+        "style_section": "shared_style"
+      },
+      "standardGroups": true
+    },
+    "lsdtb": {
+      "groups": {
+        "content_content": {
+          "label": {
+            "text": "Options"
+          }
+        },
+        "style_content": {
+          "label": {
+            "text": "Style"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "uiAssignments": {
+    "elementor": {
+      "content_section": [
+        "content_length",
+        "auto_p"
+      ]
+    },
+    "lsdtb": {
+      "content_content": [
+        "content_length",
+        {
+          "auto_p": 1010
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "auto_p": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "auto_p"
+        ],
+        "path": [
+          "auto_p"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "auto_p"
+        ],
+        "path": [
+          "auto_p"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "auto_p"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "auto_p",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_zero",
+        "defaults": [
+          "0"
+        ],
+        "ids": [
+          "auto_p"
+        ],
+        "path": [
+          "auto_p"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          false
+        ],
+        "ids": [
+          "autoParagraph"
+        ],
+        "path": [
+          "autoParagraph"
+        ]
+      }
+    },
+    "content_length": {
+      "block": {
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "contentLength"
+        ],
+        "path": [
+          "contentLength"
+        ]
+      },
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "12"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          ""
+        ]
+      },
+      "divi4": {
+        "defaults": [
+          ""
+        ],
+        "ids": [
+          "excerpt"
+        ],
+        "path": [
+          "excerpt"
+        ]
+      }
+    },
+    "text_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "#000"
+        ]
+      }
+    },
+    "typography": {
+      "lsdtb": "settings.style",
+      "elementor": {
+        "ids": [
+          "content_typography"
+        ],
+        "path": [
+          "content_typography"
+        ]
+      }
+    }
+  }
+}

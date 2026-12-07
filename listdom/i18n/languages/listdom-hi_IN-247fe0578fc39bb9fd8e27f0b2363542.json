@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "hi_IN",
+    "plural-forms": "nplurals=2; plural=n != 1;"
+   },
+   "%d result": [
+    "%d नतीजा",
+    "%d नतीजे"
+   ],
+   "%d credit charged": [
+    "%d क्रेडिट काटा गया",
+    "%d क्रेडिट काटे गए"
+   ],
+   "%d credit remaining": [
+    "%d क्रेडिट शेष",
+    "%d क्रेडिट शेष"
+   ],
+   "%d credit": [
+    "%d क्रेडिट",
+    "%d क्रेडिट"
+   ]
+  }
+ }
+}

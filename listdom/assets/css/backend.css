@@ -2755,7 +2755,8 @@ ul.lsd-sub-tabs li.lsd-sub-tabs-active a {
   left: 0;
   bottom: -1px;
   width: 0%;
-  height: 1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
   background: #8241FF;
   transition: width 0.25s ease-in-out;
 }
@@ -5330,7 +5331,7 @@ body[class*="listdom"] .ui-menu-item-wrapper:focus {
   display: none;
 }
 
-.lsd-border-wrapper, .lsd-padding-wrapper {
+.lsd-border-wrapper, .lsd-padding-wrapper, .lsd-corner-radius-wrapper {
   display: flex;
   flex-direction: row;
   gap: 10px;
@@ -5340,39 +5341,52 @@ body[class*="listdom"] .ui-menu-item-wrapper:focus {
   border-radius: 10px;
   padding: 12px;
 }
-.lsd-border-wrapper .lsd-border-width-wrapper, .lsd-border-wrapper .lsd-padding-width-wrapper, .lsd-padding-wrapper .lsd-border-width-wrapper, .lsd-padding-wrapper .lsd-padding-width-wrapper {
+.lsd-border-wrapper .lsd-border-width-wrapper, .lsd-border-wrapper .lsd-padding-width-wrapper, .lsd-border-wrapper .lsd-border-radius-wrapper, .lsd-padding-wrapper .lsd-border-width-wrapper, .lsd-padding-wrapper .lsd-padding-width-wrapper, .lsd-padding-wrapper .lsd-border-radius-wrapper, .lsd-corner-radius-wrapper .lsd-border-width-wrapper, .lsd-corner-radius-wrapper .lsd-padding-width-wrapper, .lsd-corner-radius-wrapper .lsd-border-radius-wrapper {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
-.lsd-border-wrapper .lsd-border-width-wrapper label, .lsd-border-wrapper .lsd-padding-width-wrapper label, .lsd-padding-wrapper .lsd-border-width-wrapper label, .lsd-padding-wrapper .lsd-padding-width-wrapper label {
+.lsd-border-wrapper .lsd-multi-field-group, .lsd-padding-wrapper .lsd-multi-field-group, .lsd-corner-radius-wrapper .lsd-multi-field-group {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+}
+.lsd-border-wrapper .lsd-multi-field-group .lsd-fields, .lsd-padding-wrapper .lsd-multi-field-group .lsd-fields, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-fields {
+  display: flex;
+  flex: 1;
+}
+.lsd-border-wrapper .lsd-multi-field-group .lsd-fields > div, .lsd-padding-wrapper .lsd-multi-field-group .lsd-fields > div, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-fields > div {
+  flex: 1;
+}
+.lsd-border-wrapper .lsd-multi-field-group label, .lsd-padding-wrapper .lsd-multi-field-group label, .lsd-corner-radius-wrapper .lsd-multi-field-group label {
   text-align: center;
 }
-.lsd-border-wrapper .lsd-border-width-wrapper input, .lsd-border-wrapper .lsd-padding-width-wrapper input, .lsd-padding-wrapper .lsd-border-width-wrapper input, .lsd-padding-wrapper .lsd-padding-width-wrapper input {
+.lsd-border-wrapper .lsd-multi-field-group input, .lsd-padding-wrapper .lsd-multi-field-group input, .lsd-corner-radius-wrapper .lsd-multi-field-group input {
   border-radius: 0 !important;
   border-left: none !important;
   text-align: center;
   padding: 5px 5px 5px 20px !important;
 }
-.lsd-border-wrapper .lsd-border-width-wrapper .lsd-border-width-top input, .lsd-border-wrapper .lsd-border-width-wrapper .lsd-padding-top input, .lsd-border-wrapper .lsd-padding-width-wrapper .lsd-border-width-top input, .lsd-border-wrapper .lsd-padding-width-wrapper .lsd-padding-top input, .lsd-padding-wrapper .lsd-border-width-wrapper .lsd-border-width-top input, .lsd-padding-wrapper .lsd-border-width-wrapper .lsd-padding-top input, .lsd-padding-wrapper .lsd-padding-width-wrapper .lsd-border-width-top input, .lsd-padding-wrapper .lsd-padding-width-wrapper .lsd-padding-top input {
+.lsd-border-wrapper .lsd-multi-field-group .lsd-border-width-top input, .lsd-border-wrapper .lsd-multi-field-group .lsd-padding-top input, .lsd-border-wrapper .lsd-multi-field-group .lsd-border-radius-radius-top-left input, .lsd-border-wrapper .lsd-multi-field-group .lsd-border-radius-top input, .lsd-padding-wrapper .lsd-multi-field-group .lsd-border-width-top input, .lsd-padding-wrapper .lsd-multi-field-group .lsd-padding-top input, .lsd-padding-wrapper .lsd-multi-field-group .lsd-border-radius-radius-top-left input, .lsd-padding-wrapper .lsd-multi-field-group .lsd-border-radius-top input, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-border-width-top input, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-padding-top input, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-border-radius-radius-top-left input, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-border-radius-top input {
   border-radius: 6px 0 0 6px !important;
   border-left: 1px solid #A0A0A0 !important;
 }
-.lsd-border-wrapper .lsd-border-width-wrapper .lsd-border-width-left input, .lsd-border-wrapper .lsd-border-width-wrapper .lsd-padding-left input, .lsd-border-wrapper .lsd-padding-width-wrapper .lsd-border-width-left input, .lsd-border-wrapper .lsd-padding-width-wrapper .lsd-padding-left input, .lsd-padding-wrapper .lsd-border-width-wrapper .lsd-border-width-left input, .lsd-padding-wrapper .lsd-border-width-wrapper .lsd-padding-left input, .lsd-padding-wrapper .lsd-padding-width-wrapper .lsd-border-width-left input, .lsd-padding-wrapper .lsd-padding-width-wrapper .lsd-padding-left input {
+.lsd-border-wrapper .lsd-multi-field-group .lsd-border-width-left input, .lsd-border-wrapper .lsd-multi-field-group .lsd-padding-left input, .lsd-padding-wrapper .lsd-multi-field-group .lsd-border-width-left input, .lsd-padding-wrapper .lsd-multi-field-group .lsd-padding-left input, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-border-width-left input, .lsd-corner-radius-wrapper .lsd-multi-field-group .lsd-padding-left input {
   border-radius: 0 !important;
   border-right: 0;
 }
-.lsd-border-wrapper .lsd-border-width-wrapper .lsd-multi-field-group, .lsd-border-wrapper .lsd-padding-width-wrapper .lsd-multi-field-group, .lsd-padding-wrapper .lsd-border-width-wrapper .lsd-multi-field-group, .lsd-padding-wrapper .lsd-padding-width-wrapper .lsd-multi-field-group {
-  display: flex;
-  align-items: flex-end;
+
+.lsd-border-radius-wrapper .lsd-fields > div {
+  min-width: 0;
+}
+.lsd-border-radius-wrapper label {
+  white-space: nowrap;
+}
+.lsd-border-radius-wrapper .lsd-multi-field-group input {
+  box-sizing: border-box;
   width: 100%;
-}
-.lsd-border-wrapper .lsd-border-width-wrapper .lsd-multi-field-group .lsd-fields, .lsd-border-wrapper .lsd-padding-width-wrapper .lsd-multi-field-group .lsd-fields, .lsd-padding-wrapper .lsd-border-width-wrapper .lsd-multi-field-group .lsd-fields, .lsd-padding-wrapper .lsd-padding-width-wrapper .lsd-multi-field-group .lsd-fields {
-  display: flex;
-  flex: 1;
-}
-.lsd-border-wrapper .lsd-border-width-wrapper .lsd-multi-field-group .lsd-fields > div, .lsd-border-wrapper .lsd-padding-width-wrapper .lsd-multi-field-group .lsd-fields > div, .lsd-padding-wrapper .lsd-border-width-wrapper .lsd-multi-field-group .lsd-fields > div, .lsd-padding-wrapper .lsd-padding-width-wrapper .lsd-multi-field-group .lsd-fields > div {
-  flex: 1;
+  min-width: 0;
+  padding: 5px 4px !important;
 }
 
 .lsd-typography-wrapper {
@@ -7275,7 +7289,7 @@ select.lsd-admin-input {
   font-size: 0.8125rem !important;
   line-height: 1.125em !important;
   font-family: Inter, sans-serif;
-  text-wrap: nowrap;
+  text-wrap: pretty;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 8 10 12 14 8'/></svg>") !important;
   background-repeat: no-repeat !important;
   background-position: right 12px center !important;
@@ -7569,7 +7583,6 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-bottom: 24px;
   border-bottom: 1px solid #E8E8E8;
 }
 .lsd-elements-section .lsd-elements-subsection:last-child {
@@ -8435,23 +8448,151 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
 }
 #lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-tab-switcher {
   margin-top: 0;
+  padding: 0 15px !important;
 }
 #lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper {
   margin-top: 24px;
+  min-width: 0;
+  container-type: inline-size;
 }
 #lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper > div {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 32px;
+  min-width: 0;
 }
-#lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper > div > :not([class*='lsd-col-']):not(.lsd-element-cta-flex) {
-  flex: 1 1 17%;
+#lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper > div > .lsd-elements-section,
+#lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper > div > .lsd-elements-fields,
+#lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper > div > [class*='lsd-col-'],
+#lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper > div > .lsd-element-cta-flex {
+  grid-column: 1 / -1;
 }
 #lsd_settings_details_page_wp .lsd-elements > li .lsd-element-options .lsd-element-option-wrapper > div .lsd-element-cta-flex > * {
   flex: 1 1 160px;
   min-width: 80px;
 }
 
+@container (max-width: 640px) {
+  #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-element-option-wrapper > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-element-title-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options > .lsd-level-3-menu {
+  margin-left: -15px;
+  margin-right: -15px;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+  min-width: 100%;
+  container-type: inline-size;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection {
+  min-width: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  align-self: start;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection:only-child {
+  grid-column: 1 / -1;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection:nth-child(n + 3) {
+  padding-top: 20px;
+  border-top: 1px solid #e8e8e8;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection > h4 {
+  font-size: 15px;
+  color: #1d2327;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection:only-child > .lsd-elements-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px 32px;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields.lsd-element-title-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  container-type: inline-size;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element {
+  display: contents;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element),
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 8px 16px;
+  min-width: 0;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element) > .lsd-admin-input, #lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > div:not(.lsd-gallery-element) > input[type='text'], body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element) > input[type='text'],
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > div:not(.lsd-gallery-element) > input[type='text'],
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element) > input[type='text'],
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div > .lsd-admin-input,
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > .lsd-gallery-element > div > input[type='text'],
+body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div > input[type='text'],
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > .lsd-gallery-element > div > input[type='text'],
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div > input[type='text'] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element) > .lsd-switch,
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div > .lsd-switch {
+  grid-column: 2;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element) > p,
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element) > .lsd-alert-no-my,
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div > p,
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div > .lsd-alert-no-my {
+  grid-column: 1 / -1;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element).lsd-w-full,
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div.lsd-w-full {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element).lsd-w-full > .lsd-admin-input, #lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > div:not(.lsd-gallery-element).lsd-w-full > input[type='text'], body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element).lsd-w-full > input[type='text'],
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > div:not(.lsd-gallery-element).lsd-w-full > input[type='text'],
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > div:not(.lsd-gallery-element).lsd-w-full > input[type='text'],
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div.lsd-w-full > .lsd-admin-input,
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > .lsd-gallery-element > div.lsd-w-full > input[type='text'],
+body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div.lsd-w-full > input[type='text'],
+#lsd_settings_details_page_wp .lsd-elements .lsd-element-options body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap .lsd-elements-fields > .lsd-gallery-element > div.lsd-w-full > input[type='text'],
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-fields > .lsd-gallery-element > div.lsd-w-full > input[type='text'] {
+  width: 100%;
+  max-width: none;
+}
+@container (max-width: 640px) {
+  #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection:only-child > .lsd-elements-fields > div,
+  #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-element-title-fields > div {
+    grid-column: 1 / -1;
+  }
+  #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection {
+    grid-column: 1 / -1;
+  }
+  #lsd_settings_details_page_wp .lsd-elements .lsd-element-options .lsd-elements-subsection:nth-child(n + 2) {
+    padding-top: 20px;
+    border-top: 1px solid #e8e8e8;
+  }
+}
 #lsd_settings_advanced_wrapper .lsd-autosuggest-wrapper p.description {
   margin-top: 6px;
   margin-bottom: 0;
@@ -8484,11 +8625,6 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
 }
 #lsd_addons_form .lsd-home-module .lsd-module-actions .lsd-icon, #lsd_toolkits_form .lsd-home-module .lsd-module-actions .lsd-icon {
   font-size: 1rem;
-}
-
-#lsd_panel_addons_ma input[type=text], #lsd_panel_addons_ma input[type=number], #lsd_panel_addons_ma select {
-  display: block;
-  width: 100%;
 }
 
 .lsd-checkboxes-scrollable {
@@ -9383,6 +9519,34 @@ body.lsd-announcements-panel-open .lsd-announcements-panel {
 }
 #lsd-ptype-header .lsd-header-submenu a.selected, #lsd-tax-header .lsd-header-submenu a.selected {
   border-bottom: 2px solid #8241ff;
+}
+
+#lsd-ptype-header .lsd-header-submenu .update-plugins,
+#lsd-tax-header .lsd-header-submenu .update-plugins {
+  display: inline-block;
+  vertical-align: baseline;
+  box-sizing: border-box;
+  padding: 0 5px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background-color: #8241ff;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#lsd-ptype-header.lsd-directory-builder-header .lsd-header-submenu {
+  overflow-x: auto;
+}
+#lsd-ptype-header.lsd-directory-builder-header .lsd-header-submenu a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#lsd-ptype-header.lsd-directory-builder-header .lsd-header-submenu a:focus-visible {
+  outline: 2px solid #8241ff;
+  outline-offset: -2px;
 }
 
 .lsd-screen-meta-links .button:focus {
@@ -16527,12 +16691,19 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
 }
 body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-border-wrapper,
 body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-padding-wrapper,
+body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-corner-radius-wrapper,
 body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-typography-wrapper,
 body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-border-wrapper,
 body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-padding-wrapper,
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-corner-radius-wrapper,
 body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-typography-wrapper {
   padding: 0;
   border: none;
+}
+body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row + .lsd-template-editor-settings-panel__row,
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row + .lsd-template-editor-settings-panel__row {
+  border-top: 1px solid #E8E8E8;
+  padding-top: 12px;
 }
 body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__label,
 body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__label {
@@ -19030,6 +19201,16 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
     background-position: right -120px top 0;
   }
 }
+.lsd-notification-logs-table {
+  overflow-x: auto;
+}
+.lsd-notification-logs-table table {
+  min-width: 640px;
+}
+.lsd-notification-logs-table td {
+  overflow-wrap: anywhere;
+}
+
 .post-type-listdom-notification .wp-list-table .column-hook {
   width: 15%;
 }
@@ -20422,6 +20603,10 @@ body.lsd-modal-scroll-locked {
   text-decoration: none;
   color: var(--lsd-admin-modal-close-color, #000);
   border-radius: var(--lsd-admin-modal-close-border-radius, 50px);
+  background: 0 0;
+}
+:where(body.wp-admin) .lsd-modal .lsd-modal-content .lsd-modal-close:hover {
+  background: 0 0;
 }
 
 .wui.wui-modal[id^="wui-confirm-"] .wui-modal__backdrop {

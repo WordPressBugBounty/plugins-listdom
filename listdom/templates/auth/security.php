@@ -4,6 +4,8 @@ defined('ABSPATH') || die();
 /** @var WP_User $user */
 /** @var string $instance */
 /** @var array $security */
+$connections = !empty($security['sections']['connections']['enabled']) ? array_column(LSD_Auth_Store::identities($user->ID), null, 'provider') : [];
+$providers = !empty($security['sections']['connections']['enabled']) ? LSD_Auth_Providers::all() : [];
 $field = static function (string $name, string $label, string $type = 'text', bool $required = true) use ($instance): void
 {
     $id = $instance . $name . '-' . wp_unique_id();
@@ -35,7 +37,20 @@ $close = static function (string $label): void
         if (!$enabled || ($section_id === 'privacy' && empty($section['export']) && empty($section['erasure']))) continue;
         ?>
         <section class="lsd-dashboard-box lsd-security-section">
-            <?php if (trim($section['heading']) !== ''): ?>
+            <?php if ($section_id === 'connections'): ?>
+                <div class="lsd-security-connections-heading lsd-flex lsd-flex-wrap lsd-flex-align-items-center lsd-gap-3">
+                    <?php if (trim($section['heading']) !== ''): ?>
+                        <h4 class="lsd-m-0"><?php echo esc_html($section['heading']); ?></h4>
+                    <?php endif; ?>
+                    <?php foreach ($providers as $provider => $definition): ?>
+                        <?php if (!isset($connections[$provider]) && !LSD_Auth_Providers::enabled($provider)) continue; ?>
+                        <span class="lsd-badge <?php echo isset($connections[$provider]) ? 'lsd-success' : 'lsd-neutral'; ?>">
+                            <?php echo esc_html($definition['label']); ?>
+                            <span><?php echo isset($connections[$provider]) ? esc_html__('Connected', 'listdom') : esc_html__('Not connected', 'listdom'); ?></span>
+                        </span>
+                    <?php endforeach; ?>
+                </div>
+            <?php elseif (trim($section['heading']) !== ''): ?>
                 <h4><?php echo esc_html($section['heading']); ?></h4>
             <?php endif; ?>
             <?php if (trim($section['description']) !== ''): ?>

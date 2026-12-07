@@ -17,7 +17,7 @@ class LSD_Dashboard_Promotions extends LSD_Base
 
     public function init()
     {
-        add_filter('lsd_dashboard_menus', [$this, 'menu'], 15, 2);
+        add_filter('lsd_dashboard_menus', [$this, 'menu'], 15, 3);
         add_filter('lsd_dashboard_modes', [$this, 'dashboard'], 15, 2);
         add_action('wp_ajax_lsd_dashboard_promotions_checkout', [$this, 'checkout']);
         add_action('wp_ajax_lsd_dashboard_promotions_topup_checkout', [$this, 'topup_checkout']);
@@ -29,9 +29,9 @@ class LSD_Dashboard_Promotions extends LSD_Base
         add_filter('lsd_dashboard_allowed_children', [$this, 'popup_allowed_children'], 10, 3);
     }
 
-    public function menu(array $menus, LSD_Shortcodes_Dashboard $dashboard): array
+    public function menu(array $menus, LSD_Shortcodes_Dashboard $dashboard, bool $include_disabled = false): array
     {
-        if (!$this->is_available() || !get_current_user_id()) return $menus;
+        if (!$this->is_available() || (!$include_disabled && !$this->has_manageable_listing())) return $menus;
 
         $logout = $menus['logout'] ?? null;
         if ($logout) unset($menus['logout']);
@@ -53,6 +53,7 @@ class LSD_Dashboard_Promotions extends LSD_Base
     {
         if ($dashboard->mode !== self::MODE) return $output;
         if (!get_current_user_id()) return $dashboard->auth();
+        if (!$this->is_available() || !$this->has_manageable_listing()) return $output;
 
         ob_start();
         include lsd_template('dashboard/promotions.php');
@@ -1335,7 +1336,7 @@ class LSD_Dashboard_Promotions extends LSD_Base
         if (!$this->rendering_popup_listing_items || !$listing instanceof WP_Post) return $output;
 
         $listing_id = (int) $listing->ID;
-        if ($listing_id < 1) return $output;
+        if (!$this->can_manage_listing($listing_id)) return $output;
 
         $title = get_the_title($listing);
         $select_label = sprintf(__('Select %s', 'listdom'), $title);
@@ -1432,6 +1433,19 @@ class LSD_Dashboard_Promotions extends LSD_Base
     {
         $timestamp = \LSD_Base::strtotime($date);
         return $timestamp ? wp_date('Y-m-d', $timestamp) : esc_html__('N/A', 'listdom');
+    }
+
+    private function has_manageable_listing(): bool
+    {
+        $user_id = get_current_user_id();
+        if (!$user_id || !LSD_Capability::can('edit_listings', 'edit_posts')) return false;
+
+        foreach ($this->get_user_listings($user_id) as $listing)
+        {
+            if ($this->can_manage_listing((int) $listing->ID)) return true;
+        }
+
+        return false;
     }
 
     protected function can_manage_listing(int $listing_id): bool

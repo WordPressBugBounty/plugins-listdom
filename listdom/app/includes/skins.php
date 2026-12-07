@@ -9,6 +9,7 @@ class LSD_Skins extends LSD_Base
     public $filter_options = [];
     public $exclude_options = [];
     protected $filters = [];
+    private $published_only = false;
 
     public $search_options = [];
     public $sm_shortcode;
@@ -126,6 +127,12 @@ class LSD_Skins extends LSD_Base
     public function start($atts)
     {
         $this->configure($atts);
+    }
+
+    public function start_public_search(array $atts): void
+    {
+        $this->published_only = true;
+        $this->start($atts);
     }
 
     /** Resolve saved configuration without rendering, assets or request filters. */
@@ -868,6 +875,9 @@ class LSD_Skins extends LSD_Base
         // Apply Filter
         $args = apply_filters('lsd_before_search', $args, $this);
 
+        // Public AJAX searches must apply this constraint even to explicitly included IDs.
+        if ($this->published_only) $args['post_status'] = ['publish'];
+
         // Random Order
         if (isset($args['orderby']) && $args['orderby'] === 'rand')
         {
@@ -1408,7 +1418,7 @@ class LSD_Skins extends LSD_Base
         $atts = LSD_Sanitize::deep($atts);
 
         // Start the skin
-        $this->start($atts);
+        $this->start_public_search($atts);
         $this->after_start();
 
         // Generate the Query

@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Listdom Connect\n"
+"POT-Creation-Date: 2025-08-16 16:06-0700\n"
+"PO-Revision-Date: 2026-12-03 11:43+0000\n"
+"Last-Translator: Codex\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;esc_html__;esc_html_e;_x;_ex;esc_attr__;esc_attr_e;esc_attr_x;_n;_nx\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: node_modules\n"
+"X-Poedit-SearchPathExcluded-1: .sass-cache\n"
+
+#: plugin/Hooks.php:33
+msgid "Listdom Connect"
+msgstr "Listdom 接続"
+
+#: plugin/Hooks.php:47
+msgid "Settings"
+msgstr "設定"
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:11
+msgid "HTML file is empty."
+msgstr "HTML ファイルが空です。"
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:20
+msgid "HTML file does not exist! Check the file path."
+msgstr "HTML ファイルが存在しない! ファイルのパスを確認してください。"
+
+#: vendor/webilia/listdom-p-connect/app/Boot.php:78
+msgid "Connect Addon"
+msgstr "Addon を接続"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:20
+#: vendor/webilia/listdom-p-connect/app/Menus.php:19
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:35
+msgid "Inquiries"
+msgstr "インフォメーション"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:33
+msgid "Connect Settings"
+msgstr "接続設定"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:36
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:96
+msgid "Inquiry"
+msgstr "インフォメーション"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:37
+msgid "Add Inquiry"
+msgstr "問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:38
+msgid "Add New Inquiry"
+msgstr "新規お問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:39
+msgid "Edit Inquiry"
+msgstr "編集 問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:40
+msgid "New Inquiry"
+msgstr "新規お問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:41
+msgid "View Inquiry"
+msgstr "問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:42
+msgid "View Inquiries"
+msgstr "問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:43
+msgid "Search Inquiries"
+msgstr "問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:44
+msgid "No inquiries found!"
+msgstr "問い合わせは無事です!"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:45
+msgid "No inquiries found in Trash!"
+msgstr "ゴミ箱にお問い合わせはお答えできません。"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:46
+msgid "All Inquiries"
+msgstr "よくある質問"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:47
+msgid "Inquiry Archives"
+msgstr "問い合わせ先:"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:77
+#: vendor/webilia/listdom-p-connect/html/metabox.php:34
+msgid "Source"
+msgstr "ソース"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:172
+#, php-format
+msgid "Inquiry to %s"
+msgstr "問い合わせ先: %s"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:8
+msgid "Connect"
+msgstr "接続"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:12
+msgid "Shortcodes"
+msgstr "ショートコード"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:14
+msgid ""
+"Use this shortcode to display received inquiries. They will also appear as a "
+"separate tab in the Listdom Frontend Dashboard."
+msgstr "受信したお問い合わせを表示するには、このショートコードを使用します。Listdom のフロントエンドダッシュボードでも専用タブに表示されます。"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:16
+msgid "Use this shortcode to display inquiries sent by the current user."
+msgstr "ログイン中のユーザーが送信したお問い合わせを表示するには、このショートコードを使用します。"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:24
+msgid "Name"
+msgstr "名前"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:25
+msgid "Email"
+msgstr "メールアドレス"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:27
+msgid "Phone"
+msgstr "電話番号"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:37
+msgid "Listing"
+msgstr "掲載情報"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:41
+msgid "Sender"
+msgstr "カレンダー"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:45
+msgid "Receiver"
+msgstr "受信機"
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+#, php-format
+msgid "Please %s first."
+msgstr "まずは%sにお越しください。"
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+msgid "log in"
+msgstr "ログオン"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:79
+msgid "Search"
+msgstr "検索"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:80
+msgid "Search ..."
+msgstr "探す..."
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:85
+msgid "Filter"
+msgstr "絞り込み"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:112
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:61
+#, php-format
+msgid "Inquiry Date: %s"
+msgstr "問い合わせ日: %s"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:149
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:91
+msgid "No inquiries found."
+msgstr "ご質問は、こちらからお問い合わせください。"
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:11
+#: vendor/webilia/listdom-p-connect/app/Block.php:23
+msgid "Listdom Inquiries"
+msgstr "Listdom 問い合わせ"
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:24
+#: vendor/webilia/listdom-p-connect/app/Block.php:86
+msgid "Inquiries appear on the published page."
+msgstr "掲載ページにてお問い合わせを承っております。"
+
+#: vendor/webilia/listdom-p-connect/app/Menus.php:22
+msgid "Contact"
+msgstr "お問い合わせ"

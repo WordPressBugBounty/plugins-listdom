@@ -1,0 +1,14 @@
+{
+  "id": "add-listing",
+  "label": {
+    "text": "Add Listing"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {}
+}

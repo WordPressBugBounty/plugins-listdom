@@ -1,0 +1,41 @@
+{
+  "id": "order-summary",
+  "label": {
+    "text": "Order Summary"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "show_invoice",
+        "label": {
+          "text": "Show Invoice Button"
+        },
+        "type": "switch",
+        "default": true
+      }
+    ]
+  },
+  "compatibility": {
+    "show_invoice": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showInvoice"
+        ],
+        "path": [
+          "showInvoice"
+        ]
+      }
+    }
+  }
+}

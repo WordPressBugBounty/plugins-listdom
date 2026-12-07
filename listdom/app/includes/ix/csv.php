@@ -208,8 +208,8 @@ class LSD_IX_CSV extends LSD_IX_Array
             // Skip Headers
             if ($r === 1) continue;
 
-            // Skip Imported Rows
-            if ($r <= $offset) continue;
+            // Skip imported data rows, accounting for the header.
+            if ($r <= $offset + 1) continue;
 
             // Limit Reached
             if ($limit > 0 && $i >= $limit) break;

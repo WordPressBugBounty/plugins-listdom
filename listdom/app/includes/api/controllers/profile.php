@@ -2,6 +2,33 @@
 
 class LSD_API_Controllers_Profile extends LSD_API_Controller
 {
+    public function privacy_policy(WP_REST_Request $request): WP_REST_Response
+    {
+        $page = get_post((int) get_option('wp_page_for_privacy_policy'));
+        if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish')
+            return $this->response(['data' => ['success' => 0, 'message' => __('This website has not published a privacy policy.', 'listdom')], 'status' => 404]);
+
+        return $this->response(['data' => [
+            'success' => 1,
+            'url' => get_privacy_policy_url(),
+            'text' => wp_strip_all_tags(apply_filters('the_content', $page->post_content)),
+        ]]);
+    }
+
+    public function deletion_request(WP_REST_Request $request): WP_REST_Response
+    {
+        $user_id = get_current_user_id();
+        // Account helpers expect slashed form input; REST parameters are already unslashed.
+        $result = (new LSD_Security_Account())->perform($user_id, wp_slash([
+            'operation' => 'privacy_delete',
+            'current_password' => $request->get_param('current_password'),
+            'code' => $request->get_param('code'),
+            'confirm' => $request->get_param('confirm'),
+        ]));
+        if (is_wp_error($result)) return $this->security_error($result);
+        return $this->authentication_response(['success' => 1] + $result);
+    }
+
     public function get(WP_REST_Request $request): WP_REST_Response
     {
         // Get Current User

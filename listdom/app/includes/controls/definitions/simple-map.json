@@ -1,0 +1,96 @@
+{
+  "id": "simple-map",
+  "label": {
+    "text": "Simple Map"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "map_address",
+        "label": {
+          "text": "Address"
+        },
+        "type": "text"
+      },
+      {
+        "id": "map_lat",
+        "label": {
+          "text": "Latitude"
+        },
+        "type": "number"
+      },
+      {
+        "id": "map_lng",
+        "label": {
+          "text": "Longitude"
+        },
+        "type": "number"
+      },
+      {
+        "id": "map_zoom",
+        "label": {
+          "text": "Zoom Level"
+        },
+        "type": "number",
+        "min": 1,
+        "max": 20,
+        "step": 1
+      }
+    ]
+  },
+  "compatibility": {
+    "map_address": {
+      "block": {
+        "defaults": [
+          ""
+        ],
+        "ids": [
+          "mapAddress"
+        ],
+        "path": [
+          "mapAddress"
+        ]
+      }
+    },
+    "map_lat": {
+      "block": {
+        "ids": [
+          "mapLat"
+        ],
+        "path": [
+          "mapLat"
+        ]
+      }
+    },
+    "map_lng": {
+      "block": {
+        "ids": [
+          "mapLng"
+        ],
+        "path": [
+          "mapLng"
+        ]
+      }
+    },
+    "map_zoom": {
+      "block": {
+        "defaults": [
+          14
+        ],
+        "ids": [
+          "mapZoom"
+        ],
+        "path": [
+          "mapZoom"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1070 @@
+{
+  "id": "availability",
+  "label": {
+    "text": "Availability"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "type",
+        "label": {
+          "text": "Type"
+        },
+        "options": {
+          "full": "Full Week",
+          "one-day": "One Day"
+        },
+        "type": "choice",
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content",
+            "order": 10
+          }
+        },
+        "nativeDefault": "one-day"
+      }
+    ],
+    "style": [
+      {
+        "id": "display_icon",
+        "label": {
+          "text": "Display Icon"
+        },
+        "options": {
+          "inline": "Yes",
+          "none": "No"
+        },
+        "target": "availability.display_icon",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-ava-one-day .lsd-icon": "display: {{VALUE}};"
+              },
+              "condition": {
+                "type": "one-day"
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "condition": {
+                "type": "one-day"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-fe-icon": "display: {{VALUE}};",
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-icon": "display: {{VALUE}};",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-fe-icon": "display: {{VALUE}};",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-icon": "display: {{VALUE}};"
+              }
+            }
+          },
+          "bricks": {
+            "field": {
+              "required": [
+                "type",
+                "=",
+                "one-day"
+              ]
+            }
+          }
+        },
+        "css": {
+          "property": "display",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content",
+            "order": 20,
+            "crossScope": true
+          },
+          "divi4": {
+            "group": "lsdUwcsStyleIcon"
+          },
+          "divi5": {
+            "group": "lsdUwcsStyleIcon"
+          }
+        },
+        "nativeDefault": "inline"
+      },
+      {
+        "id": "gap_rows",
+        "label": {
+          "text": "Row Gap"
+        },
+        "responsive": "devices",
+        "target": "availability.gap_rows",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "full"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-ava-week .lsd-ava-weekday-wrapper": "margin-bottom: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-week .lsd-ava-weekday-wrapper": "margin-bottom:{{VALUE}}px;",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-week .lsd-ava-weekday-wrapper": "margin-bottom:{{VALUE}}px;"
+              }
+            },
+            "type": "number"
+          }
+        },
+        "css": {
+          "property": "margin-bottom",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "gap_weekday_hour",
+        "label": {
+          "text": "Text Gap"
+        },
+        "responsive": "devices",
+        "target": "availability.gap_weekday_hour",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "full"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-ava-weekday-wrapper .lsd-row": "column-gap: {{SIZE}}{{UNIT}} !important;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-weekday-wrapper .lsd-row": "column-gap:{{VALUE}}px;",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-weekday-wrapper .lsd-row": "column-gap:{{VALUE}}px;"
+              }
+            },
+            "type": "number"
+          }
+        },
+        "css": {
+          "property": "column-gap",
+          "value": "{{VALUE}}px !important"
+        }
+      },
+      {
+        "id": "hour_text_color",
+        "label": {
+          "text": "Hour Text Color"
+        },
+        "responsive": "devices",
+        "target": "availability.hour_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "full"
+              },
+              "nativeCss": "color",
+              "default": ""
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "hour_typography",
+            "label": {
+              "text": "Hour Typography"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "availability.hour_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              },
+              "lsdtb": {
+                "field": {
+                  "nativeCss": true
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "off_text_color",
+        "label": {
+          "text": "Off Text Color"
+        },
+        "responsive": "devices",
+        "target": "availability.off_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "full"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-ava-offday .lsd-ava-hours-column": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-offday .lsd-ava-hours-column": "color:{{VALUE}} !important;",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-offday .lsd-ava-hours-column": "color:{{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "one_day_gap",
+        "label": {
+          "text": "Gap"
+        },
+        "target": "availability.one_day_gap",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "one-day",
+                "display_icon": "inline"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-icon": "margin-right: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "margin-right",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "one_day_icon_color",
+        "label": {
+          "text": "Icon Color"
+        },
+        "responsive": "devices",
+        "target": "availability.one_day_icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "one-day",
+                "display_icon": "inline"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-icon": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-fe-icon": "color:{{VALUE}};",
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-icon": "color:{{VALUE}};",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-fe-icon": "color:{{VALUE}};",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-icon": "color:{{VALUE}};"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "one_day_icon_gap",
+        "label": {
+          "text": "Icon Gap"
+        },
+        "responsive": "devices",
+        "target": "availability.one_day_icon_gap",
+        "type": "number",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-fe-icon": "margin-right:{{VALUE}}px;",
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-icon": "margin-right:{{VALUE}}px;",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-fe-icon": "margin-right:{{VALUE}}px;",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-icon": "margin-right:{{VALUE}}px;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "margin-right",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "one_day_off_text_color",
+        "label": {
+          "text": "Off Text Color"
+        },
+        "responsive": "devices",
+        "target": "availability.one_day_off_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "one-day"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-ava-one-day-off .lsd-ava-hour": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day-off .lsd-ava-hour": "color:{{VALUE}} !important;",
+                "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day-off .lsd-ava-hour": "color:{{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "one_day_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "target": "availability.one_day_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "one-day"
+              },
+              "nativeCss": "color",
+              "default": ""
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "one_day_typography",
+            "label": {
+              "text": "Opening Hours Typography"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "availability.one_day_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              },
+              "lsdtb": {
+                "field": {
+                  "nativeCss": true
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "weekday_text_color",
+        "label": {
+          "text": "Weekday Text Color"
+        },
+        "responsive": "devices",
+        "target": "availability.weekday_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "full"
+              },
+              "nativeCss": "color",
+              "default": ""
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "weekday_typography",
+            "label": {
+              "text": "Weekday Typography"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "availability.weekday_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              },
+              "lsdtb": {
+                "field": {
+                  "nativeCss": true
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content": "shared_content",
+        "one_day_text": {
+          "id": "one_day_text_section",
+          "label": {
+            "text": "Text & Color"
+          },
+          "nativeCondition": {
+            "type": "one-day"
+          }
+        },
+        "one_day_icon": {
+          "id": "one_day_icon_section",
+          "label": {
+            "text": "Icon"
+          },
+          "nativeCondition": {
+            "type": "one-day"
+          }
+        },
+        "full_week_text": {
+          "id": "full_week_text_section",
+          "label": {
+            "text": "Text & Color"
+          },
+          "nativeCondition": {
+            "type": "full"
+          }
+        },
+        "full_week_gap": {
+          "id": "full_week_gap_section",
+          "label": {
+            "text": "Gaps"
+          },
+          "nativeCondition": {
+            "type": "full"
+          }
+        },
+        "advanced": "advanced"
+      }
+    },
+    "lsdtb": {
+      "groups": {
+        "content": {
+          "id": "content_availability",
+          "label": {
+            "text": "Options"
+          },
+          "scope": "content"
+        },
+        "one_day_text": {
+          "id": "one_day_text_availability",
+          "label": {
+            "text": "One Day Text"
+          },
+          "nativeCondition": {
+            "type": "one-day"
+          }
+        },
+        "one_day_icon": {
+          "id": "one_day_icon_availability",
+          "label": {
+            "text": "One Day Icon"
+          },
+          "nativeCondition": {
+            "type": "one-day"
+          }
+        },
+        "full_week_text": {
+          "id": "full_week_text_availability",
+          "label": {
+            "text": "Full Week Text"
+          },
+          "nativeCondition": {
+            "type": "full"
+          }
+        },
+        "full_week_gap": {
+          "id": "full_week_gap_availability",
+          "label": {
+            "text": "Full Week Gaps"
+          },
+          "nativeCondition": {
+            "type": "full"
+          }
+        },
+        "advanced": "advanced"
+      }
+    }
+  },
+  "targets": {
+    "availability.hour_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-hours-column"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-hours-column",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-hours-column"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-hours-column"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-hours-column"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-hours-column"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-hours-column"
+      ]
+    },
+    "availability.one_day_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-hour"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-hour",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-hour"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-hour"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-hour"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-hour"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-hour"
+      ]
+    },
+    "availability.weekday_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-weekday-column"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-weekday-column",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-weekday-column"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-weekday-column"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-weekday-column"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-weekday-column"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-weekday-column"
+      ]
+    },
+    "availability.display_icon": {
+      "divi5": [
+        ".lsdadddiv-card-availability .lsd-ava-one-day .lsd-fe-icon"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-icon"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-icon"
+      ],
+      "bricks": [
+        ".lsd-ava-one-day .lsd-icon",
+        ".lsd-ava-one-day .lsd-fe-icon"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-icon"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-one-day .lsd-icon"
+      ]
+    },
+    "availability.gap_rows": {
+      "divi5": [
+        ".lsdadddiv-card-availability .lsd-ava-week .lsd-ava-weekday-wrapper"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-week .lsd-ava-weekday-wrapper"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-week .lsd-ava-weekday-wrapper",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-week .lsd-ava-weekday-wrapper"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-week .lsd-ava-weekday-wrapper"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-week .lsd-ava-weekday-wrapper"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-week .lsd-ava-weekday-wrapper"
+      ]
+    },
+    "availability.gap_weekday_hour": {
+      "divi5": [
+        ".lsdadddiv-card-availability .lsd-ava-weekday-wrapper .lsd-row"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-weekday-wrapper .lsd-row"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-weekday-wrapper .lsd-row",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-weekday-wrapper .lsd-row"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-weekday-wrapper .lsd-row"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-weekday-wrapper .lsd-row"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-weekday-wrapper .lsd-row"
+      ]
+    },
+    "availability.off_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-offday .lsd-ava-hours-column"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-offday .lsd-ava-hours-column",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-offday .lsd-ava-hours-column"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-offday .lsd-ava-hours-column"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-offday .lsd-ava-hours-column"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-offday .lsd-ava-hours-column"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-offday .lsd-ava-hours-column"
+      ]
+    },
+    "availability.one_day_gap": {
+      "divi5": [
+        ".lsdadddiv-card-availability .lsd-ava-one-day"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-icon"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-icon"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-icon"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-icon"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-icon"
+      ]
+    },
+    "availability.one_day_icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-icon"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-icon"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-icon"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-icon"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-icon"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-icon"
+      ]
+    },
+    "availability.one_day_icon_gap": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day .lsd-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day .lsd-icon"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-icon"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-icon"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-ava-one-day .lsd-icon"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-one-day .lsd-icon"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-one-day .lsd-fe-icon",
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-one-day .lsd-icon"
+      ]
+    },
+    "availability.one_day_off_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-ava-one-day-off .lsd-ava-hour"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-availability .lsd-ava-one-day-off .lsd-ava-hour",
+        "{{WRAPPER}} .lsdtb-card-availability .lsd-ava-one-day-off .lsd-ava-hour"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-ava-one-day-off .lsd-ava-hour"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-ava-one-day-off .lsd-ava-hour"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-one-day-off .lsd-ava-hour"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-availability .lsd-ava-one-day-off .lsd-ava-hour"
+      ]
+    }
+  },
+  "uiAssignments": {
+    "elementor": {
+      "content": [
+        "type",
+        "display_icon"
+      ],
+      "full_week_gap": [
+        "gap_weekday_hour",
+        "gap_rows"
+      ],
+      "full_week_text": [
+        "weekday_typography",
+        "weekday_text_color",
+        "hour_typography",
+        "hour_text_color",
+        "off_text_color"
+      ],
+      "one_day_icon": [
+        "one_day_icon_color",
+        "one_day_gap",
+        "one_day_icon_gap"
+      ],
+      "one_day_text": [
+        "one_day_typography",
+        "one_day_text_color",
+        "one_day_off_text_color"
+      ]
+    },
+    "lsdtb": {
+      "full_week_gap": [
+        "gap_weekday_hour",
+        "gap_rows"
+      ],
+      "full_week_text": [
+        "weekday_typography",
+        "weekday_text_color",
+        "hour_typography",
+        "hour_text_color",
+        "off_text_color"
+      ],
+      "one_day_icon": [
+        "one_day_icon_color",
+        "one_day_icon_gap",
+        "one_day_gap"
+      ],
+      "one_day_text": [
+        "one_day_typography",
+        "one_day_text_color",
+        "one_day_off_text_color"
+      ]
+    }
+  },
+  "compatibility": {
+    "display_icon": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "inline"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "inline"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "inline"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "inline"
+        ]
+      }
+    },
+    "gap_rows": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0px"
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "gap_weekday_hour": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0px"
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "hour_text_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "hour_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "off_text_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "one_day_gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "one_day_icon_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "one_day_icon_gap": {
+      "lsdtb": "settings.style"
+    },
+    "one_day_off_text_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "one_day_text_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "one_day_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "type": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "one-day"
+        ]
+      },
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "one-day"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "one-day"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "one-day"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "one-day"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "oneDay"
+        ],
+        "path": [
+          "oneDay"
+        ],
+        "type": "switch",
+        "options": null,
+        "label": {
+          "text": "Show Current Day Only"
+        }
+      }
+    },
+    "weekday_text_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "weekday_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    }
+  }
+}

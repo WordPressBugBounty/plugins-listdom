@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "el",
+    "plural-forms": "nplurals=2; plural=n != 1;"
+   },
+   "%d result": [
+    "%d αποτέλεσμα",
+    "%d αποτελέσματα"
+   ],
+   "%d credit charged": [
+    "%d πίστωση που χρεώνεται",
+    "%d πιστώσεις που χρεώνουν"
+   ],
+   "%d credit remaining": [
+    "%d πίστωση που απομένει",
+    "%d πιστώσεις που απομένουν"
+   ],
+   "%d credit": [
+    "%d πίστωση",
+    "%d πιστώσεις"
+   ]
+  }
+ }
+}

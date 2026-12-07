@@ -238,6 +238,9 @@ class LSD_Licensing extends LSD_Base
      */
     public static function runIfValid(string $basename, string $prefix, Closure $callable)
     {
+        // Core owns inquiries; an older Connect wrapper must not bootstrap again.
+        if ($basename === LSD_Connect::BASENAME) return;
+
         // Resolve Connect first so a connected, entitled add-on is treated as
         // registered everywhere in this request, including the admin badges.
         // The legacy result remains an independent fallback.

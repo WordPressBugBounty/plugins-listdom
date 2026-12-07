@@ -1,0 +1,306 @@
+{
+  "id": "excerpt",
+  "label": {
+    "text": "Excerpt"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "auto_p",
+        "label": {
+          "text": "Auto Paragraph"
+        },
+        "type": "switch",
+        "default": false
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Length in words"
+        },
+        "id": "content_length",
+        "label": {
+          "text": "Excerpt Length"
+        },
+        "type": "number",
+        "min": 0,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "id": "full",
+        "label": {
+          "text": "Use Full Content"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "read_more",
+        "label": {
+          "text": "Read More Link"
+        },
+        "type": "switch"
+      }
+    ],
+    "style": [
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "placeholder": "#000",
+        "responsive": "devices",
+        "target": "excerpt.text",
+        "type": "color",
+        "css": {
+          "property": "color"
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "style_excerpt",
+            "order": 20
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "target": "excerpt.text",
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "fonts",
+                "element": "excerpt",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "font",
+                "element": "module",
+                "state": "normal"
+              }
+            },
+            "states": null,
+            "nativeUi": {
+              "lsdtb": {
+                "section": "style_excerpt",
+                "order": 10
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "targets": {
+    "excerpt.text": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-excerpt p"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-excerpt",
+        "{{WRAPPER}} .lsdaddbrx-card-excerpt p"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-excerpt, {{WRAPPER}} .lsdadddiv-card-excerpt + p.lsd-fe-description"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-excerpt",
+        ".lsdadddiv-card-excerpt p"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-excerpt",
+        "{{WRAPPER}} .lsd-template-element-excerpt p",
+        "{{WRAPPER}} .lsdtb-card-excerpt",
+        "{{WRAPPER}} .lsdtb-card-excerpt p"
+      ],
+      "block": [
+        "{{WRAPPER}}",
+        "{{WRAPPER}} p"
+      ]
+    }
+  },
+  "ui": {
+    "lsdtb": {
+      "groups": {
+        "content_excerpt": {
+          "label": {
+            "text": "Options"
+          }
+        },
+        "style_excerpt": {
+          "label": {
+            "text": "Style"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "uiAssignments": {
+    "lsdtb": {
+      "content_excerpt": [
+        "content_length",
+        "read_more",
+        "full",
+        "auto_p"
+      ]
+    }
+  },
+  "compatibility": {
+    "auto_p": {
+      "block": {
+        "defaults": [true],
+        "ids": ["lsd_uwcs_excerpt_auto_p"],
+        "path": ["lsd_uwcs_excerpt_auto_p"],
+        "boolean": "native"
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "auto_p"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "auto_p"
+        ]
+      },
+      "elementor": {
+        "ids": [
+          "auto_p"
+        ],
+        "path": [
+          "auto_p"
+        ],
+        "defaults": [
+          "0"
+        ],
+        "boolean": "one_zero"
+      }
+    },
+    "content_length": {
+      "block": {
+        "defaults": [
+          12
+        ],
+        "ids": [
+          "words"
+        ],
+        "path": [
+          "words"
+        ]
+      },
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          ""
+        ]
+      },
+      "divi4": {
+        "defaults": [
+          ""
+        ],
+        "ids": [
+          "excerpt"
+        ],
+        "path": [
+          "excerpt"
+        ]
+      },
+      "divi5": {
+        "defaults": [
+          "12"
+        ],
+        "ids": [
+          "excerpt"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "excerpt",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "ids": [
+          "content_length"
+        ],
+        "path": [
+          "content_length"
+        ],
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "full": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "full"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "full"
+        ]
+      }
+    },
+    "read_more": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "read_more"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "read_more"
+        ]
+      }
+    },
+    "text_color": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "#000"
+        ]
+      },
+      "elementor": "self"
+    },
+    "typography": {
+      "lsdtb": "settings.style",
+      "elementor": {
+        "ids": [
+          "content_typography"
+        ],
+        "path": [
+          "content_typography"
+        ]
+      }
+    }
+  }
+}

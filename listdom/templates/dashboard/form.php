@@ -276,7 +276,7 @@ jQuery(document).ready(function()
                         </div>
                         <?php endif; ?>
 
-                        <?php if ($this->is_enabled('image') && ($this->guest_status || LSD_Capability::can('upload_files'))): ?>
+                        <?php if (!$this->featured_image_from_gallery() && $this->is_enabled('image') && ($this->allows_guest_submission() || LSD_Capability::can('upload_files'))): ?>
                         <div class="lsd-dashboard-box lsd-dashboard-featured-image lsd-fe-box-white">
                             <div class="lsd-fe-section-heading">
                                 <h4 class="lsd-fe-title"><?php esc_html_e('Featured Image', 'listdom'); ?><?php $this->required_html('featured_image'); ?></h4>

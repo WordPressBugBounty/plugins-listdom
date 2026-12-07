@@ -96,7 +96,7 @@
                     if (node.nodeType === 1) scan(node);
                 });
             });
-        }).observe(document.body, {childList: true, subtree: true});
+        }).observe(document.body || document.documentElement, {childList: true, subtree: true});
         document.addEventListener('visibilitychange', tick);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);

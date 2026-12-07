@@ -85,6 +85,7 @@ class LSD_Plugin_Hooks
 
         // Default Settings
         $settings = LSD_Options::defaults();
+        if (!get_option('lsd_installed_at') && !get_option('lsd_version')) $settings['compact_menu'] = 1;
         add_option('lsd_settings', $settings);
 
         // Installed Version
@@ -185,6 +186,7 @@ class LSD_Plugin_Hooks
         dbDelta($sql);
 
         LSD_Auth_Store::install();
+        LSD_Notifications_Logs::install();
         update_option('lsd_db_version', LSD_Base::DB_VERSION);
     }
 
@@ -290,6 +292,7 @@ class LSD_Plugin_Hooks
             delete_option('lsd_version');
             delete_option('lsd_default_notifications_seeded');
             delete_option(LSD_Announcements::OPTION_KEY);
+            LSD_Announcements::instance()->purge_private();
         }
     }
 }

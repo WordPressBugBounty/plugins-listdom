@@ -1,0 +1,36 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "sl_SI",
+    "plural-forms": "nplurals=4; plural=(n % 100 == 1) ? 0 : ((n % 100 == 2) ? 1 : ((n % 100 == 3 || n % 100 == 4) ? 2 : 3));"
+   },
+   "%d result": [
+    "%d rezultat",
+    "%d rezultata",
+    "%d rezultati",
+    "%d rezultatov"
+   ],
+   "%d credit charged": [
+    "Zaračunana je %d enota dobroimetja",
+    "Zaračunani sta %d enoti dobroimetja",
+    "Zaračunane so %d enote dobroimetja",
+    "Zaračunanih je %d enot dobroimetja"
+   ],
+   "%d credit remaining": [
+    "Preostala je %d enota dobroimetja",
+    "Preostali sta %d enoti dobroimetja",
+    "Preostale so %d enote dobroimetja",
+    "Preostalo je %d enot dobroimetja"
+   ],
+   "%d credit": [
+    "%d enota dobroimetja",
+    "%d enoti dobroimetja",
+    "%d enote dobroimetja",
+    "%d enot dobroimetja"
+   ]
+  }
+ }
+}

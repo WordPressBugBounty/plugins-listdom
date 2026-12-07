@@ -21,6 +21,15 @@
   font-family: inherit;
 }
 
+.block-editor-block-inspector__tabs [id$="-styles-view"]:has(.lsd-uwcs-style-panel) {
+  display: flex;
+  flex-direction: column;
+}
+.block-editor-block-inspector__tabs [id$="-styles-view"]:has(.lsd-uwcs-style-panel) > .lsd-uwcs-style-panel,
+.block-editor-block-inspector__tabs [id$="-styles-view"]:has(.lsd-uwcs-style-panel) > :has(.lsd-uwcs-style-panel) {
+  order: -1;
+}
+
 [data-type^="listdom/listing-"] .lsd-listing-block a,
 [data-type^="listdom/listing-"] .lsd-listing-block button,
 [data-type^="listdom/listing-"] .lsd-listing-block .lsd-share-modal-button,

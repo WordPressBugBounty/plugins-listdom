@@ -122,7 +122,7 @@ class LSD_IX extends LSD_Base
             foreach ($metas as $key => $value)
             {
                 if (in_array($key, [
-                    '_edit_last', '_edit_lock', '_thumbnail_id',
+                    '_edit_last', '_edit_lock', '_thumbnail_id', LSD_Entity_Listing::GALLERY_FEATURED_IMAGE_META,
                     'lsd_attributes', 'lsd_gallery', 'lsd_gallery_alt', 'lsd_embeds', 'lsd_faqs',
                 ]) || strpos($key, 'lsd_attribute_') !== false) unset($metas[$key]);
             }

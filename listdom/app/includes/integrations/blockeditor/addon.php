@@ -38,11 +38,12 @@ class LSD_Integrations_Blockeditor_Addon
         $html = (string) call_user_func($callback);
         if (trim($html) === '') return $editor ? self::placeholder($message) : '';
 
-        $class = 'wp-block-' . str_replace('/', '-', $name) . ' lsd-addon-block lsd-font-m wui';
+        $style_class = !empty($attributes['lsdCanonicalClass']) ? ' ' . $attributes['lsdCanonicalClass'] : '';
+        $class = 'wp-block-' . str_replace('/', '-', $name) . ' lsd-addon-block lsd-font-m wui' . $style_class;
         if ($editor)
         {
             // The selectable editor wrapper already carries block-support styles.
-            $wrapper = 'class="lsd-addon-block lsd-font-m wui"';
+            $wrapper = 'class="lsd-addon-block lsd-font-m wui' . esc_attr($style_class) . '"';
         }
         elseif (function_exists('get_block_wrapper_attributes')) $wrapper = get_block_wrapper_attributes(['class' => $class]);
         else

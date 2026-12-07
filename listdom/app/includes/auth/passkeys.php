@@ -120,9 +120,10 @@ class LSD_Auth_Passkeys
         }
         $id = is_string($credential['id'] ?? null) ? $credential['id'] : '';
         $row = LSD_Auth_Store::credential($id);
-        if (!$row || is_user_logged_in()) return LSD_Auth_State::expired();
+        if (is_user_logged_in()) return LSD_Auth_State::expired();
+        if (!$row) return self::unavailable();
         $handle = LSD_Auth_Providers::decode(is_string($response['userHandle'] ?? null) ? $response['userHandle'] : '');
-        if (!hash_equals($row['user_handle'], $handle)) return LSD_Auth_State::expired();
+        if (!hash_equals($row['user_handle'], $handle)) return self::unavailable();
         $user = LSD_Auth::eligible((int) $row['user_id'], $data['context'], 'passkey');
         if (is_wp_error($user)) return $user;
         $auth_data = LSD_Auth_Providers::decode(is_string($response['authenticatorData'] ?? null) ? $response['authenticatorData'] : '');
@@ -134,7 +135,8 @@ class LSD_Auth_Passkeys
         $changed = $wpdb->query($wpdb->prepare("UPDATE {$wpdb->prefix}lsd_passkeys SET counter = %d, last_used = %s WHERE id = %d AND counter = %d AND public_key = %s", $counter, current_time('mysql', true), $row['id'], $row['counter'], $row['public_key']));
         // A zero-counter authenticator may legitimately leave the row unchanged in this second.
         $current = LSD_Auth_Store::credential($id);
-        if ($changed === false || !$current || ($counter !== 0 && $changed !== 1)) return LSD_Auth_State::expired();
+        if (!$current) return self::unavailable();
+        if ($changed === false || ($counter !== 0 && $changed !== 1)) return LSD_Auth_State::expired();
         return ['user' => $user->ID, 'fingerprint' => LSD_Security_Challenge::fingerprint($user)];
     }
 
@@ -145,6 +147,11 @@ class LSD_Auth_Passkeys
         if (!$data || !$user || !self::enabled() || is_user_logged_in() || !hash_equals($data['fingerprint'], LSD_Security_Challenge::fingerprint($user))) LSD_Auth::failure(LSD_Auth_State::expired());
         $result = LSD_Auth::complete($user->ID, $data['context'], 'passkey');
         LSD_Auth::failure($result, $data['context']);
+    }
+
+    private static function unavailable(): WP_Error
+    {
+        return new WP_Error('lsd_passkey_unavailable', __('This passkey cannot sign in here. Use another sign-in method, then add a new passkey in Account Security.', 'listdom'));
     }
 
     private static function respond(WP_Error $error): void

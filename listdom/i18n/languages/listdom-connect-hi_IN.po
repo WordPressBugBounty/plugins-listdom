@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Listdom Connect\n"
+"POT-Creation-Date: 2025-08-16 16:06-0700\n"
+"PO-Revision-Date: 2026-12-04 09:49+0000\n"
+"Last-Translator: Codex\n"
+"Language-Team: hi_IN\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;esc_html__;esc_html_e;_x;_ex;esc_attr__;esc_attr_e;esc_attr_x;_n;_nx\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: node_modules\n"
+"X-Poedit-SearchPathExcluded-1: .sass-cache\n"
+
+#: plugin/Hooks.php:33
+msgid "Listdom Connect"
+msgstr "Listdom कनेक्ट"
+
+#: plugin/Hooks.php:47
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:11
+msgid "HTML file is empty."
+msgstr "HTML फ़ाइल खाली है।"
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:20
+msgid "HTML file does not exist! Check the file path."
+msgstr "HTML फ़ाइल नहीं मिली! फ़ाइल का पथ जाँचें।"
+
+#: vendor/webilia/listdom-p-connect/app/Boot.php:78
+msgid "Connect Addon"
+msgstr "एडऑन कनेक्ट करें"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:20
+#: vendor/webilia/listdom-p-connect/app/Menus.php:19
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:35
+msgid "Inquiries"
+msgstr "पूछताछ"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:33
+msgid "Connect Settings"
+msgstr "सेटिंग्स कनेक्ट करें"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:36
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:96
+msgid "Inquiry"
+msgstr "जांच"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:37
+msgid "Add Inquiry"
+msgstr "पूछताछ जोड़ें"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:38
+msgid "Add New Inquiry"
+msgstr "नई जांच जोड़ें"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:39
+msgid "Edit Inquiry"
+msgstr "पूछताछ संपादित करें"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:40
+msgid "New Inquiry"
+msgstr "नई जांच"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:41
+msgid "View Inquiry"
+msgstr "जांच देखें"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:42
+msgid "View Inquiries"
+msgstr "पूछताछ देखें"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:43
+msgid "Search Inquiries"
+msgstr "खोज पूछताछ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:44
+msgid "No inquiries found!"
+msgstr "कोई पूछताछ नहीं मिली!"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:45
+msgid "No inquiries found in Trash!"
+msgstr "ट्रैश में कोई पूछताछ नहीं मिली!"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:46
+msgid "All Inquiries"
+msgstr "सभी पूछताछ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:47
+msgid "Inquiry Archives"
+msgstr "जांच अभिलेखागार"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:77
+#: vendor/webilia/listdom-p-connect/html/metabox.php:34
+msgid "Source"
+msgstr "स्रोत"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:172
+#, php-format
+msgid "Inquiry to %s"
+msgstr "जांच के लिए जांच के लिए %s"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:8
+msgid "Connect"
+msgstr "कनेक्ट"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:12
+msgid "Shortcodes"
+msgstr "शॉर्टकोड"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:14
+msgid ""
+"Use this shortcode to display received inquiries. They will also appear as a "
+"separate tab in the Listdom Frontend Dashboard."
+msgstr "प्राप्त पूछताछ प्रदर्शित करने के लिए इस शॉर्टकोड का उपयोग करें। वे Listdom फ्रंटएंड डैशबोर्ड में एक अलग टैब के रूप में भी दिखाई देंगे।"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:16
+msgid "Use this shortcode to display inquiries sent by the current user."
+msgstr "वर्तमान उपयोगकर्ता द्वारा भेजी गई पूछताछ प्रदर्शित करने के लिए इस शॉर्टकोड का उपयोग करें।"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:24
+msgid "Name"
+msgstr "नाम"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:25
+msgid "Email"
+msgstr "ईमेल"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:27
+msgid "Phone"
+msgstr "फोन"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:37
+msgid "Listing"
+msgstr "लिस्टिंग"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:41
+msgid "Sender"
+msgstr "प्रेषक"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:45
+msgid "Receiver"
+msgstr "रिसीवर"
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+#, php-format
+msgid "Please %s first."
+msgstr "कृपया पहले %s।"
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+msgid "log in"
+msgstr "लॉग इन"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:79
+msgid "Search"
+msgstr "खोजें"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:80
+msgid "Search ..."
+msgstr "खोज ..."
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:85
+msgid "Filter"
+msgstr "छानें"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:112
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:61
+#, php-format
+msgid "Inquiry Date: %s"
+msgstr "जांच की तारीख: %s"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:149
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:91
+msgid "No inquiries found."
+msgstr "कोई पूछताछ नहीं मिली।"
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:11
+#: vendor/webilia/listdom-p-connect/app/Block.php:23
+msgid "Listdom Inquiries"
+msgstr "Listdom पूछताछ"
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:24
+#: vendor/webilia/listdom-p-connect/app/Block.php:86
+msgid "Inquiries appear on the published page."
+msgstr "प्रकाशित पृष्ठ पर पूछताछ दिखाई देती है।"
+
+#: vendor/webilia/listdom-p-connect/app/Menus.php:22
+msgid "Contact"
+msgstr "संपर्क"

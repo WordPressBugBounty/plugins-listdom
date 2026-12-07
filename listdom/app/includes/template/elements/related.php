@@ -20,77 +20,7 @@ class LSD_Template_Elements_Related extends LSD_Template
 
     public function controls(): void
     {
-        $this->start_controls_section('taxonomies_' . $this->key,
-        [
-            'label' => esc_html__('Taxonomies', 'listdom'),
-            'tab'   => self::TAB_CONTENT,
-        ]);
-
-        $this->add_control('taxonomy_category',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Category', 'listdom'),
-            'default' => 1,
-        ]);
-
-        $this->add_control('taxonomy_location',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Location', 'listdom'),
-            'default' => 1,
-        ]);
-
-        $this->add_control('taxonomy_label',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Label', 'listdom'),
-            'default' => 1,
-        ]);
-
-        $this->add_control('taxonomy_tag',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Tag', 'listdom'),
-            'default' => 1,
-        ]);
-
-        $this->add_control('taxonomy_feature',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Feature', 'listdom'),
-            'default' => 1,
-        ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('filters_' . $this->key,
-        [
-            'label' => esc_html__('Filters', 'listdom'),
-            'tab'   => self::TAB_CONTENT,
-        ]);
-
-        $this->add_control('radius',
-        [
-            'type'        => 'number',
-            'class'       => 'lsd-admin-input',
-            'label'       => esc_html__('Radius (m)', 'listdom'),
-            'default'     => 0,
-            'attributes'  => [
-                'min' => 0,
-                'step' => 1,
-            ],
-        ]);
-
-        $this->add_control('shortcode',
-        [
-            'type'              => 'shortcodes',
-            'class'             => 'lsd-admin-input',
-            'label'             => esc_html__('Shortcode', 'listdom'),
-            'show_empty'        => true,
-            'only_archive_skins' => true,
-        ]);
-
-        $this->end_controls_section();
+        $this->register_widget('related');
     }
 
     public function render(array $args = []): string

@@ -301,17 +301,37 @@ class LSD_Listings_Workflow
 
     public function create(array $input, bool $draft = true)
     {
+        return $this->create_listing($input, $draft);
+    }
+
+    /** Trusted provider imports share an identity across all site administrators. */
+    public function create_import_draft(array $input, string $identity, array $metadata)
+    {
+        $input['request_id'] = 'import-' . hash('sha256', $identity);
+        return $this->create_listing($input, true, $metadata);
+    }
+
+    private function create_listing(array $input, bool $draft, array $import_metadata = [])
+    {
         $allowed = $this->authorized();
         if (is_wp_error($allowed)) return $allowed;
         $request = $input['request_id'] ?? '';
         if ($request !== '' && (!is_string($request) || !preg_match('/^[A-Za-z0-9_-]{8,128}$/D', $request))) return self::error('request_id', 'Use 8–128 ASCII letters, digits, underscores or hyphens.');
         if ($draft && !$request) return self::error('request_id', 'A stable request ID is required for draft creation.');
-        $reservation = $request ? 'lsd_listing_request_' . hash('sha256', get_current_user_id() . ':' . $request) : '';
+        $scope = $import_metadata ? 'import' : (string) get_current_user_id();
+        $reservation = $request ? 'lsd_listing_request_' . hash('sha256', $scope . ':' . $request) : '';
         $fingerprint = hash('sha256', serialize([$draft, $this->canonical($input)]));
+        $deleted_import = [];
         if ($reservation)
         {
             $existing = get_option($reservation);
-            if ($existing) return $this->replay($existing, $fingerprint);
+            if ($existing)
+            {
+                if (!$import_metadata || ($existing['state'] ?? '') !== 'completed' || empty($existing['id']) || get_post((int) $existing['id']))
+                    return $this->replay($existing, $fingerprint, (bool) $import_metadata);
+
+                $deleted_import = $existing;
+            }
         }
         $prepared = $this->prepare($input, 0, !$draft);
         if (is_wp_error($prepared)) return $prepared;
@@ -324,7 +344,11 @@ class LSD_Listings_Workflow
         if (in_array($status, ['publish', 'private', 'future'], true) && !current_user_can(get_post_type_object(LSD_Base::PTYPE_LISTING)->cap->publish_posts)) return self::error('status', 'You cannot publish listings.');
         if (!is_string($status) || !get_post_status_object($status)) return self::error('status', 'A status filter returned an unregistered status.');
         $record = ['fingerprint' => $fingerprint, 'state' => 'reserved', 'id' => 0];
-        if ($reservation && !add_option($reservation, $record, '', false)) return $this->replay((array) get_option($reservation), $fingerprint);
+        if ($reservation)
+        {
+            $reserved = $import_metadata ? $this->reserve_import($reservation, $record, $deleted_import) : add_option($reservation, $record, '', false);
+            if (!$reserved) return $this->replay((array) get_option($reservation), $fingerprint, (bool) $import_metadata);
+        }
         $id = 0;
         try
         {
@@ -341,7 +365,15 @@ class LSD_Listings_Workflow
             $record['state'] = 'writing';
             if ($reservation && !update_option($reservation, $record, false)) return self::error('request_id', 'The listing exists but retry tracking could not be confirmed.', ['outcome' => 'uncertain', 'id' => $id]);
             $result = $this->persist($id, $prepared, true);
+            if (is_wp_error($result) && $import_metadata && empty($result->get_error_data()['id']))
+                return self::error('input', 'The draft exists but its fields could not be confirmed.', ['outcome' => 'partial', 'id' => $id]);
             if (is_wp_error($result)) return $result;
+            foreach ($import_metadata as $key => $value)
+            {
+                update_post_meta($id, $key, wp_slash($value));
+                if (get_post_meta($id, $key, true) !== $value)
+                    return self::error('source', 'The draft exists but provider metadata could not be confirmed.', ['outcome' => 'partial', 'id' => $id]);
+            }
             if (!$draft && $status !== get_post_status($id))
             {
                 $updated = wp_update_post(['ID' => $id, 'post_status' => $status], true);
@@ -382,6 +414,29 @@ class LSD_Listings_Workflow
         }
     }
 
+    private function reserve_import(string $key, array $record, array $deleted_import): bool
+    {
+        global $wpdb;
+
+        // Only one administrator can acquire an identity, including when a
+        // completed reservation is replaced after permanent deletion.
+        $value = maybe_serialize($record);
+        $query = $deleted_import
+            ? $wpdb->prepare(
+                "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND BINARY option_value = %s",
+                $value, $key, maybe_serialize($deleted_import)
+            )
+            : $wpdb->prepare(
+                "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')",
+                $key, $value
+            );
+        $written = $wpdb->query($query);
+        wp_cache_delete($key, 'options');
+        wp_cache_delete('notoptions', 'options');
+
+        return $written === 1;
+    }
+
     private function canonical(array $input): array
     {
         if ($input && array_keys($input) !== range(0, count($input) - 1)) ksort($input);
@@ -389,10 +444,17 @@ class LSD_Listings_Workflow
         return $input;
     }
 
-    private function replay(array $record, string $fingerprint)
+    private function replay(array $record, string $fingerprint, bool $import = false)
     {
-        if (($record['fingerprint'] ?? '') !== $fingerprint) return self::error('request_id', 'This request ID was used with different input.');
+        if (!$import && ($record['fingerprint'] ?? '') !== $fingerprint) return self::error('request_id', 'This request ID was used with different input.');
         $id = (int) ($record['id'] ?? 0);
+        if ($import)
+        {
+            if (($record['state'] ?? '') === 'completed' && $id && get_post($id))
+                return new WP_Error('listdom_business_already_imported', __('This business already has a listing.', 'listdom'), ['id' => $id]);
+
+            return self::error('request_id', 'An import for this business is incomplete or uncertain. Inspect the draft before applying corrections.', ['outcome' => 'uncertain', 'id' => $id]);
+        }
         if ($id)
         {
             $allowed = $this->authorized($id);

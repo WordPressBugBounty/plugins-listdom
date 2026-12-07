@@ -11,6 +11,7 @@ class LSD_Base
     const PTYPE_RECURRING = 'listdom-recurring';
     const PTYPE_PLAN = 'listdom-plan';
     const PTYPE_COUPON = 'listdom-coupon';
+    const PTYPE_REPORT = 'lsd-content-report';
     const TAX_LOCATION = 'listdom-location';
     const TAX_CATEGORY = 'listdom-category';
     const TAX_TAG = 'listdom-tag';
@@ -30,7 +31,7 @@ class LSD_Base
     const STATUS_PENDING = 'pending';
     const STATUS_PUBLISHED = 'publish';
     const EP_LISTING = 701;
-    const DB_VERSION = 4;
+    const DB_VERSION = 5;
     const REQ_HTML = '<span class="lsd-required">*</span>';
     const WELCOME_SLUG = 'listdom-welcome';
 
@@ -1185,6 +1186,7 @@ class LSD_Base
             esc_html__('%s from 5', 'listdom'),
             $stars
         ) : '') . '">';
+
         for ($i = 1; $i <= 5; $i++) $output .= '<span><i class="lsd-fe-icon ' . ($rounded >= $i ? 'fas fa-star' : 'far fa-star') . '"></i></span>';
         $output .= '</span>';
 

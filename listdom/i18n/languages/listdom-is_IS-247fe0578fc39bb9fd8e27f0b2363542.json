@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "is_IS",
+    "plural-forms": "nplurals=2; plural=n % 10 != 1 || n % 100 == 11;"
+   },
+   "%d result": [
+    "%d niðurstaða",
+    "%d niðurstöður"
+   ],
+   "%d credit charged": [
+    "%d inneign innheimt",
+    "%d einingar innheimt"
+   ],
+   "%d credit remaining": [
+    "%d inneign eftir",
+    "%d einingar eftir"
+   ],
+   "%d credit": [
+    "%d inneign",
+    "%d einingar"
+   ]
+  }
+ }
+}

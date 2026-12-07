@@ -308,10 +308,15 @@
                 $history.html((response.history || []).map(function (item)
                 {
                     const count = (item.operation === 'search' ? config.strings.historyResults : config.strings.historyListings).replace('%d', item.count);
-                    const details = [new Date(Number(item.created_at) * 1000).toLocaleString(), config.strings.historyOperations[item.operation] || item.operation, count];
+                    const operation = item.channel === 'ability' ? config.strings.historyAbilitySearch : config.strings.historyOperations[item.operation] || item.operation;
+                    const details = [new Date(Number(item.created_at) * 1000).toLocaleString(), operation, count];
                     if (item.credits_charged !== null && item.credits_charged !== undefined) details.push(config.strings.historyCredits.replace('%s', item.credits_charged));
+                    const imports = (item.imports || []).map(function (result) {
+                        const status = config.strings.historyImportStatuses[result.status] || result.status;
+                        return '<li>' + escapeHtml([result.name, status, result.message].filter(Boolean).join(' · ')) + '</li>';
+                    }).join('');
                     return '<div class="lsd-business-data-history-item"><div class="lsd-business-data-history-details"><span>' + escapeHtml(details.join(' — ')) + '</span>'
-                        + (item.import_count ? '<small>' + escapeHtml(config.strings.historyImports.replace('%d', item.import_count)) + '</small>' : '') + '</div></div>';
+                        + (imports ? '<ul>' + imports + '</ul>' : item.import_count ? '<small>' + escapeHtml(config.strings.historyImports.replace('%d', item.import_count)) + '</small>' : '') + '</div></div>';
                 }).join('') || '<p>' + escapeHtml(config.strings.noHistory) + '</p>');
             }).fail(function (error) { $history.addClass('lsd-bdm-error').text(errorMessage(error)); });
         }

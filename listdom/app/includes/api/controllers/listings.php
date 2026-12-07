@@ -151,14 +151,19 @@ class LSD_API_Controllers_Listings extends LSD_API_Controller
             'status' => 400,
         ]);
 
-        // Trigger Notification
-        do_action('lsd_listing_report_abuse', [
+        $args = [
             'name' => $name,
             'email' => $email,
             'phone' => $phone,
             'message' => $message,
             'post_id' => $id,
-        ]);
+        ];
+
+        $report = LSD_Element_Abuse::report($args, 'api');
+        if (is_wp_error($report)) return $this->security_error($report);
+
+        // Keep the existing notification and API hooks after durable storage succeeds.
+        do_action('lsd_listing_report_abuse', $args);
 
         // Trigger Action
         do_action('lsd_api_listing_report_abuse', $id, $request);

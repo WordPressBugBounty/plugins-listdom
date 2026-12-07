@@ -108,7 +108,7 @@ $add_listing_subtab = in_array($this->subtab, $add_listing_subtabs, true) ? $thi
                                         $builtin_icon = $settings['dashboard_menu_builtin'][$key]['icon'] ?? '';
                                         $menu_label = $builtin_label !== '' ? $builtin_label : $menu['label'];
                                         $menu_icon = $builtin_icon !== '' ? $builtin_icon : $icon;
-                                        $enabled = (int) ($builtin_menu_statuses[$key] ?? ($key === 'account-overview' ? 0 : 1)) === 1;
+                                        $enabled = (int) ($builtin_menu_statuses[$key] ?? 1) === 1;
                                         $enabled_value = $enabled ? 1 : 0;
                                         $toggle_icon = $enabled ? 'fa-check-circle' : 'fa-minus-circle';
                                         $disabled_class = $enabled ? '' : ' lsd-dashboard-menu-item-disabled';
@@ -615,6 +615,21 @@ $add_listing_subtab = in_array($this->subtab, $add_listing_subtabs, true) ? $thi
                                     'value' => $settings['submission_gallery_method'] ?? 'wp',
                                     'name' => 'lsd[submission_gallery_method]',
                                 ]); ?>
+                            </div>
+                        </div>
+                        <div class="lsd-form-row">
+                            <div class="lsd-col-3"><?php echo LSD_Form::label([
+                                    'class' => 'lsd-fields-label',
+                                    'title' => esc_html__('Use first gallery image as featured image', 'listdom'),
+                                    'for' => 'lsd_settings_submission_featured_image_from_gallery',
+                                ]); ?></div>
+                            <div class="lsd-col-5">
+                                <?php echo LSD_Form::switcher([
+                                    'id' => 'lsd_settings_submission_featured_image_from_gallery',
+                                    'name' => 'lsd[submission_featured_image_from_gallery]',
+                                    'value' => $settings['submission_featured_image_from_gallery'],
+                                ]); ?>
+                                <p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2"><?php esc_html_e('Use gallery order to choose the featured image on frontend listing forms. If Featured Image is required, users must add a gallery image. Saving an optional gallery without images removes the featured image.', 'listdom'); ?></p>
                             </div>
                         </div>
                     </div>

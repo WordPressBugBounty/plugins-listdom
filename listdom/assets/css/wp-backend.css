@@ -2282,7 +2282,7 @@ select.lsd-admin-input {
   font-size: 0.8125rem !important;
   line-height: 1.125em !important;
   font-family: Inter, sans-serif;
-  text-wrap: nowrap;
+  text-wrap: pretty;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 8 10 12 14 8'/></svg>") !important;
   background-repeat: no-repeat !important;
   background-position: right 12px center !important;
@@ -2564,7 +2564,6 @@ input[type='file'].lsd-admin-input::file-selector-button:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-bottom: 24px;
   border-bottom: 1px solid #E8E8E8;
 }
 .lsd-elements-section .lsd-elements-subsection:last-child {

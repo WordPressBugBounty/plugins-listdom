@@ -16,6 +16,10 @@ class LSD_PTypes extends LSD_Base
         $template = new LSD_PTypes_Template();
         $template->init();
 
+        // Content Reports Post Type
+        $report = new LSD_PTypes_Report();
+        $report->init();
+
         // Render No Item Screen
         add_action('manage_posts_extra_tablenav', [$this, 'create_first_item']);
     }

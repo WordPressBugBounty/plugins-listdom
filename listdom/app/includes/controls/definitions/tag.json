@@ -1,0 +1,1586 @@
+{
+  "id": "tag",
+  "label": {
+    "text": "Tag"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "grid",
+        "label": {
+          "text": "Columns Count"
+        },
+        "options": {
+          "1": "1 Column",
+          "2": "2 Columns",
+          "3": "3 Columns",
+          "4": "4 Columns",
+          "6": "6 Columns"
+        },
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "simple",
+                  "clean"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "taxonomy_hide_empty"
+      },
+      {
+        "preset": "taxonomy_limit"
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Select specific terms to display."
+        },
+        "id": "manual_terms",
+        "label": {
+          "text": "Select Terms"
+        },
+        "optionsProvider": "listdom.taxonomy_terms",
+        "type": "choice",
+        "multiple": true,
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "source": "manual"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "max_grid",
+        "label": {
+          "text": "Maximum Images Per Row"
+        },
+        "max": 100,
+        "min": 1,
+        "type": "number",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "image",
+                  "image-center"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "taxonomy_order"
+      },
+      {
+        "preset": "taxonomy_orderby"
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Enter the parent category ID. Use \"0\" for top-level categories."
+        },
+        "id": "parent_id",
+        "label": {
+          "text": "Parent ID"
+        },
+        "min": 0,
+        "type": "number",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "source": "parent"
+              }
+            }
+          }
+        }
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Enter the keyword to search categories."
+        },
+        "id": "search_keyword",
+        "label": {
+          "text": "Search Keyword"
+        },
+        "type": "text",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "source": "search"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "show_count",
+        "label": {
+          "text": "Show Count"
+        },
+        "options": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple",
+                  "image",
+                  "image-center"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "show_icon",
+        "label": {
+          "text": "Show Icon"
+        },
+        "options": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "carousel"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "taxonomy_source"
+      },
+      {
+        "preset": "taxonomy_style"
+      }
+    ],
+    "style": [
+      {
+        "id": "box_background",
+        "label": {
+          "text": "Box Background"
+        },
+        "target": "tag.box_background",
+        "type": "color",
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "id": "box_border",
+            "label": {
+              "text": "Box Border"
+            },
+            "target": "tag.box_background",
+            "nativeUi": {
+              "elementor": {
+                "section": "content_style",
+                "order": 70
+              }
+            },
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "condition": {
+                    "style": [
+                      "clean",
+                      "simple"
+                    ]
+                  }
+                }
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          },
+          "radius": {
+            "id": "box_radius",
+            "label": {
+              "text": "Box Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "tag.box_background",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "condition": {
+                    "style": [
+                      "clean",
+                      "simple"
+                    ]
+                  }
+                }
+              },
+              "lsdtb": {
+                "type": "border"
+              },
+              "divi4": {
+                "type": "range"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "content_style",
+                "order": 80
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "box_shadow",
+        "label": {
+          "text": "Box Shadow"
+        },
+        "target": "tag.box_background",
+        "type": "shadow",
+        "css": {
+          "property": "box-shadow"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple"
+                ],
+                "box_shadow_remove!": "yes"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "box_shadow_remove",
+        "label": {
+          "text": "Remove Box Shadow"
+        },
+        "target": "tag.box_background",
+        "type": "switch",
+        "css": {
+          "declarations": [
+            {
+              "property": "box-shadow",
+              "value": "none !important"
+            },
+            {
+              "property": "--lsd-taxonomy-shadow-removed",
+              "value": "{{VALUE}}"
+            }
+          ]
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "carousel_item_background_color",
+        "label": {
+          "text": "Carousel Item Background Color"
+        },
+        "states": "normal",
+        "target": "tag.carousel_item_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": "carousel"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "carousel_item_hover_background_color",
+        "label": {
+          "text": "Carousel Background Color"
+        },
+        "states": "hover",
+        "target": "tag.carousel_item_hover_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": "carousel"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "column_gap",
+        "label": {
+          "text": "Column Gap"
+        },
+        "responsive": "devices",
+        "target": "tag.column_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "css": {
+          "property": "padding-inline-end",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "content_gap",
+        "label": {
+          "text": "Gap"
+        },
+        "responsive": "devices",
+        "target": "tag.content_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "image-center"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "count_alignment",
+        "label": {
+          "text": "Count Alignment"
+        },
+        "options": {
+          "center": "Center",
+          "flex-end": "End",
+          "flex-start": "Start"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "tag.count_alignment",
+        "type": "choice",
+        "css": {
+          "declarations": [
+            {
+              "property": "display",
+              "value": "flex"
+            },
+            {
+              "property": "width",
+              "value": "100%"
+            },
+            {
+              "property": "justify-content",
+              "value": "{{VALUE}}"
+            }
+          ]
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple",
+                  "image-center"
+                ],
+                "show_count": "1"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "taxonomy_count_icon_color"
+      },
+      {
+        "id": "count_text_color",
+        "label": {
+          "text": "Count Text Color"
+        },
+        "states": "normal",
+        "target": "tag.count_text_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple",
+                  "image",
+                  "image-center"
+                ],
+                "show_count": "1"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "count_typography",
+            "label": {
+              "text": "Count Typography"
+            },
+            "target": "tag.count_alignment",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 40,
+                "tab": "normal"
+              }
+            },
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "condition": {
+                    "style": [
+                      "clean",
+                      "simple",
+                      "image",
+                      "image-center"
+                    ],
+                    "show_count": "1"
+                  }
+                }
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null
+          }
+        }
+      },
+      {
+        "id": "gap_icon_content",
+        "label": {
+          "text": "Gap Between Icon and Content"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "tag.gap_icon_content",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "carousel"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "gap_title_count",
+        "label": {
+          "text": "Gap Between Title and Count"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "tag.gap_title_count",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": "clean",
+                "show_count": "1"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "icon_items_padding",
+            "label": {
+              "text": "Icon Box Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "tag.icon_items_padding",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeUi": {
+              "elementor": {
+                "section": "icon",
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "image_border_radius",
+            "label": {
+              "text": "Image Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "tag.image_border_radius",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "condition": {
+                    "style": [
+                      "image",
+                      "image-center"
+                    ]
+                  }
+                }
+              },
+              "lsdtb": {
+                "type": "border"
+              },
+              "divi4": {
+                "type": "range"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 110,
+                "tab": "normal"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "item_background_color",
+        "label": {
+          "text": "Item Background Color"
+        },
+        "states": "normal",
+        "target": "tag.item_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "simple",
+                  "clean",
+                  "image",
+                  "image-center"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "item_border",
+            "label": {
+              "text": "Item Border"
+            },
+            "target": "tag.item_border",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 90,
+                "tab": "normal"
+              }
+            },
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "condition": {
+                    "style": [
+                      "simple",
+                      "clean",
+                      "carousel",
+                      "image",
+                      "image-center"
+                    ]
+                  }
+                }
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "id": "item_border_hover",
+            "label": {
+              "text": "Item Border Hover"
+            },
+            "states": [
+              "hover"
+            ],
+            "target": "tag.item_border_hover",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 50,
+                "tab": "hover"
+              }
+            },
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "condition": {
+                    "style": [
+                      "simple",
+                      "clean",
+                      "carousel",
+                      "image"
+                    ]
+                  }
+                }
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null
+          },
+          "radius": {
+            "id": "item_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "tag.item_border_radius",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "condition": {
+                    "style": [
+                      "clean",
+                      "simple",
+                      "carousel"
+                    ]
+                  }
+                }
+              },
+              "lsdtb": {
+                "type": "border"
+              },
+              "divi4": {
+                "type": "range"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 100,
+                "tab": "normal"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "item_hover_background_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "states": "hover",
+        "target": "tag.item_hover_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "simple",
+                  "clean",
+                  "image",
+                  "image-center"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "item_hover_count_color",
+        "label": {
+          "text": "Count Color"
+        },
+        "states": "hover",
+        "target": "tag.item_hover_count_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple",
+                  "image",
+                  "image-center"
+                ],
+                "show_count": "1"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "taxonomy_item_hover_text_color"
+      },
+      {
+        "preset": "taxonomy_items_normal_heading"
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "items_padding",
+            "label": {
+              "text": "Items Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "tag.item_background_color",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 120,
+                "tab": "normal"
+              }
+            },
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "condition": {
+                    "style": [
+                      "clean",
+                      "simple",
+                      "carousel"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "justify_content",
+        "label": {
+          "text": "Alignment"
+        },
+        "options": {
+          "center": "Center",
+          "flex-end": "End",
+          "flex-start": "Start",
+          "space-around": "Space Around",
+          "space-between": "Space Between",
+          "space-evenly": "Space Evenly"
+        },
+        "responsive": "devices",
+        "target": "tag.justify_content",
+        "type": "choice",
+        "css": {
+          "property": "justify-content",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "layout",
+        "label": {
+          "text": "Layout"
+        },
+        "options": {
+          "column": "Block",
+          "row": "Inline"
+        },
+        "target": "tag.layout",
+        "type": "choice",
+        "css": {
+          "property": "flex-direction",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "carousel"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "row_gap",
+        "label": {
+          "text": "Row Gap"
+        },
+        "responsive": "devices",
+        "target": "tag.row_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "css": {
+          "property": "margin-bottom",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "selectorProperties": [
+              "margin-bottom",
+              "gap"
+            ],
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "simple"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "simple_content_padding",
+            "label": {
+              "text": "Box Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "tag.box_background",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeUi": {
+              "elementor": {
+                "section": "content_style",
+                "order": 10
+              }
+            },
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "condition": {
+                    "style": [
+                      "simple",
+                      "clean"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "taxonomy_term_circle_background_color"
+      },
+      {
+        "id": "title_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "states": "normal",
+        "target": "tag.title_text_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "style": [
+                  "clean",
+                  "carousel",
+                  "simple",
+                  "image",
+                  "image-center"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "title_typography",
+            "label": {
+              "text": "Term Name Typography"
+            },
+            "target": "tag.title_typography",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 20,
+                "tab": "normal"
+              }
+            },
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "condition": {
+                    "style": [
+                      "clean",
+                      "carousel",
+                      "simple",
+                      "image",
+                      "image-center"
+                    ]
+                  }
+                }
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "layout": "shared_layout",
+        "query": "shared_query",
+        "content_style": "shared_content_style",
+        "items": "shared_items_2",
+        "icon": "shared_icon"
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "tag.box_background": "category.box_background",
+    "tag.count_alignment": "category.count_alignment",
+    "tag.item_background_color": "category.item_background_color",
+    "tag.carousel_item_background_color": "category.carousel_item_background_color",
+    "tag.carousel_item_hover_background_color": "category.carousel_item_hover_background_color",
+    "tag.column_gap": "category.column_gap",
+    "tag.content_gap": "category.content_gap",
+    "tag.count_text_color": "category.count_text_color",
+    "tag.gap_icon_content": "category.gap_icon_content",
+    "tag.gap_title_count": "category.gap_title_count",
+    "tag.icon_items_padding": "category.icon_items_padding",
+    "tag.image_border_radius": "category.image_border_radius",
+    "tag.item_border": "category.item_border",
+    "tag.item_border_hover": "category.item_border_hover",
+    "tag.item_border_radius": "category.item_border_radius",
+    "tag.item_hover_background_color": "category.item_hover_background_color",
+    "tag.item_hover_count_color": "category.item_hover_count_color",
+    "tag.justify_content": "category.justify_content",
+    "tag.layout": "category.layout",
+    "tag.row_gap": "category.row_gap",
+    "tag.title_text_color": "category.title_text_color",
+    "tag.title_typography": "category.title_typography"
+  },
+  "uiAssignments": {
+    "elementor": {
+      "layout": [
+        "style",
+        "grid",
+        "max_grid",
+        "limit",
+        "show_count",
+        "show_icon",
+        "layout"
+      ],
+      "query": [
+        "source",
+        "manual_terms",
+        "parent_id",
+        "search_keyword",
+        "orderby",
+        "order",
+        "hide_empty"
+      ],
+      "content_style": [
+        "simple_content_padding",
+        "justify_content",
+        "content_gap",
+        "column_gap",
+        "row_gap",
+        "box_background",
+        "box_border",
+        "box_radius",
+        "box_shadow_remove",
+        "box_shadow"
+      ],
+      "items|hover": [
+        "item_hover_text_color",
+        "item_hover_count_color",
+        "item_hover_background_color",
+        "carousel_item_hover_background_color",
+        "item_border_hover"
+      ],
+      "items|normal": [
+        {
+          "title_typography": 20
+        },
+        {
+          "title_text_color": 30
+        },
+        {
+          "count_typography": 40
+        },
+        {
+          "count_text_color": 50
+        },
+        {
+          "count_alignment": 60
+        },
+        {
+          "item_background_color": 70
+        },
+        {
+          "carousel_item_background_color": 80
+        },
+        {
+          "item_border": 90
+        },
+        {
+          "item_border_radius": 100
+        },
+        {
+          "image_border_radius": 110
+        },
+        {
+          "items_padding": 120
+        },
+        {
+          "gap_title_count": 130
+        },
+        {
+          "gap_icon_content": 140
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "box_background": {
+      "elementor": "self"
+    },
+    "box_border": {
+      "elementor": "self"
+    },
+    "box_radius": {
+      "elementor": "self"
+    },
+    "box_shadow": {
+      "elementor": "self"
+    },
+    "box_shadow_remove": {
+      "elementor": {
+        "boolean": "yes_empty",
+        "ids": [
+          "box_shadow_remove"
+        ],
+        "path": [
+          "box_shadow_remove"
+        ]
+      }
+    },
+    "carousel_item_background_color": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "#fff"
+        ]
+      }
+    },
+    "carousel_item_hover_background_color": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "#fff"
+        ]
+      }
+    },
+    "column_gap": {
+      "elementor": "self"
+    },
+    "content_gap": {
+      "elementor": "self"
+    },
+    "count_alignment": {
+      "elementor": "self"
+    },
+    "count_icon_color": {
+      "elementor": "self"
+    },
+    "count_text_color": {
+      "elementor": "self"
+    },
+    "count_typography": {
+      "elementor": "self"
+    },
+    "gap_icon_content": {
+      "elementor": "self"
+    },
+    "gap_title_count": {
+      "elementor": "self"
+    },
+    "grid": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          4
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          4
+        ]
+      }
+    },
+    "hide_empty": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "hide_empty"
+        ],
+        "path": [
+          "hide_empty"
+        ]
+      },
+      "elementor": {
+        "boolean": "yes_no",
+        "defaults": [
+          "no"
+        ],
+        "ids": [
+          "hide_empty"
+        ],
+        "path": [
+          "hide_empty"
+        ]
+      }
+    },
+    "icon_items_padding": {
+      "elementor": "self"
+    },
+    "image_border_radius": {
+      "elementor": "self"
+    },
+    "item_background_color": {
+      "elementor": "self"
+    },
+    "item_border": {
+      "elementor": "self"
+    },
+    "item_border_hover": {
+      "elementor": "self"
+    },
+    "item_border_radius": {
+      "elementor": "self"
+    },
+    "item_hover_background_color": {
+      "elementor": "self"
+    },
+    "item_hover_count_color": {
+      "elementor": "self"
+    },
+    "item_hover_text_color": {
+      "elementor": "self"
+    },
+    "items_normal_heading": {
+      "elementor": "self"
+    },
+    "items_padding": {
+      "elementor": "self"
+    },
+    "justify_content": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "flex-start"
+        ]
+      }
+    },
+    "layout": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "row"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "row"
+        ]
+      }
+    },
+    "limit": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          5
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          5
+        ]
+      }
+    },
+    "manual_terms": {
+      "bricks": "self",
+      "elementor": "self"
+    },
+    "max_grid": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          8
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          8
+        ]
+      }
+    },
+    "order": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "ASC"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "ASC"
+        ]
+      }
+    },
+    "orderby": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "name"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "name"
+        ]
+      }
+    },
+    "parent_id": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          0
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          0
+        ]
+      }
+    },
+    "row_gap": {
+      "elementor": "self"
+    },
+    "search_keyword": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "show_count": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      }
+    },
+    "show_icon": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "1"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "1"
+        ]
+      }
+    },
+    "simple_content_padding": {
+      "elementor": "self"
+    },
+    "source": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "all"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "all"
+        ]
+      }
+    },
+    "style": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "clean"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "clean"
+        ]
+      }
+    },
+    "term_circle_background_color": {
+      "elementor": "self"
+    },
+    "title_text_color": {
+      "elementor": "self"
+    },
+    "title_typography": {
+      "elementor": "self"
+    }
+  }
+}

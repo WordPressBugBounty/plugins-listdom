@@ -132,10 +132,80 @@
                 };
             }, [settings.kind, attributes.searchId]);
 
+            wp.element.useEffect(function()
+            {
+                if (settings.kind !== 'simple-map' || !previewRef.current) return;
+
+                // Initialize the map after the server preview enters the editor canvas.
+                var root = previewRef.current;
+                var previewWindow = root.ownerDocument.defaultView || window;
+                var map;
+                var canvas;
+                var waitingGoogle = false;
+                var active = true;
+                var initialize = function()
+                {
+                    var preview = root.querySelector('[data-lsd-simple-map-preview]');
+                    var nextCanvas = preview && preview.querySelector('.lsd-map-canvas');
+                    if (canvas === nextCanvas) return;
+                    if (map && map.remove) map.remove();
+                    map = null;
+                    canvas = null;
+                    if (!active || !nextCanvas) return;
+
+                    var lat = Number(preview.getAttribute('data-lat'));
+                    var lng = Number(preview.getAttribute('data-lng'));
+                    var zoom = Number(preview.getAttribute('data-zoom'));
+                    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+                    if (preview.getAttribute('data-provider') === 'googlemap')
+                    {
+                        if (!previewWindow.google || !previewWindow.google.maps)
+                        {
+                            if (!waitingGoogle && previewWindow.listdom_add_googlemaps_callbacks)
+                            {
+                                waitingGoogle = true;
+                                previewWindow.listdom_add_googlemaps_callbacks(function()
+                                {
+                                    waitingGoogle = false;
+                                    if (active) initialize();
+                                });
+                            }
+                            return;
+                        }
+
+                        map = new previewWindow.google.maps.Map(nextCanvas, { center: { lat: lat, lng: lng }, zoom: zoom, scrollwheel: false });
+                        new previewWindow.google.maps.Marker({ position: { lat: lat, lng: lng }, map: map });
+                    }
+                    else
+                    {
+                        if (!previewWindow.L) return;
+                        map = previewWindow.L.map(nextCanvas, { scrollWheelZoom: false }).setView([lat, lng], zoom);
+                        previewWindow.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: 'Map data © OpenStreetMap contributors', maxZoom: 18
+                        }).addTo(map);
+                        previewWindow.L.marker([lat, lng]).addTo(map);
+                    }
+                    canvas = nextCanvas;
+                };
+                var observer = new MutationObserver(initialize);
+                observer.observe(root, { childList: true, subtree: true });
+                previewWindow.addEventListener('load', initialize);
+                initialize();
+
+                return function()
+                {
+                    active = false;
+                    observer.disconnect();
+                    previewWindow.removeEventListener('load', initialize);
+                    if (map && map.remove) map.remove();
+                };
+            }, [settings.kind, attributes.mapAddress, attributes.mapLat, attributes.mapLng, attributes.mapZoom]);
+
             var controls = [];
             var missing = false;
 
-            if (settings.kind === 'search')
+            if (settings.kind === 'search' && !settings.canonicalControls)
             {
                 var id = Number(attributes.searchId) || 0;
                 var searches = searchData.items;
@@ -231,7 +301,7 @@
                     missing ? settings.missing : settings.message
                 );
             }
-            else if (settings.kind !== 'search')
+            else if (settings.preview !== 'live' && settings.preview !== 'rest')
             {
                 preview = createElement(components.Placeholder, { icon: block.icon, label: block.title }, settings.message);
             }
@@ -244,6 +314,7 @@
                 preview = createElement(ServerSideRender, {
                     block: block.name,
                     attributes: attributes,
+                    httpMethod: 'POST',
                     urlQueryArgs: { lsd_editor_preview: 1 },
                     EmptyResponsePlaceholder: function()
                     {

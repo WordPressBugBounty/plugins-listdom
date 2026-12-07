@@ -32,9 +32,10 @@
     },
     "require": {
         "webilia/ui": "^1.4.1",
-        "webilia/connect": "^1.1.5",
-        "webilia/wp": "^1.0.23",
+        "webilia/connect": "^1.2.2",
+        "webilia/wp": "^1.2.4",
         "webilia/listdom-p-visibility": "@dev",
+        "webilia/listdom-p-connect": "@dev",
         "stripe/stripe-php": "^17.6",
         "bacon/bacon-qr-code": "^2.0.8",
         "lcobucci/jwt": "4.3.0",

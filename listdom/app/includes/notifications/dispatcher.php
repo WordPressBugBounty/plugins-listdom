@@ -140,7 +140,7 @@ class LSD_Notifications_Dispatcher extends LSD_Notifications
             'email' => $email,
         ]) : [];
 
-        do_action($hook, [
+        $args = [
             'name' => $name,
             'email' => $email,
             'phone' => $phone,
@@ -149,7 +149,15 @@ class LSD_Notifications_Dispatcher extends LSD_Notifications
             'post_id' => $post_id,
             'consent' => $listing_consent_granted,
             'consent_log' => $consent_log,
-        ]);
+        ];
+
+        if ($hook === 'lsd_listing_report_abuse')
+        {
+            $report = LSD_Element_Abuse::report($args);
+            if (is_wp_error($report)) $this->response(['success' => 0, 'message' => $report->get_error_message()]);
+        }
+
+        do_action($hook, $args);
 
         return $post_id;
     }

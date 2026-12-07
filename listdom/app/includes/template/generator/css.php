@@ -40,6 +40,7 @@ class LSD_Template_Generator_CSS
      */
     public static function compile_for_elements(array $elements, string $context = 'frontend'): string
     {
+        // Compile field styles and responsive rules for each element.
         $css_blocks = [];
 
         foreach ($elements as $element_id => $element_data)
@@ -66,11 +67,50 @@ class LSD_Template_Generator_CSS
             $responsive_css = self::responsive_field_style_rules($field_sections, $wrapper_selector, $settings, $context, $compiled);
             if ($responsive_css !== '') $css_blocks[] = $responsive_css;
 
+            $preserved_css = self::preserved_styles($type, $settings, $wrapper_selector);
+            if ($preserved_css !== '') $css_blocks[] = $preserved_css;
+
             $visibilityCss = self::responsive_visibility_rules($wrapper_selector, $settings['advanced'] ?? [], $context);
             if ($visibilityCss !== '') $css_blocks[] = $visibilityCss;
         }
 
         return trim(implode("\n", $css_blocks));
+    }
+
+    /**
+     * Apply saved styles whose editor fields are now owned by native controls.
+     *
+     * @param string $type
+     * @param array $settings
+     * @param string $wrapper
+     * @return string
+     */
+    private static function preserved_styles(string $type, array $settings, string $wrapper): string
+    {
+        $registry = LSD_Controls::registry();
+        if (!isset($registry->widgets()[$type])) return '';
+
+        $adapter = new LSD_Controls_Adapter_Template($registry);
+        $saved = ['settings' => $settings];
+        $breakpoints = ['tablet' => 1024, 'phone' => 767];
+        $css = $adapter->render_style($type, $saved, $wrapper, $breakpoints, false, true);
+
+        // Render values retained under a removed editor field's saved path.
+        $values = $adapter->settings()->read($type, 'lsdtb', $saved);
+        $ids = [];
+        foreach ($registry->get($type)['controls'] as $control)
+        {
+            if ($control['scope'] !== 'style'
+                || !in_array($values[$control['id']]['origin'] ?? '', ['legacy', 'legacy-components'], true)) continue;
+            $ids[] = $control['id'];
+        }
+        if ($ids)
+        {
+            $entries = $adapter->compile($type, false, $ids)['sections']['style'];
+            $css .= LSD_Controls_Style::render($registry, $type, 'lsdtb', $entries, $values, $wrapper, $breakpoints);
+        }
+
+        return $css;
     }
 
     /**
@@ -201,6 +241,11 @@ class LSD_Template_Generator_CSS
 
         if (array_key_exists($field_id, $scope_settings) && $scope_settings[$field_id] !== '') return $scope_settings[$field_id];
 
+        // Preserve alignment chosen in the older typography field when no standalone value exists.
+        $typography_id = $field['legacyAlignFrom'] ?? '';
+        $alignment = $scope_settings[$typography_id]['align'] ?? null;
+        if (is_string($alignment) && in_array($alignment, ['left', 'center', 'right', 'justify', 'initial'], true)) return $alignment;
+
         return array_key_exists('default', $field) ? $field['default'] : null;
     }
 
@@ -318,17 +363,28 @@ class LSD_Template_Generator_CSS
         return $value;
     }
 
+    /**
+     * Convert a template style field into its CSS declaration.
+     *
+     * @param array $field
+     * @param mixed $value
+     * @return string
+     */
     protected static function field_value_to_css(array $field, $value): string
     {
         $type = isset($field['type']) ? (string) $field['type'] : '';
 
         if ($value === null || $value === '') return '';
 
+        // Convert each supported field shape to its CSS value.
         switch ($type)
         {
             case 'padding':
                 if (!is_array($value)) return '';
                 return self::padding_css($value);
+            case 'margin':
+                if (is_array($value)) return self::margin_css($value);
+                return is_string($value) ? self::legacy_margin_css($value) : '';
             case 'border':
                 if (!is_array($value))
                 {
@@ -342,11 +398,25 @@ class LSD_Template_Generator_CSS
                     }
                 }
                 return self::border_css($value);
+            case 'border_width':
+                if (!is_array($value)) return '';
+                return self::border_width_css($value);
+            case 'corner_radius':
+                return is_array($value) ? self::corner_radius_css($value, $field['cornerRadiusImportant'] ?? []) : '';
             case 'typography':
                 if (!is_array($value)) return '';
-                return self::typography_css($value);
+                return self::typography_css($value, $field['include'] ?? null);
             case 'colorpicker':
                 return trim((string) $value);
+            case 'unit_number':
+                if (is_array($value))
+                {
+                    $unit = !empty($value['unit']) ? $value['unit'] : ($field['valueUnit'] ?? 'px');
+                    $value = $value['value'] ?? '';
+                    if ($value === '') return '';
+                    return is_numeric($value) ? (string) $value . $unit : trim((string) $value);
+                }
+                return is_numeric($value) ? (string) $value . ($field['valueUnit'] ?? 'px') : trim((string) $value);
             case 'gap':
                 if (is_array($value))
                 {
@@ -393,10 +463,57 @@ class LSD_Template_Generator_CSS
             . (float) ($value['left'] ?? 0) . 'px;';
     }
 
+    /**
+     * Compile linked side inputs as border widths.
+     *
+     * @param array $value
+     * @return string
+     */
+    protected static function border_width_css(array $value): string
+    {
+        return 'border-style:solid;border-width:'
+            . self::border_dimension($value['top'] ?? 0) . ' '
+            . self::border_dimension($value['right'] ?? 0) . ' '
+            . self::border_dimension($value['bottom'] ?? 0) . ' '
+            . self::border_dimension($value['left'] ?? 0) . ';';
+    }
+
+    /**
+     * Compile the four saved margin sides into one declaration.
+     *
+     * @param array $value
+     * @return string
+     */
+    protected static function margin_css(array $value): string
+    {
+        if (isset($value['margin']) && is_array($value['margin'])) $value = $value['margin'];
+
+        return 'margin:'
+            . (float) ($value['top'] ?? 0) . 'px '
+            . (float) ($value['right'] ?? 0) . 'px '
+            . (float) ($value['bottom'] ?? 0) . 'px '
+            . (float) ($value['left'] ?? 0) . 'px;';
+    }
+
+    /**
+     * Accept stored margin declarations from older text fields.
+     *
+     * @param string $value
+     * @return string
+     */
+    protected static function legacy_margin_css(string $value): string
+    {
+        if (!preg_match('/^\s*margin\s*:\s*(.*?)\s*;?\s*$/i', $value, $matches)) return '';
+        $body = trim($matches[1]);
+        if ($body === '' || preg_match('/[;{}<>\x00-\x1f]|(?:url|expression)\s*\(/i', $body)) return '';
+        return 'margin:' . $body . ';';
+    }
+
     protected static function border_css(array $value): string
     {
         if (isset($value['border']) && is_array($value['border'])) $value = $value['border'];
 
+        // Build border sides and corner radii.
         $css = '';
 
         $style = $value['style'] ?? 'none';
@@ -405,28 +522,73 @@ class LSD_Template_Generator_CSS
             $css .= 'border-style:' . $style . ';';
 
             $css .= 'border-width:'
-                . (float) ($value['top'] ?? 0) . 'px '
-                . (float) ($value['right'] ?? 0) . 'px '
-                . (float) ($value['bottom'] ?? 0) . 'px '
-                . (float) ($value['left'] ?? 0) . 'px;';
+                . self::border_dimension($value['top'] ?? 0) . ' '
+                . self::border_dimension($value['right'] ?? 0) . ' '
+                . self::border_dimension($value['bottom'] ?? 0) . ' '
+                . self::border_dimension($value['left'] ?? 0) . ';';
 
             if (!empty($value['color'])) $css .= 'border-color:' . trim((string) $value['color']) . ';';
         }
 
-        if (isset($value['radius']) && $value['radius'] !== '') $css .= 'border-radius:' . (float) $value['radius'] . 'px;';
+        if (isset($value['radius']) && $value['radius'] !== '') $css .= 'border-radius:' . self::border_dimension($value['radius']) . ';';
+        foreach (['radius_top_left', 'radius_top_right', 'radius_bottom_right', 'radius_bottom_left'] as $corner)
+        {
+            if (!isset($value[$corner]) || $value[$corner] === '') continue;
+            $css .= 'border-' . str_replace('_', '-', substr($corner, strlen('radius_'))) . '-radius:' . self::border_dimension($value[$corner]) . ';';
+        }
 
         return $css;
     }
 
-    protected static function typography_css(array $value): string
+    /**
+     * Render the canonical four-corner shape without treating its values as border widths.
+     *
+     * @param array $value
+     * @param array $important
+     * @return string
+     */
+    protected static function corner_radius_css(array $value, array $important): string
+    {
+        $css = '';
+        $index = 0;
+        foreach (['top' => 'top-left', 'right' => 'top-right',
+            'bottom' => 'bottom-right', 'left' => 'bottom-left'] as $side => $corner)
+        {
+            if (isset($value[$side]) && $value[$side] !== '')
+                $css .= 'border-' . $corner . '-radius:' . self::border_dimension($value[$side])
+                    . (!empty($important[$index]) ? ' !important' : '') . ';';
+            $index++;
+        }
+        return $css;
+    }
+
+    /**
+     * Keep legacy numeric pixels while accepting canonical CSS units.
+     *
+     * @param mixed $value
+     * @return string
+     */
+    protected static function border_dimension($value): string
+    {
+        if (is_array($value)) $value = ($value['value'] ?? '') . ($value['unit'] ?? 'px');
+        if (is_numeric($value)) return (float) $value . 'px';
+        $value = trim((string) $value);
+        if (preg_match('/^-?(?:\d+|\d*\.\d+)(?:px|em|rem|%|vw|vh)$/i', $value)) return $value;
+        return '0px';
+    }
+
+    protected static function typography_css(array $value, ?array $include = null): string
     {
         if (isset($value['typography']) && is_array($value['typography'])) $value = $value['typography'];
+        if ($include && !in_array('align', $include, true)) unset($value['align']);
 
+        // Build font properties from saved values.
         $css = '';
 
         if (!empty($value['family']) && $value['family'] !== 'inherit') $css .= 'font-family:' . trim((string) $value['family']) . ';';
 
         if (!empty($value['weight']) && $value['weight'] !== 'inherit') $css .= 'font-weight:' . trim((string) $value['weight']) . ';';
+        if (!empty($value['style']) && $value['style'] !== 'inherit') $css .= 'font-style:' . trim((string) $value['style']) . ';';
 
         if (!empty($value['align']) && $value['align'] !== 'inherit') $css .= 'text-align:' . trim((string) $value['align']) . ';';
 
@@ -464,6 +626,16 @@ class LSD_Template_Generator_CSS
             {
                 $css .= 'line-height:' . trim((string) $value['line_height']) . ';';
             }
+        }
+
+        // Add spacing and text decoration properties.
+        foreach (['letter_spacing' => 'letter-spacing', 'word_spacing' => 'word-spacing',
+            'transform' => 'text-transform', 'decoration' => 'text-decoration'] as $key => $property)
+        {
+            if (!isset($value[$key]) || $value[$key] === '' || $value[$key] === 'inherit') continue;
+            $item = $value[$key];
+            if (is_array($item)) $item = ($item['value'] ?? '') . ($item['unit'] ?? '');
+            if ($item !== '') $css .= $property . ':' . trim((string) $item) . ';';
         }
 
         return $css;
@@ -657,6 +829,9 @@ class LSD_Template_Generator_CSS
      */
     public static function load_post_css(int $post_id, array $layout_state, string $context = 'frontend'): string
     {
+        // Rebuild the editor preview from current defaults before loading its stylesheet.
+        if ($context === 'preview') self::save_post_css($post_id, $layout_state, $context);
+
         if (!self::enqueue_post_css($post_id, $context))
         {
             $css = self::save_post_css($post_id, $layout_state, $context);

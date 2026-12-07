@@ -1,0 +1,2062 @@
+{
+  "id": "categories",
+  "label": {
+    "text": "Categories"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "color_method",
+        "label": {
+          "text": "Color Method"
+        },
+        "options": {
+          "bg": "Background Color",
+          "text": "Text Color"
+        },
+        "type": "choice",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "condition": {
+                "default_colors": true
+              }
+            },
+            "nativeCondition": true
+          }
+        }
+      },
+      {
+        "id": "default_colors",
+        "label": {
+          "text": "Default Colors"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "display_icon",
+        "label": {
+          "text": "Category Icon"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "display_name",
+        "label": {
+          "text": "Category Name"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "enable_link",
+        "label": {
+          "text": "Enable Archive Links"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "hr_layout",
+        "label": {
+          "text": "Hr Layout"
+        },
+        "type": "divider",
+        "nativeUi": {
+          "elementor": {
+            "section": "content",
+            "order": 30,
+            "presentation": true
+          }
+        }
+      },
+      {
+        "id": "multiple_categories",
+        "label": {
+          "text": "Show All Categories"
+        },
+        "type": "switch"
+      },
+      {
+        "group": "show",
+        "defaults": {
+          "type": "switch",
+          "nativeEquivalents": {
+            "divi5": {
+              "group": "control",
+              "element": "categories",
+              "state": "normal"
+            },
+            "elementor": {
+              "group": "control",
+              "element": "categories",
+              "state": "normal"
+            },
+            "bricks": {
+              "group": "control",
+              "element": "categories",
+              "state": "normal"
+            },
+            "divi4": {
+              "group": "control",
+              "element": "categories",
+              "state": "normal"
+            },
+            "lsdtb": {
+              "group": "control",
+              "element": "categories",
+              "state": "normal"
+            }
+          }
+        },
+        "controls": {}
+      }
+    ],
+    "style": [
+      {
+        "id": "bg_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "placeholder": "#f5f5f5",
+        "responsive": "devices",
+        "states": "normal",
+        "target": "categories.bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "default_colors": ""
+              }
+            },
+            "nativeCondition": true
+          }
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "background",
+            "element": "item",
+            "state": "normal",
+            "component": "divi/background"
+          }
+        }
+      },
+      {
+        "id": "bg_hover_color",
+        "label": {
+          "text": "Hover Background Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "categories.bg_hover_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "target": "categories.border",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 900
+              },
+              "lsdtb": {
+                "section": "items",
+                "order": 40,
+                "tab": "normal"
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "border",
+                "element": "item",
+                "state": "normal",
+                "component": "divi/border"
+              },
+              "divi4": {
+                "group": "borders",
+                "element": "item",
+                "state": "normal"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "border_color",
+        "label": {
+          "text": "Border Color"
+        },
+        "target": "categories.border_color",
+        "type": "color",
+        "css": {
+          "declarations": [
+            {
+              "property": "border-color",
+              "value": "{{VALUE}}"
+            },
+            {
+              "property": "border-style",
+              "value": "solid"
+            }
+          ]
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          },
+          "bricks": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          },
+          "block": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          },
+          "divi4": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "border_radius",
+            "target": "categories.border_color",
+            "units": [
+              "px",
+              "%",
+              "em",
+              "rem",
+              "custom"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius"
+              },
+              "lsdtb": {
+                "type": "corner_radius"
+              },
+              "divi4": {
+                "type": "range"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 110
+              },
+              "lsdtb": {
+                "section": "items",
+                "tab": "normal",
+                "order": 900
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "border"
+              },
+              "bricks": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "border"
+              },
+              "block": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "border"
+              },
+              "divi4": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "border"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "border_width",
+        "label": {
+          "text": "Border"
+        },
+        "target": "categories.border_color",
+        "type": "spacing",
+        "units": [
+          "px",
+          "%",
+          "em",
+          "rem",
+          "custom"
+        ],
+        "valueShape": [
+          {
+            "id": "linked",
+            "label": {
+              "text": "Link sides"
+            },
+            "type": "switch"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "cssProperty": "border-width"
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "border-top-width",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "border-right-width",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "border-bottom-width",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "border-left-width",
+              "value": "{{VALUE.left}}"
+            }
+          ]
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          },
+          "bricks": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          },
+          "block": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          },
+          "divi4": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "border"
+          }
+        }
+      },
+      {
+        "id": "box_background_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "target": "categories.box_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "background",
+            "element": "wrapper",
+            "state": "normal",
+            "component": "divi/background"
+          },
+          "lsdtb": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "wrapper_bg_color"
+          },
+          "divi4": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "wrapper_bg_color"
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius_padding",
+        "overrides": {
+          "border": {
+            "id": "box_border",
+            "target": "categories.box_background_color",
+            "nativeUi": {
+              "elementor": {
+                "section": "box",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "wrapper",
+                "order": 900
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "border",
+                "element": "wrapper",
+                "state": "normal",
+                "component": "divi/border"
+              },
+              "lsdtb": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "wrapper_border"
+              },
+              "divi4": {
+                "group": "borders",
+                "element": "wrapper",
+                "state": "normal"
+              }
+            },
+            "responsive": null,
+            "states": null
+          },
+          "radius": {
+            "id": "box_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "categories.box_background_color",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius"
+              },
+              "lsdtb": {
+                "type": "border"
+              },
+              "divi4": {
+                "type": "range"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "box",
+                "order": 30
+              },
+              "lsdtb": {
+                "section": "wrapper",
+                "order": 900
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              },
+              "bricks": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              },
+              "lsdtb": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "wrapper_border"
+              },
+              "block": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              },
+              "divi4": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              }
+            }
+          },
+          "padding": {
+            "id": "box_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "categories.box_background_color",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeUi": {
+              "elementor": {
+                "section": "box",
+                "order": 40
+              },
+              "lsdtb": {
+                "section": "wrapper",
+                "order": 900
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "spacing",
+                "element": "wrapper",
+                "state": "normal",
+                "component": "divi/spacing"
+              },
+              "lsdtb": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "wrapper_padding"
+              },
+              "divi4": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "wrapper_padding"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "categories_typography",
+            "target": "categories.categories_typography",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 10
+              },
+              "lsdtb": {
+                "section": "items",
+                "tab": "normal",
+                "order": 900
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "font",
+                "element": "item",
+                "state": "normal",
+                "component": "divi/font"
+              },
+              "lsdtb": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "typography"
+              },
+              "divi4": {
+                "group": "fonts",
+                "element": "item",
+                "state": "normal"
+              }
+            },
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "gap",
+        "label": {
+          "text": "Gap Between Items"
+        },
+        "responsive": "devices",
+        "target": "categories.gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        },
+        "nativeEquivalents": {
+          "lsdtb": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "wrapper_gap"
+          }
+        }
+      },
+      {
+        "group": "hr",
+        "defaults": {
+          "type": "divider",
+          "nativeUi": {
+            "elementor": {
+              "section": "items",
+              "presentation": true
+            }
+          }
+        },
+        "controls": {
+          "hr_border": {
+            "label": {
+              "text": "Hr Border"
+            },
+            "nativeUi": {
+              "elementor": {
+                "order": 120
+              }
+            }
+          },
+          "hr_colors": {
+            "label": {
+              "text": "Hr Colors"
+            },
+            "nativeUi": {
+              "elementor": {
+                "order": 80
+              }
+            }
+          },
+          "hr_typography": {
+            "label": {
+              "text": "Hr Typography"
+            },
+            "nativeUi": {
+              "elementor": {
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "icon_color",
+        "label": {
+          "text": "Icon Color"
+        },
+        "placeholder": "#f5f5f5",
+        "responsive": "devices",
+        "states": "normal",
+        "target": "categories.icon_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "font",
+            "element": "icon",
+            "state": "normal",
+            "component": "divi/font"
+          }
+        }
+      },
+      {
+        "id": "icon_gap",
+        "label": {
+          "text": "Icon gap"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "categories.icon_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "css": {
+          "property": "margin-right",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "display_name": "1",
+                "display_icon": "1"
+              }
+            },
+            "nativeCondition": true
+          }
+        }
+      },
+      {
+        "id": "layout",
+        "label": {
+          "text": "Layout"
+        },
+        "options": {
+          "column": "Block",
+          "row": "Inline"
+        },
+        "target": "categories.layout",
+        "type": "choice",
+        "css": {
+          "property": "flex-direction",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content",
+            "order": 30,
+            "crossScope": true
+          }
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "categories.bg_color",
+            "units": [
+              "px",
+              "%",
+              "em",
+              "rem",
+              "custom"
+            ],
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "items",
+                "order": 50,
+                "tab": "normal"
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "spacing",
+                "element": "item",
+                "state": "normal",
+                "component": "divi/spacing"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Color"
+        },
+        "placeholder": "#f5f5f5",
+        "responsive": "devices",
+        "states": "normal",
+        "target": "categories.text_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "default_colors": ""
+              }
+            },
+            "nativeCondition": true
+          }
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "control",
+            "element": "item",
+            "state": "normal",
+            "control": "categories_typography"
+          }
+        }
+      },
+      {
+        "id": "text_hover_color",
+        "label": {
+          "text": "Hover Text Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "categories.text_hover_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "target": "categories.typography",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 900
+              },
+              "lsdtb": {
+                "section": "items",
+                "order": 60,
+                "tab": "normal"
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "categories_typography"
+              },
+              "elementor": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "categories_typography"
+              },
+              "bricks": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "categories_typography"
+              },
+              "block": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "categories_typography"
+              },
+              "divi4": {
+                "group": "control",
+                "element": "item",
+                "state": "normal",
+                "control": "categories_typography"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "wrapper_bg_color",
+        "label": {
+          "text": "Background"
+        },
+        "placeholder": "#fff",
+        "responsive": "devices",
+        "target": "categories.wrapper_bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_background_color"
+          },
+          "elementor": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_background_color"
+          },
+          "bricks": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_background_color"
+          },
+          "block": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_background_color"
+          }
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "wrapper_border",
+            "target": "categories.wrapper_bg_color",
+            "nativeUi": {
+              "elementor": {
+                "section": "items",
+                "order": 900
+              },
+              "lsdtb": {
+                "section": "wrapper",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              },
+              "elementor": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              },
+              "bricks": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              },
+              "block": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              },
+              "divi4": {
+                "group": "control",
+                "element": "wrapper",
+                "state": "normal",
+                "control": "box_border"
+              }
+            },
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "wrapper_gap",
+        "label": {
+          "text": "Gap Between Items"
+        },
+        "responsive": "devices",
+        "target": "categories.wrapper_bg_color",
+        "type": "number",
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}px"
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "gap"
+          },
+          "elementor": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "gap"
+          },
+          "bricks": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "gap"
+          },
+          "block": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "gap"
+          },
+          "divi4": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "gap"
+          }
+        }
+      },
+      {
+        "id": "wrapper_padding",
+        "label": {
+          "text": "Padding"
+        },
+        "responsive": "devices",
+        "target": "categories.wrapper_bg_color",
+        "type": "spacing",
+        "valueShape": [
+          {
+            "id": "linked",
+            "label": {
+              "text": "Link sides"
+            },
+            "type": "switch"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "padding-top",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "padding-right",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "padding-bottom",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "padding-left",
+              "value": "{{VALUE.left}}"
+            }
+          ]
+        },
+        "nativeEquivalents": {
+          "divi5": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_padding"
+          },
+          "elementor": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_padding"
+          },
+          "bricks": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_padding"
+          },
+          "block": {
+            "group": "control",
+            "element": "wrapper",
+            "state": "normal",
+            "control": "box_padding"
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content": "shared_content",
+        "box": "shared_box",
+        "items": "shared_items",
+        "advanced": "advanced"
+      }
+    },
+    "lsdtb": {
+      "groups": {
+        "content": {
+          "id": "settings_categories",
+          "label": {
+            "text": "Options"
+          },
+          "scope": "content"
+        },
+        "wrapper": {
+          "id": "wrapper_categories",
+          "label": {
+            "text": "Wrapper"
+          }
+        },
+        "items": {
+          "id": "items_categories",
+          "label": {
+            "text": "Items"
+          },
+          "tabs": {
+            "id": "items_tabs_categories",
+            "items": {
+              "normal": {
+                "id": "items_normal_tab_categories",
+                "label": {
+                  "text": "Normal"
+                }
+              },
+              "hover": {
+                "id": "items_hover_tab_categories",
+                "label": {
+                  "text": "Hover"
+                }
+              }
+            }
+          }
+        },
+        "advanced": "advanced"
+      }
+    }
+  },
+  "targets": {
+    "categories.bg_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-categories a, {{WRAPPER}} .lsdaddelm-card-categories span.lsd-single-term"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-categories a, {{WRAPPER}} .lsdtb-card-categories span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-categories a, {{WRAPPER}} .lsdaddbrx-card-categories span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-categories a, {{WRAPPER}} .lsdadddiv-card-categories span.lsd-single-term"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-categories a, .lsdadddiv-card-categories span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} a, {{WRAPPER}} span.lsd-single-term"
+      ]
+    },
+    "categories.border_color": {
+      "ref": "categories.bg_color"
+    },
+    "categories.box_background_color": {
+      "divi5": [
+        ".lsdadddiv-card-categories"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-categories"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-categories"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-categories"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-categories"
+      ]
+    },
+    "categories.wrapper_bg_color": {
+      "ref": "categories.box_background_color"
+    },
+    "categories.bg_hover_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-categories a:hover, {{WRAPPER}} .lsdaddelm-card-categories span.lsd-single-term:hover"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-categories a:hover, {{WRAPPER}} .lsdtb-card-categories span.lsd-single-term:hover"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-categories a:hover, {{WRAPPER}} .lsdaddbrx-card-categories span.lsd-single-term:hover"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-categories a:hover, {{WRAPPER}} .lsdadddiv-card-categories span.lsd-single-term:hover"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-categories a:hover, .lsdadddiv-card-categories span.lsd-single-term:hover"
+      ],
+      "block": [
+        "{{WRAPPER}} a:hover, {{WRAPPER}} span.lsd-single-term:hover"
+      ]
+    },
+    "categories.border": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-categories .lsd-template-element-category-item"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-categories > span",
+        "{{WRAPPER}} .lsdaddelm-card-categories > .lsd-listing-category > span"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-categories a, {{WRAPPER}} .lsdaddbrx-card-categories span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-categories a, {{WRAPPER}} .lsdadddiv-card-categories span.lsd-single-term"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-categories a, .lsdadddiv-card-categories span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} a, {{WRAPPER}} span.lsd-single-term"
+      ]
+    },
+    "categories.categories_typography": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-categories .lsd-template-element-category-item",
+        "{{WRAPPER}} .lsdtb-card-categories a",
+        "{{WRAPPER}} .lsdtb-card-categories span.lsd-single-term"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-categories a, {{WRAPPER}} .lsdaddelm-card-categories span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-categories a, {{WRAPPER}} .lsdaddbrx-card-categories span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-categories a, {{WRAPPER}} .lsdadddiv-card-categories span.lsd-single-term"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-categories a, .lsdadddiv-card-categories span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}}.lsd-listing-block.lsd-listing-categories a, {{WRAPPER}}.lsd-listing-block.lsd-listing-categories span.lsd-single-term"
+      ]
+    },
+    "categories.gap": "categories.wrapper_bg_color",
+    "categories.icon_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-categories a i, {{WRAPPER}} .lsdtb-card-categories span.lsd-single-term i"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-categories a i, {{WRAPPER}} .lsdaddelm-card-categories span.lsd-single-term i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-categories a i, {{WRAPPER}} .lsdaddbrx-card-categories span.lsd-single-term i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-categories a i, {{WRAPPER}} .lsdadddiv-card-categories span.lsd-single-term i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-categories a i, .lsdadddiv-card-categories span.lsd-single-term i"
+      ],
+      "block": [
+        "{{WRAPPER}} a i, {{WRAPPER}} span.lsd-single-term i"
+      ]
+    },
+    "categories.icon_gap": {
+      "divi5": [
+        ".lsdadddiv-card-categories a i, .lsdadddiv-card-categories span.lsd-single-term i"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-categories a i, {{WRAPPER}} .lsdaddelm-card-categories span.lsd-single-term i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-categories .lsd-template-element-category-item a i",
+        "{{WRAPPER}} .lsd-template-element-categories .lsd-template-element-category-item .lsd-single-term i",
+        "{{WRAPPER}} .lsdtb-card-categories a i",
+        "{{WRAPPER}} .lsdtb-card-categories span.lsd-single-term i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-categories a i, {{WRAPPER}} .lsdaddbrx-card-categories span.lsd-single-term i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-categories a i, {{WRAPPER}} .lsdadddiv-card-categories span.lsd-single-term i"
+      ],
+      "block": [
+        "{{WRAPPER}} a i, {{WRAPPER}} span.lsd-single-term i"
+      ]
+    },
+    "categories.layout": "categories.wrapper_bg_color",
+    "categories.text_color": "categories.border_color",
+    "categories.text_hover_color": {
+      "ref": "categories.bg_hover_color"
+    },
+    "categories.typography": "categories.categories_typography"
+  },
+  "uiAssignments": {
+    "lsdtb": {
+      "items|hover": [
+        "bg_hover_color",
+        "text_hover_color"
+      ],
+      "content": [
+        "default_colors",
+        "color_method",
+        {
+          "display_name": 40
+        },
+        {
+          "display_icon": 50
+        },
+        {
+          "enable_link": 60
+        },
+        {
+          "multiple_categories": 70
+        },
+        {
+          "hr_layout": 900
+        }
+      ],
+      "items|normal": [
+        "text_color",
+        "icon_color",
+        "bg_color",
+        "border",
+        "padding",
+        "typography",
+        "icon_gap",
+        {
+          "border_color": 900
+        },
+        {
+          "border_radius": 900
+        },
+        {
+          "border_width": 900
+        },
+        {
+          "categories_typography": 900
+        },
+        {
+          "hr_border": 900
+        },
+        {
+          "hr_colors": 900
+        },
+        {
+          "hr_typography": 900
+        }
+      ],
+      "wrapper": [
+        "wrapper_bg_color",
+        "wrapper_border",
+        "wrapper_padding",
+        "wrapper_gap",
+        {
+          "box_background_color": 900
+        },
+        {
+          "box_border": 900
+        },
+        {
+          "box_border_radius": 900
+        },
+        {
+          "box_padding": 900
+        },
+        {
+          "gap": 900
+        }
+      ]
+    },
+    "elementor": {
+      "box": [
+        "box_background_color",
+        "box_border",
+        "box_border_radius",
+        "box_padding",
+        "gap"
+      ],
+      "content": [
+        "default_colors",
+        "layout",
+        {
+          "display_name": 40
+        },
+        {
+          "display_icon": 50
+        },
+        {
+          "enable_link": 60
+        },
+        {
+          "color_method": 900
+        },
+        {
+          "multiple_categories": 900
+        }
+      ],
+      "items": [
+        "categories_typography",
+        "padding",
+        {
+          "bg_color": 40
+        },
+        {
+          "text_color": 50
+        },
+        {
+          "bg_hover_color": 60
+        },
+        {
+          "text_hover_color": 70
+        },
+        {
+          "border_color": 90
+        },
+        {
+          "border_width": 100
+        },
+        {
+          "border_radius": 110
+        },
+        {
+          "icon_gap": 130
+        },
+        {
+          "border": 900
+        },
+        {
+          "icon_color": 900
+        },
+        {
+          "typography": 900
+        },
+        {
+          "wrapper_bg_color": 900
+        },
+        {
+          "wrapper_border": 900
+        },
+        {
+          "wrapper_gap": 900
+        },
+        {
+          "wrapper_padding": 900
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "bg_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "bg_hover_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "border": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          {
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "style": "none",
+            "color": "#fff",
+            "radius": "0"
+          }
+        ]
+      }
+    },
+    "border_color": {
+      "elementor": "self"
+    },
+    "border_radius": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 3,
+            "right": 3,
+            "bottom": 3,
+            "left": 3,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      }
+    },
+    "border_width": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      }
+    },
+    "box_background_color": {
+      "elementor": "self"
+    },
+    "box_border": {
+      "elementor": "self"
+    },
+    "box_border_radius": {
+      "elementor": "self"
+    },
+    "box_padding": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 3,
+            "right": 3,
+            "bottom": 3,
+            "left": 3,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      }
+    },
+    "categories_typography": {
+      "elementor": "self"
+    },
+    "color_method": {
+      "lsdtb": "settings.content"
+    },
+    "default_colors": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "default_colors"
+        ],
+        "path": [
+          "default_colors"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "default_colors"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "default_colors",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "yes_empty",
+        "defaults": [
+          "yes"
+        ],
+        "ids": [
+          "default_colors"
+        ],
+        "path": [
+          "default_colors"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "default_colors"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "default_colors"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showColors"
+        ],
+        "path": [
+          "showColors"
+        ],
+        "label": {
+          "text": "Show Category Colors"
+        }
+      }
+    },
+    "display_icon": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "display_icon"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "display_icon",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_zero",
+        "defaults": [
+          "0"
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "display_icon"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "display_icon"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          false
+        ],
+        "ids": [
+          "showIcons"
+        ],
+        "path": [
+          "showIcons"
+        ],
+        "label": {
+          "text": "Show Icons"
+        }
+      }
+    },
+    "display_name": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "display_name"
+        ],
+        "path": [
+          "display_name"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "display_name"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "display_name",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "display_name"
+        ],
+        "path": [
+          "display_name"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "display_name"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "display_name"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showNames"
+        ],
+        "path": [
+          "showNames"
+        ],
+        "label": {
+          "text": "Show Names"
+        }
+      }
+    },
+    "enable_link": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "enable_link"
+        ],
+        "path": [
+          "enable_link"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "enable_link"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "enable_link",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_zero",
+        "defaults": [
+          "0"
+        ],
+        "ids": [
+          "enable_link"
+        ],
+        "path": [
+          "enable_link"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "enable_link"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "enable_link"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "enableLinks"
+        ],
+        "path": [
+          "enableLinks"
+        ],
+        "label": {
+          "text": "Link to Archives"
+        }
+      }
+    },
+    "gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "8px"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "unit": "px",
+            "size": 4
+          }
+        ]
+      }
+    },
+    "hr_border": {
+      "elementor": "self"
+    },
+    "hr_colors": {
+      "elementor": "self"
+    },
+    "hr_layout": {
+      "elementor": "self"
+    },
+    "hr_typography": {
+      "elementor": "self"
+    },
+    "icon_color": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "#000"
+        ]
+      }
+    },
+    "icon_gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0px"
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "layout": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "row"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "row"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "row"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "row"
+        ]
+      }
+    },
+    "multiple_categories": {
+      "block": {
+        "boolean": "native",
+        "ids": [
+          "multipleCategories"
+        ],
+        "path": [
+          "multipleCategories"
+        ],
+        "runtimeDefault": "listdom.display_multiple_categories"
+      },
+      "lsdtb": {
+        "defaults": [
+          1
+        ],
+        "boolean": "integer",
+        "ids": [
+          "multiple"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "multiple"
+        ]
+      }
+    },
+    "padding": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 5,
+            "right": 5,
+            "bottom": 5,
+            "left": 5,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          {
+            "top": "5",
+            "right": "5",
+            "bottom": "5",
+            "left": "5"
+          }
+        ]
+      }
+    },
+    "text_color": {
+      "elementor": "self",
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "#000"
+        ]
+      }
+    },
+    "text_hover_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "typography": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          []
+        ]
+      }
+    },
+    "wrapper_bg_color": {
+      "lsdtb": "settings.style"
+    },
+    "wrapper_border": {
+      "lsdtb": "settings.style"
+    },
+    "wrapper_gap": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          4
+        ]
+      }
+    },
+    "wrapper_padding": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "3px"
+        ]
+      }
+    }
+  }
+}

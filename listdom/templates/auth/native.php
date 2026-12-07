@@ -4,6 +4,9 @@ $error = $result['error'] ?? (!$data ? LSD_Auth_State::expired() : null);
 $stage = $data['stage'] ?? 'message';
 $message = $result['message'] ?? ($data['message'] ?? '');
 $return = $data['context']['return'] ?? home_url('/');
+$error_code = $error instanceof WP_Error ? $error->get_error_code() : ($data['error_code'] ?? '');
+$connect_guidance = in_array($error_code, ['lsd_auth_email_conflict', 'lsd_registration_disabled'], true);
+$security_url = $connect_guidance ? LSD_Auth_Accounts::connection_url() : '';
 $privacy = $stage === 'register' ? LSD_Privacy::consent_field([
     'id' => $instance . '-consent',
     'wrapper_class' => 'lsd-register-privacy-consent-field',
@@ -16,6 +19,10 @@ $privacy = $stage === 'register' ? LSD_Privacy::consent_field([
             <div class="lsd-native-flow">
                 <?php if ($error): ?><div class="lsd-alert lsd-error" role="alert"><?php echo LSD_Countdown::error($error); ?></div><?php endif; ?>
                 <?php if ($message !== ''): ?><div class="lsd-alert <?php echo !empty($data['error']) ? 'lsd-error' : 'lsd-success'; ?>" role="status"><?php echo esc_html($message); ?></div><?php endif; ?>
+                <?php if ($connect_guidance && LSD_Auth_Accounts::enabled()): ?><p><?php esc_html_e('After signing in, choose Connect beside this provider in Account Security and confirm your identity.', 'listdom'); ?></p><?php endif; ?>
+                <?php if ($security_url !== ''): ?>
+                    <p><a class="lsd-general-button" href="<?php echo esc_url($security_url); ?>"><?php esc_html_e('Sign in and connect provider', 'listdom'); ?></a></p>
+                <?php endif; ?>
                 <?php if (!empty($data['restart'])): ?><p><?php esc_html_e('This registration attempt has ended. Start again and choose your provider to continue, or sign in if your account was already created.', 'listdom'); ?></p><?php endif; ?>
                 <?php if ($data && empty($result['message']) && $stage === 'register'): ?>
                     <?php

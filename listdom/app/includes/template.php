@@ -64,9 +64,40 @@ abstract class LSD_Template extends LSD_Base
     {
     }
 
+    /**
+     * Register canonical fields through this element's native control methods.
+     *
+     * @param string $widget Canonical widget ID.
+     * @return void
+     */
+    protected function register_widget(string $widget): void
+    {
+        (new LSD_Controls_Adapter_Template(LSD_Controls::editor_registry($widget)))->register_controls($widget, [
+            'start' => fn($id, $section) => $this->start_controls_section($id, $section),
+            'add' => fn($id, $field) => $this->add_control($id, $field),
+            'end' => fn() => $this->end_controls_section(),
+            'tabs_start' => fn($id) => $this->start_controls_tabs($id),
+            'tab_start' => fn($id, $tab) => $this->start_controls_tab($id, $tab),
+            'tab_end' => fn() => $this->end_controls_tab(),
+            'tabs_end' => fn() => $this->end_controls_tabs(),
+        ]);
+    }
+
+    /**
+     * Include opt-in canonical advanced sections in template settings.
+     *
+     * @param array $data
+     * @return string
+     */
     public function advanced_settings(array $data): string
     {
         $sections = LSD_Template_Presets_Advanced::responsive_visibility($this->key);
+
+        // Canonical advanced controls are opt-in and share the existing settings renderer.
+        foreach ($this->filter_controls_sections('advanced', $this->get_controls_sections()) as $id => $section)
+        {
+            if (strpos($id, 'lsd_uwcs_') === 0) $sections[$id] = $section;
+        }
 
         return $this->settings_sections($data, $sections);
     }
@@ -77,6 +108,12 @@ abstract class LSD_Template extends LSD_Base
     }
 
     abstract public function render(array $args = []): string;
+
+    protected function missing_addon_notice(string $message): string
+    {
+        return apply_filters('lsd_template_show_missing_addon_notice', true, $this->get_key())
+            ? LSD_Main::alert($message, 'warning') : '';
+    }
 
     /* -------------------------
      * Helpers for settings rendering
@@ -96,10 +133,7 @@ abstract class LSD_Template extends LSD_Base
         $key   = preg_replace('/[^a-z0-9_\-]/i', '', (string) $key);
         $class = 'LSD_Template_Elements_' . ucfirst($key);
 
-        if (!class_exists($class))
-        {
-            return apply_filters('lsd_addon_template_elements', false, $key, $settings);
-        }
+        if (!class_exists($class)) return apply_filters('lsd_addon_template_elements', false, $key, $settings);
 
         $instance = new $class($settings);
 
@@ -157,6 +191,14 @@ abstract class LSD_Template extends LSD_Base
         if (isset($settings['content']) && is_array($settings['content'])) $resolved['content'] = $settings['content'];
         if (isset($settings['style']) && is_array($settings['style'])) $resolved['style'] = $settings['style'];
         if (isset($settings['advanced']) && is_array($settings['advanced'])) $resolved['advanced'] = $settings['advanced'];
+
+        // Make canonical content values available to the existing element renderers.
+        $registry = LSD_Controls::registry();
+        if (isset($registry->widgets()[$this->get_key()]))
+        {
+            $values = (new LSD_Controls_Adapter_Template($registry))->contents($this->get_key(), $settings);
+            $resolved['content'] = array_replace($resolved['content'], $values);
+        }
 
         $defaults = $this->get_default_settings();
 
@@ -706,16 +748,21 @@ abstract class LSD_Template extends LSD_Base
             'gallery',
             'embed',
             'price',
+            'pc',
             'ads',
+            'topup',
             'auction',
             'booking',
             'franchise',
             'application',
             'contact',
             'owner',
+            'claim',
             'address',
             'map',
+            'direction',
             'availability',
+            'rate',
             'attributes',
             'faq',
             'share',
@@ -729,6 +776,7 @@ abstract class LSD_Template extends LSD_Base
             'team',
             'related',
             'discussion',
+            'shortcode',
         ]);
 
         if (!LSD_Components::remark()) $keys = array_diff($keys, ['remark']);
@@ -754,6 +802,7 @@ abstract class LSD_Template extends LSD_Base
             'container'       => 'wui-icon--inbox',
             'spacer'          => 'wui-icon--subtitle',
             'heading'         => 'wui-icon--text-square',
+            'shortcode'       => 'wui-icon--listdom-logo',
             'breadcrumb'      => 'wui-icon--curvy-right-direction',
             'backbutton'      => 'wui-icon--arrow-turn-backward',
 
@@ -778,7 +827,9 @@ abstract class LSD_Template extends LSD_Base
 
             // Commerce
             'price'           => 'wui-icon--hot-price',
+            'pc'              => 'wui-icon--hot-price',
             'ads'             => 'wui-icon--file-audio',
+            'topup'           => 'wui-icon--hot-price',
             'auction'         => 'wui-icon--auction',
             'booking'         => 'wui-icon--ticket',
             'franchise'       => 'wui-icon--git-fork',
@@ -788,16 +839,19 @@ abstract class LSD_Template extends LSD_Base
             // Contact and owner
             'contact'         => 'wui-icon--calling',
             'owner'           => 'wui-icon--identity-card',
+            'claim'           => 'wui-icon--flag',
             'team'            => 'wui-icon--add-team',
             'abuse'           => 'wui-icon--flag',
 
             // Location
             'address'         => 'wui-icon--map-pin',
             'map'             => 'wui-icon--maps-location',
+            'direction'       => 'wui-icon--map-pin',
             'google_places'   => 'wui-icon--google-places',
 
             // Listing data
             'availability'    => 'wui-icon--clipboard-clock',
+            'rate'            => 'wui-icon--stars',
             'attributes'      => 'wui-icon--custom-field',
             'faq'             => 'wui-icon--bubble-chat-question',
             'acf'             => 'wui-icon--acf',
@@ -1242,6 +1296,7 @@ abstract class LSD_Template extends LSD_Base
             'compare'       => 310,
             'favorite'      => 320,
             'ads'           => 900,
+            'topup'         => 905,
             'auction'       => 910,
             'booking'       => 920,
             'franchise'     => 930,

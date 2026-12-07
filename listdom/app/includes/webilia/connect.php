@@ -11,6 +11,7 @@ class LSD_Webilia_Connect
 {
     private const BROKER_INTEGRATION = 'listdom';
     private const WINDOWS_STORAGE_KEY_OPTION = 'lsd_webilia_connect_windows_key';
+    private const ANNOUNCEMENT_RECONNECT = 'lsd_private_announcements_reconnect_';
     private static ?Client $client = null;
     private static ?bool $connection_status = null;
     private static array $authorizations = [];
@@ -56,6 +57,21 @@ class LSD_Webilia_Connect
             self::$error = $e->getMessage();
             return false;
         }
+    }
+
+    public static function announcementConnection(): ?array
+    {
+        if (!self::enabled() || !method_exists(WordPressStorage::class, 'connectionSnapshot')) return null;
+
+        self::ensureStorageKey();
+
+        return (new WordPressStorage())->connectionSnapshot();
+    }
+
+    public static function consumeAnnouncementReconnect(): bool
+    {
+        $key = self::ANNOUNCEMENT_RECONNECT . get_current_user_id();
+        return get_transient($key) && delete_transient($key);
     }
 
     public static function maskedAccountEmail(): string
@@ -200,6 +216,9 @@ class LSD_Webilia_Connect
         self::$connection_status = null;
         self::$authorizations = [];
         self::$error = '';
+        LSD_Announcements::instance()->invalidate_private();
+        set_transient(self::ANNOUNCEMENT_RECONNECT . get_current_user_id(), 1, MINUTE_IN_SECONDS);
+        do_action('lsd_webilia_connect_changed');
     }
 
     /**
@@ -214,6 +233,8 @@ class LSD_Webilia_Connect
             self::$connection_status = null;
             self::$authorizations = [];
             self::$error = '';
+            LSD_Announcements::instance()->invalidate_private();
+            do_action('lsd_webilia_connect_changed');
         }
         catch (Throwable $e)
         {
@@ -246,6 +267,62 @@ class LSD_Webilia_Connect
     {
         $integration = self::integration($basename);
         return $integration === '' ? '' : $integration . '.' . $type;
+    }
+
+    /** A product that requires live verification must also reject the SDK's outage cache. */
+    public static function liveProductAuthorization(string $integration, string $capability): ?array
+    {
+        try
+        {
+            if (!self::enabled() || !self::client()->isConnected()) return ['allowed' => false, 'reason' => 'not_connected'];
+
+            $result = self::client()->authorize($integration, $capability, true)->payload();
+
+            return empty($result['cached']) ? $result : null;
+        }
+        catch (RequestException $e)
+        {
+            return $e->getCode() === 401 ? ['allowed' => false, 'reason' => 'not_connected'] : null;
+        }
+        catch (Throwable $e)
+        {
+            return null;
+        }
+    }
+
+    public static function changeProductActivation(string $integration, string $action): ?array
+    {
+        try
+        {
+            if (!self::enabled() || !self::client()->isConnected()) return null;
+            $connection = self::client()->connection();
+            if (!$connection) return null;
+
+            $url = 'https://api.webilia.com/v1/connect/integrations/' . rawurlencode($integration) . '/activations';
+            $response = (new WordPressHttpClient())->post($url, ['action' => $action], [
+                'Authorization' => 'Bearer ' . $connection->credential(),
+            ]);
+
+            return is_array($response['data'] ?? null) ? $response['data'] : null;
+        }
+        catch (Throwable $e)
+        {
+            return null;
+        }
+    }
+
+    public static function productUpdate(string $integration, string $basename, string $version): ?array
+    {
+        try
+        {
+            if (!self::enabled() || !self::client()->isConnected()) return null;
+
+            return self::client()->update($integration, $basename, $version, LSD_VERSION);
+        }
+        catch (Throwable $e)
+        {
+            return null;
+        }
     }
 
     /**

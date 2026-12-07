@@ -36,6 +36,9 @@ class LSD_Plugin_Update
      */
     function __construct(array $args = [])
     {
+        // Retired Connect wrappers receive their functionality through Core updates.
+        if ($args['basename'] === LSD_Connect::BASENAME) return;
+
         $this->basename = $args['basename'];
         $this->prefix = $args['prefix'] ?? '';
         $this->license_gate = $args['license_gate'] ?? true;

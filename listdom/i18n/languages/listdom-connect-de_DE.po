@@ -1,0 +1,217 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Listdom Connect\n"
+"POT-Creation-Date: 2026-02-20 11:28-0800\n"
+"PO-Revision-Date: 2026-02-23 21:40+0330\n"
+"Last-Translator: Totalery <info@totalery.com>\n"
+"Language-Team: Webilia <info@webilia.com>\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-KeywordsList: "
+"__;_e;esc_html__;esc_html_e;_x;_ex;esc_attr__;esc_attr_e;esc_attr_x;_n;_nx\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: node_modules\n"
+"X-Poedit-SearchPathExcluded-1: .sass-cache\n"
+
+#: plugin/Hooks.php:33
+msgid "Listdom Connect"
+msgstr "Listdom Connect"
+
+#: plugin/Hooks.php:47
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:11
+msgid "HTML file is empty."
+msgstr "HTML-Datei ist leer."
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:20
+#, fuzzy
+#| msgid "HTML file is not exists! Check the file path please."
+msgid "HTML file does not exist! Check the file path."
+msgstr "HTML-Datei existiert nicht! Bitte überprüfen Sie den Dateipfad."
+
+#: vendor/webilia/listdom-p-connect/app/Boot.php:78
+msgid "Connect Addon"
+msgstr "Connect-Addon"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:21
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:22
+#: vendor/webilia/listdom-p-connect/app/Menus.php:19
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:35
+msgid "Inquiries"
+msgstr "Anfragen"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:40
+#, fuzzy
+#| msgid "Settings"
+msgid "Connect Settings"
+msgstr "Einstellungen"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:36
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:96
+msgid "Inquiry"
+msgstr "Anfrage"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:37
+msgid "Add Inquiry"
+msgstr "Anfrage hinzufügen"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:38
+msgid "Add New Inquiry"
+msgstr "Neue Anfrage hinzufügen"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:39
+msgid "Edit Inquiry"
+msgstr "Anfrage bearbeiten"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:40
+msgid "New Inquiry"
+msgstr "Neue Anfrage"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:41
+msgid "View Inquiry"
+msgstr "Anfrage ansehen"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:42
+msgid "View Inquiries"
+msgstr "Anfragen ansehen"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:43
+msgid "Search Inquiries"
+msgstr "Anfragen suchen"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:44
+msgid "No inquiries found!"
+msgstr "Keine Anfragen gefunden!"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:45
+msgid "No inquiries found in Trash!"
+msgstr "Keine Anfragen im Papierkorb gefunden!"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:46
+msgid "All Inquiries"
+msgstr "Alle Anfragen"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:47
+msgid "Inquiry Archives"
+msgstr "Anfragen-Archive"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:77
+#: vendor/webilia/listdom-p-connect/html/metabox.php:34
+msgid "Source"
+msgstr "Quelle"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:172
+#, php-format
+msgid "Inquiry to %s"
+msgstr "Anfrage an %s"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:9
+#, fuzzy
+#| msgid "Connect Addon"
+msgid "Connect"
+msgstr "Connect-Addon"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:13
+msgid "Shortcodes"
+msgstr "Shortcodes"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:17
+msgid ""
+"Use this shortcode to display received inquiries. They will also appear as "
+"a separate tab in the Listdom Frontend Dashboard."
+msgstr ""
+"Verwenden Sie diesen Shortcode, um erhaltene Anfragen anzuzeigen. Sie "
+"werden auch als separater Tab im Listdom Frontend Dashboard angezeigt."
+
+#: vendor/webilia/listdom-p-connect/html/form.php:21
+msgid "Use this shortcode to display inquiries sent by the current user."
+msgstr ""
+"Verwenden Sie diesen Shortcode, um vom aktuellen Benutzer gesendete "
+"Anfragen anzuzeigen."
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:24
+msgid "Name"
+msgstr "Name"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:25
+msgid "Email"
+msgstr "E-Mail"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:27
+msgid "Phone"
+msgstr "Telefon"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:37
+msgid "Listing"
+msgstr "Eintrag"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:41
+msgid "Sender"
+msgstr "Absender"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:45
+msgid "Receiver"
+msgstr "Empfänger"
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+#, fuzzy, php-format
+#| msgid "You should %s first."
+msgid "Please %s first."
+msgstr "Sie sollten sich zuerst %s."
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+msgid "log in"
+msgstr "einloggen"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:79
+msgid "Search"
+msgstr "Suchen"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:80
+msgid "Search ..."
+msgstr "Suchen ..."
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:84
+msgid "Filter"
+msgstr "Filtern"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:111
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:61
+#, php-format
+msgid "Inquiry Date: %s"
+msgstr "Anfragedatum: %s"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:148
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:91
+msgid "No inquiries found."
+msgstr "Keine Anfragen gefunden."
+
+#~ msgid "login"
+#~ msgstr "anmelden"
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:11
+#: vendor/webilia/listdom-p-connect/app/Block.php:23
+msgid "Listdom Inquiries"
+msgstr "Listdom-Anfragen"
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:24
+#: vendor/webilia/listdom-p-connect/app/Block.php:86
+msgid "Inquiries appear on the published page."
+msgstr "Anfragen erscheinen auf der veröffentlichten Seite."
+
+#: vendor/webilia/listdom-p-connect/app/Menus.php:22
+msgid "Contact"
+msgstr "Kontakt"

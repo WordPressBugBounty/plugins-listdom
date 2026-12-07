@@ -1,0 +1,2621 @@
+{
+  "id": "contact",
+  "label": {
+    "text": "Contact"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "display_icon",
+        "label": {
+          "text": "Show Icons"
+        },
+        "type": "switch",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "return_value": "1",
+              "default": "1",
+              "condition": {
+                "style_type": "default"
+              }
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "condition": {
+                "style_type": "default"
+              }
+            }
+          },
+          "bricks": {
+            "field": {
+              "required": [
+                "style_type",
+                "=",
+                "default"
+              ]
+            }
+          }
+        },
+        "nativeUi": {
+          "bricks": {
+            "order": 70
+          },
+          "divi4": {
+            "order": 60
+          }
+        }
+      },
+      {
+        "id": "display_label",
+        "label": {
+          "text": "Show Labels"
+        },
+        "type": "switch",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "return_value": "1",
+              "default": "0",
+              "condition": {
+                "style_type": "default"
+              }
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "condition": {
+                "style_type": "default"
+              }
+            }
+          },
+          "bricks": {
+            "field": {
+              "required": [
+                "style_type",
+                "=",
+                "default"
+              ]
+            }
+          }
+        },
+        "nativeUi": {
+          "bricks": {
+            "order": 80
+          },
+          "divi4": {
+            "order": 70
+          }
+        }
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Select your desired fields to display"
+        },
+        "id": "fields",
+        "label": {
+          "text": "Fields"
+        },
+        "type": "repeater",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": [
+                {
+                  "field_id": "email",
+                  "field_icon": {
+                    "value": "fas fa-envelope",
+                    "library": "solid"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "phone",
+                  "field_icon": {
+                    "value": "fas fa-phone",
+                    "library": "solid"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "website",
+                  "field_icon": {
+                    "value": "fas fa-globe",
+                    "library": "solid"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "contact_address",
+                  "field_icon": {
+                    "value": "fas fa-map-marker-alt",
+                    "library": "solid"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "facebook",
+                  "field_icon": {
+                    "value": "fab fa-facebook",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "twitter",
+                  "field_icon": {
+                    "value": "fa fa-times",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "pinterest",
+                  "field_icon": {
+                    "value": "fab fa-pinterest",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "linkedin",
+                  "field_icon": {
+                    "value": "fab fa-linkedin",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "instagram",
+                  "field_icon": {
+                    "value": "fab fa-instagram",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "whatsapp",
+                  "field_icon": {
+                    "value": "fab fa-whatsapp",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "youtube",
+                  "field_icon": {
+                    "value": "fab fa-youtube",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "tiktok",
+                  "field_icon": {
+                    "value": "fab fa-tiktok",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                },
+                {
+                  "field_id": "telegram",
+                  "field_icon": {
+                    "value": "fab fa-telegram",
+                    "library": "brands"
+                  },
+                  "field_display_name": "0"
+                }
+              ],
+              "condition": {
+                "style_type": "custom"
+              },
+              "fields": [
+                {
+                  "name": "field_id",
+                  "label": "Field",
+                  "type": "select",
+                  "options": {
+                    "email": "Email",
+                    "phone": "Phone",
+                    "website": "Website",
+                    "contact_address": "Contact address",
+                    "facebook": "Facebook",
+                    "twitter": "Twitter",
+                    "pinterest": "Pinterest",
+                    "linkedin": "Linkedin",
+                    "instagram": "Instagram",
+                    "whatsapp": "Whatsapp",
+                    "youtube": "Youtube",
+                    "tiktok": "Tiktok",
+                    "telegram": "Telegram"
+                  },
+                  "default": "",
+                  "label_block": false
+                },
+                {
+                  "name": "field_icon",
+                  "label": "Icon",
+                  "type": "icons",
+                  "default": [],
+                  "label_block": true,
+                  "skin": "media"
+                },
+                {
+                  "name": "field_display_name",
+                  "label": "Name",
+                  "type": "switcher",
+                  "label_on": "Show",
+                  "label_off": "Hide",
+                  "return_value": "1",
+                  "default": "1"
+                },
+                {
+                  "name": "custom_display_name",
+                  "label": "Name",
+                  "type": "text",
+                  "default": "",
+                  "condition": {
+                    "field_display_name": "1"
+                  }
+                }
+              ],
+              "title_field": "# {{{ field_id }}}"
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "default": [
+                {
+                  "field_id": "email",
+                  "field_icon": "fas fa-envelope",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "phone",
+                  "field_icon": "fas fa-phone",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "website",
+                  "field_icon": "fas fa-globe",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "contact_address",
+                  "field_icon": "fas fa-map-marker-alt",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "facebook",
+                  "field_icon": "fab fa-facebook",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "twitter",
+                  "field_icon": "fa fa-times",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "pinterest",
+                  "field_icon": "fab fa-pinterest",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "linkedin",
+                  "field_icon": "fab fa-linkedin",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "instagram",
+                  "field_icon": "fab fa-instagram",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "whatsapp",
+                  "field_icon": "fab fa-whatsapp",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "youtube",
+                  "field_icon": "fab fa-youtube",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "tiktok",
+                  "field_icon": "fab fa-tiktok",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                },
+                {
+                  "field_id": "telegram",
+                  "field_icon": "fab fa-telegram",
+                  "field_display_name": "0",
+                  "custom_display_name": ""
+                }
+              ],
+              "condition": {
+                "style_type": "custom"
+              },
+              "fields": [
+                {
+                  "id": "field_id",
+                  "type": "select",
+                  "class": "lsd-admin-input",
+                  "label": "Field",
+                  "options": {
+                    "email": "Email",
+                    "phone": "Phone",
+                    "website": "Website",
+                    "contact_address": "Contact address",
+                    "facebook": "Facebook",
+                    "twitter": "Twitter",
+                    "pinterest": "Pinterest",
+                    "linkedin": "Linkedin",
+                    "instagram": "Instagram",
+                    "whatsapp": "Whatsapp",
+                    "youtube": "Youtube",
+                    "tiktok": "Tiktok",
+                    "telegram": "Telegram"
+                  }
+                },
+                {
+                  "id": "field_icon",
+                  "type": "iconpicker",
+                  "class": "lsd-admin-input",
+                  "label": "Icon",
+                  "condition": {
+                    "field_id": [
+                      "email",
+                      "phone",
+                      "website",
+                      "contact_address",
+                      "facebook",
+                      "twitter",
+                      "pinterest",
+                      "linkedin",
+                      "instagram",
+                      "whatsapp",
+                      "youtube",
+                      "tiktok",
+                      "telegram"
+                    ]
+                  }
+                },
+                {
+                  "id": "field_display_name",
+                  "type": "switcher",
+                  "label": "Name",
+                  "default": 1
+                },
+                {
+                  "id": "custom_display_name",
+                  "type": "text",
+                  "class": "lsd-admin-input",
+                  "label": "Custom Name",
+                  "default": "",
+                  "condition": {
+                    "field_display_name": true
+                  }
+                }
+              ]
+            }
+          },
+          "bricks": {
+            "field": {
+              "tab": "content",
+              "type": "repeater",
+              "default": [
+                {
+                  "field_id": "email",
+                  "field_icon": {
+                    "library": "fontawesomeSolid",
+                    "icon": "fas fa-envelope"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "phone",
+                  "field_icon": {
+                    "library": "fontawesomeSolid",
+                    "icon": "fas fa-phone"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "website",
+                  "field_icon": {
+                    "library": "fontawesomeSolid",
+                    "icon": "fas fa-globe"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "contact_address",
+                  "field_icon": {
+                    "library": "fontawesomeSolid",
+                    "icon": "fas fa-map-marker-alt"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "facebook",
+                  "field_icon": {
+                    "icon": "fab fa-facebook",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "twitter",
+                  "field_icon": {
+                    "icon": "fa fa-times",
+                    "library": "fontawesomeSolid"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "pinterest",
+                  "field_icon": {
+                    "icon": "fab fa-pinterest",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "linkedin",
+                  "field_icon": {
+                    "icon": "fab fa-linkedin",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "instagram",
+                  "field_icon": {
+                    "icon": "fab fa-instagram",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "whatsapp",
+                  "field_icon": {
+                    "icon": "fab fa-whatsapp",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "youtube",
+                  "field_icon": {
+                    "icon": "fab fa-youtube",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "tiktok",
+                  "field_icon": {
+                    "icon": "fab fa-tiktok",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                },
+                {
+                  "field_id": "telegram",
+                  "field_icon": {
+                    "icon": "fab fa-telegram",
+                    "library": "fontawesomeBrands"
+                  },
+                  "custom_display_name": "",
+                  "field_display_name": 0
+                }
+              ],
+              "required": [
+                "style_type",
+                "=",
+                "custom"
+              ],
+              "fields": {
+                "field_id": {
+                  "label": "Field",
+                  "type": "select",
+                  "options": {
+                    "email": "Email",
+                    "phone": "Phone",
+                    "website": "Website",
+                    "contact_address": "Contact address",
+                    "facebook": "Facebook",
+                    "twitter": "Twitter",
+                    "pinterest": "Pinterest",
+                    "linkedin": "Linkedin",
+                    "instagram": "Instagram",
+                    "whatsapp": "Whatsapp",
+                    "youtube": "Youtube",
+                    "tiktok": "Tiktok",
+                    "telegram": "Telegram"
+                  },
+                  "default": ""
+                },
+                "field_icon": {
+                  "label": "Icon",
+                  "type": "icon",
+                  "default": []
+                },
+                "custom_display_name": {
+                  "label": "Name",
+                  "type": "text",
+                  "default": ""
+                },
+                "field_display_name": {
+                  "label": "Name",
+                  "type": "checkbox",
+                  "default": 1
+                }
+              },
+              "titleProperty": "field_id"
+            }
+          },
+          "divi5": {
+            "type": "divi/checkboxes"
+          },
+          "divi4": {
+            "type": "textarea",
+            "field": {
+              "show_if": {
+                "lsd_uwcs_contact_style_type": "custom"
+              },
+              "description": "Enter an ordered JSON array of fields with field_id, field_icon, field_display_name, and custom_display_name."
+            }
+          }
+        },
+        "fields": [
+          {
+            "id": "field_id",
+            "label": {
+              "text": "Field"
+            },
+            "type": "choice",
+            "optionsProvider": "listdom.contact_fields",
+            "default": ""
+          },
+          {
+            "id": "field_icon",
+            "label": {
+              "text": "Icon"
+            },
+            "type": "icon",
+            "default": [],
+            "nativeFormat": {
+              "elementor": {
+                "type": "icons"
+              }
+            }
+          },
+          {
+            "id": "field_display_name",
+            "label": {
+              "text": "Name"
+            },
+            "type": "switch",
+            "default": "1",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "return_value": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "custom_display_name",
+            "label": {
+              "text": "Name"
+            },
+            "type": "text",
+            "default": ""
+          }
+        ],
+        "nativeUi": {
+          "bricks": {
+            "order": 90
+          },
+          "divi4": {
+            "order": 20
+          }
+        }
+      },
+      {
+        "group": "show",
+        "defaults": {
+          "type": "switch",
+          "nativeFormat": {
+            "elementor": {
+              "field": {
+                "return_value": "1",
+                "default": "1",
+                "condition": {
+                  "style_type": "default"
+                }
+              }
+            },
+            "lsdtb": {
+              "field": {
+                "condition": {
+                  "style_type": "default"
+                }
+              }
+            },
+            "bricks": {
+              "field": {
+                "required": [
+                  "style_type",
+                  "=",
+                  "default"
+                ]
+              }
+            }
+          }
+        },
+        "controls": {
+          "show_address": {
+            "label": {
+              "text": "Show Address"
+            },
+            "nativeFormat": {
+              "elementor": {},
+              "lsdtb": {},
+              "bricks": {}
+            },
+            "nativeUi": {
+              "bricks": {
+                "order": 50
+              },
+              "divi4": {
+                "order": 40
+              }
+            }
+          },
+          "show_email": {
+            "label": {
+              "text": "Show Email"
+            },
+            "nativeFormat": {
+              "elementor": {},
+              "lsdtb": {},
+              "bricks": {}
+            },
+            "nativeUi": {
+              "bricks": {
+                "order": 20
+              },
+              "divi4": {
+                "order": 10
+              }
+            }
+          },
+          "show_phone": {
+            "label": {
+              "text": "Show Phone"
+            },
+            "nativeFormat": {
+              "elementor": {},
+              "lsdtb": {},
+              "bricks": {}
+            },
+            "nativeUi": {
+              "bricks": {
+                "order": 30
+              },
+              "divi4": {
+                "order": 20
+              }
+            }
+          },
+          "show_socials": {
+            "label": {
+              "text": "Show Social Networks"
+            },
+            "nativeFormat": {
+              "elementor": {},
+              "lsdtb": {},
+              "bricks": {}
+            },
+            "nativeUi": {
+              "bricks": {
+                "order": 60
+              },
+              "divi4": {
+                "order": 50
+              }
+            },
+            "builderRequires": {
+              "elementor": [
+                "core:socials"
+              ],
+              "bricks": [
+                "core:socials"
+              ],
+              "lsdtb": [
+                "core:socials"
+              ],
+              "divi4": [
+                "core:socials"
+              ]
+            }
+          },
+          "show_website": {
+            "label": {
+              "text": "Show Website"
+            },
+            "nativeFormat": {
+              "elementor": {},
+              "lsdtb": {},
+              "bricks": {}
+            },
+            "nativeUi": {
+              "bricks": {
+                "order": 40
+              },
+              "divi4": {
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "style_type",
+        "label": {
+          "text": "Style Type"
+        },
+        "options": {
+          "custom": "Custom",
+          "default": "Default"
+        },
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": "default"
+            }
+          },
+          "lsdtb": {
+            "field": {}
+          },
+          "divi4": {
+            "field": {
+              "default": "default"
+            }
+          }
+        },
+        "nativeUi": {
+          "bricks": {
+            "order": 10
+          },
+          "divi4": {
+            "order": 10
+          }
+        }
+      }
+    ],
+    "style": [
+      {
+        "id": "background",
+        "label": {
+          "text": "Background"
+        },
+        "responsive": "devices",
+        "target": "contact.background",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "border",
+            "label": {
+              "text": "Border"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "contact.background",
+            "type": "border",
+            "nativeFormat": {
+              "lsdtb": {
+                "field": {
+                  "radius_fallback": "border_radius",
+                  "nativeCss": true
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "contact_typography",
+            "label": {
+              "text": "Contact Details Typography"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "contact.contact_typography",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsdaddelm-card-contact ul li a, {{WRAPPER}} .lsdaddelm-card-contact ul li span",
+                  "condition": {
+                    "style_type": "default"
+                  }
+                },
+                "nativeCondition": true
+              },
+              "lsdtb": {
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsdtb-card-contact ul li a, {{WRAPPER}} .lsdtb-card-contact ul li span": "{{VALUE}}"
+                  },
+                  "uiTab": true
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "gap",
+        "label": {
+          "text": "Gap"
+        },
+        "responsive": "devices",
+        "target": "contact.gap",
+        "type": "dimension",
+        "units": [
+          "px"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": {
+                "unit": "px",
+                "size": 0,
+                "sizes": []
+              },
+              "selectors": {
+                "@target:contact.gap": "gap: {{SIZE}}{{UNIT}};"
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "@target:contact.layout": "gap:{{VALUE}}px;",
+                "@target:contact.social_layout": "gap:{{VALUE}}px;"
+              }
+            },
+            "type": "number"
+          },
+          "divi4": {
+            "nativeStyle": true,
+            "field": {
+              "type": "range",
+              "option_category": "basic_option",
+              "tab_slug": "advanced",
+              "default": "0",
+              "range_settings": {
+                "min": 0,
+                "max": 500,
+                "step": 1
+              }
+            }
+          }
+        },
+        "nativeUi": {
+          "divi4": {
+            "order": 90
+          }
+        },
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "icon_color",
+        "label": {
+          "text": "Icon Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "contact.icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color",
+              "condition": {
+                "style_type": "custom"
+              },
+              "default": ""
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "nativeCss": "color",
+              "uiTab": true
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "icon_hover_color",
+        "label": {
+          "text": "Icon Hover Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "contact.icon_hover_color",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdtb-card-contact li:hover i": "color:{{VALUE}};",
+                "{{WRAPPER}} .lsdtb-card-contact a:hover i": "color:{{VALUE}};"
+              },
+              "uiTab": true
+            }
+          }
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "icons",
+            "order": 30,
+            "tab": "hover"
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "icon_size",
+        "label": {
+          "text": "Icon Size"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "contact.icon_color",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": {
+                "unit": "px",
+                "size": 16,
+                "sizes": []
+              },
+              "nativeCss": "font-size",
+              "condition": {
+                "style_type": "custom"
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "nativeCss": {
+                "property": "font-size",
+                "value": "px"
+              },
+              "uiTab": true
+            },
+            "type": "number"
+          }
+        },
+        "css": {
+          "property": "font-size",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "layout",
+        "label": {
+          "text": "Layout"
+        },
+        "options": {
+          "column": "Default",
+          "row": "Inline"
+        },
+        "target": "contact.layout",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": "column",
+              "selectors": {
+                "@target:contact.gap": "flex-direction: {{VALUE}}"
+              },
+              "toggle": true
+            },
+            "type": "choose"
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "@target:contact.layout": "flex-direction:{{VALUE}};"
+              }
+            }
+          },
+          "divi4": {
+            "nativeStyle": true,
+            "field": {
+              "type": "select",
+              "option_category": "basic_option",
+              "tab_slug": "advanced",
+              "default_on_front": "column"
+            }
+          }
+        },
+        "nativeUi": {
+          "divi4": {
+            "order": 80
+          }
+        },
+        "css": {
+          "property": "flex-direction",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "name_color",
+        "label": {
+          "text": "Name Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "contact.name_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target:contact.name_color": "color: {{VALUE}};"
+              },
+              "condition": {
+                "style_type": "custom"
+              },
+              "default": ""
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "@target:contact.name_color": "color:{{VALUE}};"
+              },
+              "uiTab": true
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "name_typography",
+            "label": {
+              "text": "Name Typography"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "contact.name_typography",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target:contact.name_color",
+                  "condition": {
+                    "style_type": "custom"
+                  }
+                },
+                "nativeCondition": true
+              },
+              "lsdtb": {
+                "field": {
+                  "selectors": {
+                    "@target:contact.name_color": "{{VALUE}}"
+                  },
+                  "uiTab": true
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_padding",
+        "overrides": {
+          "padding": {
+            "id": "padding",
+            "label": {
+              "text": "Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "contact.padding",
+            "type": "dimension",
+            "units": [
+              "px",
+              "%",
+              "em",
+              "rem",
+              "custom"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "default": {
+                    "unit": "px",
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0,
+                    "isLinked": true
+                  },
+                  "selectors": {
+                    "{{WRAPPER}} .lsdaddelm-card-contact": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  }
+                },
+                "type": "dimensions"
+              },
+              "divi5": {
+                "field": [],
+                "nativeStyle": true
+              },
+              "lsdtb": {
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsdtb-card-contact": "{{VALUE}}"
+                  }
+                },
+                "type": "padding"
+              },
+              "bricks": {
+                "type": "dimensions",
+                "cssProperty": "padding"
+              },
+              "divi4": {
+                "type": "custom_padding"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "social_layout",
+        "label": {
+          "text": "Social Icons Layout"
+        },
+        "default": "row",
+        "defaultPolicy": "literal",
+        "options": {
+          "column": "Column",
+          "row": "Row"
+        },
+        "target": "contact.social_layout",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": "row",
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-contact .lsd-listing-social-networks ul": "flex-direction: {{VALUE}}"
+              },
+              "condition": {
+                "style_type": "default"
+              }
+            },
+            "type": "choose"
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "@target:contact.social_layout": "flex-direction:{{VALUE}};"
+              }
+            }
+          }
+        },
+        "builderRequires": {
+          "elementor": [
+            "core:socials"
+          ],
+          "lsdtb": [
+            "core:socials"
+          ]
+        },
+        "css": {
+          "property": "flex-direction",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "value_color",
+        "label": {
+          "text": "Value Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "contact.value_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target:contact.value_color": "color: {{VALUE}};"
+              },
+              "condition": {
+                "style_type": "custom"
+              },
+              "default": ""
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "@target:contact.value_color": "color:{{VALUE}};"
+              },
+              "uiTab": true
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "value_hover_color",
+        "label": {
+          "text": "Value Hover Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "contact.value_hover_color",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-value a:hover": "color:{{VALUE}};"
+              },
+              "uiTab": true
+            }
+          }
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "items",
+            "order": 60,
+            "tab": "hover"
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "value_typography",
+            "label": {
+              "text": "Value Typography"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "contact.value_typography",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target:contact.value_color",
+                  "condition": {
+                    "style_type": "custom"
+                  }
+                },
+                "nativeCondition": true
+              },
+              "lsdtb": {
+                "field": {
+                  "selectors": {
+                    "@target:contact.value_color": "{{VALUE}}"
+                  },
+                  "uiTab": true
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content": "shared_content",
+        "style": "shared_style"
+      }
+    },
+    "lsdtb": {
+      "groups": {
+        "content": {
+          "id": "content_contact",
+          "label": {
+            "text": "Options"
+          }
+        },
+        "box": {
+          "id": "box_contact",
+          "label": {
+            "text": "Box"
+          }
+        },
+        "items": {
+          "id": "items_contact",
+          "label": {
+            "text": "Items"
+          },
+          "tabs": {
+            "id": "contact_items_style_tabs",
+            "items": {
+              "normal": {
+                "id": "contact_items_normal_tab",
+                "label": {
+                  "text": "Normal"
+                }
+              },
+              "hover": {
+                "id": "contact_items_hover_tab",
+                "label": {
+                  "text": "Hover"
+                }
+              }
+            }
+          }
+        },
+        "icons": {
+          "id": "icons_contact",
+          "label": {
+            "text": "Icons"
+          },
+          "tabs": {
+            "id": "contact_icons_style_tabs",
+            "items": {
+              "normal": {
+                "id": "contact_icons_normal_tab",
+                "label": {
+                  "text": "Normal"
+                }
+              },
+              "hover": {
+                "id": "contact_icons_hover_tab",
+                "label": {
+                  "text": "Hover"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "targets": {
+    "contact.background": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-contact"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "contact.icon_color": {
+      "divi5": [
+        ".lsdadddiv-card-contact i"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact i"
+      ],
+      "block": [
+        "{{WRAPPER}}.lsd-listing-block.lsd-listing-contact .lsd-contact-info ul li i"
+      ]
+    },
+    "contact.contact_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact ul li a, {{WRAPPER}} .lsdaddelm-card-contact ul li span"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact ul li a, {{WRAPPER}} .lsdtb-card-contact ul li span"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact ul li a, {{WRAPPER}} .lsdaddbrx-card-contact ul li span"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact ul li a, {{WRAPPER}} .lsdadddiv-card-contact ul li span"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-contact ul li a, {{WRAPPER}} .lsdadddiv-card-contact ul li span"
+      ],
+      "block": [
+        "{{WRAPPER}}.lsd-listing-block.lsd-listing-contact .lsd-contact-info ul li a, {{WRAPPER}}.lsd-listing-block.lsd-listing-contact .lsd-contact-info ul li span"
+      ]
+    },
+    "contact.gap": {
+      "divi5": [
+        ".lsdadddiv-card-contact .lsd-contact-info ul, .lsdadddiv-card-contact .lsd-listing-social-networks ul"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-info ul"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-info ul",
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-listing-social-networks ul"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-info ul"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-info ul"
+      ],
+      "block": [
+        "{{WRAPPER}}  .lsd-contact-info ul"
+      ]
+    },
+    "contact.icon_hover_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact li:hover i",
+        "{{WRAPPER}} .lsdtb-card-contact a:hover i"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact li:hover i",
+        "{{WRAPPER}} .lsdaddelm-card-contact a:hover i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact li:hover i",
+        "{{WRAPPER}} .lsdaddbrx-card-contact a:hover i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact li:hover i",
+        "{{WRAPPER}} .lsdadddiv-card-contact a:hover i"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-contact li:hover i",
+        "{{WRAPPER}} .lsdadddiv-card-contact a:hover i"
+      ],
+      "block": [
+        "{{WRAPPER}}  li:hover i",
+        "{{WRAPPER}}  a:hover i"
+      ]
+    },
+    "contact.layout": {
+      "divi5": [
+        ".lsdadddiv-card-contact .lsd-contact-info ul"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-info ul"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-info ul"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-info ul"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-info ul"
+      ],
+      "block": [
+        "{{WRAPPER}}  .lsd-contact-info ul"
+      ]
+    },
+    "contact.name_color": {
+      "divi5": [
+        ".lsdadddiv-card-contact .lsd-contact-name"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-name"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-name"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-name"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-name"
+      ],
+      "block": [
+        "{{WRAPPER}}  .lsd-contact-name"
+      ]
+    },
+    "contact.name_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-name"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-name"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-name"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-name"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-name"
+      ],
+      "block": [
+        "{{WRAPPER}}  .lsd-contact-name"
+      ]
+    },
+    "contact.padding": {
+      "divi5": [
+        ".lsdadddiv-card-contact"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "contact.social_layout": {
+      "divi5": [
+        ".lsdadddiv-card-contact .lsd-listing-social-networks ul"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-listing-social-networks ul"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-listing-social-networks ul"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-listing-social-networks ul"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-listing-social-networks ul"
+      ],
+      "block": [
+        "{{WRAPPER}}  .lsd-listing-social-networks ul"
+      ]
+    },
+    "contact.value_color": {
+      "divi5": [
+        ".lsdadddiv-card-contact .lsd-contact-value, .lsdadddiv-card-contact .lsd-contact-value a"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-value, {{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-value a"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-value, {{WRAPPER}} .lsdtb-card-contact .lsd-contact-value a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-value, {{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-value a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value, {{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value a"
+      ],
+      "block": [
+        "{{WRAPPER}}.lsd-listing-block.lsd-listing-contact .lsd-contact-value, {{WRAPPER}}.lsd-listing-block.lsd-listing-contact .lsd-contact-value a"
+      ]
+    },
+    "contact.value_hover_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-value a:hover"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-value a:hover"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-value a:hover"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value a:hover"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value a:hover"
+      ],
+      "block": [
+        "{{WRAPPER}}  .lsd-contact-value a:hover"
+      ]
+    },
+    "contact.value_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-value, {{WRAPPER}} .lsdaddelm-card-contact .lsd-contact-value a"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-contact .lsd-contact-value, {{WRAPPER}} .lsdtb-card-contact .lsd-contact-value a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-value, {{WRAPPER}} .lsdaddbrx-card-contact .lsd-contact-value a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value, {{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value a"
+      ],
+      "divi5": [
+        "{{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value, {{WRAPPER}} .lsdadddiv-card-contact .lsd-contact-value a"
+      ],
+      "block": [
+        "{{WRAPPER}}.lsd-listing-block.lsd-listing-contact .lsd-contact-value, {{WRAPPER}}.lsd-listing-block.lsd-listing-contact .lsd-contact-value a"
+      ]
+    }
+  },
+  "uiAssignments": {
+    "elementor": {
+      "content": [
+        "style_type",
+        "show_email",
+        "show_phone",
+        "show_website",
+        "show_address",
+        "show_socials",
+        "display_icon",
+        "display_label",
+        "fields"
+      ],
+      "style": [
+        "contact_typography",
+        "layout",
+        "social_layout",
+        "gap",
+        "name_color",
+        "name_typography",
+        "value_color",
+        "value_typography",
+        "icon_size",
+        "icon_color",
+        "padding",
+        "background",
+        "border",
+        "icon_hover_color",
+        "value_hover_color"
+      ]
+    },
+    "lsdtb": {
+      "content": [
+        "style_type",
+        "show_email",
+        "show_phone",
+        "show_website",
+        "show_address",
+        "show_socials",
+        "display_icon",
+        "display_label",
+        "fields"
+      ],
+      "box": [
+        "layout",
+        "social_layout",
+        "gap",
+        "background",
+        "padding",
+        "border"
+      ],
+      "items|normal": [
+        "contact_typography",
+        "name_color",
+        "value_color",
+        "name_typography",
+        "value_typography"
+      ],
+      "icons|normal": [
+        "icon_size",
+        "icon_color"
+      ]
+    }
+  },
+  "compatibility": {
+    "background": {
+      "lsdtb": "settings.style"
+    },
+    "border": {
+      "lsdtb": "settings.style"
+    },
+    "contact_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "display_icon": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showIcons"
+        ],
+        "path": [
+          "showIcons"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "display_icon"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "display_icon"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "display_icon",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "display_icon"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "display_icon"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "display_icon"
+        ]
+      }
+    },
+    "display_label": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          false
+        ],
+        "ids": [
+          "showLabels"
+        ],
+        "path": [
+          "showLabels"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "display_label"
+        ],
+        "path": [
+          "display_label"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "display_label"
+        ],
+        "path": [
+          "display_label"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "display_label"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "display_label",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_zero",
+        "defaults": [
+          "0"
+        ],
+        "ids": [
+          "display_label"
+        ],
+        "path": [
+          "display_label"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "display_label"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "display_label"
+        ]
+      }
+    },
+    "fields": {
+      "bricks": "self",
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.content"
+    },
+    "gap": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "0"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "unit": "px",
+            "size": ""
+          }
+        ]
+      },
+      "lsdtb": "settings.style"
+    },
+    "icon_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "icon_hover_color": {
+      "lsdtb": "settings.style"
+    },
+    "icon_size": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "unit": "px",
+            "size": 16
+          }
+        ]
+      },
+      "lsdtb": "settings.style"
+    },
+    "layout": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "column"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "column"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "column"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "column"
+        ]
+      }
+    },
+    "name_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "name_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "padding": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0px|0px|0px|0px"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      },
+      "lsdtb": "settings.style"
+    },
+    "show_address": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showAddress"
+        ],
+        "path": [
+          "showAddress"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_address"
+        ],
+        "path": [
+          "show_address"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_address"
+        ],
+        "path": [
+          "show_address"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_address"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "show_address",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "show_address"
+        ],
+        "path": [
+          "show_address"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_address"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "show_address"
+        ]
+      }
+    },
+    "show_email": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showEmail"
+        ],
+        "path": [
+          "showEmail"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_email"
+        ],
+        "path": [
+          "show_email"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_email"
+        ],
+        "path": [
+          "show_email"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_email"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "show_email",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "show_email"
+        ],
+        "path": [
+          "show_email"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_email"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "show_email"
+        ]
+      }
+    },
+    "show_phone": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showPhone"
+        ],
+        "path": [
+          "showPhone"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_phone"
+        ],
+        "path": [
+          "show_phone"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_phone"
+        ],
+        "path": [
+          "show_phone"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_phone"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "show_phone",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "show_phone"
+        ],
+        "path": [
+          "show_phone"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_phone"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "show_phone"
+        ]
+      }
+    },
+    "show_socials": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showSocials"
+        ],
+        "path": [
+          "showSocials"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_socials"
+        ],
+        "path": [
+          "show_socials"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_socials"
+        ],
+        "path": [
+          "show_socials"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_socials"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "show_socials",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "show_socials"
+        ],
+        "path": [
+          "show_socials"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_socials"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "show_socials"
+        ]
+      }
+    },
+    "show_website": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showWebsite"
+        ],
+        "path": [
+          "showWebsite"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_website"
+        ],
+        "path": [
+          "show_website"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_website"
+        ],
+        "path": [
+          "show_website"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_website"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "show_website",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "show_website"
+        ],
+        "path": [
+          "show_website"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_website"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "show_website"
+        ]
+      }
+    },
+    "social_layout": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "row"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "row"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.style",
+        "defaults": [
+          "row"
+        ]
+      }
+    },
+    "style_type": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "default"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "default"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "default"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "default"
+        ]
+      }
+    },
+    "value_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "value_hover_color": {
+      "lsdtb": "settings.style"
+    },
+    "value_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    }
+  }
+}

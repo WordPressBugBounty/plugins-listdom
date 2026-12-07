@@ -32,6 +32,11 @@ class LSD_API_Resources_User extends LSD_API_Resource
                 'twitter' => $metas['lsd_twitter'] ?? null,
                 'facebook' => $metas['lsd_facebook'] ?? null,
                 'pinterest' => $metas['lsd_pinterest'] ?? null,
+                'instagram' => $metas['lsd_instagram'] ?? null,
+                'youtube' => $metas['lsd_youtube'] ?? null,
+                'tiktok' => $metas['lsd_tiktok'] ?? null,
+                'telegram' => $metas['lsd_telegram'] ?? null,
+                'whatsapp' => $metas['lsd_whatsapp'] ?? null,
             ],
             'media' => [
                 'avatar' => get_avatar_url($user->ID),

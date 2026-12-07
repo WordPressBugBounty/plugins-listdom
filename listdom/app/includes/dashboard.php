@@ -120,13 +120,37 @@ class LSD_Dashboard extends LSD_Base
 
     public static function is_dashboard(): bool
     {
-        return self::is_fd_page() || self::is_add_page() || self::has_elementor_dashboard();
+        return self::is_fd_page() || self::is_add_page() || self::has_elementor_dashboard() || self::has_bricks_widget('lsd-frontend-dashboard');
+    }
+
+    private static function has_bricks_widget(string $widget): bool
+    {
+        if (!is_callable(['\\Bricks\\Database', 'get_data'])) return false;
+
+        // ACF's wp callback can run before Bricks selects its active templates.
+        if (is_callable(['\\Bricks\\Database', 'set_active_templates'])) \Bricks\Database::set_active_templates();
+        $templates = property_exists('\\Bricks\\Database', 'active_templates') ? \Bricks\Database::$active_templates : [];
+        $templates['page'] = get_queried_object_id();
+        foreach (['page', 'content', 'header', 'footer'] as $area)
+        {
+            $post_id = $templates[$area] ?? 0;
+            if (!$post_id) continue;
+            foreach (\Bricks\Database::get_data($post_id, $area === 'page' ? 'content' : $area) as $element)
+                if (($element['name'] ?? '') === $widget) return true;
+        }
+
+        return false;
     }
 
     public static function has_elementor_dashboard(): bool
     {
+        return self::has_elementor_widget('lsd-frontend-dashboard');
+    }
+
+    private static function has_elementor_widget(string $widget): bool
+    {
         $post = get_post();
-        if ($post instanceof WP_Post && self::post_has_elementor_dashboard($post->ID)) return true;
+        if ($post instanceof WP_Post && self::post_has_elementor_widget($post->ID, $widget)) return true;
 
         if (!is_singular() || !class_exists('\ElementorPro\\Modules\\ThemeBuilder\\Module')) return false;
 
@@ -137,7 +161,7 @@ class LSD_Dashboard extends LSD_Base
         foreach ($documents as $document)
         {
             $template = $document->get_post();
-            if ($template instanceof WP_Post && self::post_has_elementor_dashboard($template->ID)) return true;
+            if ($template instanceof WP_Post && self::post_has_elementor_widget($template->ID, $widget)) return true;
         }
 
         return false;
@@ -153,7 +177,8 @@ class LSD_Dashboard extends LSD_Base
         $settings = LSD_Options::settings();
         if (array_key_exists('add_listing_page_status', $settings) && empty($settings['add_listing_page_status'])) return false;
 
-        return self::is_page_with_shortcode('add_listing_page', 'listdom-add-listing');
+        return self::is_page_with_shortcode('add_listing_page', 'listdom-add-listing')
+            || self::has_elementor_widget('lsd-add-listing') || self::has_bricks_widget('lsd-add-listing');
     }
 
     protected static function is_page_with_shortcode(string $option_key, string $shortcode): bool
@@ -168,33 +193,46 @@ class LSD_Dashboard extends LSD_Base
 
         $content = $post->post_content ?? '';
         if (is_string($content) && preg_match('/\[(' . preg_quote($shortcode, '/') . ')(\s|]|\/)/i', $content)) return true;
+        $kind = $shortcode === 'listdom-dashboard' ? 'dashboard' : 'add-listing';
+        $divi_shortcode = 'lsdadddiv_' . str_replace('-', '_', $kind);
+        if (shortcode_exists($divi_shortcode) && has_shortcode($content, $divi_shortcode)) return true;
 
-        $block = $shortcode === 'listdom-dashboard' ? 'listdom/dashboard' : 'listdom/add-listing';
         if (!function_exists('has_block') || !shortcode_exists($shortcode)) return false;
-        if (LSD_Integrations_Blockeditor_Content::has_block($content, $block)) return true;
 
         global $_wp_current_template_content;
-        return is_string($_wp_current_template_content)
-            && LSD_Integrations_Blockeditor_Content::has_block($_wp_current_template_content, $block);
+        foreach (['listdom/', 'listdom-divi/'] as $namespace)
+        {
+            $block = $namespace . $kind;
+            if (LSD_Integrations_Blockeditor_Content::has_block($content, $block)) return true;
+            if (is_string($_wp_current_template_content)
+                && LSD_Integrations_Blockeditor_Content::has_block($_wp_current_template_content, $block)) return true;
+        }
+
+        return false;
     }
 
     public static function post_has_elementor_dashboard(int $post_id): bool
+    {
+        return self::post_has_elementor_widget($post_id, 'lsd-frontend-dashboard');
+    }
+
+    private static function post_has_elementor_widget(int $post_id, string $widget): bool
     {
         $elements = get_post_meta($post_id, '_elementor_data', true);
         if (is_string($elements)) $elements = json_decode($elements, true);
         if (!is_array($elements)) return false;
 
-        return self::contains_elementor_dashboard($elements);
+        return self::contains_elementor_widget($elements, $widget);
     }
 
-    private static function contains_elementor_dashboard(array $elements): bool
+    private static function contains_elementor_widget(array $elements, string $widget): bool
     {
         foreach ($elements as $element)
         {
             if (!is_array($element)) continue;
-            if (($element['widgetType'] ?? '') === 'lsd-frontend-dashboard') return true;
+            if (($element['widgetType'] ?? '') === $widget) return true;
 
-            if (!empty($element['elements']) && is_array($element['elements']) && self::contains_elementor_dashboard($element['elements'])) return true;
+            if (!empty($element['elements']) && is_array($element['elements']) && self::contains_elementor_widget($element['elements'], $widget)) return true;
         }
 
         return false;

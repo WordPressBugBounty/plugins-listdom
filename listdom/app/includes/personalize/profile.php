@@ -53,7 +53,7 @@ class LSD_Personalize_Profile extends LSD_Personalize
         $CSS = str_replace("(($prefix" . "_border))", self::borders($data['border'] ?? []), $CSS);
         $CSS = str_replace("(($prefix" . "_border_style))", sanitize_text_field($data['border']['style'] ?? ''), $CSS);
         $CSS = str_replace("(($prefix" . "_border_color))", sanitize_text_field($data['border']['color'] ?? ''), $CSS);
-        $CSS = str_replace("(($prefix" . "_border_radius))", sanitize_text_field($data['border']['radius'] ?? '') . 'px', $CSS);
+        $CSS = str_replace("(($prefix" . "_border_radius))", self::border_radius($data['border'] ?? []), $CSS);
 
         return str_replace("(($prefix" . "_padding))", self::paddings($data['padding'] ?? []), $CSS);
     }

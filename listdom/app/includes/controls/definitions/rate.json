@@ -1,0 +1,785 @@
+{
+  "id": "rate",
+  "label": {
+    "text": "Rate"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "show_count",
+        "label": {
+          "text": "Show Review Count"
+        },
+        "type": "switch",
+        "default": true,
+        "nativeFormat": {
+          "block": {
+            "condition": {
+              "control": "type",
+              "operator": "eq",
+              "value": "stars"
+            }
+          },
+          "elementor": {
+            "field": {
+              "condition": {
+                "type": "stars"
+              }
+            }
+          },
+          "bricks": {
+            "field": {
+              "required": [
+                "type",
+                "=",
+                "stars"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "type",
+        "label": {
+          "text": "Type"
+        },
+        "options": {
+          "stars": "Stars",
+          "summary": "Summary"
+        },
+        "type": "choice"
+      }
+    ],
+    "style": [
+      {
+        "id": "empty_stars_color",
+        "label": {
+          "text": "Empty Stars Color"
+        },
+        "target": "rate.empty_stars_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-stars i.far": "color: {{VALUE}} !important;"
+              },
+              "condition": {
+                "type": "stars"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "rate_typography",
+            "label": {
+              "text": "Rating Links Typography"
+            },
+            "target": "rate.rate_typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate a",
+                  "condition": {
+                    "type": "stars"
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 10
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "stars_background",
+        "label": {
+          "text": "Stars Background"
+        },
+        "target": "rate.stars_background",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background-color",
+              "condition": {
+                "type": "stars"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "stars_border_radius",
+        "label": {
+          "text": "Border Radius"
+        },
+        "target": "rate.stars_background",
+        "type": "dimension",
+        "units": [
+          "px",
+          "%"
+        ],
+        "css": {
+          "property": "border-radius",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "border-radius",
+              "size_units": [
+                "px",
+                "%"
+              ],
+              "condition": {
+                "type": "stars"
+              },
+              "range": {
+                "px": {
+                  "min": 0,
+                  "max": 50
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "stars_color",
+        "label": {
+          "text": "Stars Color"
+        },
+        "target": "rate.stars_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-stars i": "color: {{VALUE}};"
+              },
+              "condition": {
+                "type": "stars"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "stars_padding",
+            "label": {
+              "text": "Stars Padding"
+            },
+            "target": "rate.stars_background",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "divi4": {
+                "type": "custom_padding"
+              },
+              "elementor": {
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-stars span": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "%",
+                    "em"
+                  ],
+                  "condition": {
+                    "type": "stars"
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "stars_section",
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "stars_spacing",
+        "label": {
+          "text": "Stars Gap"
+        },
+        "target": "rate.stars_spacing",
+        "type": "dimension",
+        "units": [
+          "px"
+        ],
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-stars": "gap: {{SIZE}}{{UNIT}};"
+              },
+              "size_units": [
+                "px"
+              ],
+              "condition": {
+                "type": "stars"
+              },
+              "range": {
+                "px": {
+                  "min": 0,
+                  "max": 50
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "summary_typography",
+            "label": {
+              "text": "Rating Summary Typography"
+            },
+            "target": "rate.summary_typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate .lsd-summary",
+                  "condition": {
+                    "type": "summary"
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "rate.text_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate a": "color: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate .lsd-summary": "color: {{VALUE}};"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "text_shadow",
+        "label": {
+          "text": "Text Shadow"
+        },
+        "target": "rate.text_shadow",
+        "type": "shadow",
+        "css": {
+          "property": "text-shadow"
+        },
+        "nativeFormat": {
+          "bricks": {
+            "field": {
+              "type": "text"
+            }
+          },
+          "elementor": {
+            "type": "group_text-shadow",
+            "field": {
+              "selector": "{{WRAPPER}} .lsd-listing-rate a, {{WRAPPER}} .lsd-listing-rate .lsd-summary, {{WRAPPER}} .lsd-stars i"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content_section": "shared_content",
+        "style_section": "shared_style",
+        "stars_section": {
+          "label": {
+            "text": "Stars"
+          },
+          "nativeCondition": {
+            "type": "stars"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "rate.stars_background": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-stars span"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-stars span"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-stars span"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-stars span"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-stars span"
+      ]
+    },
+    "rate.empty_stars_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-stars i.far"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-stars i.far"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-stars i.far"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-stars i.far"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-stars i.far"
+      ]
+    },
+    "rate.rate_typography": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-listing-rate a"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-listing-rate a"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-listing-rate a"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-rate a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate .lsd-listing-rate a"
+      ]
+    },
+    "rate.stars_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-stars i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-stars i"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-stars i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-stars i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-stars i"
+      ]
+    },
+    "rate.stars_spacing": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-stars"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-stars"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-stars"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-stars"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-stars"
+      ]
+    },
+    "rate.summary_typography": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-listing-rate .lsd-summary"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-listing-rate .lsd-summary"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate .lsd-summary"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-listing-rate .lsd-summary"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-rate .lsd-summary"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate .lsd-listing-rate .lsd-summary"
+      ]
+    },
+    "rate.text_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-listing-rate a",
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-listing-rate .lsd-summary"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-listing-rate a",
+        ".lsdadddiv-card-rate .lsd-listing-rate .lsd-summary"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate a",
+        "{{WRAPPER}} .lsdaddelm-rating-stars .lsd-listing-rate .lsd-summary"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-listing-rate a",
+        "{{WRAPPER}} .lsd-listing-rate .lsd-summary"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-rate a",
+        "{{WRAPPER}} .lsd-listing-rate .lsd-summary"
+      ]
+    },
+    "rate.text_shadow": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-listing-rate a",
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-listing-rate .lsd-summary",
+        "{{WRAPPER}} .lsdtb-card-rate .lsd-stars i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-rate .lsd-listing-rate a",
+        ".lsdadddiv-card-rate .lsd-listing-rate .lsd-summary",
+        ".lsdadddiv-card-rate .lsd-stars i"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-listing-rate a, {{WRAPPER}} .lsd-listing-rate .lsd-summary, {{WRAPPER}} .lsd-stars i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-listing-rate a",
+        "{{WRAPPER}} .lsd-listing-rate .lsd-summary",
+        "{{WRAPPER}} .lsd-stars i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-rate a",
+        "{{WRAPPER}} .lsd-listing-rate .lsd-summary",
+        "{{WRAPPER}} .lsd-stars i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-rate .lsd-listing-rate a",
+        "{{WRAPPER}} .lsdadddiv-card-rate .lsd-listing-rate .lsd-summary",
+        "{{WRAPPER}} .lsdadddiv-card-rate .lsd-stars i"
+      ]
+    }
+  },
+  "nativeStyleExceptions": {
+    "elementor": [
+      "empty_stars_color",
+      "rate_typography",
+      "stars_background",
+      "stars_border_radius",
+      "stars_color",
+      "stars_padding",
+      "stars_spacing",
+      "summary_typography",
+      "text_color",
+      "text_shadow"
+    ]
+  },
+  "uiAssignments": {
+    "elementor": {
+      "content_section": [
+        "type",
+        "show_count"
+      ],
+      "stars_section": [
+        "stars_spacing",
+        "stars_background",
+        "stars_padding",
+        "stars_border_radius",
+        "stars_color",
+        "empty_stars_color"
+      ],
+      "style_section": [
+        "rate_typography",
+        "summary_typography",
+        "text_color",
+        "text_shadow"
+      ]
+    }
+  },
+  "compatibility": {
+    "empty_stars_color": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "#ddd"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "rate_typography": {
+      "elementor": "self"
+    },
+    "show_count": {
+      "block": {
+        "boolean": "native",
+        "defaults": [true],
+        "ids": ["showCount"],
+        "path": ["showCount"]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_count"
+        ],
+        "path": [
+          "show_count"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_count"
+        ],
+        "path": [
+          "show_count"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "show_count"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "show_count",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "yes_empty",
+        "defaults": [
+          "yes"
+        ],
+        "ids": [
+          "show_count"
+        ],
+        "path": [
+          "show_count"
+        ]
+      }
+    },
+    "stars_background": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "stars_border_radius": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          0
+        ]
+      },
+      "elementor": "self"
+    },
+    "stars_color": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "#FFD700"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "stars_padding": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "0px|0px|0px|0px"
+        ]
+      },
+      "elementor": "self"
+    },
+    "stars_spacing": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          1
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "1px"
+        ]
+      },
+      "elementor": "self"
+    },
+    "summary_typography": {
+      "elementor": "self"
+    },
+    "text_color": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "#333"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "#333"
+        ]
+      }
+    },
+    "text_shadow": {
+      "elementor": "self"
+    },
+    "type": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "stars"
+        ]
+      },
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "stars"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "stars"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "stars"
+        ]
+      },
+      "block": {
+        "defaults": [
+          "stars"
+        ],
+        "ids": [
+          "rateType"
+        ],
+        "path": [
+          "rateType"
+        ],
+        "label": {
+          "text": "Display Type"
+        },
+        "options": {
+          "stars": "Stars",
+          "summary": "Summary"
+        }
+      }
+    }
+  }
+}

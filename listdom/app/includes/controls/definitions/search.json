@@ -1,0 +1,3322 @@
+{
+  "id": "search",
+  "label": {
+    "text": "Search"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "search",
+        "label": {
+          "text": "Listdom Search"
+        },
+        "optionsProvider": "listdom.search_forms",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": ""
+            }
+          },
+          "block": {
+            "attributeType": "integer"
+          }
+        },
+        "nativeUi": {
+          "elementor": {
+            "section": "search_section",
+            "order": 10
+          }
+        }
+      },
+      {
+        "id": "search_edit_button",
+        "label": {
+          "text": "Edit Search Form",
+          "domain": "listdom-elementor"
+        },
+        "nativeUi": {
+          "elementor": {
+            "rawHtml": "<div style=\"margin-top:10px; text-align: center;\"><a id=\"lsd-search-edit-link\" href=\"#\" class=\"elementor-button elementor-button-default\" target=\"_blank\">%s</a></div>",
+            "section": "search_section",
+            "order": 20
+          }
+        },
+        "type": "html"
+      }
+    ],
+    "style": [
+      {
+        "id": "content_bg_color",
+        "label": {
+          "text": "Content Background Color"
+        },
+        "target": "search.content_bg_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target:search.content_color": "background-color: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row-more-options": "background-color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          }
+        },
+        "nativeUi": {
+          "elementor": {
+            "section": "search_box_content_section",
+            "order": 10
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "content_color",
+        "label": {
+          "text": "Content Color"
+        },
+        "target": "search.content_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": "#000",
+              "selectors": {
+                "@target:search.content_color": "color: {{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "field_padding",
+        "label": {
+          "text": "Field Padding"
+        },
+        "responsive": "devices",
+        "target": "search.field_padding",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter:not(.lsd-search-filter-has-buttons)": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          },
+          "bricks": {
+            "type": "dimensions",
+            "cssProperty": "padding",
+            "important": true
+          }
+        },
+        "valueShape": [
+          {
+            "id": "linked",
+            "label": {
+              "text": "Link sides"
+            },
+            "type": "switch"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "padding-top",
+              "value": "{{VALUE.top}} !important"
+            },
+            {
+              "property": "padding-right",
+              "value": "{{VALUE.right}} !important"
+            },
+            {
+              "property": "padding-bottom",
+              "value": "{{VALUE.bottom}} !important"
+            },
+            {
+              "property": "padding-left",
+              "value": "{{VALUE.left}} !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "field_typography",
+        "label": {
+          "text": "Field Text Typography"
+        },
+        "target": "search.field_typography",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter select, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter .select2-selection__rendered"
+            }
+          }
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "focus_border_color",
+        "label": {
+          "text": "Focus Border Color"
+        },
+        "target": "search.focus_border_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter:focus-within": "border-color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "input_bg",
+        "label": {
+          "text": "Input Background"
+        },
+        "target": "search.input_bg",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": "#ffffff",
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row .lsd-search-filter": "background-color: {{VALUE}} !important;",
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row .lsd-search-filter label": "background-color: {{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "input_border_color",
+        "label": {
+          "text": "Input Border Color"
+        },
+        "target": "search.input_border_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": "var(--lsd-fe-search-form-input-border-color, #D8D8D8)",
+              "nativeCss": {
+                "property": "border-color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "input_border_radius",
+        "label": {
+          "text": "Input Border Radius"
+        },
+        "target": "search.input_border_color",
+        "type": "dimension",
+        "units": [
+          "px",
+          "%"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "border-radius",
+                "important": true
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "border-radius",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "input_border_style",
+        "label": {
+          "text": "Input Border Style"
+        },
+        "options": {
+          "dashed": "Dashed",
+          "dotted": "Dotted",
+          "double": "Double",
+          "none": "None",
+          "solid": "Solid"
+        },
+        "target": "search.input_border_color",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "border-style",
+                "important": true
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "border-style",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "input_border_width",
+        "label": {
+          "text": "Input Border Width"
+        },
+        "target": "search.input_border_color",
+        "type": "dimension",
+        "units": [
+          "px"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "border-width",
+                "value": "sides",
+                "important": true,
+                "semicolon": false
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          },
+          "bricks": {
+            "type": "dimensions",
+            "cssProperty": "border-width",
+            "important": true
+          }
+        },
+        "valueShape": [
+          {
+            "id": "linked",
+            "label": {
+              "text": "Link sides"
+            },
+            "type": "switch"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "border-top-width",
+              "value": "{{VALUE.top}} !important"
+            },
+            {
+              "property": "border-right-width",
+              "value": "{{VALUE.right}} !important"
+            },
+            {
+              "property": "border-bottom-width",
+              "value": "{{VALUE.bottom}} !important"
+            },
+            {
+              "property": "border-left-width",
+              "value": "{{VALUE.left}} !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "label_color",
+        "label": {
+          "text": "Label Color"
+        },
+        "target": "search.label_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter > label:not([class]), {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter > div > label:not([class])": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "label_typography",
+        "label": {
+          "text": "Field Label Typography"
+        },
+        "target": "search.label_color",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter > label:not([class]), {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter > div > label:not([class])"
+            }
+          }
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_background",
+        "label": {
+          "text": "More Background"
+        },
+        "target": "search.more_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_border",
+        "label": {
+          "text": "More Border"
+        },
+        "target": "search.more_background",
+        "type": "border",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "@target"
+            }
+          }
+        },
+        "valueShape": [
+          {
+            "id": "style",
+            "label": {
+              "text": "Style"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "solid": "Solid",
+              "dashed": "Dashed",
+              "dotted": "Dotted",
+              "double": "Double",
+              "groove": "Groove",
+              "ridge": "Ridge",
+              "inset": "Inset",
+              "outset": "Outset"
+            }
+          },
+          {
+            "id": "color",
+            "label": {
+              "text": "Color"
+            },
+            "type": "color"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius",
+            "label": {
+              "text": "Radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_left",
+            "label": {
+              "text": "Top left radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_right",
+            "label": {
+              "text": "Top right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_right",
+            "label": {
+              "text": "Bottom right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_left",
+            "label": {
+              "text": "Bottom left radius"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "border-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "border-color",
+              "value": "{{VALUE.color}}"
+            },
+            {
+              "property": "border-top-width",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "border-right-width",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "border-bottom-width",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "border-left-width",
+              "value": "{{VALUE.left}}"
+            },
+            {
+              "property": "border-radius",
+              "value": "{{VALUE.radius}}"
+            },
+            {
+              "property": "border-top-left-radius",
+              "value": "{{VALUE.radius_top_left}}"
+            },
+            {
+              "property": "border-top-right-radius",
+              "value": "{{VALUE.radius_top_right}}"
+            },
+            {
+              "property": "border-bottom-right-radius",
+              "value": "{{VALUE.radius_bottom_right}}"
+            },
+            {
+              "property": "border-bottom-left-radius",
+              "value": "{{VALUE.radius_bottom_left}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_border_radius",
+        "label": {
+          "text": "More Border Radius"
+        },
+        "responsive": "devices",
+        "target": "search.more_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "nativeCss": {
+                "property": "border-radius",
+                "value": "sides",
+                "important": true
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          },
+          "bricks": {
+            "type": "dimensions",
+            "cssProperty": "border-radius",
+            "important": true
+          }
+        },
+        "valueShape": [
+          {
+            "id": "top",
+            "label": {
+              "text": "Top left"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Top right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Bottom left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "border-top-left-radius",
+              "value": "{{VALUE.top}} !important"
+            },
+            {
+              "property": "border-top-right-radius",
+              "value": "{{VALUE.right}} !important"
+            },
+            {
+              "property": "border-bottom-right-radius",
+              "value": "{{VALUE.bottom}} !important"
+            },
+            {
+              "property": "border-bottom-left-radius",
+              "value": "{{VALUE.left}} !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_color",
+        "label": {
+          "text": "More Color"
+        },
+        "target": "search.more_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options i": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_disabled_background",
+        "label": {
+          "text": "More Disabled Background"
+        },
+        "target": "search.more_disabled_background",
+        "type": "color",
+        "states": "disabled",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:disabled, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options[aria-disabled=\"true\"]": "background: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_disabled_color",
+        "label": {
+          "text": "More Disabled Color"
+        },
+        "target": "search.more_disabled_background",
+        "type": "color",
+        "states": "disabled",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:disabled, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options[aria-disabled=\"true\"]": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_focus_outline",
+        "label": {
+          "text": "More Focus Outline"
+        },
+        "target": "search.more_focus_outline",
+        "type": "color",
+        "states": "focus",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible": "outline: 2px solid {{VALUE}}; outline-offset: 3px;"
+              },
+              "default": ""
+            }
+          },
+          "bricks": {
+            "runtimeCss": true
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "outline",
+              "value": "2px solid {{VALUE}}"
+            },
+            {
+              "property": "outline-offset",
+              "value": "3px"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_gap",
+        "label": {
+          "text": "More Gap"
+        },
+        "responsive": "devices",
+        "target": "search.more_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "@target": "display: inline-flex; align-items: center; justify-content: center; gap: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "display",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "more_height",
+        "label": {
+          "text": "More Height"
+        },
+        "responsive": "devices",
+        "target": "search.more_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "@target": "height: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "bricks": {}
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "height",
+              "value": "{{VALUE}}px !important"
+            },
+            {
+              "property": "box-sizing",
+              "value": "border-box"
+            },
+            {
+              "property": "display",
+              "value": "inline-flex"
+            },
+            {
+              "property": "align-items",
+              "value": "center"
+            },
+            {
+              "property": "justify-content",
+              "value": "center"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_hover_background",
+        "label": {
+          "text": "More Hover Background"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.more_hover_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible": "background: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_hover_border_color",
+        "label": {
+          "text": "More Hover Border Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.more_hover_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible": "border-color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_hover_color",
+        "label": {
+          "text": "More Hover Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.more_hover_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible i": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_hover_icon_color",
+        "label": {
+          "text": "More Hover Icon Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.more_hover_icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible i": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "more_icon_size",
+        "label": {
+          "text": "More Icon Size"
+        },
+        "responsive": "devices",
+        "target": "search.more_icon_size",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options i": "font-size: {{SIZE}}{{UNIT}} !important; width: auto; height: auto; line-height: 1;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "bricks": {}
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "font-size",
+              "value": "{{VALUE}}px !important"
+            },
+            {
+              "property": "width",
+              "value": "auto"
+            },
+            {
+              "property": "height",
+              "value": "auto"
+            },
+            {
+              "property": "line-height",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_padding",
+        "label": {
+          "text": "More Padding"
+        },
+        "responsive": "devices",
+        "target": "search.more_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "nativeCss": {
+                "property": "padding",
+                "value": "sides",
+                "important": true
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          },
+          "bricks": {
+            "type": "dimensions",
+            "cssProperty": "padding",
+            "important": true
+          }
+        },
+        "valueShape": [
+          {
+            "id": "linked",
+            "label": {
+              "text": "Link sides"
+            },
+            "type": "switch"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "padding-top",
+              "value": "{{VALUE.top}} !important"
+            },
+            {
+              "property": "padding-right",
+              "value": "{{VALUE.right}} !important"
+            },
+            {
+              "property": "padding-bottom",
+              "value": "{{VALUE.bottom}} !important"
+            },
+            {
+              "property": "padding-left",
+              "value": "{{VALUE.left}} !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_shadow_remove",
+        "label": {
+          "text": "More Shadow Remove"
+        },
+        "target": "search.more_background",
+        "type": "switch",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "return_value": "yes",
+              "selectors": {
+                "@target": "box-shadow: none !important;"
+              },
+              "default": ""
+            }
+          },
+          "bricks": {
+            "runtimeCss": true
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "box-shadow",
+              "value": "none !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_typography",
+        "label": {
+          "text": "More Typography"
+        },
+        "target": "search.more_background",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "@target"
+            }
+          }
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "more_width",
+        "label": {
+          "text": "More Width"
+        },
+        "responsive": "devices",
+        "target": "search.more_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "@target": "width: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "bricks": {}
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "width",
+              "value": "{{VALUE}}px !important"
+            },
+            {
+              "property": "box-sizing",
+              "value": "border-box"
+            },
+            {
+              "property": "display",
+              "value": "inline-flex"
+            },
+            {
+              "property": "align-items",
+              "value": "center"
+            },
+            {
+              "property": "justify-content",
+              "value": "center"
+            }
+          ]
+        }
+      },
+      {
+        "id": "placeholder_color",
+        "label": {
+          "text": "Placeholder Color"
+        },
+        "target": "search.placeholder_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"])::placeholder, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter .select2-selection__placeholder": "color: {{VALUE}} !important; opacity: 1;"
+              },
+              "default": ""
+            }
+          },
+          "bricks": {}
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "color",
+              "value": "{{VALUE}} !important"
+            },
+            {
+              "property": "opacity",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "placeholder_typography",
+        "label": {
+          "text": "Placeholder Typography"
+        },
+        "target": "search.placeholder_color",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"])::placeholder, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter .select2-selection__placeholder"
+            }
+          }
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "row_gap",
+        "label": {
+          "text": "Row Gap"
+        },
+        "responsive": "devices",
+        "target": "search.row_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row:not(:last-child)": "margin-bottom: {{SIZE}}{{UNIT}} !important;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "margin-bottom",
+          "value": "{{VALUE}}px !important"
+        }
+      },
+      {
+        "id": "submit_background",
+        "label": {
+          "text": "Submit Background"
+        },
+        "target": "search.submit_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_border",
+        "label": {
+          "text": "Submit Border"
+        },
+        "target": "search.submit_background",
+        "type": "border",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "@target"
+            }
+          }
+        },
+        "valueShape": [
+          {
+            "id": "style",
+            "label": {
+              "text": "Style"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "solid": "Solid",
+              "dashed": "Dashed",
+              "dotted": "Dotted",
+              "double": "Double",
+              "groove": "Groove",
+              "ridge": "Ridge",
+              "inset": "Inset",
+              "outset": "Outset"
+            }
+          },
+          {
+            "id": "color",
+            "label": {
+              "text": "Color"
+            },
+            "type": "color"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius",
+            "label": {
+              "text": "Radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_left",
+            "label": {
+              "text": "Top left radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_right",
+            "label": {
+              "text": "Top right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_right",
+            "label": {
+              "text": "Bottom right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_left",
+            "label": {
+              "text": "Bottom left radius"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "border-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "border-color",
+              "value": "{{VALUE.color}}"
+            },
+            {
+              "property": "border-top-width",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "border-right-width",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "border-bottom-width",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "border-left-width",
+              "value": "{{VALUE.left}}"
+            },
+            {
+              "property": "border-radius",
+              "value": "{{VALUE.radius}}"
+            },
+            {
+              "property": "border-top-left-radius",
+              "value": "{{VALUE.radius_top_left}}"
+            },
+            {
+              "property": "border-top-right-radius",
+              "value": "{{VALUE.radius_top_right}}"
+            },
+            {
+              "property": "border-bottom-right-radius",
+              "value": "{{VALUE.radius_bottom_right}}"
+            },
+            {
+              "property": "border-bottom-left-radius",
+              "value": "{{VALUE.radius_bottom_left}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_border_radius",
+        "label": {
+          "text": "Submit Border Radius"
+        },
+        "responsive": "devices",
+        "target": "search.submit_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "nativeCss": {
+                "property": "border-radius",
+                "value": "sides",
+                "important": true
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          },
+          "bricks": {
+            "type": "dimensions",
+            "cssProperty": "border-radius",
+            "important": true
+          }
+        },
+        "valueShape": [
+          {
+            "id": "top",
+            "label": {
+              "text": "Top left"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Top right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Bottom left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "border-top-left-radius",
+              "value": "{{VALUE.top}} !important"
+            },
+            {
+              "property": "border-top-right-radius",
+              "value": "{{VALUE.right}} !important"
+            },
+            {
+              "property": "border-bottom-right-radius",
+              "value": "{{VALUE.bottom}} !important"
+            },
+            {
+              "property": "border-bottom-left-radius",
+              "value": "{{VALUE.left}} !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_color",
+        "label": {
+          "text": "Submit Color"
+        },
+        "target": "search.submit_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"], {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"] i": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_disabled_background",
+        "label": {
+          "text": "Submit Disabled Background"
+        },
+        "target": "search.submit_disabled_background",
+        "type": "color",
+        "states": "disabled",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:disabled, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"][aria-disabled=\"true\"]": "background: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_disabled_color",
+        "label": {
+          "text": "Submit Disabled Color"
+        },
+        "target": "search.submit_disabled_background",
+        "type": "color",
+        "states": "disabled",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:disabled, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"][aria-disabled=\"true\"]": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_focus_outline",
+        "label": {
+          "text": "Submit Focus Outline"
+        },
+        "target": "search.submit_focus_outline",
+        "type": "color",
+        "states": "focus",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible": "outline: 2px solid {{VALUE}}; outline-offset: 3px;"
+              },
+              "default": ""
+            }
+          },
+          "bricks": {
+            "runtimeCss": true
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "outline",
+              "value": "2px solid {{VALUE}}"
+            },
+            {
+              "property": "outline-offset",
+              "value": "3px"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_gap",
+        "label": {
+          "text": "Submit Gap"
+        },
+        "responsive": "devices",
+        "target": "search.submit_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "@target": "display: inline-flex; align-items: center; justify-content: center; gap: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "display",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "submit_height",
+        "label": {
+          "text": "Submit Height"
+        },
+        "responsive": "devices",
+        "target": "search.submit_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "@target": "height: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "bricks": {}
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "height",
+              "value": "{{VALUE}}px !important"
+            },
+            {
+              "property": "box-sizing",
+              "value": "border-box"
+            },
+            {
+              "property": "display",
+              "value": "inline-flex"
+            },
+            {
+              "property": "align-items",
+              "value": "center"
+            },
+            {
+              "property": "justify-content",
+              "value": "center"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_hover_background",
+        "label": {
+          "text": "Submit Hover Background"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.submit_hover_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible": "background: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_hover_border_color",
+        "label": {
+          "text": "Submit Hover Border Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.submit_hover_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible": "border-color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_hover_color",
+        "label": {
+          "text": "Submit Hover Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.submit_hover_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible i": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_hover_icon_color",
+        "label": {
+          "text": "Submit Hover Icon Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "search.submit_hover_icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible i": "color: {{VALUE}} !important;"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_icon_size",
+        "label": {
+          "text": "Submit Icon Size"
+        },
+        "responsive": "devices",
+        "target": "search.submit_icon_size",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"] i": "font-size: {{SIZE}}{{UNIT}} !important; width: auto; height: auto; line-height: 1;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "bricks": {}
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "font-size",
+              "value": "{{VALUE}}px !important"
+            },
+            {
+              "property": "width",
+              "value": "auto"
+            },
+            {
+              "property": "height",
+              "value": "auto"
+            },
+            {
+              "property": "line-height",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_padding",
+        "label": {
+          "text": "Submit Padding"
+        },
+        "responsive": "devices",
+        "target": "search.submit_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "nativeCss": {
+                "property": "padding",
+                "value": "sides",
+                "important": true
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          },
+          "bricks": {
+            "type": "dimensions",
+            "cssProperty": "padding",
+            "important": true
+          }
+        },
+        "valueShape": [
+          {
+            "id": "linked",
+            "label": {
+              "text": "Link sides"
+            },
+            "type": "switch"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "padding-top",
+              "value": "{{VALUE.top}} !important"
+            },
+            {
+              "property": "padding-right",
+              "value": "{{VALUE.right}} !important"
+            },
+            {
+              "property": "padding-bottom",
+              "value": "{{VALUE.bottom}} !important"
+            },
+            {
+              "property": "padding-left",
+              "value": "{{VALUE.left}} !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_shadow_remove",
+        "label": {
+          "text": "Submit Shadow Remove"
+        },
+        "target": "search.submit_background",
+        "type": "switch",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "return_value": "yes",
+              "selectors": {
+                "@target": "box-shadow: none !important;"
+              },
+              "default": ""
+            }
+          },
+          "bricks": {
+            "runtimeCss": true
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "box-shadow",
+              "value": "none !important"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_typography",
+        "label": {
+          "text": "Submit Typography"
+        },
+        "target": "search.submit_background",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "@target"
+            }
+          }
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "submit_width",
+        "label": {
+          "text": "Submit Width"
+        },
+        "responsive": "devices",
+        "target": "search.submit_background",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": [],
+              "selectors": {
+                "@target": "width: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "bricks": {}
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "width",
+              "value": "{{VALUE}}px !important"
+            },
+            {
+              "property": "box-sizing",
+              "value": "border-box"
+            },
+            {
+              "property": "display",
+              "value": "inline-flex"
+            },
+            {
+              "property": "align-items",
+              "value": "center"
+            },
+            {
+              "property": "justify-content",
+              "value": "center"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "search_section": {
+          "label": {
+            "text": "Search"
+          }
+        },
+        "search_box_content_section": {
+          "label": {
+            "text": "Box"
+          }
+        },
+        "search_fields_content_section": {
+          "label": {
+            "text": "Fields"
+          }
+        },
+        "field_details": {
+          "label": {
+            "text": "Field Details"
+          }
+        },
+        "submit_design": "shared_submit_design",
+        "more_design": {
+          "label": {
+            "text": "Advanced Filters Toggle"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "search.input_border_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row .lsd-search-filter"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-row .lsd-search-filter"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-row .lsd-search-filter"
+      ]
+    },
+    "search.more_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options"
+      ]
+    },
+    "search.submit_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"]"
+      ]
+    },
+    "search.content_bg_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row",
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row-more-options"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-row",
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-row-more-options"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-row",
+        "{{WRAPPER}} .lsd-search-row-more-options"
+      ]
+    },
+    "search.content_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-row"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-row"
+      ]
+    },
+    "search.input_bg": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row .lsd-search-filter",
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row .lsd-search-filter label"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-row .lsd-search-filter",
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-row .lsd-search-filter label"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-row .lsd-search-filter",
+        "{{WRAPPER}} .lsd-search-row .lsd-search-filter label"
+      ]
+    },
+    "search.row_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-row:not(:last-child)"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-row:not(:last-child)"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-row:not(:last-child)"
+      ]
+    },
+    "search.field_padding": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter:not(.lsd-search-filter-has-buttons)"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter:not(.lsd-search-filter-has-buttons)"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-filter:not(.lsd-search-filter-has-buttons)"
+      ]
+    },
+    "search.field_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter select, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter .select2-selection__rendered"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter select, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter .select2-selection__rendered"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"]), {{WRAPPER}} .lsd-search-filter select, {{WRAPPER}} .lsd-search-filter .select2-selection__rendered"
+      ]
+    },
+    "search.focus_border_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter:focus-within"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter:focus-within"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-filter:focus-within"
+      ]
+    },
+    "search.label_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter > label:not([class]), {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter > div > label:not([class])"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter > label:not([class]), {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter > div > label:not([class])"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-filter > label:not([class]), {{WRAPPER}} .lsd-search-filter > div > label:not([class])"
+      ]
+    },
+    "search.more_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options, {{WRAPPER}} .lsd-search-more-options i"
+      ]
+    },
+    "search.more_disabled_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:disabled, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options[aria-disabled=\"true\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:disabled, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options[aria-disabled=\"true\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options:disabled, {{WRAPPER}} .lsd-search-more-options[aria-disabled=\"true\"]"
+      ]
+    },
+    "search.more_focus_outline": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options:focus-visible"
+      ]
+    },
+    "search.more_hover_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:hover, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options:hover, {{WRAPPER}} .lsd-search-more-options:focus-visible"
+      ]
+    },
+    "search.more_hover_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:hover, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:focus-visible, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:hover i, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:focus-visible i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options:hover, {{WRAPPER}} .lsd-search-more-options:focus-visible, {{WRAPPER}} .lsd-search-more-options:hover i, {{WRAPPER}} .lsd-search-more-options:focus-visible i"
+      ]
+    },
+    "search.more_hover_icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options:focus-visible i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:hover i, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options:focus-visible i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options:hover i, {{WRAPPER}} .lsd-search-more-options:focus-visible i"
+      ]
+    },
+    "search.more_icon_size": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-more-options i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-more-options i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-more-options i"
+      ]
+    },
+    "search.placeholder_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"])::placeholder, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-filter .select2-selection__placeholder"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"])::placeholder, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-filter .select2-selection__placeholder"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-filter input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"range\"])::placeholder, {{WRAPPER}} .lsd-search-filter .select2-selection__placeholder"
+      ]
+    },
+    "search.submit_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"], {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"] i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"], {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"] i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"], {{WRAPPER}} .lsd-search-button[type=\"submit\"] i"
+      ]
+    },
+    "search.submit_disabled_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:disabled, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"][aria-disabled=\"true\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:disabled, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"][aria-disabled=\"true\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"]:disabled, {{WRAPPER}} .lsd-search-button[type=\"submit\"][aria-disabled=\"true\"]"
+      ]
+    },
+    "search.submit_focus_outline": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"]:focus-visible"
+      ]
+    },
+    "search.submit_hover_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-search-button[type=\"submit\"]:focus-visible"
+      ]
+    },
+    "search.submit_hover_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-search-button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsd-search-button[type=\"submit\"]:focus-visible i"
+      ]
+    },
+    "search.submit_hover_icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"]:focus-visible i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"]:hover i, {{WRAPPER}} .lsd-search-button[type=\"submit\"]:focus-visible i"
+      ]
+    },
+    "search.submit_icon_size": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-search-shortcode .lsd-search-button[type=\"submit\"] i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-search-shortcode .lsd-search-button[type=\"submit\"] i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-search-button[type=\"submit\"] i"
+      ]
+    }
+  },
+  "implicitTargets": true,
+  "uiAssignments": {
+    "elementor": {
+      "search_fields_content_section": [
+        "content_color",
+        "input_bg",
+        "input_border_color",
+        "input_border_width",
+        "input_border_style",
+        "input_border_radius"
+      ],
+      "field_details": [
+        "field_typography",
+        "label_typography",
+        "placeholder_typography",
+        "placeholder_color",
+        "label_color",
+        "field_padding",
+        "row_gap",
+        "focus_border_color"
+      ],
+      "more_design": [
+        "more_typography",
+        "more_width",
+        "more_height",
+        "more_shadow_remove",
+        "more_border",
+        "more_hover_color",
+        "more_hover_background",
+        "more_hover_border_color",
+        "more_disabled_color",
+        "more_disabled_background",
+        "more_focus_outline",
+        "more_icon_size",
+        "more_gap",
+        "more_hover_icon_color",
+        "more_padding",
+        "more_border_radius",
+        "more_color",
+        "more_background"
+      ],
+      "submit_design": [
+        "submit_typography",
+        "submit_width",
+        "submit_height",
+        "submit_shadow_remove",
+        "submit_border",
+        "submit_hover_color",
+        "submit_hover_background",
+        "submit_hover_border_color",
+        "submit_disabled_color",
+        "submit_disabled_background",
+        "submit_focus_outline",
+        "submit_icon_size",
+        "submit_gap",
+        "submit_hover_icon_color",
+        "submit_padding",
+        "submit_border_radius",
+        "submit_color",
+        "submit_background"
+      ]
+    }
+  },
+  "compatibility": {
+    "content_bg_color": {
+      "elementor": "self"
+    },
+    "content_color": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "#000"
+        ]
+      }
+    },
+    "field_padding": {
+      "elementor": "self"
+    },
+    "field_typography": {
+      "elementor": "self"
+    },
+    "focus_border_color": {
+      "elementor": "self"
+    },
+    "input_bg": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "#ffffff"
+        ]
+      }
+    },
+    "input_border_color": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "var(--listdom-search-form-input-border-color)"
+        ]
+      }
+    },
+    "input_border_radius": {
+      "elementor": "self"
+    },
+    "input_border_style": {
+      "elementor": "self"
+    },
+    "input_border_width": {
+      "elementor": "self"
+    },
+    "label_color": {
+      "elementor": "self"
+    },
+    "label_typography": {
+      "elementor": "self"
+    },
+    "more_background": {
+      "elementor": "self"
+    },
+    "more_border": {
+      "elementor": "self"
+    },
+    "more_border_radius": {
+      "elementor": "self"
+    },
+    "more_color": {
+      "elementor": "self"
+    },
+    "more_disabled_background": {
+      "elementor": "self"
+    },
+    "more_disabled_color": {
+      "elementor": "self"
+    },
+    "more_focus_outline": {
+      "elementor": "self"
+    },
+    "more_gap": {
+      "elementor": "self"
+    },
+    "more_height": {
+      "elementor": "self"
+    },
+    "more_hover_background": {
+      "elementor": "self"
+    },
+    "more_hover_border_color": {
+      "elementor": "self"
+    },
+    "more_hover_color": {
+      "elementor": "self"
+    },
+    "more_hover_icon_color": {
+      "elementor": "self"
+    },
+    "more_icon_size": {
+      "elementor": "self"
+    },
+    "more_padding": {
+      "elementor": "self"
+    },
+    "more_shadow_remove": {
+      "elementor": {
+        "boolean": "yes_empty",
+        "ids": [
+          "more_shadow_remove"
+        ],
+        "path": [
+          "more_shadow_remove"
+        ]
+      }
+    },
+    "more_typography": {
+      "elementor": "self"
+    },
+    "more_width": {
+      "elementor": "self"
+    },
+    "placeholder_color": {
+      "elementor": "self"
+    },
+    "placeholder_typography": {
+      "elementor": "self"
+    },
+    "row_gap": {
+      "elementor": "self"
+    },
+    "search": {
+      "bricks": "self",
+      "elementor": "self",
+      "block": {
+        "defaults": [0],
+        "ids": ["searchId"],
+        "path": ["searchId"]
+      }
+    },
+    "search_edit_button": {
+      "elementor": "self"
+    },
+    "submit_background": {
+      "elementor": "self"
+    },
+    "submit_border": {
+      "elementor": "self"
+    },
+    "submit_border_radius": {
+      "elementor": "self"
+    },
+    "submit_color": {
+      "elementor": "self"
+    },
+    "submit_disabled_background": {
+      "elementor": "self"
+    },
+    "submit_disabled_color": {
+      "elementor": "self"
+    },
+    "submit_focus_outline": {
+      "elementor": "self"
+    },
+    "submit_gap": {
+      "elementor": "self"
+    },
+    "submit_height": {
+      "elementor": "self"
+    },
+    "submit_hover_background": {
+      "elementor": "self"
+    },
+    "submit_hover_border_color": {
+      "elementor": "self"
+    },
+    "submit_hover_color": {
+      "elementor": "self"
+    },
+    "submit_hover_icon_color": {
+      "elementor": "self"
+    },
+    "submit_icon_size": {
+      "elementor": "self"
+    },
+    "submit_padding": {
+      "elementor": "self"
+    },
+    "submit_shadow_remove": {
+      "elementor": {
+        "boolean": "yes_empty",
+        "ids": [
+          "submit_shadow_remove"
+        ],
+        "path": [
+          "submit_shadow_remove"
+        ]
+      }
+    },
+    "submit_typography": {
+      "elementor": "self"
+    },
+    "submit_width": {
+      "elementor": "self"
+    }
+  }
+}

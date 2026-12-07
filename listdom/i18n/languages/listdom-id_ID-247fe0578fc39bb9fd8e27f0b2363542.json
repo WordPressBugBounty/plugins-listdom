@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "id_ID",
+    "plural-forms": "nplurals=2; plural=n > 1;"
+   },
+   "%d result": [
+    "%d hasil",
+    "%d hasil"
+   ],
+   "%d credit charged": [
+    "%d kredit digunakan",
+    "%d kredit digunakan"
+   ],
+   "%d credit remaining": [
+    "Tersisa %d kredit",
+    "Tersisa %d kredit"
+   ],
+   "%d credit": [
+    "%d kredit",
+    "%d kredit"
+   ]
+  }
+ }
+}

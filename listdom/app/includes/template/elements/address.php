@@ -18,151 +18,14 @@ class LSD_Template_Elements_Address extends LSD_Template
         return esc_html__('Listing Address', 'listdom');
     }
 
+    /**
+     * Register the canonical Address controls in Template Builder.
+     *
+     * @return void
+     */
     public function controls(): void
     {
-        $this->register_content_controls();
-        $this->register_style_controls();
-    }
-
-    private function register_content_controls(): void
-    {
-        $this->start_controls_section('content_' . $this->key,
-            [
-                'label' => esc_html__('Options', 'listdom'),
-                'tab'   => self::TAB_CONTENT,
-            ]);
-
-        $this->add_control('show_icon',
-            [
-                'type'    => 'switcher',
-                'label'   => esc_html__('Show Icon', 'listdom'),
-                'default' => 1,
-            ]);
-
-        $this->add_control('alignment',
-            [
-                'type'       => 'select',
-                'class'      => 'lsd-admin-input',
-                'label'      => esc_html__('Alignment', 'listdom'),
-                'default'    => 'flex-start',
-                'responsive' => true,
-                'options'    => [
-                    'flex-start' => esc_html__('Left', 'listdom'),
-                    'center'     => esc_html__('Center', 'listdom'),
-                    'flex-end'   => esc_html__('Right', 'listdom'),
-                ],
-                'selectors'  => [
-                    '{{WRAPPER}} .lsdtb-card-address' => 'display:flex; flex-direction:column; align-items:{{VALUE}};',
-                ],
-            ]);
-
-        $this->end_controls_section();
-    }
-
-    private function register_style_controls(): void
-    {
-        $this->start_controls_section('style_' . $this->key,
-            [
-                'label'      => esc_html__('Style', 'listdom'),
-                'responsive' => true,
-                'tab'        => self::TAB_STYLE,
-            ]);
-
-        $this->start_controls_tabs('address_style_tabs');
-
-        $this->start_controls_tab('address_normal_tab',
-            [
-                'label' => esc_html__('Normal', 'listdom'),
-            ]);
-
-        $this->add_control('typography',
-            [
-                'type'       => 'typography',
-                'label'      => esc_html__('Typography', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsdtb-card-address' => '{{VALUE}}',
-                    '{{WRAPPER}} .lsdtb-card-address a' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->add_control('text_color',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Text Color', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsdtb-card-address' => 'color:{{VALUE}};',
-                    '{{WRAPPER}} .lsdtb-card-address a' => 'color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->add_control('icon_color',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Icon Color', 'listdom'),
-                'responsive' => true,
-                'condition'  => [
-                    'show_icon' => true,
-                ],
-                'selectors'  => [
-                    '{{WRAPPER}} .lsdtb-card-address i' => 'color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->add_control('background',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Background', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsdtb-card-address' => 'background-color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->add_control('border',
-            [
-                'type'            => 'border',
-                'label'           => esc_html__('Border', 'listdom'),
-                'responsive'      => true,
-                'radius_fallback' => 'border_radius',
-                'selectors'       => [
-                    '{{WRAPPER}} .lsdtb-card-address' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->add_control('padding',
-            [
-                'type'       => 'padding',
-                'label'      => esc_html__('Padding', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsdtb-card-address' => '{{VALUE}}',
-                ],
-            ]);
-
-        $this->end_controls_tab();
-
-        $this->start_controls_tab('address_hover_tab',
-            [
-                'label' => esc_html__('Hover', 'listdom'),
-            ]);
-
-        $this->add_control('link_hover_color',
-            [
-                'type'       => 'colorpicker',
-                'label'      => esc_html__('Link Hover Color', 'listdom'),
-                'responsive' => true,
-                'selectors'  => [
-                    '{{WRAPPER}} .lsdtb-card-address a:hover' => 'color:{{VALUE}};',
-                ],
-            ]);
-
-        $this->end_controls_tab();
-
-        $this->end_controls_tabs();
-
-        $this->end_controls_section();
+        $this->register_widget('address');
     }
 
     public function render(array $args = []): string
@@ -175,6 +38,8 @@ class LSD_Template_Elements_Address extends LSD_Template
 
         $listing = new LSD_Entity_Listing($listing_id);
         $output = $listing->get_address($this->show_icon($content_settings));
+        if ($this->show_icon($content_settings))
+            $output = LSD_Controls::replace_icon($output, $content_settings['lsd_uwcs_address_icon'] ?? '');
 
         if (trim((string) $output) === '') return '';
 

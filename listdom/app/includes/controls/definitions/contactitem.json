@@ -1,0 +1,90 @@
+{
+  "id": "contactitem",
+  "label": {
+    "text": "Contactitem"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "custom_display_name",
+        "label": {
+          "text": "Custom Label"
+        },
+        "type": "text"
+      },
+      {
+        "id": "display_label",
+        "label": {
+          "text": "Display Label"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "field_icon",
+        "label": {
+          "text": "Icon Class"
+        },
+        "type": "text"
+      },
+      {
+        "id": "field_id",
+        "label": {
+          "text": "Contact Field"
+        },
+        "optionsProvider": "listdom.contact_fields",
+        "type": "choice"
+      }
+    ]
+  },
+  "compatibility": {
+    "custom_display_name": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "display_label": {
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "display_label"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "display_label",
+          "desktop",
+          "value"
+        ]
+      }
+    },
+    "field_icon": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "field_id": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "email"
+        ]
+      }
+    }
+  }
+}

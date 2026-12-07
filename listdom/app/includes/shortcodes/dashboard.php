@@ -51,6 +51,11 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             : 'approval';
     }
 
+    public function allows_guest_submission(): bool
+    {
+        return $this->guest_status && !is_user_logged_in();
+    }
+
     public function get_dashboard_wrapper(array $options = []): array
     {
         $options = wp_parse_args($options, [
@@ -143,13 +148,16 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         $this->atts = is_array($atts) ? $atts : [];
         $this->form_id_suffix = sanitize_key($this->atts['instance'] ?? '');
 
-        $widget_options = LSD_Payload::get('elementor_dashboard_options');
+        $block_options = LSD_Payload::get('block_dashboard_options');
+        $widget_options = is_array($block_options) ? $block_options : LSD_Payload::get('elementor_dashboard_options');
         if (is_array($widget_options))
         {
             $this->widget_options = $widget_options;
 
             $layout = $widget_options['dashboard_layout'] ?? 'vertical';
-            if ($layout === 'horizontal')
+            if (is_array($block_options) && !array_key_exists('dashboard_layout', $block_options))
+                $this->reset_layout();
+            else if ($layout === 'horizontal')
             {
                 $this->sidebar_status = 'horizontal';
                 $this->sidebar_horizontal_mode = 'default';
@@ -277,14 +285,21 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Mode
         $requested_mode = isset($_GET['mode']) ? sanitize_key($_GET['mode']) : '';
+        $has_requested_mode = $requested_mode !== 'logout' && isset($menus[$requested_mode]);
+        if (!$has_requested_mode && !is_user_logged_in())
+        {
+            $this->mode = '';
+            return $this->auth();
+        }
+
         $default_mode = sanitize_key($this->widget_options['default_active_section'] ?? '');
         $fallback_mode = $default_mode !== 'logout' && isset($menus[$default_mode])
             ? $default_mode
             : $this->get_default_mode($menus);
-        $this->mode = $requested_mode !== 'logout' && isset($menus[$requested_mode]) ? $requested_mode : $fallback_mode;
+        $this->mode = $has_requested_mode ? $requested_mode : $fallback_mode;
 
         // Explain a denied Add Listing request before unavailable modes fall back to the dashboard.
-        if ($requested_mode === 'form' && !isset($menus['form']) && get_current_user_id() && !$this->guest_status && !LSD_Capability::can('edit_listings', 'edit_posts')) return $this->form();
+        if ($requested_mode === 'form' && !isset($menus['form']) && get_current_user_id() && !LSD_Capability::can('edit_listings', 'edit_posts')) return $this->form();
 
         // Widget custom menu content takes precedence over built-in mode names.
         $custom_menu = $this->get_widget_custom_menu($this->mode);
@@ -383,7 +398,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
     public function manage()
     {
-        if (!get_current_user_id() && !$this->guest_status)
+        if (!get_current_user_id() && !$this->allows_guest_submission())
         {
             return $this->auth();
         }
@@ -464,9 +479,9 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
     public function form()
     {
-        if (!get_current_user_id() && !$this->guest_status) return $this->auth();
+        if (!get_current_user_id() && !$this->allows_guest_submission()) return $this->auth();
 
-        if (!LSD_Capability::can('edit_listings', 'edit_posts') && !$this->guest_status)
+        if (!LSD_Capability::can('edit_listings', 'edit_posts') && !$this->allows_guest_submission())
         {
             return $this->alert(esc_html__("Unfortunately you don't have permission to create or edit listings. Please contact the site administrator to request access.", 'listdom'), 'error');
         }
@@ -557,15 +572,18 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     {
         if (
             !get_current_user_id() &&
-            !$this->guest_status &&
+            !$this->allows_guest_submission() &&
             isset($this->settings['submission_guest_redirect']) &&
             $this->settings['submission_guest_redirect'] &&
             is_page() &&
-            LSD_Dashboard::is_dashboard() &&
-            !(LSD_Portal::is_account_page() && LSD_Portal::url('login') !== '')
+            LSD_Dashboard::is_dashboard()
         )
         {
             $url = wp_login_url();
+
+            // The configured login page can be the dashboard itself.
+            $page_id = get_queried_object_id();
+            if ($page_id && url_to_postid($url) === $page_id) return;
 
             wp_redirect($url);
             exit;
@@ -590,6 +608,11 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         return apply_filters('lsd_dashboard_modules_status', $enabled, $module, $listing_id);
     }
 
+    public function featured_image_from_gallery(): bool
+    {
+        return !empty($this->settings['submission_featured_image_from_gallery']) && $this->is_enabled('gallery');
+    }
+
     public function is_required($field)
     {
         $required = false;
@@ -606,7 +629,12 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         }
 
         // Apply Filters
-        return apply_filters('lsd_dashboard_field_required', $required, $field);
+        $required = apply_filters('lsd_dashboard_field_required', $required, $field);
+
+        if (!$required && $field === '_gallery' && $this->featured_image_from_gallery() && $this->is_enabled('image'))
+            return $this->is_required('featured_image');
+
+        return $required;
     }
 
     public function required_html($field)
@@ -767,7 +795,11 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Default Menus
         $menus = [];
-        if ($include_disabled || !isset($statuses['manage']) || (int) $statuses['manage'] === 1)
+        if ($include_disabled || (
+            (int) ($statuses['manage'] ?? 1) === 1 &&
+            is_user_logged_in() &&
+            (LSD_Capability::can('edit_listings', 'edit_posts') || $this->listing_counts())
+        ))
         {
             $manage_label = $data['manage']['label'] ?? '';
             $manage_icon = $data['manage']['icon'] ?? '';
@@ -781,7 +813,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         }
 
         // Add Listing Menu
-        if ((LSD_Capability::can('edit_listings', 'edit_posts') || $this->guest_status) && ($include_disabled || !isset($statuses['form']) || (int) $statuses['form'] === 1))
+        if ((LSD_Capability::can('edit_listings', 'edit_posts') || $this->allows_guest_submission()) && ($include_disabled || !isset($statuses['form']) || (int) $statuses['form'] === 1))
         {
             $form_label = $data['form']['label'] ?? '';
             $form_icon = $data['form']['icon'] ?? '';
@@ -809,7 +841,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         }
 
         // Account Overview Menu
-        if ($include_disabled || (int) ($statuses['account-overview'] ?? 0) === 1)
+        if ($include_disabled || (is_user_logged_in() && (int) ($statuses['account-overview'] ?? 1) === 1))
         {
             $menus['account-overview'] = [
                 'label' => esc_html__('Account Overview', 'listdom'),
@@ -834,8 +866,8 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             ];
         }
 
-        // Apply Filters
-        $menus = apply_filters('lsd_dashboard_menus', $menus, $this);
+        // Keep runtime eligibility separate from the complete settings catalog.
+        $menus = apply_filters('lsd_dashboard_menus', $menus, $this, $include_disabled);
 
         $widget_options = $include_widget_menus && is_array($this->widget_options) ? $this->widget_options : [];
         $custom_menu_items = isset($widget_options['custom_menu_items']) && is_array($widget_options['custom_menu_items']) ? $widget_options['custom_menu_items'] : [];
@@ -1002,10 +1034,10 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         if (!wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'lsd_dashboard')) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is not valid!', 'listdom')]);
 
         // Guest submissions are disabled!
-        if (!get_current_user_id() && !$this->guest_status) $this->response(['success' => 0, 'message' => esc_html__('Guest submission is not allowed!', 'listdom')]);
+        if (!get_current_user_id() && !$this->allows_guest_submission()) $this->response(['success' => 0, 'message' => esc_html__('Guest submission is not allowed!', 'listdom')]);
 
-        // Authenticated users must have permission to create listings unless guest submissions are enabled.
-        if (get_current_user_id() && !$this->guest_status && !LSD_Capability::can('edit_listings', 'edit_posts')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to create listings!', 'listdom')]);
+        // Authenticated users must have permission to create listings.
+        if (get_current_user_id() && !LSD_Capability::can('edit_listings', 'edit_posts')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to create listings!', 'listdom')]);
 
         $g_recaptcha_response = isset($_POST['g-recaptcha-response']) ? sanitize_text_field($_POST['g-recaptcha-response']) : null;
         if (!LSD_Main::grecaptcha_check($g_recaptcha_response)) $this->response(['success' => 0, 'message' => esc_html__("Google recaptcha is invalid.", 'listdom')]);
@@ -1072,6 +1104,32 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             unset($lsd['_gallery_alt']);
         }
 
+        $gallery_mode = '';
+        if ($this->featured_image_from_gallery())
+        {
+            $gallery_mode = 'featured_image';
+            $gallery = [];
+            foreach ((array) ($lsd['gallery'] ?? []) as $image_id)
+            {
+                $image_id = filter_var($image_id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                if ($image_id && wp_attachment_is_image($image_id) && wp_get_attachment_image_src($image_id, 'thumbnail'))
+                    $gallery[] = $image_id;
+            }
+            $lsd['_gallery'] = $lsd['gallery'] = $gallery;
+            unset($lsd['featured_image'], $lsd['featured_image_alt']);
+        }
+        else if (!empty($this->settings['submission_featured_image_from_gallery']))
+        {
+            $gallery_mode = 'preserve';
+            unset($lsd['_gallery'], $lsd['_gallery_alt'], $lsd['gallery'], $lsd['gallery_alt']);
+        }
+
+        $manual_image_allowed = $this->is_enabled('image') && (
+            $gallery_mode === '' ||
+            ($gallery_mode === 'preserve' && ($this->allows_guest_submission() || LSD_Capability::can('upload_files')))
+        );
+        if ($gallery_mode === 'preserve' && !$manual_image_allowed) unset($lsd['featured_image'], $lsd['featured_image_alt']);
+
         // Embeds
         if (isset($lsd['_embeds']) && is_array($lsd['_embeds']))
         {
@@ -1096,6 +1154,8 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         ];
         foreach ($fields as $f => $field)
         {
+            if ($f === 'featured_image' && $gallery_mode === 'featured_image') continue;
+
             // Not Required
             if (!$this->is_required($f)) continue;
 
@@ -1109,7 +1169,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             $capability = $field['capability'] ?? null;
 
             // Current user is not permitted
-            if ($capability && !$this->guest_status && !LSD_Capability::can($capability)) continue;
+            if ($capability && !$this->allows_guest_submission() && !LSD_Capability::can($capability)) continue;
 
             $value = null;
             if (isset($lsd[$f])) $value = $lsd[$f];
@@ -1203,7 +1263,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         }
 
         // Featured image restriction
-        if ($max_upload_size_kb && $this->is_enabled('image'))
+        if ($max_upload_size_kb && $manual_image_allowed)
         {
             $featured_image_id = isset($lsd['featured_image']) ? (int) $lsd['featured_image'] : 0;
             if ($featured_image_id)
@@ -1468,7 +1528,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
             : array_values(array_unique($lsd['listing_categories']));
 
         // Featured Image
-        if ($this->is_enabled('image'))
+        if ($manual_image_allowed)
         {
             $featured_image = isset($lsd['featured_image']) ? sanitize_text_field($lsd['featured_image']) : '';
 
@@ -1488,7 +1548,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
 
         // Save the Data
         $entity = new LSD_Entity_Listing($id);
-        $entity->save($lsd);
+        $entity->save($lsd, true, false, $gallery_mode);
 
         // Assign Author for approved guest listings
         $guest_registration = $this->settings['submission_guest_registration'] ?? 'approval';
@@ -1634,7 +1694,12 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         return apply_filters('lsd_dashboard_restriction_rules', self::restriction_rules($this->settings));
     }
 
-    /** First-party effective limits without request-specific subscription overrides. */
+    /**
+     * First-party effective limits without request-specific subscription overrides.
+     *
+     * @param array $settings
+     * @return array
+     */
     public static function restriction_rules(array $settings): array
     {
         return [
@@ -1648,7 +1713,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function upload()
     {
         // User is not allowed to upload files
-        if (!$this->guest_status && !LSD_Capability::can('upload_files')
+        if (!$this->allows_guest_submission() && !LSD_Capability::can('upload_files')
             && !((isset($_POST['action']) ? sanitize_key((string) $_POST['action']) : '') === 'lsd_dashboard_upload_profile_image' && $this->can_upload_profile_image())
         ) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
 
@@ -1883,7 +1948,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function gallery()
     {
         // User is not allowed to upload files
-        if (!$this->guest_status && !LSD_Capability::can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
+        if (!$this->allows_guest_submission() && !LSD_Capability::can('upload_files')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to upload files!', 'listdom')]);
 
         // Nonce is not set!
         if (!isset($_POST['_wpnonce'])) $this->response(['success' => 0, 'message' => esc_html__('Security nonce is missing!', 'listdom')]);
@@ -2025,10 +2090,6 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
     public function auth(): string
     {
         if (LSD_Auth::requested()) return LSD_Auth::frontend();
-        if (LSD_Portal::is_account_page() && LSD_Portal::url('login') !== '')
-        {
-            return '<p><a class="lsd-auth-button" href="' . esc_url(add_query_arg('redirect_to', $this->auth_redirect(), LSD_Portal::url('login'))) . '">' . esc_html__('Sign In', 'listdom') . '</a></p>';
-        }
         $redirect = $this->auth_redirect();
         $signin_url = !empty($this->widget_options['signin_button_url']) ? $this->widget_options['signin_button_url'] : wp_login_url($redirect);
         $register_url = !empty($this->widget_options['register_link_url'])

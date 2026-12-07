@@ -97,7 +97,7 @@ function lsdScheduleLoadingPositionUpdate() {
 function lsdInitializeLoadingPositioning() {
     const observer = new MutationObserver(lsdScheduleLoadingPositionUpdate);
 
-    observer.observe(document.body, {
+    observer.observe(document.body || document.documentElement, {
         subtree: true,
         attributes: true,
         attributeFilter: ['class'],
@@ -3582,36 +3582,24 @@ function ListdomDetails(id, link, settings) {
         // Set the listeners
         setListeners();
 
+        function setMapTop() {
+            let top = 0;
+
+            $("#wpadminbar, .site-header").filter(":visible").each(function () {
+                const $header = $(this);
+                const position = $header.css("position");
+                if (position !== "fixed" && position !== "sticky") return;
+
+                top = Math.max(top, $header.outerHeight() + (parseFloat($header.css("top")) || 0));
+            });
+
+            $wrapper.css("--lsd-halfmap-sticky-top", top + "px");
+        }
+
         function setListeners() {
-            if ($(window).width() >= 768) {
-                const selector =
-                    "." +
-                    $(".lsd-halfmap-view-map-section-wrapper")
-                    .children("div")
-                    .attr("class");
-
-                const offset = $(selector).offset();
-                const offset_top = offset.top;
-
-                $(selector).css("height", $(window).height());
-                $(selector + " > div").css("height", $(window).height());
-                $(selector).css("top", offset_top);
-                $(selector).addClass("lsd-listing-map-fixed");
-
-                if ($(window).scrollTop() > 0) {
-                    if ($(window).scrollTop() > offset_top) $(selector).css("top", 0);
-                    else $(selector).css("top", $(window).scrollTop());
-                }
-
-                $(window).on("scroll", function () {
-                    const scroll_top = $(window).scrollTop();
-
-                    if (scroll_top === 0) $(selector).css("top", offset_top);
-                    else if (scroll_top <= offset_top)
-                        $(selector).css("top", offset_top - scroll_top);
-                    else $(selector).css("top", 0);
-                });
-            }
+            // Keep the map controls below sticky theme headers and the admin bar.
+            setMapTop();
+            $(window).on("resize", setMapTop);
 
             // Set load more listener
             if (parseInt(settings.load_more)) {
@@ -4438,6 +4426,26 @@ function ListdomDetails(id, link, settings) {
             [settings.latitude, settings.longitude],
             settings.zoom
         );
+
+        // Refresh tiles when a hidden tab reveals the map.
+        if (typeof ResizeObserver !== "undefined") {
+            let observedWidth = DOM.clientWidth;
+            let observedHeight = DOM.clientHeight;
+            const mapResizeObserver = new ResizeObserver(function () {
+                const width = DOM.clientWidth;
+                const height = DOM.clientHeight;
+                if (!width || !height || (width === observedWidth && height === observedHeight)) return;
+
+                observedWidth = width;
+                observedHeight = height;
+                map.invalidateSize({animate: false, pan: false});
+            });
+
+            mapResizeObserver.observe(DOM);
+            map.on("unload", function () {
+                mapResizeObserver.disconnect();
+            });
+        }
 
         let clustering;
 
@@ -7456,39 +7464,171 @@ function ListdomDetails(id, link, settings) {
                 $select.toggleClass('lsd-native-select-empty', isEmpty);
             };
 
-            const initEnhancedSearchSelect = function () {
-                const $select = $(this);
+                const initEnhancedSearchSelect = function () {
+                    const $select = $(this);
 
-                $select.off('.lsdNativeSelectFallback');
+                    $select.off('.lsdNativeSelectFallback');
 
-                if (isiOS) {
+                    if (isiOS) {
+                        if ($select.data('select2')) $select.select2('destroy');
+
+                        if ($select.prop('multiple')) {
+                            initMultipleSelect($select);
+                            return;
+                        }
+
+                        $select.addClass('lsd-native-select-fallback');
+                        setNativeSelectState($select);
+                        $select.on('change.lsdNativeSelectFallback', function () {
+                            setNativeSelectState($(this));
+                        });
+                        return;
+                    }
+
+                    $select.removeClass('lsd-native-select-fallback lsd-native-select-empty');
+
                     if ($select.data('select2')) $select.select2('destroy');
 
-                    $select.addClass('lsd-native-select-fallback');
-                    setNativeSelectState($select);
-                    $select.on('change.lsdNativeSelectFallback', function () {
-                        setNativeSelectState($(this));
+                    $select.select2({
+                        dropdownParent: $select.closest('.lsd-modal, .lsd-search'),
+                        allowClear: true,
+                        placeholder: $select.attr('placeholder'),
+                        minimumResultsForSearch: 0,
+                        shouldFocusInput: () => false,
+                        "language": {
+                            "noResults": () => settings.select2.noResults
+                        },
                     });
-                    return;
+                };
+
+                const initMultipleSelect = function ($select) {
+                    if ($select.data('lsdSearchMultiple')) return;
+
+                    const select = $select.get(0);
+                    const labels = $select.data('count-labels');
+                    // Addon fields without Listdom's translated counts keep their existing control.
+                    if (!Array.isArray(labels)) return;
+
+                    const id = select.id + '_multiple';
+                    const $labels = $(select.labels);
+                    const title = $select.attr('aria-label') || $labels.text().trim() || $select.attr('placeholder') || '';
+                    const $wrapper = $('<div>', {class: 'lsd-search-multiple'});
+                    const $toggle = $('<button>', {
+                        type: 'button', id: id, class: 'lsd-search-multiple-toggle',
+                        'aria-expanded': 'false', 'aria-controls': id + '_options',
+                        'aria-describedby': $select.attr('aria-describedby')
+                    });
+                    const $count = $('<span>', {'aria-live': 'polite', 'aria-atomic': 'true'}).appendTo($toggle);
+                    $toggle.append('<i class="fas fa-angle-down" aria-hidden="true"></i>');
+                    const $panel = $('<div>', {
+                        id: id + '_options', class: 'lsd-search-multiple-panel',
+                        role: 'group', 'aria-label': title, hidden: true
+                    });
+                    const $options = $('<div>', {class: 'lsd-search-multiple-options'});
+                    const $clear = $('<button>', {type: 'button', text: lsd.i18n_clear_selection});
+                    const $done = $('<button>', {type: 'button', text: lsd.i18n_done});
+
+                    const close = function () {
+                        $panel.prop('hidden', true);
+                        $toggle.attr('aria-expanded', 'false');
+                    };
+
+                    // Checkboxes have no names: only the original select participates in submission.
+                    $select.find('option').each(function () {
+                        const option = this;
+                        const group = option.parentElement;
+                        const text = group.tagName === 'OPTGROUP' ? group.label + ': ' + option.text : option.text;
+                        const $option = $('<label>', {class: 'lsd-search-checkbox-label lsd-search-multiple-option'});
+                        $('<input>', {type: 'checkbox'}).data('option', option).appendTo($option);
+                        $('<span>').text(text).appendTo($option);
+                        $options.append($option);
+                    });
+
+                    const sync = function () {
+                        const count = select.selectedOptions.length;
+                        $count.text(labels[count]);
+                        $toggle.prop('disabled', select.disabled).attr('aria-label', title + ': ' + labels[count]);
+                        $clear.prop('disabled', select.disabled || count === 0);
+                        $options.find('input').each(function () {
+                            const option = $(this).data('option');
+                            $(this).prop('checked', option.selected).prop('disabled', select.disabled || $(option).is(':disabled'));
+                        });
+                        if (select.disabled) close();
+                    };
+
+                    if ($select.attr('data-enhanced') === '1') {
+                        const $search = $('<input>', {
+                            type: 'search', placeholder: lsd.i18n_search_options, 'aria-label': lsd.i18n_search_options
+                        });
+                        $search.on('input', function () {
+                            const term = this.value.toLocaleLowerCase();
+                            $options.children().each(function () {
+                                $(this).prop('hidden', !$(this).text().toLocaleLowerCase().includes(term));
+                            });
+                        }).on('change', function (event) {
+                            event.stopPropagation();
+                        }).on('keydown', function (event) {
+                            if (event.key === 'Enter') event.preventDefault();
+                        });
+                        $panel.append($search);
+                    }
+
+                    $panel.append($options, $('<div>', {class: 'lsd-search-multiple-actions'}).append($clear, $done));
+                    $wrapper.append($toggle, $panel).insertAfter($select);
+                    $select.addClass('lsd-search-multiple-select').prop('hidden', true).data('lsdSearchMultiple', close);
+                    $labels.attr('for', id);
+
+                    $toggle.on('click', function () {
+                        const open = $panel.prop('hidden');
+                        $panel.prop('hidden', !open);
+                        $toggle.attr('aria-expanded', String(open));
+                        if (open) {
+                            sync();
+                            $toggle.trigger('focus');
+                        }
+                    });
+                    $options.on('change', 'input', function (event) {
+                        event.stopPropagation();
+                        $(this).data('option').selected = this.checked;
+                        $select.trigger('change');
+                    });
+                    $clear.on('click', function () {
+                        $select.val([]).trigger('change');
+                        $done.trigger('focus');
+                    });
+                    $done.on('click', function () {
+                        close();
+                        $toggle.trigger('focus');
+                    });
+                    $wrapper.on('keydown', function (event) {
+                        if (event.key === 'Escape') {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            close();
+                            $toggle.trigger('focus');
+                        }
+                    });
+                    $select.on('change.lsdSearchMultiple', sync);
+                    $select.closest('form').on('reset.lsdSearchMultiple', function () {
+                        close();
+                        $panel.find('input[type="search"]').val('').trigger('input');
+                        // Native reset applies defaultSelected after the reset event.
+                        setTimeout(sync, 0);
+                    }).on('submit.lsdSearchMultiple', close);
+                    sync();
+                };
+
+                $container.find('select[data-enhanced=1]').each(initEnhancedSearchSelect);
+                if (isiOS) {
+                    $container.find('select[multiple][data-enhanced=0]').each(function () {
+                        initMultipleSelect($(this));
+                    });
+                    $(document).off('click.lsdSearchMultiple focusin.lsdSearchMultiple').on('click.lsdSearchMultiple focusin.lsdSearchMultiple', function (event) {
+                        $('.lsd-search-multiple-select').each(function () {
+                            if (!$(this).next('.lsd-search-multiple').get(0).contains(event.target)) $(this).data('lsdSearchMultiple')();
+                        });
+                    });
                 }
-
-                $select.removeClass('lsd-native-select-fallback lsd-native-select-empty');
-
-                if ($select.data('select2')) $select.select2('destroy');
-
-                $select.select2({
-                    dropdownParent: $select.closest('.lsd-modal, .lsd-search'),
-                    allowClear: true,
-                    placeholder: $select.attr('placeholder'),
-                    minimumResultsForSearch: 0,
-                    shouldFocusInput: () => false,
-                    "language": {
-                        "noResults": () => settings.select2.noResults
-                    },
-                });
-            };
-
-            $container.find('select[data-enhanced=1]').each(initEnhancedSearchSelect);
 
             initRadiusFields();
             bindSearchInputClearButtons();
@@ -7562,6 +7702,7 @@ function ListdomDetails(id, link, settings) {
                 const type = $(this).data('type');
                 const width = $(this).data('width');
                 const target = $(this).data('for');
+                const $button = $toggle.children('.lsd-search-more-options');
 
                 // Popup
                 if (type === 'popup')
@@ -7602,27 +7743,36 @@ function ListdomDetails(id, link, settings) {
                         }
                     }
 
-                    if (typeof ListdomModal !== 'undefined') ListdomModal.open($wrapper);
-                    else $wrapper.fadeIn();
+                    if ($wrapper.length)
+                    {
+                        $wrapper
+                            .off('listdom:modal:closed.lsdSearchMore')
+                            .on('listdom:modal:closed.lsdSearchMore', function ()
+                            {
+                                $button.attr('aria-expanded', 'false');
+                            });
+
+                        if (typeof ListdomModal !== 'undefined') ListdomModal.open($wrapper);
+                        else $wrapper.fadeIn();
+                        $button.attr('aria-expanded', 'true');
+                    }
                 }
                 // Slide
                 else
                 {
-                    if ($(this).children("span").children("i").hasClass("fa-plus"))
+                    if ($button.children('i').hasClass('fa-plus'))
                     {
-                        $(this)
-                            .children("span")
-                            .children("i")
+                        $button.children('i')
                             .removeClass("fa-plus")
                             .addClass("fa-minus");
+                        $button.attr('aria-expanded', 'true');
                     }
                     else
                     {
-                        $(this)
-                            .children("span")
-                            .children("i")
+                        $button.children('i')
                             .removeClass("fa-minus")
                             .addClass("fa-plus");
+                        $button.attr('aria-expanded', 'false');
                     }
 
                     $(this)
@@ -10466,7 +10616,7 @@ window.lsdResetRecaptcha = function (form)
             const $menu = $btn.closest(".lsd-actions-menu");
             $menu.trigger("lsd:actions-menu:lock");
             const loader = new ListdomButtonLoader($btn);
-            loader.start($.trim($btn.text()));
+            loader.start($btn.text().trim());
             $dashboard.fadeTo(200, 0.7);
 
             let id = $btn.data("id");
@@ -10510,7 +10660,7 @@ window.lsdResetRecaptcha = function (form)
             const $menu = $btn.closest(".lsd-actions-menu");
             $menu.trigger("lsd:actions-menu:lock");
             const loader = new ListdomButtonLoader($btn);
-            loader.start($.trim($btn.text()));
+            loader.start($btn.text().trim());
             $dashboard.fadeTo(200, 0.7);
 
             $.ajax({
@@ -10560,7 +10710,7 @@ window.lsdResetRecaptcha = function (form)
             const $message = $modal.find(".lsd-dashboard-schedule-message");
             $btn.data("loading", 1);
             const loader = new ListdomButtonLoader($btn);
-            loader.start($.trim($btn.text()));
+            loader.start($btn.text().trim());
             $message.addClass("lsd-util-hide").text("");
 
             $.ajax({
@@ -10599,7 +10749,7 @@ window.lsdResetRecaptcha = function (form)
             const $message = $modal.find(".lsd-dashboard-visibility-message");
             $btn.data("loading", 1);
             const loader = new ListdomButtonLoader($btn);
-            loader.start($.trim($btn.text()));
+            loader.start($btn.text().trim());
             $message.addClass("lsd-util-hide").text("");
 
             $.ajax({
@@ -12912,13 +13062,60 @@ function listdom_trigger_favorites() {
 }
 
 function listdom_trigger_share_modal() {
+    // Support keyboard activation on the share trigger.
+    jQuery('.lsd-share-modal-button').off('keydown.lsdShareModal').on('keydown.lsdShareModal', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        jQuery(this).trigger('click');
+    });
+
     jQuery('.lsd-share-modal-button').off('click.lsdShareModal').on('click.lsdShareModal', function () {
         const dataId = jQuery(this).data('id');
         if (!dataId || typeof ListdomModal === 'undefined') return;
 
-        const $share = jQuery(this).closest('.lsd-share');
-        let $modal = $share.find(`#lsd-share-modal-${dataId}`);
-        if (!$modal.length) $modal = jQuery(`body > #lsd-share-modal-${dataId}`);
+        const $trigger = jQuery(this);
+        const $share = $trigger.closest('.lsd-share');
+        let $modal = $trigger.data('lsdShareModal');
+        if (!$modal || !$modal.length) $modal = $share.find('.lsd-modal').first();
+        if (!$modal.length) $modal = jQuery(document.getElementById($trigger.attr('aria-controls')));
+        if (!$modal.length) return;
+
+        // Keep focus within the modal and restore it when the modal closes.
+        $trigger.data('lsdShareModal', $modal);
+        $modal.data('lsdShareTrigger', this)
+            .off('listdom:modal:opened.lsdShareModal listdom:modal:closed.lsdShareModal keydown.lsdShareModal')
+            .on('listdom:modal:opened.lsdShareModal', function () {
+                jQuery(this).find('.lsd-modal-close').trigger('focus');
+            })
+            .on('listdom:modal:closed.lsdShareModal', function () {
+                jQuery(jQuery(this).data('lsdShareTrigger')).trigger('focus');
+            })
+            .on('keydown.lsdShareModal', function (event) {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    ListdomModal.close(jQuery(this));
+                    return;
+                }
+
+                if (event.key !== 'Tab') return;
+                const $focusable = jQuery(this).find('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])').filter(':visible');
+                if (!$focusable.length) {
+                    event.preventDefault();
+                    jQuery(this).trigger('focus');
+                    return;
+                }
+
+                const first = $focusable.get(0);
+                const last = $focusable.get($focusable.length - 1);
+                if (event.shiftKey && (document.activeElement === first || document.activeElement === this)) {
+                    event.preventDefault();
+                    jQuery(last).trigger('focus');
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    jQuery(first).trigger('focus');
+                }
+            });
+
         ListdomModal.open($modal, { appendToBody: !$share.closest('.lsdaddelm-card-share').length });
     });
 }
@@ -16111,7 +16308,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             if (!cardTracking && statsNonce) mutationObserver.disconnect();
         });
-        mutationObserver.observe(document.body, { childList: true, subtree: true });
+        mutationObserver.observe(document.body || document.documentElement, { childList: true, subtree: true });
     }
     if (!cardTracking) return;
 

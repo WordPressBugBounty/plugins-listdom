@@ -35,14 +35,14 @@ class LSD_Personalize_Skins_Masonry extends LSD_Personalize
             'border' => $normal['border'] ?? [],
             'border_style' => $normal['border']['style'],
             'border_color' => $normal['border']['color'] ?: 'inherit',
-            'border_radius' => sanitize_text_field($normal['border']['radius']) . 'px',
+            'border_radius' => self::border_radius($normal['border'] ?? []),
 
             'hover_bg_color' => sanitize_text_field($hover['bg_color']),
             'hover_text_color' => sanitize_text_field($hover['text_color']),
             'border_hover' => $hover['border'] ?? [],
             'border_hover_style' => $hover['border']['style'],
             'border_hover_color' => $hover['border']['color'] ?: 'inherit',
-            'hover_border_radius' => sanitize_text_field($hover['border']['radius']) . 'px',
+            'hover_border_radius' => self::border_radius($hover['border'] ?? []),
         ];
     }
 

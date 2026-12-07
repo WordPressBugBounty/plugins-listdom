@@ -69,6 +69,30 @@ class LSD_Personalize extends LSD_Base
     }
 
     /**
+     * Read four saved corners or an older uniform radius as CSS shorthand.
+     *
+     * @param array $border Saved border settings.
+     * @param string $corner Optional corner to return by itself.
+     * @return string Four corner radii in CSS order.
+     */
+    protected static function border_radius(array $border, string $corner = ''): string
+    {
+        $legacy = $border['radius'] ?? 0;
+        $values = [];
+        foreach (['radius_top_left', 'radius_top_right', 'radius_bottom_right', 'radius_bottom_left'] as $name)
+        {
+            $value = $border[$name] ?? $legacy;
+            if ($value === '') $value = $legacy;
+            $value = trim((string) $value);
+            if (is_numeric($value)) $value .= 'px';
+            elseif (!preg_match('/^(?:\d+|\d*\.\d+)(?:px|em|rem|%|vw|vh)$/i', $value)) $value = '0px';
+            $values[$name] = $value;
+        }
+        if (isset($values[$corner])) return $values[$corner];
+        return implode(' ', $values);
+    }
+
+    /**
      * Returns the formatted border CSS for the given border settings.
      *
      * @param array $padding The border settings.

@@ -18,6 +18,16 @@ class LSD_Template_Elements_Video extends LSD_Template
         return esc_html__('Listing Video', 'listdom');
     }
 
+    /**
+     * Return the native element controls.
+     *
+     * @return void
+     */
+    public function controls(): void
+    {
+        $this->register_widget('video');
+    }
+
     public function render(array $args = []): string
     {
         $listing_id = isset($args['listing_id']) ? (int) $args['listing_id'] : 0;

@@ -118,8 +118,7 @@ class LSD_Customizer_Taxonomies extends LSD_Customizer
                     'left' => $defaults['border']['left'] ?? 0,
                     'style' => $defaults['border']['style'] ?? 'none',
                     'color' => $defaults['border']['color'] ?? '#ececec',
-                    'radius' => $defaults['border']['radius'] ?? 5,
-                ],
+                ] + self::corners($defaults['border'] ?? [], 5),
             ],
             'padding' => [
                 'type' => 'padding',

@@ -1,0 +1,227 @@
+{
+  "id": "related",
+  "label": {
+    "text": "Related Listings"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "radius",
+        "label": {
+          "text": "Radius"
+        },
+        "type": "number",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "default": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "shortcode",
+        "label": {
+          "text": "Shortcode"
+        },
+        "type": "choice",
+        "optionsProvider": "listdom.shortcodes.archive",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "class": "lsd-admin-input"
+            },
+            "type": "shortcodes"
+          }
+        }
+      },
+      {
+        "group": "taxonomy",
+        "defaults": {
+          "type": "switch",
+          "nativeFormat": {
+            "lsdtb": {
+              "field": {
+                "default": 1
+              }
+            }
+          }
+        },
+        "controls": {
+          "taxonomy_category": {
+            "label": {
+              "text": "Category"
+            },
+            "nativeFormat": {
+              "lsdtb": {}
+            }
+          },
+          "taxonomy_feature": {
+            "label": {
+              "text": "Feature"
+            },
+            "nativeFormat": {
+              "lsdtb": {}
+            }
+          },
+          "taxonomy_label": {
+            "label": {
+              "text": "Label"
+            },
+            "nativeFormat": {
+              "lsdtb": {}
+            }
+          },
+          "taxonomy_location": {
+            "label": {
+              "text": "Location"
+            },
+            "nativeFormat": {
+              "lsdtb": {}
+            }
+          },
+          "taxonomy_tag": {
+            "label": {
+              "text": "Tag"
+            },
+            "nativeFormat": {
+              "lsdtb": {}
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "lsdtb": {
+      "groups": {
+        "taxonomies_related": {
+          "label": {
+            "text": "Taxonomies"
+          }
+        },
+        "filters_related": {
+          "label": {
+            "text": "Filters"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "uiAssignments": {
+    "lsdtb": {
+      "filters_related": [
+        "radius",
+        "shortcode"
+      ],
+      "taxonomies_related": [
+        "taxonomy_category",
+        "taxonomy_location",
+        "taxonomy_label",
+        "taxonomy_tag",
+        "taxonomy_feature"
+      ]
+    }
+  },
+  "compatibility": {
+    "radius": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          0
+        ]
+      }
+    },
+    "shortcode": {
+      "lsdtb": "settings.content"
+    },
+    "taxonomy_category": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "taxonomy_category"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "taxonomy_category"
+        ]
+      }
+    },
+    "taxonomy_feature": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "taxonomy_feature"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "taxonomy_feature"
+        ]
+      }
+    },
+    "taxonomy_label": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "taxonomy_label"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "taxonomy_label"
+        ]
+      }
+    },
+    "taxonomy_location": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "taxonomy_location"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "taxonomy_location"
+        ]
+      }
+    },
+    "taxonomy_tag": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "taxonomy_tag"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "taxonomy_tag"
+        ]
+      }
+    }
+  }
+}

@@ -6,12 +6,13 @@ defined('ABSPATH') || die();
 /** @var string $title */
 /** @var string $url */
 /** @var array $menus */
+/** @var bool $directory_builder */
 /** @var string $notice */
 
 $notice = $notice ?? '';
 ?>
 <style>.wrap > h1.wp-heading-inline, .wrap > .page-title-action {display: none;} .wrap > span.subtitle {padding-left: 0}</style>
-<div id="lsd-ptype-header" class="wrap about-wrap lsd-wrap wui">
+<div id="lsd-ptype-header" class="wrap about-wrap lsd-wrap wui<?php echo !empty($directory_builder) ? ' lsd-directory-builder-header' : ''; ?>">
     <?php LSD_Menus::header($title, $url, $menus ?? []); ?>
 </div>
 <?php if ($notice !== ''): ?>

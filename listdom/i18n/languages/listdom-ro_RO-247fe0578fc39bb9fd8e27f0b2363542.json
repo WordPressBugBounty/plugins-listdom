@@ -1,0 +1,32 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "ro_RO",
+        "plural-forms": "nplurals=3; plural=(n == 1) ? 0 : ((n == 0 || n % 100 >= 2 && n % 100 <= 19) ? 1 : 2);"
+      },
+      "%d result": [
+        "%d rezultat",
+        "%d rezultate",
+        "%d de rezultate"
+      ],
+      "%d credit charged": [
+        "S-a consumat %d credit",
+        "S-au consumat %d credite",
+        "S-au consumat %d de credite"
+      ],
+      "%d credit remaining": [
+        "A rămas %d credit",
+        "Au rămas %d credite",
+        "Au rămas %d de credite"
+      ],
+      "%d credit": [
+        "%d credit",
+        "%d credite",
+        "%d de credite"
+      ]
+    }
+  }
+}

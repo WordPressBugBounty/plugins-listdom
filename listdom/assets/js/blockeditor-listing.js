@@ -28,36 +28,8 @@
                 };
             }, []);
 
-            if (settings.kind === 'title')
-            {
-                controls.push(createElement(components.SelectControl, {
-                    key: 'titleTag', label: settings.titleTag, value: attributes.titleTag,
-                    options: settings.titleTags,
-                    onChange: function(value) { props.setAttributes({ titleTag: value }); }
-                }));
-                controls.push(createElement(components.SelectControl, {
-                    key: 'linkMethod', label: settings.linkMethod, value: attributes.linkMethod,
-                    options: settings.linkMethods,
-                    onChange: function(value) { props.setAttributes({ linkMethod: value }); }
-                }));
-            }
-            else if (settings.kind === 'address')
-            {
-                controls.push(createElement(components.ToggleControl, {
-                    key: 'showIcon', label: settings.showIcon, checked: attributes.showIcon !== false,
-                    onChange: function(value) { props.setAttributes({ showIcon: value }); }
-                }));
-            }
-            else if (settings.kind === 'excerpt')
-            {
-                controls.push(createElement(components.TextControl, {
-                    key: 'words', label: settings.words, type: 'number', min: 1,
-                    value: attributes.words,
-                    onChange: function(value) { props.setAttributes({ words: Math.max(1, parseInt(value, 10) || 1) }); }
-                }));
-            }
-
-            else if (settings.kind === 'image')
+            // Add controls retained by legacy image and gallery blocks.
+            if (settings.kind === 'image' && !settings.canonicalControls)
             {
                 controls.push(createElement(components.SelectControl, {
                     key: 'imageSize', label: settings.imageSize, value: attributes.imageSize,
@@ -65,7 +37,7 @@
                     onChange: function(value) { props.setAttributes({ imageSize: value }); }
                 }));
             }
-            else if (settings.kind === 'gallery')
+            else if (settings.kind === 'gallery' && !settings.canonicalControls)
             {
                 controls.push(createElement(components.SelectControl, {
                     key: 'galleryStyle', label: settings.galleryStyle, value: attributes.galleryStyle,
@@ -122,19 +94,7 @@
                     }
                 }
             }
-            else if (settings.kind === 'content')
-            {
-                controls.push(createElement(components.TextControl, {
-                    key: 'contentLength', label: settings.contentLength, type: 'number', min: 0,
-                    value: attributes.contentLength,
-                    onChange: function(value) { props.setAttributes({ contentLength: Math.max(0, parseInt(value, 10) || 0) }); }
-                }));
-                controls.push(createElement(components.ToggleControl, {
-                    key: 'autoParagraph', label: settings.autoParagraph, checked: attributes.autoParagraph === true,
-                    onChange: function(value) { props.setAttributes({ autoParagraph: value }); }
-                }));
-            }
-            else if (settings.kind === 'faqs')
+            else if (settings.kind === 'faqs' && !settings.canonicalControls)
             {
                 controls.push(createElement(components.TextControl, {
                     key: 'faqLimit', label: settings.faqLimit, type: 'number', min: 0,
@@ -142,8 +102,9 @@
                     onChange: function(value) { props.setAttributes({ faqLimit: Math.max(0, parseInt(value, 10) || 0) }); }
                 }));
             }
-            else if (settings.controls)
+            else if (settings.controls && !settings.canonicalControls)
             {
+                // Build the block's configured controls.
                 settings.controls.forEach(function(control)
                 {
                     if (control.when && attributes[control.when.key] !== control.when.value) return;
@@ -184,6 +145,7 @@
                 });
             }
 
+            // Render the inspector and listing preview.
             var inspector = controls.length ? createElement(editor.InspectorControls, null,
                 createElement(components.PanelBody, { title: settings.panel }, controls)
             ) : null;
@@ -206,6 +168,7 @@
                 preview = createElement(ServerSideRender, {
                     block: block.name,
                     attributes: attributes,
+                    httpMethod: 'POST',
                     urlQueryArgs: args,
                     EmptyResponsePlaceholder: function()
                     {

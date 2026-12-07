@@ -1,0 +1,976 @@
+{
+  "id": "faq",
+  "label": {
+    "text": "Faq"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Use 0 to show all questions."
+        },
+        "id": "count",
+        "label": {
+          "text": "Question Count"
+        },
+        "type": "number",
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content_faq",
+            "order": 10
+          }
+        }
+      }
+    ],
+    "style": [
+      {
+        "id": "accordion_bg_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "target": "faq.accordion_bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        },
+        "nativeUi": {
+          "elementor": {
+            "section": "style_accordion_section",
+            "order": 10
+          },
+          "lsdtb": {
+            "section": "accordion_faq",
+            "order": 10
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius_padding",
+        "overrides": {
+          "border": {
+            "id": "accordion_border",
+            "target": "faq.accordion_border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-faq-item"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_accordion_section",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "accordion_faq",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "border",
+                "element": "accordion",
+                "state": "normal",
+                "component": "divi/border"
+              }
+            },
+            "states": null
+          },
+          "radius": {
+            "id": "accordion_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "faq.accordion_border_radius",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "bricks": {
+                "cssProperty": "border-radius"
+              },
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-faq-item": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "%",
+                    "em"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_accordion_section",
+                "order": 30
+              }
+            }
+          },
+          "padding": {
+            "id": "accordion_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "faq.accordion_bg_color",
+            "units": [
+              "px",
+              "em",
+              "%"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-faq-item": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_accordion_section",
+                "order": 40
+              },
+              "lsdtb": {
+                "section": "accordion_faq",
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "answer_bg_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "target": "faq.answer_bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius_padding",
+        "overrides": {
+          "border": {
+            "id": "answer_border",
+            "target": "faq.answer_border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-faq-answer"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_answers_section",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "answer_faq",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "border",
+                "element": "answer",
+                "state": "normal",
+                "component": "divi/border"
+              }
+            },
+            "states": null
+          },
+          "radius": {
+            "id": "answer_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "faq.answer_border_radius",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "bricks": {
+                "cssProperty": "border-radius"
+              },
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-faq-answer": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "%",
+                    "em"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_answers_section",
+                "order": 30
+              }
+            }
+          },
+          "padding": {
+            "id": "answer_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "faq.answer_bg_color",
+            "units": [
+              "px",
+              "em",
+              "%"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-faq-answer": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_answers_section",
+                "order": 60
+              },
+              "lsdtb": {
+                "section": "answer_faq",
+                "order": 50
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "answer_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "target": "faq.answer_bg_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "answer_typography",
+            "target": "faq.answer_border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-faq-answer"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_answers_section",
+                "order": 50
+              },
+              "lsdtb": {
+                "section": "answer_faq",
+                "order": 40
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "bodyFont",
+                "element": "answer",
+                "state": "normal",
+                "component": "divi/font"
+              }
+            },
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "question_bg_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "target": "faq.question_bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius_padding",
+        "overrides": {
+          "border": {
+            "id": "question_border",
+            "target": "faq.question_border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-faq-question"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_questions_section",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "question_faq",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "border",
+                "element": "question",
+                "state": "normal",
+                "component": "divi/border"
+              }
+            },
+            "states": null
+          },
+          "radius": {
+            "id": "question_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "faq.question_border_radius",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "bricks": {
+                "cssProperty": "border-radius"
+              },
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-faq-question": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "%",
+                    "em"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_questions_section",
+                "order": 30
+              }
+            }
+          },
+          "padding": {
+            "id": "question_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "faq.question_bg_color",
+            "units": [
+              "px",
+              "em",
+              "%"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-faq-question": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_questions_section",
+                "order": 60
+              },
+              "lsdtb": {
+                "section": "question_faq",
+                "order": 50
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "question_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "target": "faq.question_bg_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "question_typography",
+            "target": "faq.question_border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-faq-question"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_questions_section",
+                "order": 50
+              },
+              "lsdtb": {
+                "section": "question_faq",
+                "order": 40
+              }
+            },
+            "nativeEquivalents": {
+              "divi5": {
+                "group": "bodyFont",
+                "element": "question",
+                "state": "normal",
+                "component": "divi/font"
+              }
+            },
+            "states": null
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "style_accordion_section": {
+          "label": {
+            "text": "Accordion"
+          }
+        },
+        "style_questions_section": {
+          "label": {
+            "text": "Questions"
+          }
+        },
+        "style_answers_section": {
+          "label": {
+            "text": "Answers"
+          }
+        }
+      },
+      "standardGroups": true
+    },
+    "lsdtb": {
+      "groups": {
+        "content_faq": {
+          "label": {
+            "text": "Options"
+          }
+        },
+        "accordion_faq": {
+          "label": {
+            "text": "Accordion"
+          }
+        },
+        "question_faq": {
+          "label": {
+            "text": "Questions"
+          }
+        },
+        "answer_faq": {
+          "label": {
+            "text": "Answers"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "faq.accordion_bg_color": {
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-item"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-item"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-item"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-item"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-faq .lsd-faq-item"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-item"
+      ]
+    },
+    "faq.answer_bg_color": {
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-answer"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-answer"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-answer"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-answer"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-faq .lsd-faq-answer"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-answer"
+      ]
+    },
+    "faq.answer_border": {
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-answer"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-answer"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-answer"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-faq .lsd-faq-answer"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-answer"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-answer"
+      ]
+    },
+    "faq.question_bg_color": {
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-question"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-question"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-question"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-question"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-faq .lsd-faq-question"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-question"
+      ]
+    },
+    "faq.question_border": {
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-question"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-question"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-question"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-faq .lsd-faq-question"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-question"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-question"
+      ]
+    },
+    "faq.accordion_border": {
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-item"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-item"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-item"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-faq .lsd-faq-item"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-item"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-item"
+      ]
+    },
+    "faq.accordion_border_radius": {
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-item"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-item"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-item"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-item"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-faq-item"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-item"
+      ]
+    },
+    "faq.answer_border_radius": {
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-answer"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-answer"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-answer"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-answer"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-faq-answer"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-answer"
+      ]
+    },
+    "faq.question_border_radius": {
+      "divi5": [
+        ".lsdadddiv-card-faq .lsd-faq-question"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-faq-question"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-faq .lsd-faq-question"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-faq-question"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-faq-question"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-faq .lsd-faq-question"
+      ]
+    }
+  },
+  "nativeStyleExceptions": {
+    "elementor": [
+      "accordion_bg_color",
+      "accordion_border",
+      "accordion_border_radius",
+      "accordion_padding",
+      "answer_bg_color",
+      "answer_border",
+      "answer_border_radius",
+      "answer_padding",
+      "answer_text_color",
+      "answer_typography",
+      "question_bg_color",
+      "question_border",
+      "question_border_radius",
+      "question_padding",
+      "question_text_color",
+      "question_typography"
+    ]
+  },
+  "uiAssignments": {
+    "elementor": {
+      "style_answers_section": [
+        "answer_bg_color",
+        "answer_border",
+        "answer_border_radius",
+        "answer_text_color",
+        "answer_typography",
+        "answer_padding"
+      ],
+      "style_questions_section": [
+        "question_bg_color",
+        "question_border",
+        "question_border_radius",
+        "question_text_color",
+        "question_typography",
+        "question_padding"
+      ]
+    },
+    "lsdtb": {
+      "answer_faq": [
+        "answer_bg_color",
+        "answer_border",
+        "answer_text_color",
+        "answer_typography",
+        "answer_padding"
+      ],
+      "question_faq": [
+        "question_bg_color",
+        "question_border",
+        "question_text_color",
+        "question_typography",
+        "question_padding"
+      ]
+    }
+  },
+  "compatibility": {
+    "accordion_bg_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "accordion_border": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "accordion_border_radius": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "accordion_padding": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "answer_bg_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "answer_border": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "answer_border_radius": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "answer_padding": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "answer_text_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "answer_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "count": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          0
+        ]
+      },
+      "block": {
+        "defaults": [0],
+        "ids": ["faqLimit"],
+        "path": ["faqLimit"]
+      }
+    },
+    "question_bg_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "question_border": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "question_border_radius": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "question_padding": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "question_text_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "question_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    }
+  }
+}

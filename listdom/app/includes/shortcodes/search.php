@@ -152,6 +152,19 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
         return $defaults;
     }
 
+    protected function multiple_labels(int $total): string
+    {
+        // Resolve every possible count in PHP so Loco's MO plural rules also work in JavaScript.
+        $labels = [];
+        for ($count = 0; $count <= $total; $count++)
+        {
+            /* translators: %s: Number of selected options in a search field. */
+            $labels[] = sprintf(_n('%s item selected', '%s items selected', $count, 'listdom'), number_format_i18n($count));
+        }
+
+        return esc_attr(wp_json_encode($labels));
+    }
+
     protected function taxonomy_default_values(string $taxonomy, array $defaults): array
     {
         $values = [];
@@ -258,7 +271,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $mo_width = isset($more_options['type']) && $more_options['type'] === 'popup' ? (int) $more_options['width'] : 60;
 
             $row .= '<div class="lsd-search-row-more-options '. ($this->is_boxed ? '' : 'lsd-m-0 lsd-rounded-10') .'" data-for=".lsd-search-devices-' . esc_attr($this->device_key) . '" data-width="' . esc_attr($mo_width) . '" data-type="' . esc_attr($mo_type) . '">';
-            $row .= '<span class="lsd-search-more-options"> ' . esc_html($mo_button) . '<i class="lsd-icon fa fa-plus"></i></span>';
+            $row .= '<button type="button" class="lsd-search-more-options" aria-expanded="false">' . esc_html($mo_button) . '<i class="lsd-icon fa fa-plus"></i></button>';
             $row .= '</div>';
         }
 
@@ -582,9 +595,9 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             if (!is_array($current)) $current = $default_values;
 
             $output .= '<input type="hidden" name="' . esc_attr($name) . '[]" value="">';
-            $output .= '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '[]" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" multiple data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
-
             $terms = $this->helper->get_terms($filter);
+            $output .= '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '[]" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" multiple data-count-labels="' . $this->multiple_labels(count($terms)) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+
             foreach ($terms as $key => $term)
             {
                 // Term is not in the predefined terms
@@ -814,9 +827,9 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
             if (!is_array($current)) $current = $default_values;
 
-            $output .= '<select name="' . esc_attr($name) . '[]" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" multiple data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
-
             $terms = $this->helper->get_terms($filter, true);
+            $output .= '<select name="' . esc_attr($name) . '[]" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" multiple data-count-labels="' . $this->multiple_labels(count($terms)) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+
             foreach ($terms as $term_key => $term)
             {
                 // Term is not in the predefined terms
@@ -1053,7 +1066,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
 
     public function field_review_rate($filter): string
     {
-        if (!class_exists(LSDADDREV::class) || !class_exists(\LSDPACREV\Base::class)) return '';
+        if (!class_exists(LSDADDREV::class) && !class_exists(\LSDPACREV\Base::class)) return '';
 
         $key = $filter['key'] ?? '';
         $method = $filter['method'] ?? 'dropdown-plus';
@@ -1380,7 +1393,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $name = 'sf-acf-' . $this->helper->standardize_key($key) . '-drm';
             $current = $this->current($name, $default_values);
             if (!is_array($current)) $current = $default_values;
-            $output .= '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '[]" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" multiple data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
+            $output .= '<select class="' . esc_attr($key) . '" name="' . esc_attr($name) . '[]" id="' . esc_attr($id) . '" placeholder="' . esc_attr($placeholder) . '" multiple data-count-labels="' . $this->multiple_labels(count($acf_options)) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
 
             foreach ($acf_options as $value => $l)
             {

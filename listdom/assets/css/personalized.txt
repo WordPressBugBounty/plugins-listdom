@@ -133,6 +133,14 @@
   --lsd-fe-form-input-focus-bg-color: ((general_form_input_hover_bg_color)); /* Input Background Color */
   --lsd-fe-form-input-radius: ((general_form_input_border_radius)); /* Input Border Radius */
   --lsd-fe-form-input-focus-radius: ((general_form_input_hover_border_radius)); /* Input Border Radius */
+  --lsd-fe-form-input-radius-top-left: ((general_form_input_border_radius_top_left));
+  --lsd-fe-form-input-radius-top-right: ((general_form_input_border_radius_top_right));
+  --lsd-fe-form-input-radius-bottom-right: ((general_form_input_border_radius_bottom_right));
+  --lsd-fe-form-input-radius-bottom-left: ((general_form_input_border_radius_bottom_left));
+  --lsd-fe-form-input-focus-radius-top-left: ((general_form_input_hover_border_radius_top_left));
+  --lsd-fe-form-input-focus-radius-top-right: ((general_form_input_hover_border_radius_top_right));
+  --lsd-fe-form-input-focus-radius-bottom-right: ((general_form_input_hover_border_radius_bottom_right));
+  --lsd-fe-form-input-focus-radius-bottom-left: ((general_form_input_hover_border_radius_bottom_left));
 
   --lsd-fe-form-input-font-family: ((general_form_input_font_family)); /* General Form Typography */
   --lsd-fe-form-input-font-weight: ((general_form_input_font_weight)); /* General Form Typography */
@@ -155,6 +163,14 @@
   --lsd-fe-search-form-input-focus-bg-color: ((search_form_input_hover_bg_color)); /* Input Background Color */
   --lsd-fe-search-form-input-radius: ((search_form_input_border_radius)); /* Input Border Radius */
   --lsd-fe-search-form-input-focus-radius: ((search_form_input_hover_border_radius)); /* Input Border Radius */
+  --lsd-fe-search-form-input-radius-top-left: ((search_form_input_border_radius_top_left));
+  --lsd-fe-search-form-input-radius-top-right: ((search_form_input_border_radius_top_right));
+  --lsd-fe-search-form-input-radius-bottom-right: ((search_form_input_border_radius_bottom_right));
+  --lsd-fe-search-form-input-radius-bottom-left: ((search_form_input_border_radius_bottom_left));
+  --lsd-fe-search-form-input-focus-radius-top-left: ((search_form_input_hover_border_radius_top_left));
+  --lsd-fe-search-form-input-focus-radius-top-right: ((search_form_input_hover_border_radius_top_right));
+  --lsd-fe-search-form-input-focus-radius-bottom-right: ((search_form_input_hover_border_radius_bottom_right));
+  --lsd-fe-search-form-input-focus-radius-bottom-left: ((search_form_input_hover_border_radius_bottom_left));
   --lsd-fe-search-form-input-icons-color: ((search_form_input_icons_color));
 
   --lsd-fe-search-form-input-font-family: ((search_form_input_font_family)); /* Search Form Typography */

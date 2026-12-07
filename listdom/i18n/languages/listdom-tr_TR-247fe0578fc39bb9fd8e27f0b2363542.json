@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "tr_TR",
+        "plural-forms": "nplurals=2; plural=n > 1;"
+      },
+      "%d result": [
+        "%d sonuç",
+        "%d sonuç"
+      ],
+      "%d credit charged": [
+        "%d kredi kullanıldı",
+        "%d kredi kullanıldı"
+      ],
+      "%d credit remaining": [
+        "Kalan kredi: %d",
+        "Kalan kredi: %d"
+      ],
+      "%d credit": [
+        "%d kredi",
+        "%d kredi"
+      ]
+    }
+  }
+}

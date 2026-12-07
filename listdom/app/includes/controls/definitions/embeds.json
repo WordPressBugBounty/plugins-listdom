@@ -1,0 +1,268 @@
+{
+  "id": "embeds",
+  "label": {
+    "text": "Embeds"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "style": [
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "frame_border",
+            "label": {
+              "text": "Frame Border"
+            },
+            "target": "embeds.frame",
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "borders",
+                "element": "frame",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "border",
+                "element": "frame",
+                "state": "normal"
+              }
+            },
+            "responsive": null,
+            "states": null,
+            "nativeUi": {
+              "elementor": {
+                "section": "frame_style",
+                "order": 10
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "frame_height",
+        "label": {
+          "text": "Frame Height"
+        },
+        "responsive": "devices",
+        "target": "embeds.frame",
+        "type": "dimension",
+        "units": [
+          "px",
+          "vh"
+        ],
+        "min": 100,
+        "max": 1000,
+        "condition": {
+          "control": "frame_ratio",
+          "operator": "eq",
+          "value": ""
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "width",
+              "value": "100%"
+            },
+            {
+              "property": "height",
+              "value": "{{VALUE}}"
+            }
+          ]
+        }
+      },
+      {
+        "id": "frame_radius",
+        "label": {
+          "text": "Frame Radius"
+        },
+        "responsive": "devices",
+        "target": "embeds.frame",
+        "type": "spacing",
+        "valueShape": [
+          {
+            "id": "top",
+            "label": {
+              "text": "Top left"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Top right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Bottom left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "border-radius",
+              "value": "{{VALUE.top}} {{VALUE.right}} {{VALUE.bottom}} {{VALUE.left}}"
+            },
+            {
+              "property": "overflow",
+              "value": "hidden"
+            }
+          ]
+        },
+        "nativeEquivalents": {
+          "bricks": {
+            "group": "border",
+            "element": "frame",
+            "state": "normal",
+            "control": "frame_border"
+          },
+          "divi4": {
+            "group": "borders",
+            "element": "frame",
+            "state": "normal",
+            "control": "frame_border"
+          },
+          "divi5": {
+            "group": "border",
+            "element": "frame",
+            "state": "normal",
+            "control": "frame_border"
+          },
+          "lsdtb": {
+            "group": "border",
+            "element": "frame",
+            "state": "normal",
+            "control": "frame_border"
+          }
+        },
+        "nativeFormat": {
+          "elementor": {
+            "cssProperty": "border-radius",
+            "units": [
+              "px",
+              "em"
+            ]
+          }
+        }
+      },
+      {
+        "id": "frame_ratio",
+        "default": "",
+        "label": {
+          "text": "Frame Ratio"
+        },
+        "target": "embeds.frame",
+        "type": "choice",
+        "options": {
+          "": {
+            "text": "Original",
+            "domain": "listdom-elementor"
+          },
+          "16 / 9": {
+            "text": "16:9",
+            "domain": "listdom-elementor"
+          },
+          "4 / 3": {
+            "text": "4:3",
+            "domain": "listdom-elementor"
+          },
+          "1 / 1": {
+            "text": "1:1",
+            "domain": "listdom-elementor"
+          },
+          "9 / 16": {
+            "text": "9:16",
+            "domain": "listdom-elementor"
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "width",
+              "value": "100%"
+            },
+            {
+              "property": "height",
+              "value": "auto"
+            },
+            {
+              "property": "aspect-ratio",
+              "value": "{{VALUE}}"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "targets": {
+    "embeds.frame": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-embeds iframe"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-embeds iframe"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-embeds iframe"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-embeds iframe"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-embeds iframe"
+      ],
+      "block": [
+        "{{WRAPPER}} iframe"
+      ]
+    }
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "frame_style": "shared_frame_style"
+      },
+      "standardGroups": true
+    }
+  },
+  "uiAssignments": {
+    "elementor": {
+      "frame_style": [
+        "frame_border",
+        "frame_radius",
+        "frame_ratio",
+        "frame_height"
+      ]
+    }
+  },
+  "compatibility": {
+    "frame_border": {
+      "elementor": "self"
+    },
+    "frame_height": {
+      "elementor": "self"
+    },
+    "frame_radius": {
+      "elementor": "self"
+    },
+    "frame_ratio": {
+      "elementor": "self"
+    }
+  }
+}

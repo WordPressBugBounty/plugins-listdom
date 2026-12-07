@@ -1,0 +1,32 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "cs_CZ",
+    "plural-forms": "nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);"
+   },
+   "%d result": [
+    "%d výsledek",
+    "%d výsledky",
+    "%d výsledků"
+   ],
+   "%d credit charged": [
+    "Odečten %d kredit",
+    "Odečteny %d kredity",
+    "Odečteno %d kreditů"
+   ],
+   "%d credit remaining": [
+    "Zbývá %d kredit",
+    "Zbývají %d kredity",
+    "Zbývá %d kreditů"
+   ],
+   "%d credit": [
+    "%d kredit",
+    "%d kredity",
+    "%d kreditů"
+   ]
+  }
+ }
+}

@@ -38,7 +38,7 @@ class LSD_Personalize_Widgets extends LSD_Personalize
             'padding' => $normal['padding'] ?? [],
             'border_style' => $normal['border']['style'],
             'border_color' => $normal['border']['color'],
-            'border_radius' => sanitize_text_field($normal['border']['radius']) . 'px',
+            'border_radius' => self::border_radius($normal['border'] ?? []),
 
             'hover_bg_color' => sanitize_text_field($hover['bg']),
             'hover_text_color' => sanitize_text_field($hover['text']),
@@ -46,7 +46,7 @@ class LSD_Personalize_Widgets extends LSD_Personalize
             'padding_hover' => $hover['padding'] ?? [],
             'border_hover_style' => $hover['border']['style'],
             'border_hover_color' => $hover['border']['color'],
-            'hover_border_radius' => sanitize_text_field($hover['border']['radius']) . 'px',
+            'hover_border_radius' => self::border_radius($hover['border'] ?? []),
 
             'family' => sanitize_text_field($normal['typography']['family']),
             'weight' => sanitize_text_field($normal['typography']['weight']),

@@ -239,8 +239,7 @@ class LSD_Customizer_Profile extends LSD_Customizer
                     'left' => $defaults['border']['left'] ?? 0,
                     'style' => $defaults['border']['style'] ?? 'none',
                     'color' => $defaults['border']['color'] ?? '#fff',
-                    'radius' => $defaults['border']['radius'] ?? 5,
-                ],
+                ] + self::corners($defaults['border'] ?? [], 5),
             ],
             'padding' => [
                 'type' => 'padding',

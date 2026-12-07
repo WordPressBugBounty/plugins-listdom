@@ -2829,7 +2829,7 @@ jQuery(function ($)
         });
     });
 
-    // Multi-value chain toggle (padding, border, margin)
+    // Multi-value chain toggle for spacing, borders, and corner radii.
     (function ($) {
         const selectors = {
             group: '[data-lsd-multi-field]',
@@ -2839,7 +2839,7 @@ jQuery(function ($)
         let syncLock = false;
 
         const resolveInputValue = (value) => (value ?? '').toString().trim();
-        const getGroupInputs = ($group) => $group.find('input[type="number"]');
+        const getGroupInputs = ($group) => $group.find('input[type="number"], input[type="text"]');
         const areGroupValuesLinked = ($group) => {
             const values = getGroupInputs($group).map(function ()
             {
@@ -2887,7 +2887,7 @@ jQuery(function ($)
         {
             if (syncLock) return;
 
-            const $inputs = $group.find('input[type="number"]');
+            const $inputs = getGroupInputs($group);
             if (!$inputs.length) return;
 
             const value = ($source && $source.length) ? $source.val() : $inputs.first().val();
@@ -2899,6 +2899,14 @@ jQuery(function ($)
                 $(this).val(value).trigger('change');
             });
             syncLock = false;
+        };
+
+        // Show border inputs only for visible border styles.
+        const refreshBorderStyle = ($border) =>
+        {
+            const style = $border.find('.lsd-border-style-wrapper select').val();
+            $border.find('.lsd-border-width-wrapper, .lsd-border-color-wrapper')
+                .toggleClass('lsd-util-hide', !style || style === 'none');
         };
 
         $(document).on('click', selectors.toggle, function (event)
@@ -2920,7 +2928,7 @@ jQuery(function ($)
             }
         });
 
-        $(document).on('input change', `${selectors.group} input[type="number"]`, function ()
+        $(document).on('input change', `${selectors.group} input[type="number"], ${selectors.group} input[type="text"]`, function ()
         {
             const $input = $(this);
             const $group = $input.closest(selectors.group);
@@ -2931,8 +2939,22 @@ jQuery(function ($)
             syncGroup($group, $input);
         });
 
-        $(document).ready(() => refreshLinkedState());
-        $(document).on('ajaxComplete', () => refreshLinkedState());
+        $(document).on('change', '.lsd-border-wrapper .lsd-border-style-wrapper select', function ()
+        {
+            refreshBorderStyle($(this).closest('.lsd-border-wrapper'));
+        });
+
+        const refreshBorders = () =>
+        {
+            refreshLinkedState();
+            $('.lsd-border-wrapper').each(function ()
+            {
+                refreshBorderStyle($(this));
+            });
+        };
+
+        $(document).ready(refreshBorders);
+        $(document).on('ajaxComplete', refreshBorders);
     })(jQuery);
 
     // Iconset controls (shared backend UI)
@@ -3213,7 +3235,7 @@ jQuery(function ($)
 
             state.queue.push({
                 place_id: place.place_id,
-                title: $.trim(place.seed_title || place.name || '') || config.strings.untitledPlace || 'Untitled Place',
+                title: String(place.seed_title || place.name || '').trim() || config.strings.untitledPlace || 'Untitled Place',
                 address: place.address || ''
             });
 
@@ -3272,7 +3294,7 @@ jQuery(function ($)
             const northEast = bounds.getNorthEast();
             const southWest = bounds.getSouthWest();
             const payload = {
-                query: $.trim($query.val()),
+                query: String($query.val() ?? '').trim(),
                 type: $type.val() || '',
                 bounds: {
                     north: northEast.lat(),
@@ -3302,7 +3324,7 @@ jQuery(function ($)
                     return;
                 }
 
-                state.places = $.isArray(response.results) ? response.results.map(function (place)
+                state.places = Array.isArray(response.results) ? response.results.map(function (place)
                 {
                     place.seed_title = place.name || '';
                     return place;
@@ -3350,7 +3372,7 @@ jQuery(function ($)
 
                 let html = '';
 
-                if ($.isArray(response.created) && response.created.length)
+                if (Array.isArray(response.created) && response.created.length)
                 {
                     html += '<div class="lsdaddgpl-result-group"><h4>' + escapeHtml(response.message || '') + '</h4><ul>';
                     response.created.forEach(function (item)
@@ -3360,7 +3382,7 @@ jQuery(function ($)
                     html += '</ul></div>';
                 }
 
-                if ($.isArray(response.skipped) && response.skipped.length)
+                if (Array.isArray(response.skipped) && response.skipped.length)
                 {
                     html += '<div class="lsdaddgpl-result-group"><h4>' + escapeHtml(config.strings.skipped || 'Skipped') + '</h4><ul>';
                     response.skipped.forEach(function (item)
@@ -3553,7 +3575,7 @@ jQuery(function ($)
 
         const readableTypes = function (types)
         {
-            if (!$.isArray(types)) return '';
+            if (!Array.isArray(types)) return '';
 
             return types.map(function (item)
             {
@@ -3617,7 +3639,7 @@ jQuery(function ($)
 
         const multilineRowHtml = function (label, values, actions)
         {
-            if (!$.isArray(values) || !values.length) return '';
+            if (!Array.isArray(values) || !values.length) return '';
 
             const lines = values.map(function (value)
             {
@@ -3641,7 +3663,7 @@ jQuery(function ($)
 
         const renderSuggestions = function (details)
         {
-            const openingHours = $.isArray(details.opening_hours) ? details.opening_hours : [];
+            const openingHours = Array.isArray(details.opening_hours) ? details.opening_hours : [];
             const matchedCategory = details.matched_category || {};
             const categoryActions = matchedCategory.id
                 ? '<button type="button" class="button button-small" data-apply-category="' + escapeHtml(matchedCategory.id) + '">' + escapeHtml(config.strings.applyCategory || 'Apply Category') + '</button>'
@@ -3691,7 +3713,7 @@ jQuery(function ($)
                 return;
             }
 
-            if (!$.isArray(results) || !results.length)
+            if (!Array.isArray(results) || !results.length)
             {
                 $searchResults.html(searchEmptyHtml(config.strings.searchNoMatches || 'No matching Google Places were found.'));
                 return;
@@ -3783,7 +3805,7 @@ jQuery(function ($)
 
         const searchPlaces = debounce(function ()
         {
-            const query = $.trim($searchInput.val());
+            const query = String($searchInput.val() ?? '').trim();
             $searchClear.toggle(query.length > 0);
 
             if (query.length < 2)
@@ -4366,7 +4388,14 @@ jQuery(function ($)
 (function ($)
 {
     const bodyClass = 'lsd-announcements-panel-open';
+    const privateNotice = '[data-lsd-private-notice-ttl]';
+    const pageStartedAt = window.performance.timeOrigin || Date.now() - window.performance.now();
+    const $inbox = $('#lsd-announcements-panel');
+    const noticeSite = $inbox.attr('data-lsd-private-notice-site');
+    const invalidationKey = noticeSite ? 'lsd-private-notices:' + noticeSite : '';
+    let lastInvalidation = pageStartedAt;
     let closeTimer = null;
+    let expiryTimer = null;
 
     function elements()
     {
@@ -4383,6 +4412,8 @@ jQuery(function ($)
         const {$body, $button, $overlay, $panel} = elements();
         if (!$panel.length) return;
 
+        checkPrivateInvalidation();
+        removeExpiredPrivateNotices();
         clearTimeout(closeTimer);
         $overlay.add($panel).removeAttr('hidden');
         $panel.attr('aria-hidden', 'false');
@@ -4426,6 +4457,7 @@ jQuery(function ($)
         const {$panel} = elements();
         if (!$panel.length) return;
 
+        removeExpiredPrivateNotices();
         $panel.find('[data-lsd-announcements-tab]').each(function ()
         {
             const $tab = $(this);
@@ -4480,6 +4512,50 @@ jQuery(function ($)
         }
     }
 
+    function visibleActiveCount()
+    {
+        return $('[data-lsd-announcements-list="active"]').children('.lsd-announcement-item').length;
+    }
+
+    function pageElapsed()
+    {
+        // Measure from navigation so loading the page spends part of the lease,
+        // without comparing the browser's clock directly to the site's clock.
+        return Math.max(window.performance.now(), Date.now() - pageStartedAt);
+    }
+
+    function privateNoticeTimeLeft($item)
+    {
+        return Number($item.attr('data-lsd-private-notice-ttl')) - pageElapsed();
+    }
+
+    function removeExpiredPrivateNotices()
+    {
+        clearTimeout(expiryTimer);
+        let next = Infinity;
+        let removed = false;
+
+        $inbox.find(privateNotice).each(function ()
+        {
+            const $item = $(this);
+            const remaining = privateNoticeTimeLeft($item);
+            if (remaining > 0) next = Math.min(next, remaining);
+            else
+            {
+                $item.remove();
+                removed = true;
+            }
+        });
+
+        if (removed)
+        {
+            updateActiveCount(visibleActiveCount());
+            updateEmptyStates();
+        }
+
+        if (Number.isFinite(next)) expiryTimer = setTimeout(removeExpiredPrivateNotices, Math.ceil(next));
+    }
+
     function insertDismissedItem($item)
     {
         const $list = $('[data-lsd-announcements-list="dismissed"]');
@@ -4504,6 +4580,103 @@ jQuery(function ($)
         updateEmptyState($list);
     }
 
+    function reconcilePrivateNotices(notices, requestedAt)
+    {
+        $inbox.find(privateNotice).each(function ()
+        {
+            const $item = $(this);
+            const authorized = notices && notices[$item.attr('data-lsd-announcement-id')];
+            if (!authorized || !Number.isFinite(authorized.remaining_ms) || authorized.remaining_ms <= 0)
+            {
+                $item.remove();
+                return;
+            }
+
+            // Only shorten the existing deadline. Count the entire AJAX
+            // request against it, and never restore a card from a past response.
+            const deadline = Math.min(Number($item.attr('data-lsd-private-notice-ttl')), requestedAt + authorized.remaining_ms);
+            if (!(deadline > pageElapsed()))
+            {
+                $item.remove();
+                return;
+            }
+
+            $item.attr('data-lsd-private-notice-ttl', deadline);
+            if (authorized.dismissed && $item.parent().is('[data-lsd-announcements-list="active"]'))
+            {
+                $item.find('[data-lsd-announcement-dismiss]').remove();
+                insertDismissedItem($item);
+            }
+        });
+
+        removeExpiredPrivateNotices();
+        updateActiveCount(visibleActiveCount());
+        updateEmptyStates();
+    }
+
+    function checkPrivateInvalidation()
+    {
+        if (!invalidationKey) return;
+        try
+        {
+            const invalidatedAt = Number(window.localStorage.getItem(invalidationKey));
+            if (invalidatedAt > lastInvalidation)
+            {
+                lastInvalidation = invalidatedAt;
+                reconcilePrivateNotices(null, 0);
+            }
+        }
+        catch (error)
+        {
+            // Browser storage can be unavailable. The normal lease still applies.
+        }
+    }
+
+    function publishPrivateInvalidation()
+    {
+        if (!invalidationKey) return;
+        lastInvalidation = Date.now();
+        try { window.localStorage.setItem(invalidationKey, String(lastInvalidation)); }
+        catch (error) {}
+    }
+
+    function dismissPrivateAnnouncement($button, id, nonce)
+    {
+        checkPrivateInvalidation();
+        const $item = $button.closest(privateNotice);
+        if (!$item.parent().length || privateNoticeTimeLeft($item) <= 0)
+        {
+            removeExpiredPrivateNotices();
+            return;
+        }
+
+        const requestedAt = pageElapsed();
+        $button.prop('disabled', true);
+
+        function complete(response)
+        {
+            checkPrivateInvalidation();
+            const data = response && response.data;
+            reconcilePrivateNotices(data && data.private_notices, requestedAt);
+
+            if (!response || !response.success)
+            {
+                showMessage((data && data.message) || window.lsd.i18n_announcements_dismiss_failed);
+            }
+            $button.prop('disabled', false);
+        }
+
+        $.post(window.lsd.ajaxurl, {
+            action: 'lsd_announcements_dismiss',
+            _wpnonce: nonce,
+            id: id,
+            private_notice: '1'
+        }).done(complete).fail(function (xhr)
+        {
+            complete(xhr.responseJSON);
+        });
+    }
+
     function dismissAnnouncement($button)
     {
         const id = $button.data('lsdAnnouncementDismiss');
@@ -4511,6 +4684,11 @@ jQuery(function ($)
         if (!id || !nonce) return;
 
         const $item = $button.closest('.lsd-announcement-item');
+        if ($item.is(privateNotice))
+        {
+            dismissPrivateAnnouncement($button, id, nonce);
+            return;
+        }
         const $activeList = $item.closest('[data-lsd-announcements-list]');
         const $dismissedItem = $item.clone();
 
@@ -4536,12 +4714,8 @@ jQuery(function ($)
                 $item.remove();
                 updateEmptyState($activeList);
                 insertDismissedItem($dismissedItem);
+                updateActiveCount(visibleActiveCount());
             });
-
-            if (response.data && typeof response.data.active_count !== 'undefined')
-            {
-                updateActiveCount(response.data.active_count);
-            }
         }).fail(function ()
         {
             showMessage(window.lsd && window.lsd.i18n_announcements_dismiss_failed ? window.lsd.i18n_announcements_dismiss_failed : '');
@@ -4573,9 +4747,32 @@ jQuery(function ($)
         .on('keydown', function (event)
         {
             if (event.key === 'Escape') closePanel();
+        })
+        .on('lsd-private-announcements-invalidated', function ()
+        {
+            reconcilePrivateNotices(null, 0);
+            publishPrivateInvalidation();
+        })
+        .on('visibilitychange', function ()
+        {
+            checkPrivateInvalidation();
+            removeExpiredPrivateNotices();
         });
 
+    $(window).on('storage', function (event)
+    {
+        if (event.originalEvent.key === invalidationKey) checkPrivateInvalidation();
+    }).on('pageshow focus', function ()
+    {
+        checkPrivateInvalidation();
+        removeExpiredPrivateNotices();
+    });
+
+    if ($inbox.is('[data-lsd-private-notice-reconnect]')) publishPrivateInvalidation();
+    else checkPrivateInvalidation();
+    removeExpiredPrivateNotices();
     updateEmptyStates();
+    updateActiveCount(visibleActiveCount());
 })(jQuery);
 
 // Webilia Business Data Importer
@@ -5055,6 +5252,9 @@ jQuery(function ($)
     const renderEntry = function (entry)
     {
         state.entry = entry;
+                    const canImport = entry.channel !== 'ability';
+                    $root.find('[data-business-data-select-all]').parent().prop('hidden', !canImport);
+                    $root.find('[data-business-data-next]').prop('hidden', !canImport);
         const search = entry.request || {};
         const latitude = search.latitude === undefined || search.latitude === null || search.latitude === '' ? NaN : Number(search.latitude);
         const longitude = search.longitude === undefined || search.longitude === null || search.longitude === '' ? NaN : Number(search.longitude);
@@ -5096,7 +5296,11 @@ jQuery(function ($)
             const websiteHtml = website ? '<a href="' + escapeHtml(website) + '" target="_blank" rel="nofollow noopener noreferrer">' + escapeHtml(place.website) + '</a>' : '';
             const statusLabel = {open: config.strings.operatingOpen, temporarily_closed: config.strings.operatingTemporarilyClosed, permanently_closed: config.strings.operatingPermanentlyClosed}[status];
 
-            return '<article><label class="lsd-business-data-result-title"><input type="checkbox" data-place-id="' + escapeHtml(place.id) + '"><strong>' + escapeHtml(place.name || config.strings.untitledBusiness) + '</strong></label>'
+                        const title = '<strong>' + escapeHtml(place.name || config.strings.untitledBusiness) + '</strong>';
+                        const titleHtml = canImport
+                            ? '<label class="lsd-business-data-result-title"><input type="checkbox" data-place-id="' + escapeHtml(place.id) + '">' + title + '</label>'
+                            : '<div class="lsd-business-data-result-title">' + title + '</div>';
+                        return '<article>' + titleHtml
                 + '<div class="lsd-business-data-result-details">'
                 + (place.address ? '<div class="lsd-business-data-result-address">' + escapeHtml(place.address) + '</div>' : '')
                 + (place.brand && place.brand.name ? '<div>' + escapeHtml(place.brand.name) + '</div>' : '')

@@ -63,6 +63,9 @@ $gallery_alt_id_suffix = $dashboard instanceof LSD_Shortcodes_Dashboard
 
         <div class="lsd-col-2 <?php echo LSD_Base::get_lsd_class('section-heading'); ?>">
             <h3 class="<?php echo \LSD_Base::get_lsd_class('title'); ?>"><?php esc_html_e('Gallery', 'listdom'); ?><?php $dashboard && $dashboard->required_html('_gallery'); ?></h3>
+            <?php if ($dashboard && $dashboard->featured_image_from_gallery()): ?>
+                <p class="<?php echo LSD_Base::get_lsd_class('description'); ?>"><?php esc_html_e('Drag the image you want to feature to the first position.', 'listdom'); ?></p>
+            <?php endif; ?>
             <?php if ($dashboard && trim($gallery_max_size)): ?>
                 <p class="<?php echo LSD_Base::get_lsd_class('description'); ?>"><?php echo sprintf(
                     /* translators: %s: Maximum allowed image size in kilobytes. */

@@ -39,6 +39,8 @@ class LSD_PTypes_Listing extends LSD_PTypes
         add_action('add_meta_boxes', [$this, 'register_metaboxes'], 10, 2);
         add_action('save_post', [$this, 'save'], 10, 2);
         add_filter('admin_post_thumbnail_html', [$this, 'featured_image_alt'], 10, 3);
+        foreach (['added_post_meta', 'updated_post_meta', 'deleted_post_meta'] as $hook)
+            add_action($hook, [$this, 'clear_gallery_featured_image_source'], 10, 3);
         add_filter('post_type_link', [$this, 'filter_link'], 10, 2);
 
         // AI Editor Button
@@ -207,10 +209,22 @@ class LSD_PTypes_Listing extends LSD_PTypes
         return $content;
     }
 
+    public function clear_gallery_featured_image_source($meta_id, $post_id, $meta_key): void
+    {
+        // A gallery-driven save records its source after assigning the thumbnail.
+        if ($meta_key === '_thumbnail_id' && get_post_meta($post_id, LSD_Entity_Listing::GALLERY_FEATURED_IMAGE_META, true))
+            delete_post_meta($post_id, LSD_Entity_Listing::GALLERY_FEATURED_IMAGE_META);
+    }
+
     public function save($post_id, $post)
     {
         // It's not a listing
         if ($post->post_type !== $this->PT) return;
+
+        // The dashboard saves the validated gallery after wp_update_post().
+        if (!empty($this->settings['submission_featured_image_from_gallery']) &&
+            (doing_action('wp_ajax_lsd_dashboard_listing_save') || doing_action('wp_ajax_nopriv_lsd_dashboard_listing_save'))
+        ) return;
 
         // Nonce is not set!
         if (!isset($_POST['_lsdnonce'])) return;

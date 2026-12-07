@@ -20,210 +20,7 @@ class LSD_Template_Elements_Attributes extends LSD_Template
 
     public function controls(): void
     {
-        $this->start_controls_section('content_' . $this->key,
-        [
-            'label' => esc_html__('Options', 'listdom'),
-            'tab'   => self::TAB_CONTENT,
-        ]);
-
-        $this->add_control('layout',
-        [
-            'type'    => 'select',
-            'class'   => 'lsd-admin-input',
-            'label'   => esc_html__('Layout', 'listdom'),
-            'default' => 'column',
-            'options' => [
-                'column' => esc_html__('Default', 'listdom'),
-                'row'    => esc_html__('Inline', 'listdom'),
-            ],
-            'selectors' => [
-                '{{WRAPPER}} .lsdtb-card-attributes' => 'flex-direction:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('show_icons',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Show Icons', 'listdom'),
-            'default' => 0,
-        ]);
-
-        $this->add_control('show_attribute_title',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Show Custom Field Title', 'listdom'),
-            'default' => 1,
-        ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('fields_'. $this->key,
-        [
-           'label' => esc_html__('Custom Fields', 'listdom'),
-           'tab'   => self::TAB_CONTENT,
-        ]);
-
-        $terms = LSD_Main::get_attributes();
-        $fields = [];
-        foreach ($terms as $term)
-        {
-            $fields[$term->slug] = $term->name;
-        }
-
-        $this->add_control('fields',
-            [
-                'type'        => 'repeater',
-                'label'       => esc_html__('Fields', 'listdom'),
-                'description' => esc_html__('Select your desired fields to display', 'listdom'),
-                'fields'      => [
-                    [
-                        'id'      => 'field_id',
-                        'type'    => 'select',
-                        'class'   => 'lsd-admin-input',
-                        'label'   => '',
-                        'options' => $fields,
-                    ],
-                    [
-                        'id'      => 'field_global_icon',
-                        'type'    => 'switcher',
-                        'label'   => esc_html__('Global Icon', 'listdom'),
-                        'default' => 1,
-                        'condition' => [
-                            'show_icons' => true,
-                        ]
-                    ],
-                    [
-                        'id'    => 'field_icon',
-                        'class'   => 'lsd-admin-input',
-                        'type'  => 'iconpicker',
-                        'label' => esc_html__('Icon', 'listdom'),
-                        'condition' => [
-                            'field_global_icon' => false,
-                            'show_icons' => true,
-                        ]
-                    ],
-                    [
-                        'id'      => 'field_display_name',
-                        'type'    => 'switcher',
-                        'label'   => esc_html__('Name', 'listdom'),
-                        'default' => 1,
-                    ],
-                    [
-                        'id'      => 'field_display_value',
-                        'type'    => 'switcher',
-                        'label'   => esc_html__('Value', 'listdom'),
-                        'default' => 1,
-                    ],
-                    [
-                        'id'      => 'field_link_icon',
-                        'type'    => 'switcher',
-                        'label'   => esc_html__('Link Icon', 'listdom'),
-                        'default' => 0,
-                        'condition' => [
-                            'show_icons' => true,
-                        ]
-                    ],
-                    [
-                        'id'      => 'field_link_name',
-                        'type'    => 'switcher',
-                        'label'   => esc_html__('Link Name', 'listdom'),
-                        'default' => 0,
-                    ],
-                ],
-            ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('style_' . $this->key,
-        [
-            'label'      => esc_html__('Style', 'listdom'),
-            'responsive' => true,
-            'tab'        => self::TAB_STYLE,
-        ]);
-
-        $this->add_control('icon_scale',
-        [
-            'type'       => 'number',
-            'class'      => 'lsd-admin-input',
-            'label'      => esc_html__('Icon Scale', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key img' => 'transform:scale({{VALUE}});',
-                '{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key svg' => 'transform:scale({{VALUE}});',
-                '{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key i' => 'transform:scale({{VALUE}});',
-            ],
-        ]);
-
-        $this->add_control('attributes_typography',
-        [
-            'type'       => 'typography',
-            'label'      => esc_html__('Typography', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsdtb-card-attributes, {{WRAPPER}} .lsdtb-card-attributes a' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('checkbox_values_' . $this->key,
-        [
-            'label'      => esc_html__('Checkbox Values', 'listdom'),
-            'responsive' => true,
-            'tab'        => self::TAB_STYLE,
-        ]);
-
-        $this->add_control('checkbox_value_items_typography',
-        [
-            'type'       => 'typography',
-            'label'      => esc_html__('Value Item Typography', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value-item' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('checkbox_value_items_color',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Value Item Color', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value-item' => 'color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('checkbox_value_items_bg',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Value Item Background', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value-item' => 'background-color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('checkbox_value_items_padding',
-        [
-            'type'       => 'padding',
-            'label'      => esc_html__('Padding', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value-item' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('checkbox_value_items_border',
-        [
-            'type'       => 'border',
-            'label'      => esc_html__('Border', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value-item' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->end_controls_section();
+        $this->register_widget('attributes');
     }
 
     public function render(array $args = []): string
@@ -233,11 +30,17 @@ class LSD_Template_Elements_Attributes extends LSD_Template
 
         $settings = isset($args['settings']) && is_array($args['settings']) ? $args['settings'] : [];
         $content_settings = isset($settings['content']) && is_array($settings['content']) ? $settings['content'] : [];
+        $values = (new LSD_Controls_Adapter_Template(LSD_Controls::registry()))
+            ->contents('attributes', $settings);
+        $hide_empty = $values['hide_empty'] ?? true;
+        $show_separators = $values['show_separators'] ?? true;
+        $layout = $values['attribute_layout'] ?? 'column';
+        if (!in_array($layout, ['column', 'row', 'table'], true)) $layout = 'column';
         $fields = isset($content_settings['fields']) && is_array($content_settings['fields']) ? $content_settings['fields'] : [];
 
         $listing_attributes = get_post_meta($listing_id, 'lsd_attributes', true);
         if (!is_array($listing_attributes)) $listing_attributes = [];
-        if (!count($listing_attributes) || !count($fields)) return '';
+        if (!count($fields) || (!count($listing_attributes) && $hide_empty)) return '';
 
         $show_icons = !empty($content_settings['show_icons']);
         $show_attribute_title = !isset($content_settings['show_attribute_title']) || !empty($content_settings['show_attribute_title']);
@@ -260,7 +63,7 @@ class LSD_Template_Elements_Attributes extends LSD_Template
 
             $has_value = trim((string) $value) !== '';
             if ($att->type === 'url') $has_value = trim((string) $raw_value) !== '';
-            if (!$has_value) continue;
+            if (!$has_value && $hide_empty) continue;
 
             $icon = '';
             if ($show_icons)
@@ -276,7 +79,7 @@ class LSD_Template_Elements_Attributes extends LSD_Template
             }
 
             $display_name = !empty($field['field_display_name']) && $show_attribute_title;
-            $name = $display_name ? esc_html($term->name) . ': ' : '';
+            $name = $display_name ? esc_html($term->name) . ($show_separators ? ': ' : '') : '';
 
             $display_value = $value;
             if ($att->type === 'url')
@@ -298,13 +101,13 @@ class LSD_Template_Elements_Attributes extends LSD_Template
                 if ($link_name && $name !== '' && $link_url !== '')
                 {
                     $name_text = esc_html($term->name);
-                    $name = '<a href="' . esc_attr($link_url) . '">' . $name_text . '</a>: ';
+                    $name = '<a href="' . esc_attr($link_url) . '">' . $name_text . '</a>' . ($show_separators ? ': ' : '');
                 }
             }
             else if (in_array($att->type, ['checkbox', 'dropdown'], true))
             {
                 $items = $this->get_attribute_items($att->type, $raw_value);
-                if (!count($items)) continue;
+                if (!count($items) && $hide_empty) continue;
                 $display_value = $this->render_attribute_items($items);
             }
 
@@ -326,7 +129,7 @@ class LSD_Template_Elements_Attributes extends LSD_Template
 
         if (trim($output) === '') return '';
 
-        return '<div class="lsd-template-element-attributes lsdtb-card-attributes">' . $output . '</div>';
+        return '<div class="lsd-template-element-attributes lsdtb-card-attributes lsd-layout-' . esc_attr($layout) . '">' . $output . '</div>';
     }
 
     private function get_attribute_items(string $type, $raw_value): array

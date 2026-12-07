@@ -560,12 +560,21 @@ class LSD_Settings_Core
                     'line_height' => ['type' => ['object', 'number', 'string'], 'anyOf' => [$unit($field['line_height_units'] ?? ['px', 'em', 'rem', '%']), $number]], 'size_unit' => ['type' => 'string', 'enum' => ['px', 'em', 'rem', '%']],
                     'line_height_unit' => ['type' => 'string', 'enum' => ['px', 'em', 'rem', '%']]]
                 : array_fill_keys(['top', 'right', 'bottom', 'left'], $number);
-            if ($type === 'border') $properties += ['radius' => $number, 'color' => $color, 'style' => ['type' => 'string', 'enum' => ['none', 'solid', 'dotted', 'dashed', 'double', 'inherit']]];
+            if ($type === 'border') $properties += ['radius' => $number, 'radius_top_left' => $number,
+                'radius_top_right' => $number, 'radius_bottom_right' => $number, 'radius_bottom_left' => $number,
+                'color' => $color, 'style' => ['type' => 'string', 'enum' => ['none', 'solid', 'dotted', 'dashed', 'double', 'inherit']]];
         }
         else return null;
         // Replacing a structured leaf requires all applicable form/default members.
         $required = $type === 'typography' ? ($field['include'] ?? ['family', 'weight', 'align', 'size', 'line_height']) : array_keys($properties);
         $required = array_values(array_unique(array_merge($required, array_keys((array) ($field['default'] ?? [])))));
+        if ($type === 'border')
+        {
+            $required = ['top', 'right', 'bottom', 'left', 'color', 'style'];
+            return ['type' => 'object', 'required' => $required, 'properties' => $properties,
+                'anyOf' => [['required' => ['radius']], ['required' => ['radius_top_left', 'radius_top_right', 'radius_bottom_right', 'radius_bottom_left']]],
+                'additionalProperties' => false, 'maxProperties' => count($properties)];
+        }
         return ['type' => 'object', 'required' => $required, 'properties' => $properties, 'additionalProperties' => false, 'maxProperties' => 10];
     }
 }

@@ -4,6 +4,9 @@ class LSD_Notifications extends LSD_Base
 {
     public function init()
     {
+        // Send History
+        (new LSD_Notifications_Logs())->init();
+
         // Notification Post Type
         $ptype = new LSD_PTypes_Notification();
         $ptype->init();

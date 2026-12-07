@@ -10,6 +10,9 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
         $name = $this->credential($request, 'name');
         $email = $this->credential($request, 'email');
         $password = $this->credential($request, 'password');
+        $consent = $request->get_param('lsd_privacy_consent') === '1';
+        if (LSD_Privacy::is_consent_enabled('register') && !$consent)
+            return $this->security_error(new WP_Error('lsd_auth_consent', LSD_Privacy::consent_required_text()));
 
         // Required Data
         if (trim($email) === '' || trim($password) === '') return $this->response([
@@ -50,6 +53,9 @@ class LSD_API_Controllers_Register extends LSD_API_Controller
         ]);
 
         LSD_User::maybe_send_verification_email($response);
+
+        if ($consent) update_user_meta($response, 'lsd_privacy_consent', LSD_Privacy::create_log(['context' => 'user_registration', 'email' => $email, 'user_id' => $response]));
+        if ($request->get_param('terms_accepted') === '1') update_user_meta($response, '_lsd_mobile_terms_accepted_at', current_time('mysql', true));
 
         // Trigger Action
         do_action('lsd_api_user_registered', $response, $request);

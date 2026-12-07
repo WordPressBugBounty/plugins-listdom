@@ -64,7 +64,12 @@ function lsdBindWebiliaConnectDisconnectForms()
         $alert.removeClass('lsd-error lsd-success lsd-alert').empty();
         jQuery.post(ajaxurl, $form.serialize() + '&action=lsd_webilia_connect_disconnect', function(response)
         {
-            if (response.success) { window.location.reload(); return; }
+            if (response.success)
+            {
+                jQuery(document).trigger('lsd-private-announcements-invalidated');
+                window.location.reload();
+                return;
+            }
             loading.stop();
             $alert.addClass('lsd-alert lsd-error').text(response.message || '<?php echo esc_js(__('Unable to disconnect this website.', 'listdom')); ?>');
         }, 'json').fail(function() { loading.stop(); $alert.addClass('lsd-alert lsd-error').text('<?php echo esc_js(__('Unable to disconnect this website.', 'listdom')); ?>'); });

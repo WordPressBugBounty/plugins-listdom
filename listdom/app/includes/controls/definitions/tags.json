@@ -1,0 +1,946 @@
+{
+  "id": "tags",
+  "label": {
+    "text": "Tags"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "enable_links",
+        "label": {
+          "text": "Enable Archive Links"
+        },
+        "type": "switch",
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content_tags",
+            "order": 20
+          }
+        }
+      }
+    ],
+    "style": [
+      {
+        "id": "box_background_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "target": "tags.box_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border_radius_padding",
+        "overrides": {
+          "border": {
+            "id": "box_border",
+            "target": "tags.box_background_color",
+            "nativeUi": {
+              "elementor": {
+                "section": "box_section",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "box_tags",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": null,
+            "states": null
+          },
+          "radius": {
+            "id": "box_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "tags.box_border_radius",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius"
+              },
+              "lsdtb": {
+                "type": "border"
+              },
+              "divi4": {
+                "type": "range"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "box_section",
+                "order": 30
+              }
+            }
+          },
+          "padding": {
+            "id": "box_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "tags.box_background_color",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeUi": {
+              "elementor": {
+                "section": "box_section",
+                "order": 40
+              },
+              "lsdtb": {
+                "section": "box_tags",
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "collection_column_gap",
+        "label": {
+          "text": "Collection Column Gap"
+        },
+        "responsive": "devices",
+        "target": "tags.collection_column_gap",
+        "type": "dimension",
+        "css": {
+          "property": "column-gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "collection_columns",
+        "label": {
+          "text": "Collection Columns"
+        },
+        "responsive": "devices",
+        "target": "tags.collection_column_gap",
+        "type": "choice",
+        "options": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "display",
+              "value": "grid !important"
+            },
+            {
+              "property": "grid-template-columns",
+              "value": "repeat({{VALUE}}, minmax(0, 1fr))"
+            }
+          ]
+        },
+        "nativeFormat": {
+          "bricks": {
+            "runtimeCss": true
+          }
+        }
+      },
+      {
+        "id": "collection_row_gap",
+        "label": {
+          "text": "Collection Row Gap"
+        },
+        "responsive": "devices",
+        "target": "tags.collection_column_gap",
+        "type": "dimension",
+        "css": {
+          "property": "row-gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "gap",
+        "label": {
+          "text": "Gap Between Items"
+        },
+        "responsive": "devices",
+        "target": "tags.gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "item_background_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "tags.item_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "id": "item_border",
+            "target": "tags.item_border",
+            "nativeUi": {
+              "elementor": {
+                "section": "items_section",
+                "order": 60
+              },
+              "lsdtb": {
+                "section": "items_tags",
+                "order": 40,
+                "tab": "items_normal_tab"
+              }
+            },
+            "nativeEquivalents": null
+          },
+          "radius": {
+            "id": "item_border_radius",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "tags.item_border_radius",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius"
+              },
+              "lsdtb": {
+                "type": "border"
+              },
+              "divi4": {
+                "type": "range"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "items_section",
+                "order": 70
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "item_color",
+        "label": {
+          "text": "Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "tags.item_background_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "item_hover_background_color",
+        "label": {
+          "text": "Hover Background Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "tags.item_hover_background_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "item_hover_border",
+            "states": [
+              "hover"
+            ],
+            "target": "tags.item_hover_border",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "items_tags",
+                "order": 80,
+                "tab": "items_hover_tab"
+              }
+            },
+            "nativeEquivalents": null
+          }
+        }
+      },
+      {
+        "id": "item_hover_color",
+        "label": {
+          "text": "Hover Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "tags.item_hover_background_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "items_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "tags.item_background_color",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeUi": {
+              "elementor": {
+                "section": "items_section",
+                "order": 80
+              },
+              "lsdtb": {
+                "section": "items_tags",
+                "order": 50,
+                "tab": "items_normal_tab"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "layout",
+        "label": {
+          "text": "Layout"
+        },
+        "options": {
+          "column": "Block",
+          "grid": "Grid",
+          "row": "Inline"
+        },
+        "target": "tags.layout",
+        "type": "choice",
+        "css": {
+          "property": "flex-direction"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "selectorsDictionary": {
+              "grid": "row"
+            }
+          },
+          "bricks": {
+            "allowedOptions": [
+              "row",
+              "column"
+            ]
+          },
+          "divi5": {
+            "allowedOptions": [
+              "row",
+              "column"
+            ]
+          },
+          "lsdtb": {
+            "allowedOptions": [
+              "row",
+              "column"
+            ]
+          }
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content_tags",
+            "order": 10,
+            "crossScope": true
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "tags_typography",
+            "target": "tags.tags_typography",
+            "nativeUi": {
+              "elementor": {
+                "section": "items_section",
+                "order": 10
+              },
+              "lsdtb": {
+                "section": "items_tags",
+                "order": 10,
+                "tab": "items_normal_tab"
+              }
+            },
+            "nativeEquivalents": null
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content_section": "shared_content",
+        "box_section": "shared_box",
+        "items_section": "shared_items",
+        "collection_style": "shared_collection_style"
+      },
+      "standardGroups": true
+    },
+    "lsdtb": {
+      "groups": {
+        "content_tags": {
+          "label": {
+            "text": "Options"
+          },
+          "scope": "content"
+        },
+        "box_tags": {
+          "label": {
+            "text": "Box"
+          }
+        },
+        "items_tags": {
+          "label": {
+            "text": "Items"
+          },
+          "tabs": {
+            "id": "items_style_tabs",
+            "items": {
+              "items_normal_tab": {
+                "id": "items_normal_tab",
+                "label": {
+                  "text": "Normal"
+                }
+              },
+              "items_hover_tab": {
+                "id": "items_hover_tab",
+                "label": {
+                  "text": "Hover"
+                }
+              }
+            }
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "tags.box_background_color": {
+      "divi5": [
+        ".lsdadddiv-card-tags"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "tags.collection_column_gap": {
+      "divi5": [
+        ".lsdadddiv-card-tags ul"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags ul"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags ul"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags ul"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags ul"
+      ],
+      "block": [
+        "{{WRAPPER}} ul"
+      ]
+    },
+    "tags.item_background_color": {
+      "divi5": [
+        ".lsdadddiv-card-tags a",
+        ".lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags a",
+        "{{WRAPPER}} .lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags a, {{WRAPPER}} .lsdaddelm-card-tags span.lsd-single-term"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags a, {{WRAPPER}} .lsdtb-card-tags span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags a, {{WRAPPER}} .lsdaddbrx-card-tags span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} a, {{WRAPPER}} span.lsd-single-term"
+      ]
+    },
+    "tags.item_hover_background_color": {
+      "divi5": [
+        ".lsdadddiv-card-tags li:hover a",
+        ".lsdadddiv-card-tags li:hover span.lsd-single-term",
+        ".lsdadddiv-card-tags li:focus-within a",
+        ".lsdadddiv-card-tags li:focus-within span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags li:hover a",
+        "{{WRAPPER}} .lsdadddiv-card-tags li:hover span.lsd-single-term",
+        "{{WRAPPER}} .lsdadddiv-card-tags li:focus-within a",
+        "{{WRAPPER}} .lsdadddiv-card-tags li:focus-within span.lsd-single-term"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags li:hover a, {{WRAPPER}} .lsdaddelm-card-tags li:hover span.lsd-single-term, {{WRAPPER}} .lsdaddelm-card-tags li:focus-within a, {{WRAPPER}} .lsdaddelm-card-tags li:focus-within span.lsd-single-term"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags li:hover a, {{WRAPPER}} .lsdtb-card-tags li:hover span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags li:hover a, {{WRAPPER}} .lsdaddbrx-card-tags li:hover span.lsd-single-term, {{WRAPPER}} .lsdaddbrx-card-tags li:focus-within a, {{WRAPPER}} .lsdaddbrx-card-tags li:focus-within span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} li:hover a, {{WRAPPER}} li:hover span.lsd-single-term, {{WRAPPER}} li:focus-within a, {{WRAPPER}} li:focus-within span.lsd-single-term"
+      ]
+    },
+    "tags.box_border_radius": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-tags"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "tags.gap": {
+      "ref": "tags.collection_column_gap"
+    },
+    "tags.item_border": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags ul a, {{WRAPPER}} .lsdaddelm-card-tags ul span.lsd-single-term"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags ul a, {{WRAPPER}} .lsdtb-card-tags ul span.lsd-single-term"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-tags a",
+        ".lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags a",
+        "{{WRAPPER}} .lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags ul a, {{WRAPPER}} .lsdaddbrx-card-tags ul span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} ul a, {{WRAPPER}} ul span.lsd-single-term"
+      ]
+    },
+    "tags.item_border_radius": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags a, {{WRAPPER}} .lsdaddelm-card-tags span.lsd-single-term"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags ul a",
+        "{{WRAPPER}} .lsdtb-card-tags ul span.lsd-single-term"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-tags a",
+        ".lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags a",
+        "{{WRAPPER}} .lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags a, {{WRAPPER}} .lsdaddbrx-card-tags span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} a, {{WRAPPER}} span.lsd-single-term"
+      ]
+    },
+    "tags.item_hover_border": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags li:hover a, {{WRAPPER}} .lsdtb-card-tags li:hover span.lsd-single-term"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags li:hover a, {{WRAPPER}} .lsdaddelm-card-tags li:hover span.lsd-single-term"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-tags li:hover a, .lsdadddiv-card-tags li:hover span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags li:hover a, .lsdadddiv-card-tags li:hover span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags li:hover a, {{WRAPPER}} .lsdaddbrx-card-tags li:hover span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} li:hover a, {{WRAPPER}} li:hover span.lsd-single-term"
+      ]
+    },
+    "tags.layout": {
+      "divi5": [
+        ".lsdadddiv-card-tags ul"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags ul"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags ul"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags ul"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags ul"
+      ],
+      "block": [
+        "{{WRAPPER}} ul"
+      ]
+    },
+    "tags.tags_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-tags li, {{WRAPPER}} .lsdaddelm-card-tags a, {{WRAPPER}} .lsdaddelm-card-tags span.lsd-single-term"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-tags li, {{WRAPPER}} .lsdtb-card-tags a, {{WRAPPER}} .lsdtb-card-tags span.lsd-single-term"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-tags li, .lsdadddiv-card-tags a, .lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-tags li, .lsdadddiv-card-tags a, .lsdadddiv-card-tags span.lsd-single-term"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-tags li, {{WRAPPER}} .lsdaddbrx-card-tags a, {{WRAPPER}} .lsdaddbrx-card-tags span.lsd-single-term"
+      ],
+      "block": [
+        "{{WRAPPER}} li, {{WRAPPER}} a, {{WRAPPER}} span.lsd-single-term"
+      ]
+    }
+  },
+  "uiAssignments": {
+    "elementor": {
+      "content_section": [
+        "layout",
+        "enable_links"
+      ],
+      "box_section": [
+        "box_background_color",
+        "box_border",
+        "box_border_radius",
+        "box_padding",
+        "gap"
+      ],
+      "collection_style": [
+        "collection_row_gap",
+        "collection_column_gap",
+        "collection_columns"
+      ],
+      "items_section": [
+        "tags_typography",
+        "item_color",
+        "item_background_color",
+        "item_hover_background_color",
+        "item_hover_color",
+        "item_border",
+        "item_border_radius",
+        "items_padding"
+      ]
+    },
+    "lsdtb": {
+      "box_tags": [
+        "box_background_color",
+        "box_border",
+        "box_padding",
+        "gap"
+      ],
+      "items_tags|items_normal_tab": [
+        "tags_typography",
+        "item_color",
+        "item_background_color",
+        "item_border",
+        "items_padding"
+      ],
+      "items_tags|items_hover_tab": [
+        {
+          "item_hover_color": 60
+        },
+        {
+          "item_hover_background_color": 70
+        },
+        {
+          "item_hover_border": 80
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "box_background_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "box_border": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "box_border_radius": {
+      "elementor": "self"
+    },
+    "box_padding": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 3,
+            "right": 3,
+            "bottom": 3,
+            "left": 3,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      },
+      "lsdtb": "settings.style"
+    },
+    "collection_column_gap": {
+      "elementor": "self"
+    },
+    "collection_columns": {
+      "elementor": "self"
+    },
+    "collection_row_gap": {
+      "elementor": "self"
+    },
+    "enable_links": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "enableLinks"
+        ],
+        "path": [
+          "enableLinks"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "enable_links"
+        ],
+        "path": [
+          "enable_links"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "enable_links"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "enable_links",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_zero",
+        "defaults": [
+          "0"
+        ],
+        "ids": [
+          "enable_links"
+        ],
+        "path": [
+          "enable_links"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "enable_links"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "enable_links"
+        ]
+      }
+    },
+    "gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0px"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "unit": "px",
+            "size": 4
+          }
+        ]
+      },
+      "lsdtb": "settings.style"
+    },
+    "item_background_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "item_border": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "item_border_radius": {
+      "elementor": "self"
+    },
+    "item_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "item_hover_background_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "item_hover_border": {
+      "lsdtb": "settings.style"
+    },
+    "item_hover_color": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "items_padding": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 3,
+            "right": 3,
+            "bottom": 3,
+            "left": 3,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      },
+      "lsdtb": "settings.style"
+    },
+    "layout": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "column"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "row"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "column"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "column"
+        ]
+      }
+    },
+    "tags_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    }
+  }
+}

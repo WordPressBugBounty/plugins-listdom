@@ -1,0 +1,211 @@
+{
+  "id": "heading",
+  "label": {
+    "text": "Heading"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "tag",
+        "label": {
+          "text": "Tag"
+        },
+        "options": {
+          "div": "Div",
+          "h1": "Heading 1",
+          "h2": "Heading 2",
+          "h3": "Heading 3",
+          "h4": "Heading 4",
+          "h5": "Heading 5",
+          "h6": "Heading 6",
+          "p": "Paragraph"
+        },
+        "type": "choice",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {}
+          }
+        }
+      },
+      {
+        "id": "text",
+        "label": {
+          "text": "Text"
+        },
+        "type": "text",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {}
+          }
+        }
+      }
+    ],
+    "style": [
+      {
+        "id": "background_color",
+        "label": {
+          "text": "Background"
+        },
+        "responsive": "devices",
+        "target": "heading.background_color",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        }
+      },
+      {
+        "id": "border",
+        "label": {
+          "text": "Border"
+        },
+        "responsive": "devices",
+        "target": "heading.background_color",
+        "type": "border",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": true
+            }
+          }
+        }
+      },
+      {
+        "id": "padding",
+        "label": {
+          "text": "Padding"
+        },
+        "responsive": "devices",
+        "target": "heading.background_color",
+        "type": "spacing",
+        "nativeFormat": {
+          "lsdtb": {
+            "type": "padding",
+            "field": {
+              "nativeCss": true
+            }
+          }
+        }
+      },
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Color"
+        },
+        "responsive": "devices",
+        "target": "heading.text_color",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        }
+      },
+      {
+        "id": "typography",
+        "label": {
+          "text": "Typography"
+        },
+        "responsive": "devices",
+        "target": "heading.text_color",
+        "type": "typography",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "lsdtb": {
+      "groups": {
+        "content_heading": {
+          "label": {
+            "text": "Options"
+          }
+        },
+        "style_heading": {
+          "label": {
+            "text": "Style"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "heading.background_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-heading"
+      ]
+    },
+    "heading.text_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-heading, {{WRAPPER}} .lsd-template-element-heading > *"
+      ]
+    }
+  },
+  "uiAssignments": {
+    "lsdtb": {
+      "content_heading": [
+        "text",
+        "tag"
+      ],
+      "style_heading": [
+        "text_color",
+        "background_color",
+        "border",
+        "padding",
+        "typography"
+      ]
+    }
+  },
+  "compatibility": {
+    "background_color": {
+      "lsdtb": "settings.style"
+    },
+    "border": {
+      "lsdtb": "settings.style"
+    },
+    "padding": {
+      "lsdtb": "settings.style"
+    },
+    "tag": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "h3"
+        ]
+      }
+    },
+    "text": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "Heading"
+        ]
+      }
+    },
+    "text_color": {
+      "lsdtb": "settings.style"
+    },
+    "typography": {
+      "lsdtb": "settings.style"
+    }
+  }
+}

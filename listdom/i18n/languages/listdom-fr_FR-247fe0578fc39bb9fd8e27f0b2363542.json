@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "fr_FR",
+        "plural-forms": "nplurals=2; plural=(n > 1);"
+      },
+      "%d result": [
+        "%d résultat",
+        "%d résultats"
+      ],
+      "%d credit charged": [
+        "%d crédit débité",
+        "%d crédits débités"
+      ],
+      "%d credit remaining": [
+        "%d crédit restant",
+        "%d crédits restants"
+      ],
+      "%d credit": [
+        "%d crédit",
+        "%d crédits"
+      ]
+    }
+  }
+}

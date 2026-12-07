@@ -20,70 +20,7 @@ class LSD_Template_Elements_Discussion extends LSD_Template
 
     public function controls(): void
     {
-        $this->start_controls_section('style_' . $this->key,
-        [
-            'label'      => esc_html__('Style', 'listdom'),
-            'responsive' => true,
-            'tab'        => self::TAB_STYLE,
-        ]);
-
-        $this->add_control('typography',
-        [
-            'type'       => 'typography',
-            'label'      => esc_html__('Typography', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-discussion' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-discussion' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('text_color',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Text Color', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-discussion' => 'color:{{VALUE}};',
-                '{{WRAPPER}} .lsdtb-card-discussion' => 'color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('background',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Background', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-discussion' => 'background-color:{{VALUE}};',
-                '{{WRAPPER}} .lsdtb-card-discussion' => 'background-color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('border',
-        [
-            'type'       => 'border',
-            'label'      => esc_html__('Border', 'listdom'),
-            'responsive' => true,
-            'radius_fallback' => 'border_radius',
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-discussion' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-discussion' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('padding',
-        [
-            'type'       => 'padding',
-            'label'      => esc_html__('Padding', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-discussion' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-discussion' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->end_controls_section();
+        $this->register_widget('discussion');
     }
 
     public function render(array $args = []): string
@@ -91,10 +28,7 @@ class LSD_Template_Elements_Discussion extends LSD_Template
         $listing_id = isset($args['listing_id']) ? (int) $args['listing_id'] : 0;
         if (!$listing_id) return '';
 
-        if (!class_exists(\LSDPACREV\Base::class))
-        {
-            return LSD_Main::alert(esc_html__('Review addon should be installed and activated!', 'listdom'), 'warning');
-        }
+        if (!class_exists(\LSDPACREV\Base::class) || !class_exists(\LSDPACREV\Element::class) || !method_exists(\LSDPACREV\Element::class, 'get') || !method_exists(\LSDPACREV\Element::class, 'disable')) return $this->missing_addon_notice(esc_html__('Review addon should be installed and activated!', 'listdom'));
 
         $element = new \LSDPACREV\Element();
         $output = $element->get($listing_id);

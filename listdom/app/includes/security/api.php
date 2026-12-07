@@ -157,6 +157,8 @@ class LSD_Security_API
 
     public static function valid_token(int $user_id, string $token): bool
     {
+        // A network token must not retain access after membership on this site is removed.
+        if (is_multisite() && !is_user_member_of_blog($user_id)) return false;
         $stored = (string) get_user_meta($user_id, 'lsd_token', true);
         $user = get_userdata($user_id);
         if ($token === '' || !hash_equals($stored, $token) || !self::valid_user($user)) return false;

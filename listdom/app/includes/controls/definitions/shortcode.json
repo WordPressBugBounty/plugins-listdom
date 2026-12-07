@@ -1,0 +1,80 @@
+{
+  "id": "shortcode",
+  "label": {
+    "text": "Shortcode"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "shortcode",
+        "label": {
+          "text": "Listdom Shortcode"
+        },
+        "description": {
+          "text": "You can create unlimited %s shortcodes in the Listdom => Shortcodes menu and use them here.",
+          "domain": "listdom-elementor",
+          "escapeHtml": true,
+          "format": [
+            {
+              "text": "skin",
+              "domain": "listdom-elementor",
+              "escapeHtml": true,
+              "tag": "strong"
+            }
+          ]
+        },
+        "optionsProvider": "listdom.shortcodes",
+        "type": "choice",
+        "nativeUi": {
+          "elementor": {
+            "section": "shortcode_section",
+            "order": 10
+          }
+        }
+      },
+      {
+        "id": "shortcode_edit_button",
+        "label": {
+          "text": "Edit Shortcode",
+          "domain": "listdom-elementor"
+        },
+        "nativeUi": {
+          "elementor": {
+            "rawHtml": "<div style=\"margin-top:10px; text-align: center;\"><a id=\"lsd-shortcode-edit-link\" href=\"#\" class=\"elementor-button elementor-button-default\" target=\"_blank\">%s</a></div>",
+            "section": "shortcode_section",
+            "order": 20
+          }
+        },
+        "type": "html"
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "shortcode_section": {
+          "label": {
+            "text": "Shortcode"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "compatibility": {
+    "shortcode": {
+      "bricks": "self",
+      "elementor": "self"
+    },
+    "shortcode_edit_button": {
+      "elementor": "self"
+    }
+  }
+}

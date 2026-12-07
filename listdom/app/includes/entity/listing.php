@@ -2,6 +2,8 @@
 
 class LSD_Entity_Listing extends LSD_Entity
 {
+    public const GALLERY_FEATURED_IMAGE_META = '_lsd_gallery_featured_image_id';
+
     public $post;
 
     public function __construct($post = null)
@@ -33,7 +35,7 @@ class LSD_Entity_Listing extends LSD_Entity
         return $result;
     }
 
-    public function save(array $data = [], $trigger_actions = true, bool $partial = false)
+    public function save(array $data = [], $trigger_actions = true, bool $partial = false, string $gallery_mode = '')
     {
         // Edit Locked?
         if (get_post_meta($this->post->ID, 'lsd_lock_edit', true)) return;
@@ -277,10 +279,10 @@ class LSD_Entity_Listing extends LSD_Entity
 
         // Gallery
         $gallery = isset($data['gallery']) && is_array($data['gallery']) ? array_map('absint', $data['gallery']) : ($partial ? (array) get_post_meta($this->post->ID, 'lsd_gallery', true) : []);
-        if (!$partial || array_key_exists('gallery', $data)) $this->save_meta($this->post->ID, 'lsd_gallery', $gallery);
+        if ($gallery_mode !== 'preserve' && (!$partial || array_key_exists('gallery', $data))) $this->save_meta($this->post->ID, 'lsd_gallery', $gallery);
 
         // Gallery Image Alt Text
-        if (array_key_exists('gallery_alt', $data) || array_key_exists('gallery', $data))
+        if ($gallery_mode !== 'preserve' && (array_key_exists('gallery_alt', $data) || array_key_exists('gallery', $data)))
         {
             $gallery_alt = [];
             $gallery_alt_data = array_key_exists('gallery_alt', $data) ? (is_array($data['gallery_alt']) ? $data['gallery_alt'] : []) : (array) get_post_meta($this->post->ID, 'lsd_gallery_alt', true);
@@ -292,6 +294,31 @@ class LSD_Entity_Listing extends LSD_Entity
             }
             $this->save_meta($this->post->ID, 'lsd_gallery_alt', $gallery_alt);
         }
+
+        if ($gallery_mode === 'featured_image')
+        {
+            $featured_image = $gallery[0] ?? 0;
+            if ($featured_image !== (int) get_post_thumbnail_id($this->post->ID))
+            {
+                if ($featured_image) set_post_thumbnail($this->post->ID, $featured_image);
+                else delete_post_thumbnail($this->post->ID);
+            }
+
+            if ($featured_image && $featured_image === (int) get_post_thumbnail_id($this->post->ID))
+                $this->save_meta($this->post->ID, self::GALLERY_FEATURED_IMAGE_META, $featured_image);
+
+            $alt = '';
+            if ($featured_image && self::custom_alt())
+            {
+                $saved_gallery_alt = (array) get_post_meta($this->post->ID, 'lsd_gallery_alt', true);
+                $alt = $saved_gallery_alt[$featured_image] ?? '';
+            }
+            if ($alt === '') delete_post_meta($this->post->ID, 'lsd_featured_image_alt');
+            else $this->save_meta($this->post->ID, 'lsd_featured_image_alt', wp_slash($alt));
+        }
+        else if ((!$partial || isset($data['gallery']) || isset($data['gallery_alt']) || isset($data['featured_image_alt'])) &&
+            get_post_meta($this->post->ID, self::GALLERY_FEATURED_IMAGE_META, true)
+        ) delete_post_meta($this->post->ID, self::GALLERY_FEATURED_IMAGE_META);
 
         // Embeds
         if (array_key_exists('embeds', $data))
@@ -352,7 +379,11 @@ class LSD_Entity_Listing extends LSD_Entity
         return isset($styles[$style]) ? $style : '';
     }
 
-    /** Validate the effective coordinates, preserving omitted fields and location-free saves. */
+    /**
+     * Validate the effective coordinates, preserving omitted fields and location-free saves.
+     *
+     * @param array $data
+     */
     public function validate_location(array $data)
     {
         if (!empty($data['_lsd_skip_location'])) return true;
@@ -363,7 +394,12 @@ class LSD_Entity_Listing extends LSD_Entity
         );
     }
 
-    /** Accept only finite geographic numbers, including numeric form/import strings. */
+    /**
+     * Accept only finite geographic numbers, including numeric form/import strings.
+     *
+     * @param mixed $lat
+     * @param mixed $lng
+     */
     private static function validate_coordinates($lat, $lng)
     {
         foreach ([[$lat, 90], [$lng, 180]] as [$value, $maximum])
@@ -419,10 +455,18 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_excerpt($limit = 15, $read_more = false, $full = false)
+    /**
+     * Return the listing excerpt with the requested paragraph formatting.
+     *
+     * @param mixed $limit
+     * @param mixed $read_more
+     * @param mixed $full
+     * @param mixed $auto_p
+     */
+    public function get_excerpt($limit = 15, $read_more = false, $full = false, $auto_p = true)
     {
         $element = new LSD_Element_Excerpt();
-        return $element->get($this->post->ID, $limit, $read_more, $full);
+        return $element->get($this->post->ID, $limit, $read_more, $full, $auto_p);
     }
 
     public function get_features($method = 'list', $show_icons = true, $enable_link = true, $list_style = 'per-row')
@@ -457,10 +501,20 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_attributes($show_icons = false, $show_attribute_title = true, $show_separator = false, $layout = 'column')
+    /**
+     * Return native block attributes.
+     *
+     * @param mixed $show_icons
+     * @param mixed $show_attribute_title
+     * @param mixed $show_separator
+     * @param mixed $layout
+     * @param mixed $hide_empty
+     * @param mixed $fields
+     */
+    public function get_attributes($show_icons = false, $show_attribute_title = true, $show_separator = false, $layout = 'column', $hide_empty = true, $fields = null)
     {
         $element = new LSD_Element_Attributes();
-        return $element->get($this->post->ID, $show_icons, $show_attribute_title, $show_separator, $layout);
+        return $element->get($this->post->ID, $show_icons, $show_attribute_title, $show_separator, $layout, $hide_empty, $fields);
     }
 
     public function get_map($args = [])
@@ -662,10 +716,18 @@ class LSD_Entity_Listing extends LSD_Entity
         return $element->get($this->post->ID);
     }
 
-    public function get_labels($style = 'tags', $enable_link = true)
+    /**
+     * Return labels used by the native editor.
+     *
+     * @param mixed $style
+     * @param mixed $enable_link
+     * @param mixed $default_colors
+     */
+    public function get_labels($style = 'tags', $enable_link = true, $default_colors = true)
     {
         $element = new LSD_Element_Labels($style, $enable_link);
-        return $element->get($this->post->ID);
+        $labels = $element->get($this->post->ID);
+        return $default_colors ? $labels : preg_replace('/\sstyle=(["\']).*?\1/', '', $labels);
     }
 
     public function get_share_buttons($layout = 'archive', $args = [])

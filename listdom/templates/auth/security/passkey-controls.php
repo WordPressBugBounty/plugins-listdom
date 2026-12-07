@@ -1,14 +1,16 @@
 <?php
 defined('ABSPATH') || die();
 
-$create_context = ['inline_passkey' => true] + $passkey_context;
+$passkey_context = ['inline_passkey' => true] + $passkey_context;
+$create_context = $passkey_context;
 $proof = ($passkey_view['stage'] ?? '') === 'passkey-enroll' ? $passkey_view['proof'] : '';
 $reauth = $proof !== '' ? LSD_Auth_State::read('reauth', $proof) : [];
 $resume = ($reauth['operation'] ?? '') === 'passkey_create:new'
     && (int) $reauth['user'] === $user->ID
     && hash_equals($reauth['session'], hash('sha256', wp_get_session_token()))
     && hash_equals($reauth['fingerprint'], LSD_Security_Challenge::fingerprint($user));
-$error = $passkey_view['message'] ?? ($proof !== '' && !$resume ? LSD_Auth_State::expired()->get_error_message() : '');
+$message = $passkey_view['message'] ?? ($proof !== '' && !$resume ? LSD_Auth_State::expired()->get_error_message() : '');
+$is_error = !empty($passkey_view['error']) || ($proof !== '' && !$resume);
 ?>
 <?php foreach (LSD_Auth_Store::passkeys($user->ID) as $credential): ?>
     <div class="lsd-native-account-entry">
@@ -26,4 +28,4 @@ $error = $passkey_view['message'] ?? ($proof !== '' && !$resume ? LSD_Auth_State
 <div class="lsd-native-passkey-add"<?php if ($resume) echo ' hidden'; ?>>
     <?php LSD_Auth_Accounts::form('passkey_create:new', __('Add passkey', 'listdom'), true, $create_context); ?>
 </div>
-<div class="lsd-native-message lsd-alert lsd-error" role="status" aria-live="polite" tabindex="-1"<?php if ($error === '') echo ' hidden'; ?>><?php echo esc_html($error); ?></div>
+<div class="lsd-native-message lsd-alert <?php echo $is_error ? 'lsd-error' : 'lsd-success'; ?>" role="status" aria-live="polite" tabindex="-1"<?php if ($message === '') echo ' hidden'; ?>><?php echo esc_html($message); ?></div>

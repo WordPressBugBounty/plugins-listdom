@@ -4,7 +4,7 @@ defined('ABSPATH') || die();
 
 final class Listdom
 {
-    public string $version = '6.5.0';
+    public string $version = '6.6.0';
     protected static ?Listdom $instance = null;
 
     /**
@@ -277,6 +277,9 @@ final class Listdom
 
         // Listing Visibility
         (new LSD_Visibility())->init();
+
+        // Contact Inquiries (included in Listdom Free)
+        (new LSD_Connect())->init();
 
         // Payments
         if (LSD_Payments_Engine::instance()->listdom())

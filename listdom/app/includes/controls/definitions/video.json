@@ -1,0 +1,257 @@
+{
+  "id": "video",
+  "label": {
+    "text": "Video"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "style": [
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "frame_border",
+            "label": {
+              "text": "Frame Border"
+            },
+            "target": "video.frame_border",
+            "nativeUi": {
+              "elementor": {
+                "section": "frame_style",
+                "order": 10
+              }
+            },
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "borders",
+                "element": "frame",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "border",
+                "element": "frame",
+                "state": "normal"
+              }
+            },
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "frame_height",
+        "label": {
+          "text": "Frame Height"
+        },
+        "responsive": "devices",
+        "target": "video.frame_border",
+        "type": "dimension",
+        "css": {
+          "property": "height",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "vh"
+              ],
+              "range": {
+                "px": {
+                  "min": 100,
+                  "max": 1000
+                }
+              },
+              "selectors": {
+                "@target": "width: 100%; height: {{SIZE}}{{UNIT}};"
+              }
+            }
+          }
+        },
+        "nativeUi": {
+          "divi5": {
+            "group": "designListdomFrame",
+            "order": 40
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "frame_radius",
+            "label": {
+              "text": "Frame Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "video.frame_border",
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "borders",
+                "element": "frame",
+                "state": "normal",
+                "control": "frame_border"
+              },
+              "divi5": {
+                "group": "border",
+                "element": "frame",
+                "state": "normal",
+                "control": "frame_border"
+              }
+            },
+            "nativeFormat": {
+              "bricks": {
+                "cssProperty": "border-radius",
+                "important": true
+              },
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "frame_style",
+                "order": 20
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "frame_ratio",
+        "label": {
+          "text": "Frame Ratio"
+        },
+        "target": "video.frame_border",
+        "type": "choice",
+        "options": {
+          "": {
+            "text": "Original",
+            "domain": "listdom-elementor"
+          },
+          "16 / 9": {
+            "text": "16:9",
+            "domain": "listdom-elementor"
+          },
+          "4 / 3": {
+            "text": "4:3",
+            "domain": "listdom-elementor"
+          },
+          "1 / 1": {
+            "text": "1:1",
+            "domain": "listdom-elementor"
+          },
+          "9 / 16": {
+            "text": "9:16",
+            "domain": "listdom-elementor"
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "width",
+              "value": "100%"
+            },
+            {
+              "property": "height",
+              "value": "auto"
+            },
+            {
+              "property": "aspect-ratio",
+              "value": "{{VALUE}}"
+            }
+          ]
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": ""
+            }
+          }
+        },
+        "nativeUi": {
+          "divi5": {
+            "group": "designListdomFrame",
+            "order": 30
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "frame_style": "shared_frame_style"
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "video.frame_border": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-featured-video iframe, {{WRAPPER}} .lsdaddelm-card-featured-video video"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-featured-video iframe, {{WRAPPER}} .lsdaddbrx-card-featured-video video"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-featured-video iframe, {{WRAPPER}} .lsd-featured-video video"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-featured-video iframe, {{WRAPPER}} .lsdtb-card-featured-video video"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-featured-video iframe, {{WRAPPER}} .lsdadddiv-card-featured-video video"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-featured-video iframe, .lsdadddiv-card-featured-video video"
+      ]
+    }
+  },
+  "nativeStyleExceptions": {
+    "elementor": [
+      "frame_height"
+    ]
+  },
+  "uiAssignments": {
+    "elementor": {
+      "frame_style": [
+        "frame_border",
+        "frame_radius",
+        "frame_ratio",
+        "frame_height"
+      ]
+    }
+  },
+  "compatibility": {
+    "frame_border": {
+      "elementor": "self"
+    },
+    "frame_height": {
+      "elementor": "self"
+    },
+    "frame_radius": {
+      "elementor": "self"
+    },
+    "frame_ratio": {
+      "elementor": "self"
+    }
+  }
+}

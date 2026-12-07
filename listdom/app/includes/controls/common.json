@@ -1,0 +1,381 @@
+{
+  "sections": {
+    "advanced": [],
+    "content": [],
+    "style": []
+  },
+  "conditions": {
+    "show_form": {
+      "control": "show_form",
+      "operator": "eq",
+      "value": true
+    },
+    "archive_layout": {
+      "control": "layout",
+      "operator": "eq",
+      "value": "archive"
+    },
+    "dropdown_form": {
+      "all": [
+        {
+          "control": "show_form",
+          "operator": "eq",
+          "value": true
+        },
+        {
+          "control": "form_layout",
+          "operator": "eq",
+          "value": "dropdown"
+        }
+      ]
+    },
+    "dropdown_layout": {
+      "control": "form_layout",
+      "operator": "eq",
+      "value": "dropdown"
+    }
+  },
+  "targets": {
+    "common.taxonomy.box_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-simple, {{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-clean"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-simple, {{WRAPPER}} .lsd-taxonomy-shortcode-clean"
+      ]
+    },
+    "common.taxonomy.count_alignment": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-count"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-count"
+      ]
+    },
+    "common.taxonomy.item_background_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper"
+      ]
+    },
+    "common.taxonomy.carousel_item_background_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper"
+      ]
+    },
+    "common.taxonomy.carousel_item_hover_background_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover, {{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover, {{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within"
+      ]
+    },
+    "common.taxonomy.column_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-simple > .lsd-row > div[class^=\"lsd-col-\"]",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-clean > .lsd-row > div[class^=\"lsd-col-\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > .lsd-taxonomy-shortcode-simple > .lsd-row > div[class^=\"lsd-col-\"]",
+        "{{WRAPPER}} > .lsd-taxonomy-shortcode-clean > .lsd-row > div[class^=\"lsd-col-\"]"
+      ]
+    },
+    "common.taxonomy.content_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-image-center .lsd-ts-image-wrapper",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-image-center"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-image-center .lsd-ts-image-wrapper",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-image-center"
+      ]
+    },
+    "common.taxonomy.count_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-count"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-count"
+      ]
+    },
+    "common.taxonomy.gap_icon_content": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-wrapper > .lsd-row > div[class^=\"lsd-col-\"] > a",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-wrapper .owl-stage-outer > .owl-stage > .owl-item > .lsd-term-carousel-item a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > .lsd-taxonomy-shortcode-wrapper > .lsd-row > div[class^=\"lsd-col-\"] > a",
+        "{{WRAPPER}} > .lsd-taxonomy-shortcode-wrapper .owl-stage-outer > .owl-stage > .owl-item > .lsd-term-carousel-item a"
+      ]
+    },
+    "common.taxonomy.gap_title_count": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-wrapper > .lsd-row > div[class^=\"lsd-col-\"] > a > .lsd-title"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > .lsd-taxonomy-shortcode-wrapper > .lsd-row > div[class^=\"lsd-col-\"] > a > .lsd-title"
+      ]
+    },
+    "common.taxonomy.item_hover_background_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-image .lsd-ts-image-wrapper .lsd-ts-image>a:hover .lsd-title",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-image .lsd-ts-image-wrapper .lsd-ts-image>a:focus-visible .lsd-title",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-image-center .lsd-ts-image>a:hover::before",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-image-center .lsd-ts-image>a:focus-visible::before"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover",
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-image .lsd-ts-image-wrapper .lsd-ts-image>a:hover .lsd-title",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-image .lsd-ts-image-wrapper .lsd-ts-image>a:focus-visible .lsd-title",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-image-center .lsd-ts-image>a:hover::before",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-image-center .lsd-ts-image>a:focus-visible::before"
+      ]
+    },
+    "common.taxonomy.item_hover_count_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover .lsd-count",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible .lsd-count",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover .lsd-count",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within .lsd-count"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover .lsd-count",
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible .lsd-count",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover .lsd-count",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within .lsd-count"
+      ]
+    },
+    "common.taxonomy.justify_content": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-clean .lsd-row>div a",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item .lsd-term-carousel-item-wrapper a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-clean .lsd-row>div a",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item .lsd-term-carousel-item-wrapper a"
+      ]
+    },
+    "common.taxonomy.layout": {
+      "bricks": [
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-clean .lsd-row>div a",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item .lsd-term-carousel-item-wrapper a"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-clean .lsd-row>div a",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item .lsd-term-carousel-item-wrapper a"
+      ]
+    },
+    "common.taxonomy.row_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-simple > .lsd-row:not(:last-child), {{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-clean > .lsd-row:not(:last-child)",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > .lsd-taxonomy-shortcode-clean > .lsd-row > div[class^=\"lsd-col-\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > .lsd-taxonomy-shortcode-simple > .lsd-row:not(:last-child), {{WRAPPER}} > .lsd-taxonomy-shortcode-clean > .lsd-row:not(:last-child)",
+        "{{WRAPPER}} > .lsd-taxonomy-shortcode-clean > .lsd-row > div[class^=\"lsd-col-\"]"
+      ]
+    },
+    "common.taxonomy.title_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-title",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-term-name"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-title",
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-term-name"
+      ]
+    },
+    "common.taxonomy.count_icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-term-circle .lsd-fe-icon",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-term-circle .lsd-fe-icon-wrapper"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-term-circle .lsd-fe-icon",
+        "{{WRAPPER}} .lsd-term-circle .lsd-fe-icon-wrapper"
+      ]
+    },
+    "common.taxonomy.item_hover_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover .lsd-title",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible .lsd-title",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover .lsd-term-name",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible .lsd-term-name",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover .lsd-title",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within .lsd-title",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover .lsd-term-name",
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within .lsd-term-name"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover .lsd-title",
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible .lsd-title",
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:hover .lsd-term-name",
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"]:not(.lsd-taxonomy-shortcode-carousel) a:focus-visible .lsd-term-name",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover .lsd-title",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within .lsd-title",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:hover .lsd-term-name",
+        "{{WRAPPER}} .lsd-taxonomy-shortcode-carousel .lsd-term-carousel-item-wrapper:focus-within .lsd-term-name"
+      ]
+    },
+    "common.taxonomy.term_circle_background_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-taxonomies > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-term-circle"
+      ],
+      "bricks": [
+        "{{WRAPPER}} > div[class^=\"lsd-taxonomy-shortcode-\"] .lsd-term-circle"
+      ]
+    }
+  },
+  "uiGroups": {
+    "elementor": {
+      "shared_form_design": {
+        "id": "form_design",
+        "label": {
+          "text": "Form Fields"
+        },
+        "scope": "style"
+      },
+      "shared_submit_design": {
+        "id": "submit_design",
+        "label": {
+          "text": "Submit Button"
+        },
+        "scope": "style"
+      },
+      "shared_form_actions": {
+        "id": "form_actions",
+        "label": {
+          "text": "Submit Layout"
+        },
+        "scope": "style"
+      },
+      "shared_form_feedback": {
+        "id": "form_feedback",
+        "label": {
+          "text": "Messages"
+        },
+        "scope": "style"
+      },
+      "shared_content": {
+        "id": "content_section",
+        "label": {
+          "text": "Content"
+        },
+        "scope": "content"
+      },
+      "shared_box": {
+        "id": "box_section",
+        "label": {
+          "text": "Box"
+        },
+        "scope": "style"
+      },
+      "shared_items": {
+        "id": "items_section",
+        "label": {
+          "text": "Items"
+        },
+        "scope": "style"
+      },
+      "shared_layout": {
+        "id": "layout_section",
+        "label": {
+          "text": "Layout"
+        },
+        "scope": "content"
+      },
+      "shared_query": {
+        "id": "query_section",
+        "label": {
+          "text": "Query"
+        },
+        "scope": "content"
+      },
+      "shared_content_style": {
+        "id": "content_style_section",
+        "label": {
+          "text": "Content"
+        },
+        "scope": "style"
+      },
+      "shared_items_2": {
+        "id": "item_style_section",
+        "label": {
+          "text": "Items"
+        },
+        "scope": "style",
+        "tabs": {
+          "id": "items_style_tabs",
+          "items": {
+            "hover": {
+              "id": "items_style_tab_hover",
+              "label": {
+                "text": "Hover"
+              }
+            },
+            "normal": {
+              "id": "items_style_tab_normal",
+              "label": {
+                "text": "Normal"
+              }
+            }
+          }
+        }
+      },
+      "shared_icon": {
+        "id": "icon_style_section",
+        "label": {
+          "text": "Icon"
+        },
+        "nativeCondition": {
+          "show_icon": "1",
+          "style": [
+            "clean",
+            "carousel"
+          ]
+        },
+        "scope": "style"
+      },
+      "shared_style": {
+        "id": "style_section",
+        "label": {
+          "text": "Style"
+        },
+        "scope": "style"
+      },
+      "shared_frame_style": {
+        "id": "frame_style",
+        "label": {
+          "text": "Frame"
+        },
+        "scope": "style"
+      },
+      "shared_collection_style": {
+        "id": "collection_style",
+        "label": {
+          "text": "Collection"
+        },
+        "scope": "style"
+      },
+      "shared_action": {
+        "id": "action_design",
+        "label": {
+          "text": "Button Details"
+        },
+        "scope": "style"
+      }
+    },
+    "lsdtb": {}
+  }
+}

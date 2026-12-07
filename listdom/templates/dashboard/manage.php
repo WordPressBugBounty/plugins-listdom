@@ -28,6 +28,7 @@ jQuery(document).ready(function()
 });
 </script>');
 
+$can_add_listing = isset($this->menu_ids()['form']);
 $counts = $this->listing_counts();
 $current_status = isset($_GET['status']) ? sanitize_text_field(wp_unslash($_GET['status'])) : '';
 $has_filters = !empty($this->search) || !empty($this->category) || $current_status !== '';
@@ -113,9 +114,9 @@ $dashboard_wrapper = $this->get_dashboard_wrapper();
                 <div class="lsd-fe-box-white">
                     <?php $this->empty([
                         'title' => $has_filters ? esc_html__('No listings match current filter', 'listdom') : esc_html__('No listings yet', 'listdom'),
-                        'description' => $has_filters ? esc_html__('Try changing your search or category filter to find more listings.', 'listdom') : esc_html__('Create your first listing and start managing it from your dashboard.', 'listdom'),
+                        'description' => $has_filters ? esc_html__('Try changing your search or category filter to find more listings.', 'listdom') : ($can_add_listing ? esc_html__('Create your first listing and start managing it from your dashboard.', 'listdom') : ''),
                         'image' => 'img/dashboard/no-listings.svg',
-                        'action' => $has_filters ? [] : [
+                        'action' => ($has_filters || !$can_add_listing) ? [] : [
                             'label' => esc_html__('Start Adding Your First Listing', 'listdom'),
                             'url' => $this->get_form_link(),
                             'class' => 'lsd-general-button',

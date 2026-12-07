@@ -1,21 +1,21 @@
-=== Listdom: AI-powered Business Directory with Classifieds Ads Listings ===
+=== Listdom: Agent-Ready Business Directory & Classified Ads ===
 Contributors: webilia
 Donate link: https://listdom.net
-Tags: business directory, listings, classifieds, local business directory, directory plugin
+Tags: business directory, listings, classifieds, local business directory, classifieds ads
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 6.5.0
+Stable tag: 6.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build WordPress directories with Business Data imports, maps, search, dashboards and analytics, plus AI and MCP workflows.
+Fill your WordPress directory with real businesses. Search by category and location, then import selected results as draft listings.
 
 == Description ==
 
 Listdom is a directory builder for WordPress. Create business directories, local guides, real estate portals, service directories, store locators, and classified listing websites with structured listings, maps, search, and frontend submissions.
 
-Start with Listdom Free, bring in business records to review, and add paid features as your directory grows. Build a useful collection for one neighborhood, an industry, or a wider community.
+Use Business Data in Listdom Free to fill your directory with real businesses. Pick a category and area, select the results you want, and import them as drafts with available business details. Review the drafts before publishing.
 
 = Watch Listdom in Action =
 
@@ -23,11 +23,11 @@ Watch Mark J Draper's walkthrough of setting up a Listdom directory, editing it 
 
 [youtube https://www.youtube.com/watch?v=_Jch4Zpa9_M]
 
-[Explore the demos](https://demo.webilia.com/listdom/) | [Read the documentation](https://docs.webilia.com/listdom/) | [Get support](https://wordpress.org/support/plugin/listdom/)
+[Explore the demos](https://demo.listdom.net/listdom/) | [Read the documentation](https://docs.webilia.com/listdom/) | [Get support](https://wordpress.org/support/plugin/listdom/)
 
-= Business Data: Fill Your Directory Faster =
+= Business Data: Fill Your Directory with Real Businesses =
 
-Launching a directory takes more than choosing a layout. You need relevant businesses and useful details. **Listdom Business Data** helps you build that starting collection without preparing a spreadsheet or copying each available address, phone number, and website by hand.
+Start your directory without a spreadsheet. **Listdom Business Data** brings available addresses, phone numbers, and websites into your draft listings, saving you from copying those details one business at a time.
 
 Open **Listdom > Import / Export > Business Data**, search by business category and area, and select the records that fit your directory. Import them as drafts, assign directory categories and locations, then review the information and add your own descriptions before publishing.
 
@@ -83,10 +83,10 @@ Listdom Free includes the core features needed to launch a searchable directory,
 *   Practical sort options (Title, Publish Date, Update Date, Comments, ID, Author, Random, Price, Most Viewed)
 *   Override archive page design and explore layouts with dummy data
 *   Appearance customizer, colors, fonts, and Font Awesome icons
-*   Sidebar widgets, shortcode widgets, and several [skins and views](https://demo.webilia.com/listdom/skins/multiple-shortcodes/) on one page
+*   Sidebar widgets, shortcode widgets, and several [skins and views](https://demo.listdom.net/listdom/skins/multiple-shortcodes/) on one page
 *   4 Different pre-made styles for single listing page
 *   A built-in Design Builder to design the single listing page
-*   Template Builder for reusable single listing and listing card layouts
+*   Reusable single-listing, listing-card, and map info-window templates in Listdom or the WordPress Block Editor
 *   Single listing elements manager (Enable/disable listing elements)
 *   FAQ element for the single listing
 *   FAQ schema support for richer structured listing content
@@ -99,10 +99,10 @@ Listdom Free includes the core features needed to launch a searchable directory,
 *   OpenStreetMap (Leaflet)
 *   Position the map on top, bottom, right, or left of the directories
 *   Display listings in Half Map / Split views
-*   Show listings on [maps](https://demo.webilia.com/listdom/half-map-split-view/style-2-half-map-right-map/) based on their location with full map module options
+*   Show listings on [maps](https://demo.listdom.net/listdom/half-map-split-view/style-2-half-map-right-map/) based on their location with full map module options
 *   Advanced marker clustering
 *   Show single listing as a modal box on the map
-*   [Stunning map styles](https://demo.webilia.com/listdom/single-map/) (Apple, Ultralight, Dark, etc.)
+*   [Stunning map styles](https://demo.listdom.net/listdom/single-map/) (Apple, Ultralight, Dark, etc.)
 *   Address to location conversion feature
 *   Address autosuggest in admin Add Listing form
 *   Locate Me option for address-based location searches
@@ -127,7 +127,7 @@ Listdom Free includes the core features needed to launch a searchable directory,
 
 **Frontend Dashboard and Listing Essentials**
 
-*   [Listing submission](https://demo.webilia.com/listdom/dashboard/) via frontend dashboard
+*   [Listing submission](https://demo.listdom.net/listdom/dashboard/) via frontend dashboard
 *   Add listing form's modules management (Visibility & Requirement)
 *   Maximum gallery images restriction
 *   Image size limits on frontend listing submission
@@ -135,6 +135,9 @@ Listdom Free includes the core features needed to launch a searchable directory,
 *   Maximum number of tags restriction
 *   Directory author profile (User profile)
 *   Public user profiles and a user directory shortcode
+*   Account Overview and a configurable account portal for users with or without listings
+*   Google, Yahoo, Apple, and Microsoft sign-in and registration
+*   Account security with authenticator-based two-factor authentication, recovery codes, and session management
 *   Subscriber-safe profile image upload from the frontend dashboard
 *   Listing status controls and status filters for frontend listing management
 *   Unlimited number of directories
@@ -188,7 +191,7 @@ Listdom Free includes the core features needed to launch a searchable directory,
 *   Visual Composer support
 *   King Composer support
 *   Compatible with Membership plugins
-*   Settings backup
+*   Settings backup for supported configuration, including AI profiles and user field layouts
 
 **Performance and Compatibility**
 
@@ -218,7 +221,7 @@ Listdom Free includes the core features needed to launch a searchable directory,
 
 = Listdom Pro Features =
 
-**Listdom Pro** adds display, search, frontend management, payment, and import options for directories that need more advanced workflows.
+**Listdom Pro** adds display, search, frontend management, payment, and import options, plus email sign-in links, passkeys, and custom user fields.
 
 *   Display listings in Side-by-Side view with great responsive view
 *   Display listings in Gallery, Timeline, beautiful Mosaic, and modern Accordion views
@@ -235,12 +238,12 @@ Listdom Free includes the core features needed to launch a searchable directory,
 *   Embed elements in listings
 *   Featured video for each listing
 *   Price options management
-*   [Advanced interactive map search feature](https://demo.webilia.com/listdom/skins/grid-view/style-1-map-first-grid-view)
+*   [Advanced interactive map search feature](https://demo.listdom.net/listdom/skins/grid-view/style-1-map-first-grid-view)
 *   Singlemap skin sync with other shortcodes
 *   Radius search field
 *   Hierarchical dropdowns search field
 *   Range slider search method
-*   [Drawing tools on the map for search](https://demo.webilia.com/listdom/skins/list-view/style-1-of-list-view-map-first/)
+*   [Drawing tools on the map for search](https://demo.listdom.net/listdom/skins/list-view/style-1-of-list-view-map-first/)
 *   Listing cards link options and image status
 *   Change style and modules per category
 *   Change style and modules per listing
@@ -409,6 +412,27 @@ You can translate Listdom using translation plugins like Loco Translate or by cr
 17. Guided Setup and Directory Health Checklist
 
 == Changelog ==
+
+= 6.6.0 =
+* Added contact inquiries to Listdom Free, with received and sent inquiries available in the Frontend Dashboard.
+* Added a Submissions hub for reviewing content reports and managing inquiries, claims, bookings, auction offers, and job applications when their features are active.
+* Added email send history under Notifications, with recipients and the result of each send attempt.
+* Added native WordPress abilities to find businesses, preview search costs, and import selected results as drafts with duplicate checks.
+* Added an option to use the first gallery image as the featured image when users submit or edit a listing from the Frontend Dashboard.
+* Added mobile API support for account deletion requests, privacy policy access, content reports, and user blocking.
+* Added private Webilia announcements to the Listdom inbox for eligible sites.
+* Improved content and responsive style controls for listing elements and dashboard widgets across Template Builder, the WordPress Block Editor, Elementor, Bricks, and Divi.
+* Grouped directory tools under Directory Builder and reorganized single-listing element settings to make related options easier to find.
+* Improved passkey management, social sign-in guidance, and the display of connected accounts.
+* Improved iPhone and iPad search filters with a translatable selection count and a searchable multi-select panel.
+* Improved compatibility with the upcoming WordPress 7.2 release and included social links for listing owners in REST API responses.
+* Added bundled translations for 37 more locales and refreshed German, Spanish (Spain), French, Dutch, and Brazilian Portuguese.
+* Fixed public search, sorting, and pagination to show only published listings.
+* Fixed search radius filtering for missing locations, overlapping dropdowns, and Average Rate filters when Reviews is bundled with a toolkit.
+* Fixed Half Map scrolling, booking summary overflow in map popups, and spacing between taxonomy terms on listing images.
+* Fixed the Frontend Dashboard sign-in form and made dashboard tabs respect account permissions and visibility settings.
+* Fixed repeated CSV import rows when imports run in batches.
+* Fixed related-listing templates so content after the Related element still shows the original listing.
 
 = 6.5.0 =
 * Added configurable account security with authenticator-based two-factor authentication, recovery codes, session management, email changes, and privacy requests.

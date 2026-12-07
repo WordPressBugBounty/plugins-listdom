@@ -20,24 +20,7 @@ class LSD_Template_Elements_Spacer extends LSD_Template
 
     public function controls(): void
     {
-        $this->start_controls_section('content_' . $this->key, [
-            'label'      => esc_html__('Options', 'listdom'),
-            'responsive' => true,
-            'tab'        => self::TAB_CONTENT,
-        ]);
-
-        $this->add_control('height', [
-            'type'       => 'number',
-            'class'      => 'lsd-admin-input',
-            'label'      => esc_html__('Height', 'listdom'),
-            'default'    => 32,
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-spacer' => 'height:{{VALUE}}px; min-height:{{VALUE}}px;',
-            ],
-        ]);
-
-        $this->end_controls_section();
+        $this->register_widget('spacer');
     }
 
     public function render(array $args = []): string

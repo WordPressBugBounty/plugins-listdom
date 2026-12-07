@@ -40,8 +40,13 @@ class LSD_Assets extends LSD_Base
         // Elementor
         add_action('elementor/frontend/after_enqueue_scripts', function ()
         {
+            // Selective asset loading can leave editor previews without the map callback runtime.
+            if (\Elementor\Plugin::instance()->editor->is_edit_mode() && !wp_script_is('lsd-frontend', 'enqueued')) $this->site(true);
+
             $this->isotope();
-            $this->googlemaps();
+
+            // The editor preview frame already owns the Google API; AJAX widget renders reuse it.
+            if (!wp_doing_ajax() || !\Elementor\Plugin::instance()->editor->is_edit_mode()) $this->googlemaps();
             $this->leaflet();
 
             wp_enqueue_script('lsd-elementor-preview', $this->lsd_asset_url('js/elementor-preview.min.js'), ['jquery', 'lsd-frontend'], LSD_Assets::version(), true);
@@ -438,6 +443,9 @@ class LSD_Assets extends LSD_Base
 
     public function daterangepicker()
     {
+        // Builder previews can render date fields before frontend assets are enqueued.
+        if (!wp_script_is('lsd-frontend', 'registered') || !wp_style_is('lsd-frontend', 'registered')) $this->site(true);
+
         // Include Date Range Picker JavaScript file
         wp_enqueue_script('date-range-picker', $this->lsd_asset_url('packages/date-range-picker/drp.min.js'), ['moment', 'lsd-frontend'], LSD_Assets::version());
 
@@ -532,6 +540,9 @@ class LSD_Assets extends LSD_Base
             'datepicker_format' => (isset($this->settings['datepicker_format']) && trim((string) $this->settings['datepicker_format']) ? $this->settings['datepicker_format'] : 'yyyy-mm-dd'),
             'timepicker_format' => (isset($this->settings['timepicker_format']) ? (int) $this->settings['timepicker_format'] : 24),
             'i18n_message_send_failed' => esc_html__('Unable to send your message. Please try again.', 'listdom'),
+            'i18n_search_options' => __('Search options', 'listdom'),
+            'i18n_clear_selection' => __('Clear selections', 'listdom'),
+            'i18n_done' => __('Done', 'listdom'),
             'i18n_review_submit_failed' => esc_html__('Unable to submit your review. Please try again.', 'listdom'),
             'i18n_checkout_failed' => esc_html__('Unable to complete checkout. Please try again.', 'listdom'),
             'i18n_toast_close' => __('Dismiss notification', 'listdom'),
@@ -558,7 +569,11 @@ class LSD_Assets extends LSD_Base
         // Dependencies
         $dependencies = [];
 
-        if (is_admin()) $dependencies[] = 'lsd-backend';
+        if (is_admin())
+        {
+            // Admin/AJAX map requests can run before backend assets are registered.
+            if (wp_script_is('lsd-backend', 'registered')) $dependencies[] = 'lsd-backend';
+        }
         else $dependencies[] = 'lsd-frontend';
 
         // Enqueue the CSS
@@ -825,6 +840,7 @@ class LSD_Assets extends LSD_Base
                     LSD_Base::WELCOME_SLUG,
                     'listdom-connect',
                     'listdom-analytics',
+                    LSD_Notifications_Logs::SLUG,
                     'listdom-launch-checklist',
                     'toplevel_page_listdom',
                     'widgets',

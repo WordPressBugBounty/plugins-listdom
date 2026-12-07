@@ -1933,7 +1933,7 @@
 
         // ------------------ Preview ------------------
 
-        applyPreviewFromState(elementId, reason = 'state-sync') {
+        applyPreviewFromState(elementId, reason = 'state-sync', previewSettings = null) {
             const state = this.state.getElement(elementId);
             if (!state) return;
 
@@ -1949,7 +1949,7 @@
             if (window.LsdTemplatePreview && typeof window.LsdTemplatePreview.renderElementContent === 'function') {
                 const $wrapper = $element.find('.lsd-template-editor-canvas__element-wrapper').first();
                 const $target = $wrapper.length ? $wrapper : $element;
-                const renderSettings = this.state.normalizeSettingsShape(state.settings);
+                const renderSettings = this.state.normalizeSettingsShape(previewSettings || state.settings);
                 window.LsdTemplatePreview.renderElementContent($target, state.type, renderSettings, reason);
             }
 
@@ -2054,7 +2054,7 @@
                 $deviceWrapper.attr('data-lsd-responsive-touched', '1');
             };
 
-            const syncSettings = (reason = 'input') => {
+            const syncSettings = (reason = 'input', previewOnly = false) => {
                 debugTemplateBuilder('syncSettings', reason, {
                     elementId: elementData.id,
                     elementType: elementData.type
@@ -2079,6 +2079,13 @@
                 const previousSettings = this.state.normalizeSettingsShape(elementState.settings || {});
                 const previousSerialized = JSON.stringify(previousSettings);
                 const nextSerialized = JSON.stringify(nextSettings);
+
+                if (previewOnly) {
+                    if (previousSerialized !== nextSerialized) {
+                        this.applyPreviewFromState(elementData.id, reason, nextSettings);
+                    }
+                    return;
+                }
 
                 if (previousSerialized === nextSerialized) {
                     return;
@@ -2112,6 +2119,9 @@
                 markResponsiveTouched($(event.currentTarget));
                 syncSettings(event.type);
             });
+
+            // Apply displayed defaults to the first preview without saving them.
+            syncSettings('initial-preview', true);
 
             this.suspendSyncSettings = true;
             window.setTimeout(() => {
@@ -6602,7 +6612,7 @@
 
         syncTitle() {
             if (!this.$titleDisplay.length) return;
-            const value = this.$titleInput.length ? $.trim(this.$titleInput.val()) : '';
+            const value = String(this.$titleInput.val() ?? '').trim();
             this.$titleDisplay.text(value || this.placeholder || '');
         }
 
@@ -8157,7 +8167,7 @@
                 const $nonceField = $form.find('input[name="nonce"], input[name="lsd_template_nonce"]').first();
                 const nonce = AjaxHelpers.getNonce($nonceField, (window.lsd && window.lsd.nonce) ? window.lsd.nonce : '');
 
-                const title = jQuery.trim($nameField.val());
+                const title = String($nameField.val() ?? '').trim();
                 const type  = getSelectedType();
                 const builder = getSelectedBuilder();
 

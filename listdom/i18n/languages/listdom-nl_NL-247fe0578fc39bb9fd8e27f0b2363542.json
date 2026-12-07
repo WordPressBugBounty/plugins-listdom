@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "nl_NL",
+        "plural-forms": "nplurals=2; plural=(n != 1);"
+      },
+      "%d result": [
+        "%d resultaat",
+        "%d resultaten"
+      ],
+      "%d credit charged": [
+        "%d tegoedpunt afgeschreven",
+        "%d tegoedpunten afgeschreven"
+      ],
+      "%d credit remaining": [
+        "Nog %d tegoedpunt",
+        "Nog %d tegoedpunten"
+      ],
+      "%d credit": [
+        "%d tegoedpunt",
+        "%d tegoedpunten"
+      ]
+    }
+  }
+}

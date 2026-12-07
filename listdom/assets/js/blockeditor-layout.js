@@ -71,6 +71,7 @@
                 preview = createElement(ServerSideRender, {
                     block: block.name,
                     attributes: props.attributes,
+                    httpMethod: 'POST',
                     urlQueryArgs: { lsd_editor_preview: 1 },
                     EmptyResponsePlaceholder: emptyPreview
                 });

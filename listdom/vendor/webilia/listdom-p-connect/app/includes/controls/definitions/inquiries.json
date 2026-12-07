@@ -1,0 +1,52 @@
+{
+  "id": "inquiries",
+  "label": {
+    "text": "Inquiries"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "requires": [
+    "addon:connect"
+  ],
+  "sections": {
+    "content": [
+      {
+        "id": "inquiry_view",
+        "label": {
+          "text": "View"
+        },
+        "type": "choice",
+        "options": {
+          "received": {
+            "text": "Received Inquiries",
+            "domain": "listdom-connect"
+          },
+          "sent": {
+            "text": "Sent Inquiries",
+            "domain": "listdom-connect"
+          }
+        }
+      }
+    ]
+  },
+  "compatibility": {
+    "inquiry_view": {
+      "block": {
+        "defaults": [
+          "received"
+        ],
+        "ids": [
+          "inquiryView"
+        ],
+        "path": [
+          "inquiryView"
+        ]
+      }
+    }
+  }
+}

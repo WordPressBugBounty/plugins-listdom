@@ -20,7 +20,8 @@ class LSD_Main extends LSD_Base
             || !$db->exists('lsd_identities')
             || !$db->exists('lsd_passkeys')
             || !$db->exists('lsd_jobs')
-            || !$db->exists('lsd_ai_embeddings');
+            || !$db->exists('lsd_ai_embeddings')
+            || !$db->exists('lsd_notification_logs');
     }
 
     public function geopoint($address): array

@@ -1,0 +1,14 @@
+{
+  "id": "checkout",
+  "label": {
+    "text": "Checkout"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {}
+}

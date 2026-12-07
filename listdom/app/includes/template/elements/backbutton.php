@@ -15,135 +15,17 @@ class LSD_Template_Elements_Backbutton extends LSD_Template
 
     protected function label()
     {
-        return esc_html__('Back Button', 'listdom');
+        return esc_html__('Listing Back Button', 'listdom');
     }
 
+    /**
+     * Register canonical Back Button controls in Template Builder.
+     *
+     * @return void
+     */
     public function controls(): void
     {
-        $this->start_controls_section('content_' . $this->key,
-        [
-            'label' => esc_html__('Options', 'listdom'),
-            'tab'   => self::TAB_CONTENT,
-        ]);
-
-        $this->add_control('label',
-        [
-            'type'    => 'text',
-            'class'   => 'lsd-admin-input',
-            'label'   => esc_html__('Button Label', 'listdom'),
-            'default' => esc_html__('Back', 'listdom'),
-        ]);
-
-        $this->add_control('target',
-        [
-            'type'    => 'select',
-            'class'   => 'lsd-admin-input',
-            'label'   => esc_html__('Back Page Option', 'listdom'),
-            'default' => 'default',
-            'options' => [
-                'default' => esc_html__('Default', 'listdom'),
-                'page' => esc_html__('Select Page', 'listdom'),
-            ],
-        ]);
-
-        $this->add_control('selected_page',
-        [
-            'type'      => 'pages',
-            'class'     => 'lsd-admin-input',
-            'label'     => esc_html__('Selected Page', 'listdom'),
-            'show_empty' => true,
-            'condition' => [
-                'target' => 'page',
-            ],
-        ]);
-
-        $this->add_control('fallback_page',
-        [
-            'type'       => 'pages',
-            'class'      => 'lsd-admin-input',
-            'label'      => esc_html__('Fallback Page', 'listdom'),
-            'show_empty' => true,
-            'description' => esc_html__('Used when there is no valid previous page.', 'listdom'),
-            'condition'  => [
-                'target' => 'default',
-            ],
-        ]);
-
-        $this->add_control('button_style',
-        [
-            'type'    => 'select',
-            'class'   => 'lsd-admin-input',
-            'label'   => esc_html__('Button Style', 'listdom'),
-            'default' => 'text',
-            'options' => [
-                'text' => esc_html__('Text', 'listdom'),
-                'light' => esc_html__('Light', 'listdom'),
-                'solid' => esc_html__('Solid', 'listdom'),
-            ],
-        ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('style_' . $this->key,
-        [
-            'label'      => esc_html__('Style', 'listdom'),
-            'responsive' => true,
-            'tab'        => self::TAB_STYLE,
-        ]);
-
-        $this->add_control('typography',
-        [
-            'type'       => 'typography',
-            'label'      => esc_html__('Typography', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-backbutton .lsd-back-button' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('text_color',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Text Color', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-backbutton .lsd-back-button' => 'color:{{VALUE}};',
-                '{{WRAPPER}} .lsd-template-element-backbutton .lsd-back-button i' => 'color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('background',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Background', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-backbutton .lsd-back-button' => 'background-color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('border',
-        [
-            'type'            => 'border',
-            'label'           => esc_html__('Border', 'listdom'),
-            'responsive'      => true,
-            'radius_fallback' => 'border_radius',
-            'selectors'       => [
-                '{{WRAPPER}} .lsd-template-element-backbutton .lsd-back-button' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('padding',
-        [
-            'type'       => 'padding',
-            'label'      => esc_html__('Padding', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-backbutton .lsd-back-button' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->end_controls_section();
+        $this->register_widget('backbutton');
     }
 
     public function render(array $args = []): string

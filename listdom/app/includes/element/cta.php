@@ -177,7 +177,10 @@ class LSD_Element_Cta extends LSD_Element
 
         if (!in_array($target, array_merge(['details', 'lightbox', 'custom'], LSD_Base::isPro() ? ['popup'] : []), true)) $target = 'details';
 
-        return '<div class="lsd-flex lsd-flex-wrap lsd-gap-3 lsd-element-cta-flex" data-lsd-cta-root>'
+        return '<div class="lsd-elements-section" data-lsd-cta-root>'
+            . '<div class="lsd-elements-subsection">'
+            . '<h4 class="lsd-m-0">' . esc_html__('Button', 'listdom') . '</h4>'
+            . '<div class="lsd-elements-fields">'
             . '<div>'
             . LSD_Form::label([
                 'class' => 'lsd-fields-label-tiny',
@@ -192,6 +195,28 @@ class LSD_Element_Cta extends LSD_Element
             ])
             . '<p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2">' . esc_html__('Leave empty to use the default "Click Here" button text when no listing level override is provided.', 'listdom') . '</p>' . '</div>'
             . '<div>'
+            . LSD_Form::label([
+                'class' => 'lsd-fields-label-tiny',
+                'title' => esc_html__('Alignment', 'listdom'),
+                'for' => 'lsd_elements_' . esc_attr($this->key) . '_alignment',
+            ])
+            . LSD_Form::select([
+                'class' => 'lsd-admin-input',
+                'name' => 'lsd[elements][' . esc_attr($this->key) . '][alignment]',
+                'id' => 'lsd_elements_' . esc_attr($this->key) . '_alignment',
+                'value' => $alignment,
+                'options' => [
+                    'left' => esc_html__('Left', 'listdom'),
+                    'center' => esc_html__('Center', 'listdom'),
+                    'right' => esc_html__('Right', 'listdom'),
+                    'stretch' => esc_html__('Stretch', 'listdom'),
+                ],
+            ])
+            . '</div>'
+            . '</div></div>'
+            . '<div class="lsd-elements-subsection">'
+            . '<h4 class="lsd-m-0">' . esc_html__('Action', 'listdom') . '</h4>'
+            . '<div class="lsd-elements-fields"><div>'
             . LSD_Form::label([
                 'class' => 'lsd-fields-label-tiny',
                 'title' => esc_html__('Button Action', 'listdom'),
@@ -241,25 +266,7 @@ class LSD_Element_Cta extends LSD_Element
                 . '<p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2">' . esc_html__('HTML and shortcodes are supported.', 'listdom') . '</p>'
                 . '</div>'
                 : '')
-            . '<div>'
-            . LSD_Form::label([
-                'class' => 'lsd-fields-label-tiny',
-                'title' => esc_html__('Alignment', 'listdom'),
-                'for' => 'lsd_elements_' . esc_attr($this->key) . '_alignment',
-            ])
-            . LSD_Form::select([
-                'class' => 'lsd-admin-input',
-                'name' => 'lsd[elements][' . esc_attr($this->key) . '][alignment]',
-                'id' => 'lsd_elements_' . esc_attr($this->key) . '_alignment',
-                'value' => $alignment,
-                'options' => [
-                    'left' => esc_html__('Left', 'listdom'),
-                    'center' => esc_html__('Center', 'listdom'),
-                    'right' => esc_html__('Right', 'listdom'),
-                    'stretch' => esc_html__('Stretch', 'listdom'),
-                ],
-            ])
-            . '</div>'
+            . '</div></div>'
             . '</div>'
             . (LSD_Base::isPro()
                 ? '<div class="lsd-modal lsd-cta-modal lsd-util-hide" id="' . esc_attr('lsd_elements_' . $this->key . '_popup_modal') . '">'

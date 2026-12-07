@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit23c2d3a4e018a1695e69185c95df889e
+class ComposerStaticInit535ad8e1cce1bc81caa4bb79c01ab170
 {
     public static $files = array (
         'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
@@ -52,6 +52,7 @@ class ComposerStaticInit23c2d3a4e018a1695e69185c95df889e
             'Lcobucci\\JWT\\' => 13,
             'Lcobucci\\Clock\\' => 15,
             'LSDPACVIS\\' => 10,
+            'LSDPACCON\\' => 10,
         ),
         'J' => 
         array (
@@ -152,6 +153,10 @@ class ComposerStaticInit23c2d3a4e018a1695e69185c95df889e
         'LSDPACVIS\\' => 
         array (
             0 => __DIR__ . '/..' . '/webilia/listdom-p-visibility/app',
+        ),
+        'LSDPACCON\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/webilia/listdom-p-connect/app',
         ),
         'Jenssegers\\Blade\\' => 
         array (
@@ -706,6 +711,16 @@ class ComposerStaticInit23c2d3a4e018a1695e69185c95df889e
         'Illuminate\\View\\ViewName' => __DIR__ . '/..' . '/illuminate/view/ViewName.php',
         'Illuminate\\View\\ViewServiceProvider' => __DIR__ . '/..' . '/illuminate/view/ViewServiceProvider.php',
         'Jenssegers\\Blade\\Blade' => __DIR__ . '/..' . '/jenssegers/blade/src/Blade.php',
+        'LSDPACCON\\Addon' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Addon.php',
+        'LSDPACCON\\Base' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Base.php',
+        'LSDPACCON\\Block' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Block.php',
+        'LSDPACCON\\Boot' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Boot.php',
+        'LSDPACCON\\Compatibility' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Compatibility.php',
+        'LSDPACCON\\Dashboard' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Dashboard.php',
+        'LSDPACCON\\I18n' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/I18n.php',
+        'LSDPACCON\\Menus' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Menus.php',
+        'LSDPACCON\\PTypes\\Inquiry' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/PTypes/Inquiry.php',
+        'LSDPACCON\\Shortcodes' => __DIR__ . '/..' . '/webilia/listdom-p-connect/app/Shortcodes.php',
         'LSDPACVIS\\API' => __DIR__ . '/..' . '/webilia/listdom-p-visibility/app/API.php',
         'LSDPACVIS\\Addon' => __DIR__ . '/..' . '/webilia/listdom-p-visibility/app/Addon.php',
         'LSDPACVIS\\Base' => __DIR__ . '/..' . '/webilia/listdom-p-visibility/app/Base.php',
@@ -1344,11 +1359,14 @@ class ComposerStaticInit23c2d3a4e018a1695e69185c95df889e
         'Webilia\\WP\\DateTime' => __DIR__ . '/..' . '/webilia/wp/src/DateTime.php',
         'Webilia\\WP\\Db' => __DIR__ . '/..' . '/webilia/wp/src/Db.php',
         'Webilia\\WP\\DemoImport\\Base' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/Base.php',
+        'Webilia\\WP\\DemoImport\\BatchWXRImporter' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/BatchWXRImporter.php',
+        'Webilia\\WP\\DemoImport\\Batches' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/Batches.php',
         'Webilia\\WP\\DemoImport\\Boot' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/Boot.php',
         'Webilia\\WP\\DemoImport\\Bootstrap' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/Bootstrap.php',
         'Webilia\\WP\\DemoImport\\Importer\\WPImporterLogger' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/Importer/WPImporterLogger.php',
         'Webilia\\WP\\DemoImport\\Importer\\WXRImportInfo' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/Importer/WXRImportInfo.php',
         'Webilia\\WP\\DemoImport\\Importer\\WXRImporter' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/Importer/WXRImporter.php',
+        'Webilia\\WP\\DemoImport\\RecordFile' => __DIR__ . '/..' . '/webilia/wp/src/DemoImport/RecordFile.php',
         'Webilia\\WP\\EmailSubscription' => __DIR__ . '/..' . '/webilia/wp/src/EmailSubscription.php',
         'Webilia\\WP\\Entities\\Post' => __DIR__ . '/..' . '/webilia/wp/src/Entities/Post.php',
         'Webilia\\WP\\Entities\\Term' => __DIR__ . '/..' . '/webilia/wp/src/Entities/Term.php',
@@ -1391,6 +1409,8 @@ class ComposerStaticInit23c2d3a4e018a1695e69185c95df889e
         'Webilia\\WP\\Plugin\\UIFeedback' => __DIR__ . '/..' . '/webilia/wp/src/Plugin/UIFeedback.php',
         'Webilia\\WP\\Plugin\\Update' => __DIR__ . '/..' . '/webilia/wp/src/Plugin/Update.php',
         'Webilia\\WP\\PostType' => __DIR__ . '/..' . '/webilia/wp/src/PostType.php',
+        'Webilia\\WP\\PrivateAnnouncementClient' => __DIR__ . '/..' . '/webilia/wp/src/PrivateAnnouncementClient.php',
+        'Webilia\\WP\\PrivateAnnouncementFeed' => __DIR__ . '/..' . '/webilia/wp/src/PrivateAnnouncementFeed.php',
         'Webilia\\WP\\RewriteRules' => __DIR__ . '/..' . '/webilia/wp/src/RewriteRules.php',
         'Webilia\\WP\\SettingsPanel\\Base' => __DIR__ . '/..' . '/webilia/wp/src/SettingsPanel/Base.php',
         'Webilia\\WP\\SettingsPanel\\Boot' => __DIR__ . '/..' . '/webilia/wp/src/SettingsPanel/Boot.php',
@@ -1428,9 +1448,9 @@ class ComposerStaticInit23c2d3a4e018a1695e69185c95df889e
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit23c2d3a4e018a1695e69185c95df889e::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit23c2d3a4e018a1695e69185c95df889e::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit23c2d3a4e018a1695e69185c95df889e::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit535ad8e1cce1bc81caa4bb79c01ab170::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit535ad8e1cce1bc81caa4bb79c01ab170::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit535ad8e1cce1bc81caa4bb79c01ab170::$classMap;
 
         }, null, ClassLoader::class);
     }

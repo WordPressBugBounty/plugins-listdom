@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "bn_BD",
+    "plural-forms": "nplurals=2; plural=n != 1;"
+   },
+   "%d result": [
+    "%dটি ফলাফল",
+    "%dটি ফলাফল"
+   ],
+   "%d credit charged": [
+    "%dটি ক্রেডিট কাটা হয়েছে",
+    "%dটি ক্রেডিট কাটা হয়েছে"
+   ],
+   "%d credit remaining": [
+    "%dটি ক্রেডিট বাকি",
+    "%dটি ক্রেডিট বাকি"
+   ],
+   "%d credit": [
+    "%dটি ক্রেডিট",
+    "%dটি ক্রেডিট"
+   ]
+  }
+ }
+}

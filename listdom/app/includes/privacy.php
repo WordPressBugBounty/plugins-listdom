@@ -78,7 +78,12 @@ class LSD_Privacy extends LSD_Base
             if (!empty($listing_data)) $groups[] = ['group_id' => 'listdom-listing', 'group_label' => esc_html__('Listdom Listings', 'listdom'), 'item_id' => 'listing-' . $listing_id, 'data' => $listing_data,];
         }
 
-        $max_pages = max(1, $query->max_num_pages);
+        // Reports can belong to guests who have no account or listing.
+        $reports = $this->report_query($email_address, $page, $per_page);
+        foreach ($reports->posts as $report_id)
+            $groups[] = ['group_id' => 'listdom-report', 'group_label' => esc_html__('Listdom Reports', 'listdom'), 'item_id' => 'report-' . $report_id, 'data' => $this->report_export_data((int) $report_id)];
+
+        $max_pages = max(1, $query->max_num_pages, $reports->max_num_pages);
 
         return [
             'data' => $groups,
@@ -101,10 +106,17 @@ class LSD_Privacy extends LSD_Base
             if ($this->erase_listing_data((int) $listing_id, $email_address)) $items_removed = true;
         }
 
-        $max_pages = max(1, $query->max_num_pages);
+        $reports = $this->report_query($email_address, $page, $per_page);
+        $max_pages = max(1, $query->max_num_pages, $reports->max_num_pages);
 
         $retained = $user instanceof WP_User || !empty($query->posts);
         $messages = $retained ? [__('Account identity, listing ownership and content, and any payments, subscriptions, or legally retained records require administrator review and are not automatically deleted by this eraser.', 'listdom')] : [];
+        // Keep moderation records for administrator review, and disclose their retention.
+        if ($reports->posts)
+        {
+            $retained = true;
+            $messages[] = __('Abuse and content reports, including reporter information, messages and consent logs, require administrator review and are not automatically deleted by this eraser.', 'listdom');
+        }
         $messages = apply_filters('lsd_security_erasure_retention_messages', $messages, $email_address, $page);
         return [
             'items_removed' => $items_removed,
@@ -439,6 +451,9 @@ class LSD_Privacy extends LSD_Base
             if (strpos($key, $prefix) === 0 && delete_user_meta($user->ID, $key)) $removed = true;
         }
 
+        // Standard profile fields are shared across sites; only portal fields are site-local.
+        if (is_multisite()) return $removed;
+
         foreach ($keys as $key)
         {
             $value = get_user_meta($user->ID, $key, true);
@@ -497,6 +512,47 @@ class LSD_Privacy extends LSD_Base
 
         if (!$this->consent_matches_email($consent, $email_address)) return;
         delete_post_meta($listing_id, 'lsd_privacy_consent');
+    }
+
+    private function report_export_data(int $report_id): array
+    {
+        $report = get_post($report_id);
+        $data = [
+            ['name' => esc_html__('Report Title', 'listdom'), 'value' => $report->post_title],
+            ['name' => esc_html__('Message', 'listdom'), 'value' => $report->post_content],
+            ['name' => esc_html__('Date', 'listdom'), 'value' => $report->post_date],
+            ['name' => esc_html__('Privacy Consent', 'listdom'), 'value' => get_post_meta($report_id, '_lsd_report_consent', true) ? esc_html__('Yes', 'listdom') : esc_html__('No', 'listdom')],
+        ];
+        $map = [
+            '_lsd_report_name' => esc_html__('Name', 'listdom'),
+            '_lsd_report_email' => esc_html__('Email', 'listdom'),
+            '_lsd_report_phone' => esc_html__('Phone', 'listdom'),
+            '_lsd_report_consent_log' => esc_html__('Privacy Consent Log', 'listdom'),
+        ];
+        foreach ($map as $key => $label)
+        {
+            $value = get_post_meta($report_id, $key, true);
+            $value = $key === '_lsd_report_consent_log' ? self::format_consent_export_value($value) : sanitize_text_field((string) $value);
+            if ($value !== '') $data[] = ['name' => $label, 'value' => $value];
+        }
+
+        return $data;
+    }
+
+    private function report_query(string $email_address, int $page, int $per_page): WP_Query
+    {
+        return new WP_Query([
+            'post_type' => self::PTYPE_REPORT,
+            // Trashed reports still contain the reporter's personal data.
+            'post_status' => array_keys(get_post_stati()),
+            'fields' => 'ids',
+            'posts_per_page' => $per_page,
+            'paged' => $page,
+            'orderby' => 'ID',
+            'order' => 'ASC',
+            'meta_key' => '_lsd_report_email',
+            'meta_value' => $email_address,
+        ]);
     }
 
     private function listing_query(string $email_address, int $page, int $per_page): WP_Query

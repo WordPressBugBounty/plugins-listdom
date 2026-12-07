@@ -1,0 +1,14 @@
+{
+  "id": "shortcodeslegacy",
+  "label": {
+    "text": "Shortcodeslegacy"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {}
+}

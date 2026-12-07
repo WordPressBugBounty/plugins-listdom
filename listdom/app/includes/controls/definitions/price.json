@@ -1,0 +1,1172 @@
+{
+  "id": "price",
+  "label": {
+    "text": "Price"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "enable_price_link",
+        "label": {
+          "text": "Link Price"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "minimized",
+        "label": {
+          "text": "Minimized Price"
+        },
+        "type": "switch"
+      },
+      {
+        "group": "price",
+        "defaults": {
+          "nativeFormat": {
+            "bricks": {
+              "field": {
+                "required": [
+                  "enable_price_link",
+                  "!=",
+                  ""
+                ]
+              }
+            },
+            "lsdtb": {
+              "field": {
+                "condition": {
+                  "enable_price_link": true
+                }
+              }
+            }
+          }
+        },
+        "controls": {
+          "price_link": {
+            "label": {
+              "text": "Price Link URL"
+            },
+            "placeholder": "https://your-link.com",
+            "type": "url",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "placeholder": "https://your-link.com",
+                  "dynamic": {
+                    "active": true
+                  },
+                  "show_external": true,
+                  "condition": {
+                    "enable_price_link": "yes"
+                  }
+                }
+              },
+              "divi4": {
+                "field": {
+                  "show_if": {
+                    "price_link_enable": "on"
+                  }
+                }
+              }
+            }
+          },
+          "price_link_nofollow": {
+            "label": {
+              "text": "Nofollow"
+            },
+            "type": "switch",
+            "nativeFormat": {
+              "bricks": {},
+              "lsdtb": {}
+            }
+          },
+          "price_link_target": {
+            "label": {
+              "text": "Open in New Tab"
+            },
+            "type": "switch",
+            "nativeFormat": {
+              "lsdtb": {},
+              "bricks": {}
+            }
+          }
+        }
+      }
+    ],
+    "style": [
+      {
+        "id": "bg_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "price.bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background-color",
+                "semicolon": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "target": "price.border",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "box",
+                "order": 40,
+                "tab": "normal"
+              }
+            },
+            "nativeEquivalents": null
+          },
+          "radius": {
+            "id": "border_radius",
+            "target": "price.border_radius",
+            "units": [
+              "px",
+              "%",
+              "em",
+              "rem",
+              "custom"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "border-radius",
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsdaddelm-card-price": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem",
+                    "custom"
+                  ]
+                }
+              },
+              "divi4": {
+                "type": "custom_padding"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style",
+                "order": 50
+              },
+              "lsdtb": {
+                "section": "box",
+                "tab": "normal",
+                "order": 50
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "currency_color",
+        "label": {
+          "text": "Color"
+        },
+        "responsive": "devices",
+        "target": "price.currency_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "typography",
+            "order": 20,
+            "tab": "sign"
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "currency_typography",
+            "label": {
+              "text": "Sign"
+            },
+            "target": "price.currency_typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-min-price span, {{WRAPPER}} .lsd-max-price span"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "typography",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "typography",
+                "order": 10,
+                "tab": "sign"
+              }
+            },
+            "nativeEquivalents": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "description_color",
+        "label": {
+          "text": "Description Color"
+        },
+        "responsive": "devices",
+        "target": "price.description_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "typography",
+            "order": 30,
+            "tab": "price"
+          }
+        },
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "condition": {
+                "minimized": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "description_typography",
+            "label": {
+              "text": "Price Description"
+            },
+            "target": "price.description_typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-text-price"
+                }
+              },
+              "lsdtb": {
+                "field": {
+                  "condition": {
+                    "minimized": false
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "typography",
+                "order": 30
+              },
+              "lsdtb": {
+                "section": "typography",
+                "order": 20,
+                "tab": "price"
+              }
+            },
+            "nativeEquivalents": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "hover_bg_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "price.hover_bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "hover_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "states": "hover",
+        "target": "price.hover_text_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "hr_color",
+        "label": {
+          "text": "Hr Color"
+        },
+        "type": "divider",
+        "nativeUi": {
+          "elementor": {
+            "section": "style",
+            "order": 30,
+            "presentation": true
+          }
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "price.bg_color",
+            "units": [
+              "px",
+              "%",
+              "em",
+              "rem",
+              "custom"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selectors": {
+                    "{{WRAPPER}} .lsdaddelm-card-price": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "size_units": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem",
+                    "custom"
+                  ]
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style",
+                "order": 40
+              },
+              "lsdtb": {
+                "section": "box",
+                "order": 30,
+                "tab": "normal"
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "price_typography",
+            "label": {
+              "text": "Price Typography"
+            },
+            "target": "price.price_typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsdaddelm-card-price, {{WRAPPER}} .lsdaddelm-card-price a"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "typography",
+                "order": 10
+              },
+              "lsdtb": {
+                "section": "typography",
+                "order": 10,
+                "tab": "price"
+              }
+            },
+            "nativeEquivalents": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "price.text_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-price": "color: {{VALUE}}",
+                "{{WRAPPER}} .lsdaddelm-card-price a": "color: {{VALUE}}"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content": "shared_content",
+        "typography": {
+          "id": "typography_section",
+          "label": {
+            "text": "Typography"
+          }
+        },
+        "style": "shared_style",
+        "advanced": "advanced"
+      }
+    },
+    "lsdtb": {
+      "groups": {
+        "content": {
+          "id": "content_price",
+          "label": {
+            "text": "Options"
+          }
+        },
+        "box": {
+          "id": "box_price",
+          "label": {
+            "text": "Box"
+          },
+          "tabs": {
+            "id": "box_style_tabs",
+            "items": {
+              "normal": {
+                "id": "box_normal_tab",
+                "label": {
+                  "text": "Normal"
+                }
+              },
+              "hover": {
+                "id": "box_hover_tab",
+                "label": {
+                  "text": "Hover"
+                }
+              }
+            }
+          }
+        },
+        "typography": {
+          "id": "typography_price",
+          "label": {
+            "text": "Typography"
+          },
+          "tabs": {
+            "id": "typography_style_tabs",
+            "items": {
+              "price": {
+                "id": "style_price_tab",
+                "label": {
+                  "text": "Price"
+                }
+              },
+              "sign": {
+                "id": "style_sign_tab",
+                "label": {
+                  "text": "Sign"
+                }
+              }
+            }
+          }
+        },
+        "advanced": "advanced"
+      }
+    }
+  },
+  "targets": {
+    "price.bg_color": {
+      "divi5": [
+        ".lsdadddiv-card-price"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-price"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "price.border": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-price"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-price"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "price.border_radius": {
+      "divi5": [
+        ".lsdadddiv-card-price"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-price"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "price.currency_color": "image.currency_color",
+    "price.currency_typography": "image.currency_typography",
+    "price.description_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-price .lsd-text-price"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-text-price"
+      ]
+    },
+    "price.description_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-text-price"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-price .lsd-text-price"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-text-price"
+      ]
+    },
+    "price.hover_bg_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-price:hover"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price:hover"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price:hover"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price:hover"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-price:hover"
+      ],
+      "block": [
+        "{{WRAPPER}}:hover"
+      ]
+    },
+    "price.hover_text_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-price:hover",
+        "{{WRAPPER}} .lsdtb-card-price:hover a"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price:hover",
+        "{{WRAPPER}} .lsdaddelm-card-price:hover a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price:hover",
+        "{{WRAPPER}} .lsdaddbrx-card-price:hover a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price:hover",
+        "{{WRAPPER}} .lsdadddiv-card-price:hover a"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-price:hover",
+        ".lsdadddiv-card-price:hover a"
+      ],
+      "block": [
+        "{{WRAPPER}}:hover",
+        "{{WRAPPER}}:hover a"
+      ]
+    },
+    "price.price_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price, {{WRAPPER}} .lsdaddelm-card-price a"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-price",
+        "{{WRAPPER}} .lsdtb-card-price a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price, {{WRAPPER}} .lsdaddbrx-card-price a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price",
+        "{{WRAPPER}} .lsdadddiv-card-price a"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-price",
+        ".lsdadddiv-card-price a"
+      ],
+      "block": [
+        "{{WRAPPER}}, {{WRAPPER}} a"
+      ]
+    },
+    "price.text_color": {
+      "divi5": [
+        ".lsdadddiv-card-price, .lsdadddiv-card-price a"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price",
+        "{{WRAPPER}} .lsdaddelm-card-price a"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-price",
+        "{{WRAPPER}} .lsdtb-card-price a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price",
+        "{{WRAPPER}} .lsdaddbrx-card-price a"
+      ],
+      "block": [
+        "{{WRAPPER}}",
+        "{{WRAPPER}} a"
+      ]
+    }
+  },
+  "nativeStyleExceptions": {
+    "elementor": [
+      "bg_color",
+      "border_radius",
+      "currency_typography",
+      "description_typography",
+      "padding",
+      "price_typography",
+      "text_color"
+    ]
+  },
+  "uiAssignments": {
+    "elementor": {
+      "content": [
+        "minimized",
+        "enable_price_link",
+        "price_link"
+      ],
+      "style": [
+        "bg_color",
+        "text_color",
+        {
+          "padding": 40
+        },
+        {
+          "border_radius": 50
+        }
+      ]
+    },
+    "lsdtb": {
+      "content": [
+        "minimized",
+        "enable_price_link",
+        "price_link",
+        "price_link_target",
+        "price_link_nofollow"
+      ],
+      "box|normal": [
+        "bg_color",
+        "text_color",
+        "padding",
+        "border",
+        "border_radius",
+        "hr_color"
+      ],
+      "box|hover": [
+        "hover_bg_color",
+        "hover_text_color"
+      ]
+    }
+  },
+  "compatibility": {
+    "bg_color": {
+      "divi4": "self",
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "border": {
+      "lsdtb": "settings.style"
+    },
+    "border_radius": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "3px|3px|3px|3px"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          {
+            "top": "0px",
+            "right": "0px",
+            "bottom": "0px",
+            "left": "0px"
+          }
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 3,
+            "right": 3,
+            "bottom": 3,
+            "left": 3,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      }
+    },
+    "currency_color": {
+      "lsdtb": "settings.style"
+    },
+    "currency_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "description_color": {
+      "lsdtb": "settings.style"
+    },
+    "description_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "enable_price_link": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "enable_price_link"
+        ],
+        "path": [
+          "enable_price_link"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "enable_price_link"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "enable_price_link",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "yes_no",
+        "defaults": [
+          "no"
+        ],
+        "ids": [
+          "enable_price_link"
+        ],
+        "path": [
+          "enable_price_link"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "enable_price_link"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "enable_price_link"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "price_link_enable"
+        ],
+        "path": [
+          "price_link_enable"
+        ],
+        "label": {
+          "text": "Link Price?"
+        }
+      }
+    },
+    "hover_bg_color": {
+      "lsdtb": "settings.style"
+    },
+    "hover_text_color": {
+      "lsdtb": "settings.style"
+    },
+    "hr_color": {
+      "elementor": "self"
+    },
+    "minimized": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          false
+        ],
+        "ids": [
+          "minimized"
+        ],
+        "path": [
+          "minimized"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "minimized"
+        ],
+        "path": [
+          "minimized"
+        ]
+      },
+      "divi4": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "minimized"
+        ],
+        "path": [
+          "minimized"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "off"
+        ],
+        "ids": [
+          "minimized"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "minimized",
+          "desktop",
+          "value"
+        ]
+      },
+      "elementor": {
+        "boolean": "one_zero",
+        "defaults": [
+          "0"
+        ],
+        "ids": [
+          "minimized"
+        ],
+        "path": [
+          "minimized"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "minimized"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "minimized"
+        ]
+      }
+    },
+    "padding": {
+      "divi4": {
+        "compact": "self",
+        "defaults": [
+          "5px|5px|5px|5px"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          {
+            "top": "0px",
+            "right": "0px",
+            "bottom": "0px",
+            "left": "0px"
+          }
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "top": 5,
+            "right": 5,
+            "bottom": 5,
+            "left": 5,
+            "unit": "px",
+            "isLinked": true
+          }
+        ]
+      },
+      "lsdtb": "settings.style"
+    },
+    "price_link": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "url": "",
+            "is_external": false,
+            "nofollow": false
+          }
+        ]
+      },
+      "bricks": {
+        "compact": "self",
+        "savedId": "price_link_url",
+        "type": "text",
+        "defaults": [
+          ""
+        ],
+        "legacyPaths": [
+          [
+            "lsd_uwcs_price_price_link"
+          ]
+        ]
+      },
+      "divi4": {
+        "compact": "self",
+        "savedId": "price_link_url",
+        "type": "text",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_price_price_link"
+          ]
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "savedId": "price_link_url",
+        "type": "text",
+        "legacyPaths": [
+          [
+            "settings",
+            "content",
+            "lsd_uwcs_price_price_link"
+          ]
+        ]
+      },
+      "block": {
+        "ids": [
+          "lsd_uwcs_price_price_link_url"
+        ],
+        "path": [
+          "lsd_uwcs_price_price_link_url"
+        ],
+        "type": "text",
+        "legacyPaths": [
+          [
+            "lsd_uwcs_price_price_link"
+          ]
+        ]
+      }
+    },
+    "price_link_nofollow": {
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "price_link_nofollow"
+        ],
+        "path": [
+          "price_link_nofollow"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "price_link_nofollow"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "price_link_nofollow"
+        ]
+      }
+    },
+    "price_link_target": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "price_link_target"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "price_link_target"
+        ]
+      },
+      "bricks": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "price_link_is_external"
+        ],
+        "path": [
+          "price_link_is_external"
+        ],
+        "label": {
+          "text": "Open In New Tab"
+        }
+      }
+    },
+    "price_typography": {
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    },
+    "text_color": {
+      "divi4": "self",
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.style"
+    }
+  }
+}

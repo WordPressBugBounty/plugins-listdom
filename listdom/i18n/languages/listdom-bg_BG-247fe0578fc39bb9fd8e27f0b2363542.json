@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "bg_BG",
+    "plural-forms": "nplurals=2; plural=n != 1;"
+   },
+   "%d result": [
+    "%d резултат",
+    "%d резултата"
+   ],
+   "%d credit charged": [
+    "Таксуван е %d кредит",
+    "Таксувани са %d кредита"
+   ],
+   "%d credit remaining": [
+    "Остава %d кредит",
+    "Остават %d кредита"
+   ],
+   "%d credit": [
+    "%d кредит",
+    "%d кредита"
+   ]
+  }
+ }
+}

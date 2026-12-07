@@ -284,8 +284,7 @@ class LSD_Customizer_Buttons extends LSD_Customizer
                     'left' => $defaults['border']['left'] ?? 0,
                     'style' => $defaults['border']['style'] ?? 'none',
                     'color' => $defaults['border']['color'] ?? '',
-                    'radius' => $defaults['border']['radius'] ?? 5,
-                ],
+                ] + self::corners($defaults['border'] ?? [], 5),
             ],
             'typography' => [
                 'type' => 'typography',

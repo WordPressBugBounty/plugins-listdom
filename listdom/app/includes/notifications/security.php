@@ -282,6 +282,7 @@ class LSD_Notifications_Security extends LSD_Notifications
                 $bcc = '';
             }
             $sender = new LSD_Notifications_Email_Sender();
+            $sender->event = $hook;
             $mails[] = $sender->boot($id)
                 ->to($to)
                 ->cc($cc)

@@ -11,6 +11,8 @@ class LSD_Menus extends LSD_Base
     protected LSD_Menus_Launch_Checklist $launch_checklist;
     protected LSD_Activation $licenses;
     public string $tab;
+    const SUBMISSIONS_SLUG = 'listdom-submissions';
+    private static array $submission_legacy = [];
 
     public function init()
     {
@@ -26,6 +28,7 @@ class LSD_Menus extends LSD_Base
 
         // Register Listdom Menus
         add_action('admin_menu', [$this, 'register_menus'], 1);
+        add_action('admin_menu', [$this, 'remove_legacy_directory_menus'], 99);
         add_action('admin_post_lsd_analytics_export', [$this->analytics, 'export']);
         add_action('wp_ajax_lsd_analytics_listings', [$this->analytics, 'moreListings']);
         add_action('wp_ajax_lsd_analytics_terms', [$this->analytics, 'moreTerms']);
@@ -34,7 +37,15 @@ class LSD_Menus extends LSD_Base
         add_action('parent_file', [$this, 'mainmenu_selection']);
         add_action('submenu_file', [$this, 'submenu_selection']);
         add_filter('lsd_post_type_header_menus', [$this, 'listing_header_menus'], 10, 2);
+        add_filter('lsd_post_type_header_menus', [$this, 'directory_header_menus'], 10, 2);
         add_filter('lsd_taxonomy_header_menus', [$this, 'listing_header_menus'], 10, 2);
+
+        // Submission navigation is registered after active add-ons have added their menus.
+        add_action('admin_menu', [$this, 'register_submissions'], 99);
+        add_filter('lsd_backend_header_post_types', [$this, 'submission_types']);
+        add_filter('lsd_post_type_header_menus', [$this, 'submission_header'], 99, 2);
+        add_filter('lsd_post_type_header_title', [$this, 'submission_title'], 10, 2);
+        add_filter('lsd_should_include_backend', [$this, 'submission_assets']);
 
         // Add Separators
         add_action('admin_init', [$this, 'add_separators']);
@@ -69,10 +80,7 @@ class LSD_Menus extends LSD_Base
 
         add_menu_page(esc_html($listdom_name), $listdom, $menu_capability, 'listdom', null, $icon, 26);
         add_submenu_page('listdom', esc_html__('Home', 'listdom'), esc_html__('Home', 'listdom'), 'manage_options', 'listdom', [$this->dashboard, 'output'], 1);
-        add_submenu_page('listdom', esc_html__('Shortcodes', 'listdom'), esc_html__('Shortcodes', 'listdom'), 'manage_options', 'edit.php?post_type=' . LSD_Base::PTYPE_SHORTCODE, null, 2);
-        add_submenu_page('listdom', esc_html__('Template Builder', 'listdom'), esc_html__('Template Builder', 'listdom'), 'manage_options', 'edit.php?post_type=' . LSD_Base::PTYPE_TEMPLATE, null, 3);
-        add_submenu_page('listdom', esc_html__('Search Builder', 'listdom'), esc_html__('Search and Filter Builder', 'listdom'), 'manage_options', 'edit.php?post_type=' . LSD_Base::PTYPE_SEARCH, null, 4);
-        add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type=' . LSD_Base::PTYPE_NOTIFICATION, null, 5);
+        add_submenu_page('listdom', esc_html__('Directory Builder', 'listdom'), esc_html__('Directory Builder', 'listdom'), 'manage_options', self::directory_builder_slug(), null, 2);
 
         if (LSD_Payments_Engine::instance()->listdom())
         {
@@ -82,13 +90,13 @@ class LSD_Menus extends LSD_Base
             add_submenu_page('listdom', esc_html__('Payments', 'listdom'), $payments, 'manage_options', $this->payments_submenu_url(), null, 6);
         }
 
-        add_submenu_page('listdom', esc_html__('Settings', 'listdom'), esc_html__('Settings', 'listdom'), 'manage_options', 'listdom-settings', [$this->settings, 'output'], 7);
-        $import_export = '<span class="lsd-admin-menu-new">' . esc_html__('Import / Export', 'listdom') . ' <span class="lsd-admin-menu-new-badge">' . esc_html__('New', 'listdom') . '</span></span>';
-        add_submenu_page('listdom', esc_html__('Import / Export', 'listdom'), $import_export, 'manage_options', 'listdom-ix', [$this->ix, 'output'], 8);
+        add_submenu_page('listdom', esc_html__('Notifications', 'listdom'), esc_html__('Notifications', 'listdom'), 'manage_options', 'edit.php?post_type=' . LSD_Base::PTYPE_NOTIFICATION, null, 7);
+        add_submenu_page('listdom', esc_html__('Import / Export', 'listdom'), esc_html__('Import / Export', 'listdom'), 'manage_options', 'listdom-ix', [$this->ix, 'output'], 8);
         $analytics = '<span class="lsd-admin-menu-new">' . esc_html__('Analytics', 'listdom') . ' <span class="lsd-admin-menu-new-badge">' . esc_html__('New', 'listdom') . '</span></span>';
         add_submenu_page('listdom', esc_html__('Analytics', 'listdom'), $analytics, 'manage_options', 'listdom-analytics', [$this->analytics, 'output'], 9);
-        add_submenu_page('listdom', esc_html__('Webilia Connect', 'listdom'), $webilia, 'manage_options', 'listdom-connect', [$this, 'connect'], 10);
-        add_submenu_page('listdom', esc_html__('Help', 'listdom'), $help, 'manage_options', LSD_Checklist::MENU_SLUG, [$this->launch_checklist, 'output'], 11);
+        add_submenu_page('listdom', esc_html__('Settings', 'listdom'), esc_html__('Settings', 'listdom'), 'manage_options', 'listdom-settings', [$this->settings, 'output'], 10);
+        add_submenu_page('listdom', esc_html__('Webilia Connect', 'listdom'), $webilia, 'manage_options', 'listdom-connect', [$this, 'connect'], 11);
+        add_submenu_page('listdom', esc_html__('Help', 'listdom'), $help, 'manage_options', LSD_Checklist::MENU_SLUG, [$this->launch_checklist, 'output'], 12);
         add_submenu_page(LSD_Checklist::MENU_SLUG, esc_html__('Welcome to Listdom Setup Wizard', 'listdom'), esc_html__('Wizard', 'listdom'), 'manage_options', LSD_Base::WELCOME_SLUG, [$this->welcome, 'output'], 1);
 
         if ($compact)
@@ -98,6 +106,74 @@ class LSD_Menus extends LSD_Base
             // WordPress inserts a parent link when Listings is the user's first submenu.
             if (!current_user_can('manage_options')) remove_submenu_page('listdom', 'listdom');
         }
+    }
+
+    public static function directory_builder_slug(): string
+    {
+        return 'edit.php?post_type=' . LSD_Base::PTYPE_SHORTCODE;
+    }
+
+    public static function directory_tools(): array
+    {
+        return [
+            LSD_Base::PTYPE_SHORTCODE => __('Skin shortcodes', 'listdom'),
+            LSD_Base::PTYPE_SEARCH => __('Search and Filter Builder', 'listdom'),
+            LSD_Base::PTYPE_TEMPLATE => __('Template Builder', 'listdom'),
+            'listdom-elm-details' => __('Elementor Styles', 'listdom'),
+            'listdom-div-details' => __('Divi Templates', 'listdom'),
+            'listdom-brx-details' => __('Bricks Templates', 'listdom'),
+        ];
+    }
+
+    public static function is_directory_screen($screen): bool
+    {
+        return in_array($screen->base ?? '', ['edit', 'post'], true)
+            && isset(self::directory_tools()[$screen->post_type ?? '']);
+    }
+
+    public function remove_legacy_directory_menus(): void
+    {
+        // Older integration packages may still register their individual sidebar links.
+        foreach (array_keys(self::directory_tools()) as $post_type)
+        {
+            $slug = 'edit.php?post_type=' . $post_type;
+            if ($slug !== self::directory_builder_slug()) remove_submenu_page('listdom', $slug);
+        }
+    }
+
+    public function directory_header_menus(array $menus, $screen): array
+    {
+        if (!self::is_directory_screen($screen)) return $menus;
+
+        $tabs = [];
+        foreach (self::directory_tools() as $post_type => $title)
+        {
+            $object = get_post_type_object($post_type);
+            if (!$object || !$object->show_ui || !current_user_can($object->cap->edit_posts)) continue;
+            if (!self::directory_tool_available($post_type)) continue;
+
+            $tabs[] = [
+                'title' => $title,
+                'url' => admin_url('edit.php?post_type=' . $post_type),
+                'selected' => $screen->post_type === $post_type,
+            ];
+        }
+
+        return array_merge($tabs, $menus);
+    }
+
+    private static function directory_tool_available(string $post_type): bool
+    {
+        if ($post_type === 'listdom-elm-details') return did_action('elementor/loaded') > 0;
+        if ($post_type === 'listdom-div-details') return defined('ET_BUILDER_VERSION') || function_exists('et_builder_init');
+        if ($post_type === 'listdom-brx-details')
+        {
+            return class_exists(\LSDPACBRX\Requirements::class)
+                ? \LSDPACBRX\Requirements::check()
+                : defined('BRICKS_VERSION');
+        }
+
+        return true;
     }
 
     public static function compact_menu(): bool
@@ -256,13 +332,12 @@ class LSD_Menus extends LSD_Base
     {
         global $current_screen;
 
+        if ($this->source($current_screen->post_type ?? '')) return 'listdom';
         if (self::compact_menu() && self::is_listing_screen($current_screen)) return 'listdom';
+        if (self::is_directory_screen($current_screen)) return 'listdom';
 
         // Don't do anything if the post type is not Listdom Post Type
         $post_types = [
-            LSD_Base::PTYPE_SHORTCODE,
-            LSD_Base::PTYPE_TEMPLATE,
-            LSD_Base::PTYPE_SEARCH,
             LSD_Base::PTYPE_NOTIFICATION,
             LSD_Base::PTYPE_PLAN,
             LSD_Base::PTYPE_ORDER,
@@ -283,8 +358,11 @@ class LSD_Menus extends LSD_Base
     {
         global $current_screen;
 
+        if ($this->source($current_screen->post_type ?? '')) return self::SUBMISSIONS_SLUG;
         if (self::compact_menu() && self::is_listing_screen($current_screen))
             return 'edit.php?post_type=' . LSD_Base::PTYPE_LISTING;
+
+        if (self::is_directory_screen($current_screen)) return self::directory_builder_slug();
 
         $post_type = $current_screen->post_type ?? '';
         $taxonomy = $current_screen->taxonomy ?? '';
@@ -294,9 +372,6 @@ class LSD_Menus extends LSD_Base
 
         // Don't do anything if the post type is not Listdom Post Type
         $post_types = [
-            LSD_Base::PTYPE_SHORTCODE,
-            LSD_Base::PTYPE_TEMPLATE,
-            LSD_Base::PTYPE_SEARCH,
             LSD_Base::PTYPE_NOTIFICATION,
             LSD_Base::PTYPE_PLAN,
             LSD_Base::PTYPE_ORDER,
@@ -355,15 +430,13 @@ class LSD_Menus extends LSD_Base
         $listing = null;
         $plan = null;
 
-        $i = 0;
-        foreach ($menu as $m)
+        $items = array_values($menu);
+        foreach ($items as $i => $m)
         {
             if (!$sep && isset($m['4']) && strpos($m['4'], 'menu-separator') !== false) $sep = $m;
             if (is_null($start) && isset($m['5']) && strpos($m['5'], 'page_listdom') !== false) $start = $i;
             if (is_null($listing) && isset($m['5']) && strpos($m['5'], LSD_Base::PTYPE_LISTING) !== false) $listing = $i;
             if (is_null($plan) && isset($m['5']) && strpos($m['5'], LSD_Base::PTYPE_PLAN) !== false) $plan = $i;
-
-            $i++;
         }
 
         if (is_null($start)) return false;
@@ -375,10 +448,10 @@ class LSD_Menus extends LSD_Base
         if (!$sep) return false;
 
         $do_start = true;
-        if ($start > 0 && isset($menu[$start - 1]['4']) && strpos($menu[$start - 1]['4'], 'menu-separator') !== false) $do_start = false;
+        if ($start > 0 && isset($items[$start - 1]['4']) && strpos($items[$start - 1]['4'], 'menu-separator') !== false) $do_start = false;
 
         $do_end = true;
-        if (isset($menu[$end_menu + 1]['4']) && strpos($menu[$end_menu + 1]['4'], 'menu-separator') !== false) $do_end = false;
+        if (isset($items[$end_menu + 1]['4']) && strpos($items[$end_menu + 1]['4'], 'menu-separator') !== false) $do_end = false;
 
         if ($do_start)
         {
@@ -439,5 +512,175 @@ class LSD_Menus extends LSD_Base
                 'menus' => $menus,
             ],
         ]);
+    }
+
+    public function sources(): array
+    {
+        // Each loaded add-on registers its own source through its menu lifecycle.
+        $sources = apply_filters('lsd_submission_sources', array_merge([
+            'reports' => [
+                'label' => __('Reports Abuse', 'listdom'),
+                'post_type' => LSD_Base::PTYPE_REPORT,
+                'attention' => ['meta_query' => [['key' => '_lsd_report_resolved', 'compare' => 'NOT EXISTS']]],
+            ],
+        ], self::$submission_legacy));
+        if (isset($sources['contact'])) $sources = ['contact' => $sources['contact']] + $sources;
+        $available = [];
+        $types = [];
+        foreach ($sources as $key => $source)
+        {
+            $type = get_post_type_object($source['post_type'] ?? '');
+            if (!$type || !$type->show_ui || isset($types[$type->name])) continue;
+            if (!current_user_can($source['capability'] ?? 'manage_options') || !current_user_can($type->cap->edit_posts)) continue;
+            if (!current_user_can($type->cap->read_private_posts)) continue;
+
+            $source['capability'] = $source['capability'] ?? 'manage_options';
+            $source['url'] = $source['url'] ?? admin_url('edit.php?post_type=' . $type->name);
+            $available[$key] = $source;
+            $types[$type->name] = true;
+        }
+
+        return $available;
+    }
+
+    public function register_submissions(): void
+    {
+        global $submenu;
+
+        // Released add-ons may not register sources yet. Adopt only their actual menus,
+        // which are added after their own availability and entitlement checks succeed.
+        $legacy = [
+            'edit.php?post_type=listdom-connect' => 'contact',
+            'edit.php?post_type=listdom-booking' => 'bookings',
+            'edit.php?post_type=listdom-claim' => 'claims',
+            'edit.php?post_type=listdom-application' => 'applications',
+            'edit.php?post_type=listdom-offer' => 'offers',
+        ];
+        $registered = array_column($this->sources(), 'post_type');
+        $menus = array_column($submenu['listdom'] ?? [], null, 2);
+        foreach ($legacy as $url => $key)
+        {
+            if (!isset($menus[$url])) continue;
+            $type = substr($url, strlen('edit.php?post_type='));
+            if (in_array($type, $registered, true) || !post_type_exists($type)) continue;
+            $item = $menus[$url];
+            preg_match('/<span class="update-count">(\d+)<\/span>/', $item[0], $badge);
+            self::$submission_legacy[$key] = [
+                'label' => get_post_type_object($type)->labels->name,
+                'post_type' => $type,
+                'capability' => $item[1],
+                'badge' => (int) ($badge[1] ?? 0),
+            ];
+        }
+
+        $sources = $this->sources();
+        if (!$sources) return;
+
+        // Older add-ons can still register their menus; keep their direct routes working.
+        $pending = 0;
+        foreach ($sources as $source)
+        {
+            $pending += $this->counts($source)['attention'];
+            remove_submenu_page('listdom', 'edit.php?post_type=' . $source['post_type']);
+        }
+
+        // Sources already exclude tabs the current user cannot access.
+        $title = esc_html__('Submissions', 'listdom');
+        if ($pending > 0) $title .= ' <span class="update-plugins count-' . esc_attr($pending) . '"><span class="update-count">' . esc_html($pending) . '</span></span>';
+
+        $first = reset($sources);
+        $position = 2 + (int) LSD_Menus::compact_menu();
+        $hook = add_submenu_page('listdom', esc_html__('Submissions', 'listdom'), $title, $first['capability'], self::SUBMISSIONS_SLUG, [$this, 'submissions'], $position);
+        add_action('load-' . $hook, [$this, 'submissions']);
+    }
+
+    public function destination(): string
+    {
+        $sources = $this->sources();
+        $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+        if (isset($sources[$tab])) return $sources[$tab]['url'];
+        $first = reset($sources);
+        return $first ? $first['url'] : '';
+    }
+
+    public function submissions(): void
+    {
+        $url = $this->destination();
+        if (!$url) wp_die(esc_html__('You cannot manage submissions.', 'listdom'));
+        wp_safe_redirect($url);
+        exit;
+    }
+
+    public function source(string $post_type): array
+    {
+        foreach ($this->sources() as $source)
+        {
+            if ($source['post_type'] === $post_type) return $source;
+        }
+
+        return [];
+    }
+
+    public function counts(array $source): array
+    {
+        $counts = (array) wp_count_posts($source['post_type'], 'readable');
+        unset($counts['trash'], $counts['auto-draft'], $counts['inherit']);
+        $total = array_sum($counts);
+        $attention = (int) ($source['badge'] ?? 0);
+        if (isset($source['attention']))
+        {
+            $query = new WP_Query(array_merge($source['attention'], [
+                'post_type' => $source['post_type'],
+                'post_status' => $source['attention']['post_status'] ?? array_keys(array_filter($counts)),
+                'posts_per_page' => 1,
+                'fields' => 'ids',
+                'update_post_meta_cache' => false,
+                'update_post_term_cache' => false,
+            ]));
+            $attention = (int) $query->found_posts;
+        }
+
+        return ['total' => $total, 'attention' => $attention];
+    }
+
+    public function tabs(string $selected): array
+    {
+        $tabs = [];
+        foreach ($this->sources() as $source)
+        {
+            $counts = $this->counts($source);
+            $tabs[] = [
+                'title' => $source['label'],
+                'url' => $source['url'],
+                'selected' => $selected === $source['post_type'],
+                'badge' => $counts['attention'],
+            ];
+        }
+
+        return $tabs;
+    }
+
+    public function submission_header(array $menus, $screen): array
+    {
+        $type = $screen->post_type ?? '';
+        return $this->source($type) ? array_merge($this->tabs($type), $menus) : $menus;
+    }
+
+    public function submission_title(string $title, $screen): string
+    {
+        if ($screen->base !== 'edit') return $title;
+        $source = $this->source($screen->post_type ?? '');
+        return $source ? esc_html($source['label']) : $title;
+    }
+
+    public function submission_types(array $types): array
+    {
+        return array_values(array_unique(array_merge($types, array_column($this->sources(), 'post_type'))));
+    }
+
+    public function submission_assets($include): bool
+    {
+        $screen = get_current_screen();
+        return $include || ($screen && $this->source($screen->post_type ?? ''));
     }
 }

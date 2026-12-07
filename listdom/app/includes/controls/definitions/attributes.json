@@ -1,0 +1,3491 @@
+{
+  "id": "attributes",
+  "label": {
+    "text": "Attributes"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "attribute_layout",
+        "label": {
+          "text": "Layout"
+        },
+        "type": "choice",
+        "nativeEquivalents": {
+          "lsdtb": {
+            "group": "control",
+            "element": "attributes",
+            "state": "normal",
+            "control": "layout"
+          }
+        },
+        "options": {
+          "column": {
+            "text": "Default",
+            "domain": "listdom"
+          },
+          "row": {
+            "text": "Inline",
+            "domain": "listdom"
+          },
+          "table": {
+            "text": "Table",
+            "domain": "listdom"
+          }
+        }
+      },
+      {
+        "id": "fields",
+        "label": {
+          "text": "Fields"
+        },
+        "type": "repeater",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": [],
+              "fields": [
+                {
+                  "name": "field_id",
+                  "label": "Field",
+                  "type": "select",
+                  "options": {
+                    "parking": "Parking",
+                    "wi-fi": "Wi-Fi",
+                    "discount": "Discount",
+                    "event-type": "Event Type",
+                    "key-highlights": "Key Highlights",
+                    "pets-allowed": "Pets Allowed",
+                    "event-date": "Event Date",
+                    "parking-capacity": "Parking Capacity",
+                    "attraction-type": "Attraction Type",
+                    "event-time": "Event Time",
+                    "end-date": "End Date",
+                    "ticket-required": "Ticket Required",
+                    "venue-type": "Venue Type",
+                    "ticket-price": "Ticket Price",
+                    "best-time-to-visit": "Best Time to Visit",
+                    "organizer-name": "Organizer Name",
+                    "average-visit-duration": "Average Visit Duration",
+                    "age-group": "Age Group",
+                    "cuisine-type": "Cuisine Type",
+                    "registration-required": "Registration Required",
+                    "dietary-options": "Dietary Options",
+                    "registration-link": "Registration Link",
+                    "outdoor-seating": "Outdoor Seating",
+                    "alcohol-served": "Alcohol Served",
+                    "reservation-policy": "Reservation Policy",
+                    "service-type": "Service Type",
+                    "indoor-outdoor": "Indoor / Outdoor",
+                    "emergency-service-available": "Emergency Service Available",
+                    "service-area": "Service Area",
+                    "shop-type": "Shop Type",
+                    "products-sold": "Products Sold",
+                    "payment-methods": "Payment Methods",
+                    "specialty": "Specialty",
+                    "appointment-required": "Appointment Required",
+                    "insurance-accepted": "Insurance Accepted",
+                    "organization-type": "Organization Type",
+                    "public-or-private": "Public or Private",
+                    "coverage-area": "Coverage Area",
+                    "accessibility": "Accessibility",
+                    "best-for": "Best For"
+                  },
+                  "default": "",
+                  "label_block": false
+                },
+                {
+                  "name": "field_global_icon",
+                  "label": "Global Icon",
+                  "type": "switcher",
+                  "label_on": "Yes",
+                  "label_off": "No",
+                  "return_value": "1",
+                  "default": "1"
+                },
+                {
+                  "name": "field_icon",
+                  "label": "Icon",
+                  "type": "icons",
+                  "default": [],
+                  "label_block": true,
+                  "skin": "media",
+                  "condition": {
+                    "field_global_icon": ""
+                  }
+                },
+                {
+                  "name": "field_display_name",
+                  "label": "Name",
+                  "type": "switcher",
+                  "label_on": "Show",
+                  "label_off": "Hide",
+                  "return_value": "1",
+                  "default": "1"
+                },
+                {
+                  "name": "field_display_value",
+                  "label": "Value",
+                  "type": "switcher",
+                  "label_on": "Show",
+                  "label_off": "Hide",
+                  "return_value": "1",
+                  "default": "1",
+                  "condition": {
+                    "field_id": [
+                      "registration-link"
+                    ]
+                  }
+                },
+                {
+                  "name": "field_link_icon",
+                  "label": "Link Icon",
+                  "type": "switcher",
+                  "label_on": "Yes",
+                  "label_off": "No",
+                  "return_value": "1",
+                  "default": "0",
+                  "condition": {
+                    "field_id": [
+                      "registration-link"
+                    ]
+                  }
+                },
+                {
+                  "name": "field_link_name",
+                  "label": "Link Name",
+                  "type": "switcher",
+                  "label_on": "Yes",
+                  "label_off": "No",
+                  "return_value": "1",
+                  "default": "0",
+                  "condition": {
+                    "field_id": [
+                      "registration-link"
+                    ]
+                  }
+                }
+              ],
+              "title_field": "# {{{ field_id }}}"
+            }
+          },
+          "lsdtb": {
+            "field": {
+              "fields": [
+                {
+                  "id": "field_id",
+                  "type": "select",
+                  "class": "lsd-admin-input",
+                  "label": "",
+                  "options": {
+                    "parking": "Parking",
+                    "wi-fi": "Wi-Fi",
+                    "discount": "Discount",
+                    "event-type": "Event Type",
+                    "key-highlights": "Key Highlights",
+                    "pets-allowed": "Pets Allowed",
+                    "event-date": "Event Date",
+                    "parking-capacity": "Parking Capacity",
+                    "attraction-type": "Attraction Type",
+                    "event-time": "Event Time",
+                    "end-date": "End Date",
+                    "ticket-required": "Ticket Required",
+                    "venue-type": "Venue Type",
+                    "ticket-price": "Ticket Price",
+                    "best-time-to-visit": "Best Time to Visit",
+                    "organizer-name": "Organizer Name",
+                    "average-visit-duration": "Average Visit Duration",
+                    "age-group": "Age Group",
+                    "cuisine-type": "Cuisine Type",
+                    "registration-required": "Registration Required",
+                    "dietary-options": "Dietary Options",
+                    "registration-link": "Registration Link",
+                    "outdoor-seating": "Outdoor Seating",
+                    "alcohol-served": "Alcohol Served",
+                    "reservation-policy": "Reservation Policy",
+                    "service-type": "Service Type",
+                    "indoor-outdoor": "Indoor / Outdoor",
+                    "emergency-service-available": "Emergency Service Available",
+                    "service-area": "Service Area",
+                    "shop-type": "Shop Type",
+                    "products-sold": "Products Sold",
+                    "payment-methods": "Payment Methods",
+                    "specialty": "Specialty",
+                    "appointment-required": "Appointment Required",
+                    "insurance-accepted": "Insurance Accepted",
+                    "organization-type": "Organization Type",
+                    "public-or-private": "Public or Private",
+                    "coverage-area": "Coverage Area",
+                    "accessibility": "Accessibility",
+                    "best-for": "Best For"
+                  }
+                },
+                {
+                  "id": "field_global_icon",
+                  "type": "switcher",
+                  "label": "Global Icon",
+                  "default": 1,
+                  "condition": {
+                    "show_icons": true
+                  }
+                },
+                {
+                  "id": "field_icon",
+                  "class": "lsd-admin-input",
+                  "type": "iconpicker",
+                  "label": "Icon",
+                  "condition": {
+                    "field_global_icon": false,
+                    "show_icons": true
+                  }
+                },
+                {
+                  "id": "field_display_name",
+                  "type": "switcher",
+                  "label": "Name",
+                  "default": 1
+                },
+                {
+                  "id": "field_display_value",
+                  "type": "switcher",
+                  "label": "Value",
+                  "default": 1
+                },
+                {
+                  "id": "field_link_icon",
+                  "type": "switcher",
+                  "label": "Link Icon",
+                  "default": 0,
+                  "condition": {
+                    "show_icons": true
+                  }
+                },
+                {
+                  "id": "field_link_name",
+                  "type": "switcher",
+                  "label": "Link Name",
+                  "default": 0
+                }
+              ]
+            }
+          },
+          "bricks": {
+            "field": {
+              "tab": "content",
+              "type": "repeater",
+              "fields": {
+                "field_id": {
+                  "label": "Field",
+                  "type": "select",
+                  "options": {
+                    "parking": "Parking",
+                    "wi-fi": "Wi-Fi",
+                    "discount": "Discount",
+                    "event-type": "Event Type",
+                    "key-highlights": "Key Highlights",
+                    "pets-allowed": "Pets Allowed",
+                    "event-date": "Event Date",
+                    "parking-capacity": "Parking Capacity",
+                    "attraction-type": "Attraction Type",
+                    "event-time": "Event Time",
+                    "end-date": "End Date",
+                    "ticket-required": "Ticket Required",
+                    "venue-type": "Venue Type",
+                    "ticket-price": "Ticket Price",
+                    "best-time-to-visit": "Best Time to Visit",
+                    "organizer-name": "Organizer Name",
+                    "average-visit-duration": "Average Visit Duration",
+                    "age-group": "Age Group",
+                    "cuisine-type": "Cuisine Type",
+                    "registration-required": "Registration Required",
+                    "dietary-options": "Dietary Options",
+                    "registration-link": "Registration Link",
+                    "outdoor-seating": "Outdoor Seating",
+                    "alcohol-served": "Alcohol Served",
+                    "reservation-policy": "Reservation Policy",
+                    "service-type": "Service Type",
+                    "indoor-outdoor": "Indoor / Outdoor",
+                    "emergency-service-available": "Emergency Service Available",
+                    "service-area": "Service Area",
+                    "shop-type": "Shop Type",
+                    "products-sold": "Products Sold",
+                    "payment-methods": "Payment Methods",
+                    "specialty": "Specialty",
+                    "appointment-required": "Appointment Required",
+                    "insurance-accepted": "Insurance Accepted",
+                    "organization-type": "Organization Type",
+                    "public-or-private": "Public or Private",
+                    "coverage-area": "Coverage Area",
+                    "accessibility": "Accessibility",
+                    "best-for": "Best For"
+                  },
+                  "default": ""
+                },
+                "field_global_icon": {
+                  "label": "Global Icon",
+                  "type": "checkbox",
+                  "default": 1
+                },
+                "field_icon": {
+                  "label": "Icon",
+                  "type": "icon",
+                  "default": [],
+                  "required": [
+                    "field_global_icon",
+                    "=",
+                    ""
+                  ]
+                },
+                "field_display_name": {
+                  "label": "Name",
+                  "type": "checkbox",
+                  "default": 1
+                },
+                "field_display_value": {
+                  "label": "Value",
+                  "type": "checkbox",
+                  "default": 1
+                },
+                "field_link_icon": {
+                  "label": "Link Icon",
+                  "type": "checkbox",
+                  "default": 0
+                },
+                "field_link_name": {
+                  "label": "Link Name",
+                  "type": "checkbox",
+                  "default": 0
+                }
+              },
+              "titleProperty": "field_id"
+            }
+          },
+          "divi5": {
+            "type": "divi/checkboxes"
+          },
+          "divi4": {
+            "type": "multiple_checkboxes",
+            "optionsProvider": "listdom.attribute_term_ids",
+            "field": {
+              "option_category": "basic_option"
+            }
+          }
+        },
+        "fields": [
+          {
+            "id": "field_id",
+            "label": {
+              "text": "Field"
+            },
+            "type": "choice",
+            "optionsProvider": "listdom.attribute_terms",
+            "default": ""
+          },
+          {
+            "id": "field_global_icon",
+            "label": {
+              "text": "Global Icon"
+            },
+            "type": "switch",
+            "default": "1",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "return_value": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "field_icon",
+            "label": {
+              "text": "Icon"
+            },
+            "type": "icon",
+            "default": [],
+            "nativeFormat": {
+              "elementor": {
+                "type": "icons"
+              }
+            }
+          },
+          {
+            "id": "field_display_name",
+            "label": {
+              "text": "Name"
+            },
+            "type": "switch",
+            "default": "1",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "return_value": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "field_display_value",
+            "label": {
+              "text": "Value"
+            },
+            "type": "switch",
+            "default": "1",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "return_value": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "field_link_icon",
+            "label": {
+              "text": "Link Icon"
+            },
+            "type": "switch",
+            "default": "0",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "return_value": "1"
+                }
+              }
+            }
+          },
+          {
+            "id": "field_link_name",
+            "label": {
+              "text": "Link Name"
+            },
+            "type": "switch",
+            "default": "0",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "return_value": "1"
+                }
+              }
+            }
+          }
+        ],
+        "nativeUi": {
+          "lsdtb": {
+            "section": "fields",
+            "order": 10
+          }
+        }
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Hide the entire field, including its label and icon, when it has no value or does not apply to the listing category."
+        },
+        "id": "hide_empty",
+        "default": true,
+        "label": {
+          "text": "Hide Empty Fields"
+        },
+        "type": "switch",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "return_value": "1",
+              "default": "1"
+            }
+          }
+        }
+      },
+      {
+        "id": "show_attribute_title",
+        "default": true,
+        "label": {
+          "text": "Show Custom Field Title"
+        },
+        "type": "switch",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "default": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "show_icons",
+        "default": true,
+        "defaultPolicy": "builder",
+        "label": {
+          "text": "Show Icons"
+        },
+        "type": "switch",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "default": 1
+            }
+          }
+        }
+      },
+      {
+        "id": "show_separators",
+        "default": true,
+        "defaultPolicy": "builder",
+        "label": {
+          "text": "Show Separators"
+        },
+        "type": "switch"
+      }
+    ],
+    "style": [
+      {
+        "id": "attributes_typography",
+        "label": {
+          "text": "Typography"
+        },
+        "responsive": "devices",
+        "target": "attributes.attributes_typography",
+        "type": "typography",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdtb-card-attributes, {{WRAPPER}} .lsdtb-card-attributes a": "{{VALUE}}"
+              }
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ]
+      },
+      {
+        "id": "checkbox_value_background",
+        "label": {
+          "text": "Background Color"
+        },
+        "target": "attributes.checkbox_value_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background-color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "checkbox_value_border",
+        "label": {
+          "text": "Border"
+        },
+        "target": "attributes.checkbox_value_background",
+        "type": "border",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "@target"
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "border-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "border-color",
+              "value": "{{VALUE.color}}"
+            },
+            {
+              "property": "border-top-width",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "border-right-width",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "border-bottom-width",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "border-left-width",
+              "value": "{{VALUE.left}}"
+            },
+            {
+              "property": "border-radius",
+              "value": "{{VALUE.radius}}"
+            },
+            {
+              "property": "border-top-left-radius",
+              "value": "{{VALUE.radius_top_left}}"
+            },
+            {
+              "property": "border-top-right-radius",
+              "value": "{{VALUE.radius_top_right}}"
+            },
+            {
+              "property": "border-bottom-right-radius",
+              "value": "{{VALUE.radius_bottom_right}}"
+            },
+            {
+              "property": "border-bottom-left-radius",
+              "value": "{{VALUE.radius_bottom_left}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "style",
+            "label": {
+              "text": "Style"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "solid": "Solid",
+              "dashed": "Dashed",
+              "dotted": "Dotted",
+              "double": "Double",
+              "groove": "Groove",
+              "ridge": "Ridge",
+              "inset": "Inset",
+              "outset": "Outset"
+            }
+          },
+          {
+            "id": "color",
+            "label": {
+              "text": "Color"
+            },
+            "type": "color"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius",
+            "label": {
+              "text": "Radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_left",
+            "label": {
+              "text": "Top left radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_right",
+            "label": {
+              "text": "Top right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_right",
+            "label": {
+              "text": "Bottom right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_left",
+            "label": {
+              "text": "Bottom left radius"
+            },
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "checkbox_value_border_radius",
+        "label": {
+          "text": "Border Radius"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_background",
+        "type": "dimension",
+        "units": [
+          "px",
+          "%",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "border-radius",
+                "value": "sides"
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          }
+        },
+        "valueShape": [
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "property": "border-radius",
+          "value": "{{VALUE.top}} {{VALUE.right}} {{VALUE.bottom}} {{VALUE.left}}"
+        }
+      },
+      {
+        "id": "checkbox_value_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "attributes.checkbox_value_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "checkbox_value_gap",
+        "label": {
+          "text": "Items Gap"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-attr.lsdaddelm-attr-checkbox .lsdaddelm-attr-value": "gap: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "checkbox_value_items_bg",
+        "label": {
+          "text": "Value Item Background"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_items_bg",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "checkbox_value_items_border",
+        "label": {
+          "text": "Border"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_items_bg",
+        "type": "border",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": true
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "border-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "border-color",
+              "value": "{{VALUE.color}}"
+            },
+            {
+              "property": "border-top-width",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "border-right-width",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "border-bottom-width",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "border-left-width",
+              "value": "{{VALUE.left}}"
+            },
+            {
+              "property": "border-radius",
+              "value": "{{VALUE.radius}}"
+            },
+            {
+              "property": "border-top-left-radius",
+              "value": "{{VALUE.radius_top_left}}"
+            },
+            {
+              "property": "border-top-right-radius",
+              "value": "{{VALUE.radius_top_right}}"
+            },
+            {
+              "property": "border-bottom-right-radius",
+              "value": "{{VALUE.radius_bottom_right}}"
+            },
+            {
+              "property": "border-bottom-left-radius",
+              "value": "{{VALUE.radius_bottom_left}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "style",
+            "label": {
+              "text": "Style"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "solid": "Solid",
+              "dashed": "Dashed",
+              "dotted": "Dotted",
+              "double": "Double",
+              "groove": "Groove",
+              "ridge": "Ridge",
+              "inset": "Inset",
+              "outset": "Outset"
+            }
+          },
+          {
+            "id": "color",
+            "label": {
+              "text": "Color"
+            },
+            "type": "color"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left width"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius",
+            "label": {
+              "text": "Radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_left",
+            "label": {
+              "text": "Top left radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_top_right",
+            "label": {
+              "text": "Top right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_right",
+            "label": {
+              "text": "Bottom right radius"
+            },
+            "type": "text"
+          },
+          {
+            "id": "radius_bottom_left",
+            "label": {
+              "text": "Bottom left radius"
+            },
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "checkbox_value_items_color",
+        "label": {
+          "text": "Value Item Color"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_items_bg",
+        "type": "color",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "checkbox_value_items_padding",
+        "label": {
+          "text": "Padding"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_items_bg",
+        "type": "spacing",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": true
+            },
+            "type": "padding"
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "padding-top",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "padding-right",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "padding-bottom",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "padding-left",
+              "value": "{{VALUE.left}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "linked",
+            "label": {
+              "text": "Link sides"
+            },
+            "type": "switch"
+          },
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "checkbox_value_items_typography",
+        "label": {
+          "text": "Value Item Typography"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_items_bg",
+        "type": "typography",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "nativeCss": true
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ]
+      },
+      {
+        "id": "checkbox_value_padding",
+        "label": {
+          "text": "Padding"
+        },
+        "responsive": "devices",
+        "target": "attributes.checkbox_value_background",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "padding",
+                "value": "sides"
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          }
+        },
+        "valueShape": [
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "property": "padding",
+          "value": "{{VALUE.top}} {{VALUE.right}} {{VALUE.bottom}} {{VALUE.left}}"
+        }
+      },
+      {
+        "id": "checkbox_value_typography",
+        "label": {
+          "text": "Checkbox Value Typography"
+        },
+        "target": "attributes.checkbox_value_background",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "@target"
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fields_gap",
+        "label": {
+          "text": "Items Gap"
+        },
+        "responsive": "devices",
+        "target": "attributes.fields_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout!": "table"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes": "gap: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "icon_color",
+        "label": {
+          "text": "Color"
+        },
+        "target": "attributes.icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key i": "color: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key svg": "color: {{VALUE}}; fill: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key svg path": "fill: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key img": "filter: none;"
+              },
+              "default": ""
+            }
+          },
+          "divi4": {
+            "nativeStyle": true,
+            "field": {
+              "type": "color-alpha",
+              "option_category": "basic_option",
+              "tab_slug": "advanced"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "icon_gap",
+        "label": {
+          "text": "Icon Gap"
+        },
+        "responsive": "devices",
+        "target": "attributes.icon_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target:attributes.icon_gap": "gap: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "icon_scale",
+        "label": {
+          "text": "Icon Scale"
+        },
+        "responsive": "devices",
+        "target": "attributes.icon_scale",
+        "type": "dimension",
+        "nativeFormat": {
+          "bricks": {
+            "runtimeCss": true
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key img": "transform:scale({{VALUE}});",
+                "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key svg": "transform:scale({{VALUE}});",
+                "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key i": "transform:scale({{VALUE}});"
+              }
+            },
+            "type": "number"
+          },
+          "divi4": {
+            "nativeStyle": true,
+            "field": {
+              "type": "range",
+              "option_category": "basic_option",
+              "tab_slug": "advanced",
+              "default": "1",
+              "range_settings": {
+                "min": 0,
+                "max": 4,
+                "step": 0.1
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "transform",
+          "value": "scale({{VALUE}})"
+        },
+        "nativeUi": {
+          "divi4": {
+            "group": "lsdUwcsStyleIcons"
+          },
+          "divi5": {
+            "group": "lsdUwcsStyleIcons"
+          }
+        }
+      },
+      {
+        "id": "icon_size",
+        "label": {
+          "text": "Size"
+        },
+        "responsive": "devices",
+        "target": "attributes.icon_size",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key i": "font-size: {{SIZE}}{{UNIT}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key svg": "width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key img": "width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "font-size",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "label_color",
+        "label": {
+          "text": "Color"
+        },
+        "target": "attributes.label_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target:attributes.icon_gap": "color: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key a": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "label_typography",
+        "label": {
+          "text": "Label Typography"
+        },
+        "target": "attributes.label_typography",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key, {{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key a"
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ]
+      },
+      {
+        "id": "label_value_gap",
+        "label": {
+          "text": "Label and Value Gap"
+        },
+        "responsive": "devices",
+        "target": "attributes.label_value_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout!": "table"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr": "column-gap: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "column-gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "layout",
+        "label": {
+          "text": "Layout"
+        },
+        "options": {
+          "column": "Default",
+          "row": "Inline",
+          "table": "Table"
+        },
+        "target": "attributes.layout",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "toggle": true
+            },
+            "nativeStyle": true
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          },
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdtb-card-attributes": "flex-direction:{{VALUE}};"
+              }
+            }
+          },
+          "bricks": {
+            "nativeStyle": true,
+            "field": {
+              "tab": "content",
+              "type": "select",
+              "default": "column"
+            }
+          },
+          "divi4": {
+            "nativeStyle": true,
+            "field": {
+              "type": "select",
+              "option_category": "basic_option",
+              "default_on_front": "column"
+            }
+          }
+        },
+        "nativeUi": {
+          "elementor": {
+            "icons": {
+              "column": "eicon-editor-list-ul",
+              "row": "eicon-ellipsis-h",
+              "table": "eicon-table"
+            },
+            "type": "choose",
+            "section": "content",
+            "order": 10
+          },
+          "lsdtb": {
+            "section": "content",
+            "order": 10,
+            "crossScope": true
+          }
+        },
+        "nativeDefault": "column"
+      },
+      {
+        "id": "table_column_gap",
+        "label": {
+          "text": "Column Gap"
+        },
+        "responsive": "devices",
+        "target": "attributes.table_column_gap",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout": "table"
+              },
+              "nativeCss": "column-gap",
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "column-gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "table_label_width",
+        "label": {
+          "text": "Label Column Width"
+        },
+        "responsive": "devices",
+        "target": "attributes.table_label_width",
+        "type": "dimension",
+        "units": [
+          "%",
+          "px"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout": "table"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table": "--lsd-fe-attr-label-width: {{SIZE}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "size": "",
+                "sizes": []
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "--lsd-fe-attr-label-width",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "table_row_padding",
+        "label": {
+          "text": "Row Padding"
+        },
+        "responsive": "devices",
+        "target": "attributes.table_row_padding",
+        "type": "dimension",
+        "units": [
+          "px",
+          "em",
+          "%"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout": "table"
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table .lsdaddelm-attr": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+              },
+              "default": {
+                "unit": "px",
+                "top": "",
+                "right": "",
+                "bottom": "",
+                "left": "",
+                "isLinked": true
+              }
+            },
+            "type": "dimensions"
+          }
+        },
+        "valueShape": [
+          {
+            "id": "top",
+            "label": {
+              "text": "Top"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "property": "padding",
+          "value": "{{VALUE.top}} {{VALUE.right}} {{VALUE.bottom}} {{VALUE.left}}"
+        }
+      },
+      {
+        "id": "table_row_separator_color",
+        "label": {
+          "text": "Color"
+        },
+        "target": "attributes.table_row_separator_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout": "table",
+                "table_row_separator_style!": [
+                  "",
+                  "none"
+                ]
+              },
+              "nativeCss": "border-bottom-color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "border-bottom-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "table_row_separator_style",
+        "label": {
+          "text": "Style"
+        },
+        "options": {
+          "": "Default",
+          "dashed": "Dashed",
+          "dotted": "Dotted",
+          "double": "Double",
+          "none": "None",
+          "solid": "Solid"
+        },
+        "target": "attributes.table_row_separator_style",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout": "table"
+              },
+              "default": "",
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table .lsdaddelm-attr:not(:last-child)": "border-bottom-style: {{VALUE}};"
+              }
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "css": {
+          "property": "border-bottom-style",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "table_row_separator_width",
+        "label": {
+          "text": "Width"
+        },
+        "responsive": "devices",
+        "target": "attributes.table_row_separator_color",
+        "type": "dimension",
+        "units": [
+          "px"
+        ],
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout": "table",
+                "table_row_separator_style!": [
+                  "",
+                  "none"
+                ]
+              },
+              "default": {
+                "unit": "px",
+                "size": 1,
+                "sizes": []
+              },
+              "nativeCss": "border-bottom-width"
+            }
+          }
+        },
+        "css": {
+          "property": "border-bottom-width",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "table_separator_heading",
+        "label": {
+          "text": "Row Separators"
+        },
+        "type": "heading",
+        "nativeUi": {
+          "elementor": {
+            "section": "table",
+            "order": 50,
+            "presentation": true
+          }
+        }
+      },
+      {
+        "id": "table_vertical_alignment",
+        "label": {
+          "text": "Vertical Alignment"
+        },
+        "options": {
+          "center": "Middle",
+          "end": "Bottom",
+          "start": "Top"
+        },
+        "target": "attributes.table_column_gap",
+        "type": "choice",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "layout": "table"
+              },
+              "default": "start",
+              "nativeCss": "align-items"
+            }
+          },
+          "divi5": {
+            "field": [],
+            "nativeStyle": true
+          }
+        },
+        "nativeUi": {
+          "elementor": {
+            "icons": {
+              "start": "eicon-v-align-top",
+              "center": "eicon-v-align-middle",
+              "end": "eicon-v-align-bottom"
+            },
+            "type": "choose",
+            "section": "table",
+            "order": 40
+          }
+        },
+        "css": {
+          "property": "align-items",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "value_color",
+        "label": {
+          "text": "Color"
+        },
+        "target": "attributes.value_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value": "color: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value a": "color: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value-item": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          },
+          "divi4": {
+            "nativeStyle": true,
+            "field": {
+              "type": "color-alpha",
+              "option_category": "basic_option",
+              "tab_slug": "advanced"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "value_link_hover_color",
+        "label": {
+          "text": "Link Hover Color"
+        },
+        "states": "hover",
+        "target": "attributes.value_link_hover_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value a:hover": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "value_typography",
+        "label": {
+          "text": "Value Typography"
+        },
+        "target": "attributes.value_typography",
+        "type": "typography",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selector": "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value, {{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value a"
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "font-family",
+              "value": "{{VALUE.family}}"
+            },
+            {
+              "property": "font-weight",
+              "value": "{{VALUE.weight}}"
+            },
+            {
+              "property": "font-style",
+              "value": "{{VALUE.style}}"
+            },
+            {
+              "property": "font-size",
+              "value": "{{VALUE.size}}"
+            },
+            {
+              "property": "line-height",
+              "value": "{{VALUE.line_height}}"
+            },
+            {
+              "property": "letter-spacing",
+              "value": "{{VALUE.letter_spacing}}"
+            },
+            {
+              "property": "word-spacing",
+              "value": "{{VALUE.word_spacing}}"
+            },
+            {
+              "property": "text-transform",
+              "value": "{{VALUE.transform}}"
+            },
+            {
+              "property": "text-decoration",
+              "value": "{{VALUE.decoration}}"
+            }
+          ]
+        },
+        "valueShape": [
+          {
+            "id": "family",
+            "label": {
+              "text": "Font family"
+            },
+            "type": "text"
+          },
+          {
+            "id": "weight",
+            "label": {
+              "text": "Font weight"
+            },
+            "type": "text"
+          },
+          {
+            "id": "style",
+            "label": {
+              "text": "Font style"
+            },
+            "type": "choice",
+            "options": {
+              "normal": "Normal",
+              "italic": "Italic",
+              "oblique": "Oblique"
+            }
+          },
+          {
+            "id": "size",
+            "label": {
+              "text": "Font size"
+            },
+            "type": "text"
+          },
+          {
+            "id": "line_height",
+            "label": {
+              "text": "Line height"
+            },
+            "type": "text"
+          },
+          {
+            "id": "letter_spacing",
+            "label": {
+              "text": "Letter spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "word_spacing",
+            "label": {
+              "text": "Word spacing"
+            },
+            "type": "text"
+          },
+          {
+            "id": "transform",
+            "label": {
+              "text": "Text transform"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "uppercase": "Uppercase",
+              "lowercase": "Lowercase",
+              "capitalize": "Capitalize"
+            }
+          },
+          {
+            "id": "decoration",
+            "label": {
+              "text": "Text decoration"
+            },
+            "type": "choice",
+            "options": {
+              "none": "None",
+              "underline": "Underline",
+              "overline": "Overline",
+              "line-through": "Line through"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "content": "shared_content",
+        "general": {
+          "id": "general_style_section",
+          "label": {
+            "text": "General"
+          },
+          "nativeCondition": {
+            "layout!": "table"
+          }
+        },
+        "icons": {
+          "id": "icon_style_section",
+          "label": {
+            "text": "Icons"
+          }
+        },
+        "labels": {
+          "id": "label_style_section",
+          "label": {
+            "text": "Labels"
+          }
+        },
+        "values": {
+          "id": "value_style_section",
+          "label": {
+            "text": "Values"
+          }
+        },
+        "table": {
+          "id": "table_style_section",
+          "label": {
+            "text": "Table Layout"
+          },
+          "nativeCondition": {
+            "layout": "table"
+          }
+        },
+        "checkbox": {
+          "id": "checkbox_values_style_section",
+          "label": {
+            "text": "Checkbox Values"
+          }
+        },
+        "style": "style",
+        "advanced": {
+          "id": "lsd_uwcs_advanced",
+          "label": {
+            "text": "Advanced"
+          },
+          "scope": "advanced"
+        }
+      }
+    },
+    "lsdtb": {
+      "groups": {
+        "content": {
+          "id": "content_attributes",
+          "label": {
+            "text": "Options"
+          },
+          "scope": "content"
+        },
+        "fields": {
+          "id": "fields_attributes",
+          "label": {
+            "text": "Custom Fields"
+          }
+        },
+        "style": {
+          "id": "style_attributes",
+          "label": {
+            "text": "Style"
+          }
+        },
+        "checkbox": {
+          "id": "checkbox_values_attributes",
+          "label": {
+            "text": "Checkbox Values"
+          }
+        },
+        "advanced": "advanced"
+      }
+    }
+  },
+  "targets": {
+    "attributes.checkbox_value_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-attr.lsdaddelm-attr-checkbox .lsdaddelm-attr-value-item"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-attr.lsdaddbrx-attr-checkbox .lsdaddbrx-attr-value-item"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-attr.lsdadddiv-attr-checkbox .lsdadddiv-attr-value-item"
+      ],
+      "divi5": [
+        ".lsdadddiv-attr.lsdadddiv-attr-checkbox .lsdadddiv-attr-value-item"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value-item"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-attr.lsd-attr-checkbox .lsd-attr-value-item"
+      ]
+    },
+    "attributes.checkbox_value_items_bg": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value-item"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-attr.lsdaddelm-attr-checkbox .lsdaddelm-attr-value-item"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-attr.lsdaddbrx-attr-checkbox .lsdaddbrx-attr-value-item"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-attr.lsdadddiv-attr-checkbox .lsdadddiv-attr-value-item"
+      ],
+      "divi5": [
+        ".lsdadddiv-attr.lsdadddiv-attr-checkbox .lsdadddiv-attr-value-item"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-attr.lsd-attr-checkbox .lsd-attr-value-item"
+      ]
+    },
+    "attributes.table_column_gap": {
+      "divi5": [
+        ".lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table .lsdaddelm-attr"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes.lsd-layout-table .lsdaddbrx-attr"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes.lsd-layout-table .lsdtb-attr"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes.lsd-layout-table .lsd-attr"
+      ]
+    },
+    "attributes.table_row_separator_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table .lsdaddelm-attr:not(:last-child)"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes.lsd-layout-table .lsdaddbrx-attr:not(:last-child)"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr:not(:last-child)"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr:not(:last-child)"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes.lsd-layout-table .lsdtb-attr:not(:last-child)"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes.lsd-layout-table .lsd-attr:not(:last-child)"
+      ]
+    },
+    "attributes.attributes_typography": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes, {{WRAPPER}} .lsdtb-card-attributes a"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes, {{WRAPPER}} .lsdaddelm-card-attributes a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes, {{WRAPPER}} .lsdaddbrx-card-attributes a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes, {{WRAPPER}} .lsdadddiv-card-attributes a"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes, .lsdadddiv-card-attributes a"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes, {{WRAPPER}} .lsd-listing-attributes a"
+      ]
+    },
+    "attributes.checkbox_value_gap": {
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-value-item + .lsdadddiv-attr-value-item"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-attr.lsdaddelm-attr-checkbox .lsdaddelm-attr-value"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-attr.lsdaddbrx-attr-checkbox .lsdaddbrx-attr-value"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-attr.lsdadddiv-attr-checkbox .lsdadddiv-attr-value"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-attr.lsdtb-attr-checkbox .lsdtb-attr-value"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-attr.lsd-attr-checkbox .lsd-attr-value"
+      ]
+    },
+    "attributes.fields_gap": {
+      "divi5": [
+        ".lsdadddiv-card-attributes"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes"
+      ]
+    },
+    "attributes.icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key i",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key svg",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key svg path",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key img"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-key i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-key i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-key i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-key i"
+      ]
+    },
+    "attributes.icon_gap": {
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-key"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-key"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-key"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-key"
+      ]
+    },
+    "attributes.icon_scale": {
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-key i, .lsdadddiv-card-attributes .lsdadddiv-attr-key .lsd-fe-icon"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key img",
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key svg",
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key i"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key img"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-key img"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-key img"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-key img"
+      ]
+    },
+    "attributes.icon_size": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key i",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key svg",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key img"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-key i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-key i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-key i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-key i"
+      ]
+    },
+    "attributes.label_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-key"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-key"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-key"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-key"
+      ]
+    },
+    "attributes.label_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key, {{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-key a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-key, {{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-key a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-key, {{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-key a"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-key, .lsdadddiv-card-attributes .lsdadddiv-attr-key a"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key, {{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-key a"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-key, {{WRAPPER}} .lsd-listing-attributes .lsd-attr-key a"
+      ]
+    },
+    "attributes.label_value_gap": {
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr"
+      ]
+    },
+    "attributes.layout": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes"
+      ]
+    },
+    "attributes.table_label_width": {
+      "divi5": [
+        ".lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr-key"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes.lsd-layout-table"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes.lsd-layout-table"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes.lsd-layout-table"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes.lsd-layout-table"
+      ]
+    },
+    "attributes.table_row_padding": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table .lsdaddelm-attr"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes.lsd-layout-table .lsdaddbrx-attr"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes.lsd-layout-table .lsdtb-attr"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes.lsd-layout-table .lsd-attr"
+      ]
+    },
+    "attributes.table_row_separator_style": {
+      "divi5": [
+        ".lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes.lsd-layout-table .lsdaddelm-attr:not(:last-child)"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes.lsd-layout-table .lsdaddbrx-attr:not(:last-child)"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes.lsd-layout-table .lsdadddiv-attr:not(:last-child)"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes.lsd-layout-table .lsdtb-attr:not(:last-child)"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes.lsd-layout-table .lsd-attr:not(:last-child)"
+      ]
+    },
+    "attributes.value_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value a",
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value-item"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-value"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-value"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-value"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-value"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-value"
+      ]
+    },
+    "attributes.value_link_hover_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value a:hover"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-value a:hover"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-value a:hover"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-value a:hover"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-value a:hover"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-value a:hover"
+      ]
+    },
+    "attributes.value_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value, {{WRAPPER}} .lsdaddelm-card-attributes .lsdaddelm-attr-value a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-value, {{WRAPPER}} .lsdaddbrx-card-attributes .lsdaddbrx-attr-value a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-value, {{WRAPPER}} .lsdadddiv-card-attributes .lsdadddiv-attr-value a"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-attributes .lsdadddiv-attr-value, .lsdadddiv-card-attributes .lsdadddiv-attr-value a"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-value, {{WRAPPER}} .lsdtb-card-attributes .lsdtb-attr-value a"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-listing-attributes .lsd-attr-value, {{WRAPPER}} .lsd-listing-attributes .lsd-attr-value a"
+      ]
+    }
+  },
+  "uiAssignments": {
+    "lsdtb": {
+      "style": [
+        "icon_scale",
+        "attributes_typography"
+      ],
+      "checkbox": [
+        "checkbox_value_items_typography",
+        "checkbox_value_items_color",
+        "checkbox_value_items_bg",
+        "checkbox_value_items_padding",
+        "checkbox_value_items_border"
+      ],
+      "content": [
+        {
+          "show_icons": 20
+        },
+        {
+          "show_attribute_title": 30
+        }
+      ]
+    },
+    "elementor": {
+      "checkbox": [
+        "checkbox_value_typography",
+        "checkbox_value_color",
+        "checkbox_value_background",
+        "checkbox_value_gap",
+        "checkbox_value_padding",
+        "checkbox_value_border",
+        "checkbox_value_border_radius"
+      ],
+      "general": [
+        "fields_gap",
+        "label_value_gap"
+      ],
+      "icons": [
+        "icon_size",
+        "icon_color",
+        "icon_gap"
+      ],
+      "labels": [
+        "label_color",
+        "label_typography"
+      ],
+      "values": [
+        "value_color",
+        "value_link_hover_color",
+        "value_typography"
+      ],
+      "content": [
+        {
+          "hide_empty": 20
+        },
+        {
+          "fields": 30
+        }
+      ],
+      "table": [
+        "table_label_width",
+        "table_column_gap",
+        "table_row_padding",
+        {
+          "table_row_separator_style": 60
+        },
+        {
+          "table_row_separator_width": 70
+        },
+        {
+          "table_row_separator_color": 80
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "attribute_layout": {
+      "block": {
+        "defaults": [
+          "column"
+        ],
+        "ids": [
+          "attributeLayout"
+        ],
+        "path": [
+          "attributeLayout"
+        ]
+      }
+    },
+    "attributes_typography": {
+      "lsdtb": "settings.style"
+    },
+    "checkbox_value_background": {
+      "elementor": "self"
+    },
+    "checkbox_value_border": {
+      "elementor": "self"
+    },
+    "checkbox_value_border_radius": {
+      "elementor": "self"
+    },
+    "checkbox_value_color": {
+      "elementor": "self"
+    },
+    "checkbox_value_gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0px"
+        ]
+      },
+      "elementor": "self"
+    },
+    "checkbox_value_items_bg": {
+      "lsdtb": "settings.style"
+    },
+    "checkbox_value_items_border": {
+      "lsdtb": "settings.style"
+    },
+    "checkbox_value_items_color": {
+      "lsdtb": "settings.style"
+    },
+    "checkbox_value_items_padding": {
+      "lsdtb": "settings.style"
+    },
+    "checkbox_value_items_typography": {
+      "lsdtb": "settings.style"
+    },
+    "checkbox_value_padding": {
+      "elementor": "self"
+    },
+    "checkbox_value_typography": {
+      "elementor": "self"
+    },
+    "fields": {
+      "bricks": "self",
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self",
+      "lsdtb": "settings.content",
+      "divi4": "self"
+    },
+    "fields_gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "hide_empty": {
+      "elementor": {
+        "boolean": "one_empty",
+        "defaults": [
+          "1"
+        ],
+        "ids": [
+          "hide_empty"
+        ],
+        "path": [
+          "hide_empty"
+        ]
+      }
+    },
+    "icon_color": {
+      "elementor": "self",
+      "divi4": "self"
+    },
+    "icon_gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "0px"
+        ]
+      },
+      "elementor": "self"
+    },
+    "icon_scale": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "1"
+        ]
+      },
+      "lsdtb": "settings.style",
+      "divi4": {
+        "ids": [
+          "icon_scale"
+        ],
+        "path": [
+          "icon_scale"
+        ],
+        "defaults": [
+          "1"
+        ]
+      }
+    },
+    "icon_size": {
+      "elementor": "self"
+    },
+    "label_color": {
+      "elementor": "self"
+    },
+    "label_typography": {
+      "elementor": "self"
+    },
+    "label_value_gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "layout": {
+      "bricks": {
+        "compact": "self",
+        "defaults": [
+          "column"
+        ]
+      },
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "column"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "column"
+        ]
+      },
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          "column"
+        ],
+        "legacyPaths": [
+          ["settings", "content", "lsd_uwcs_attributes_attribute_layout"]
+        ]
+      },
+      "divi4": {
+        "ids": [
+          "layout"
+        ],
+        "path": [
+          "layout"
+        ],
+        "defaults": [
+          "column"
+        ]
+      }
+    },
+    "show_attribute_title": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_attribute_title"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "show_attribute_title"
+        ]
+      },
+      "divi5": {
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ],
+        "ids": [
+          "field_display_name"
+        ],
+        "path": [
+          "module",
+          "advanced",
+          "field_display_name",
+          "desktop",
+          "value"
+        ],
+        "legacyCanonicalId": "field_display_name"
+      },
+      "divi4": {
+        "ids": [
+          "field_display_name"
+        ],
+        "path": [
+          "field_display_name"
+        ],
+        "boolean": "on_off",
+        "defaults": [
+          "on"
+        ]
+      },
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          true
+        ],
+        "ids": [
+          "showTitles"
+        ],
+        "path": [
+          "showTitles"
+        ]
+      }
+    },
+    "show_icons": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          false
+        ],
+        "ids": [
+          "showIcons"
+        ],
+        "path": [
+          "showIcons"
+        ]
+      },
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "show_icons"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "show_icons"
+        ]
+      }
+    },
+    "show_separators": {
+      "block": {
+        "boolean": "native",
+        "defaults": [
+          false
+        ],
+        "ids": [
+          "showSeparators"
+        ],
+        "path": [
+          "showSeparators"
+        ]
+      }
+    },
+    "table_column_gap": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "table_label_width": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    },
+    "table_row_padding": {
+      "elementor": "self"
+    },
+    "table_row_separator_color": {
+      "elementor": "self"
+    },
+    "table_row_separator_style": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "table_row_separator_width": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          {
+            "unit": "px",
+            "size": 1
+          }
+        ]
+      }
+    },
+    "table_separator_heading": {
+      "elementor": "self"
+    },
+    "table_vertical_alignment": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          "start"
+        ]
+      },
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "start"
+        ]
+      }
+    },
+    "value_color": {
+      "elementor": "self",
+      "divi4": {
+        "ids": [
+          "text_color"
+        ],
+        "path": [
+          "text_color"
+        ]
+      }
+    },
+    "value_link_hover_color": {
+      "elementor": "self"
+    },
+    "value_typography": {
+      "elementor": "self"
+    }
+  }
+}

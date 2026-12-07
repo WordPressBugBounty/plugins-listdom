@@ -170,6 +170,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             );
 
             $mails[] = wp_mail($user->user_email, $subject, $message);
+            LSD_Notifications_Logs::add(0, 'lsd_user_email_verification', $subject, ['to' => [$user->user_email]], end($mails));
             if ($delivery) $delivery->sent = in_array(true, $mails, true);
             return $mails;
         }

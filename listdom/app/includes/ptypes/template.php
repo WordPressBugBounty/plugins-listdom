@@ -363,6 +363,7 @@ class LSD_PTypes_Template extends LSD_PTypes
     {
         if (!get_query_var('lsd_template_preview')) return;
 
+        // Validate the preview request and listing context.
         $template_id = absint(get_query_var('lsd_template_id'));
         $preview_listing_id = absint(get_query_var('lsd_preview_listing'));
         $nonce = sanitize_text_field((string) get_query_var('lsd_preview_nonce'));
@@ -389,6 +390,7 @@ class LSD_PTypes_Template extends LSD_PTypes
 
         if (!$preview_listing_id) $preview_listing_id = $this->get_preview_listing_id($template_id);
 
+        // Prepare assets and the iframe body.
         $template_type = $this->resolve_preview_template_type($template_id, $template_type);
 
         add_filter('lsd_force_include_frontend_assets', '__return_true');
@@ -396,7 +398,7 @@ class LSD_PTypes_Template extends LSD_PTypes
 
         $body = $this->get_preview_iframe_body($template_id, $preview_listing_id, $template_type);
         $preview_root_id = 'lsd-template-preview-root';
-        $class = 'lsd-iframe-page lsd-template-editor';
+        $class = 'lsd-iframe-page lsd-template-editor wui';
         if ($preview_surface === 'card') $class .= ' lsd-template-preview-surface-card';
 
         nocache_headers();
@@ -891,6 +893,44 @@ class LSD_PTypes_Template extends LSD_PTypes
         $element  = LSD_Template::instance($element_key, $settings);
 
         if (!$element) $this->response(['success' => 0, 'message' => esc_html__('Unable to load the requested element.', 'listdom')]);
+
+        // Show historical content and style values in their current editor fields.
+        $registry = LSD_Controls::registry();
+        if (isset($registry->widgets()[$element_key]))
+        {
+            $codec = new LSD_Controls_Settings($registry, [LSD_Controls_Mapping::class, 'for_control']);
+            $values = $codec->read($element_key, 'lsdtb', ['settings' => $settings]);
+            $changes = [];
+            foreach ($registry->get($element_key)['controls'] as $control)
+            {
+                $id = $control['id'];
+                $entry = $values[$id] ?? [];
+                $mapping = $registry->mapping($element_key, $id, 'lsdtb');
+                if (!in_array($control['scope'], ['content', 'style'], true)
+                    || !in_array($entry['origin'] ?? '', ['legacy', 'legacy-components'], true)
+                    || ($entry['presence'] ?? '') !== 'explicit' || !isset($mapping['path'][2])) continue;
+
+                if ($control['scope'] === 'style')
+                {
+                    if ($mapping['path'][0] !== 'settings' || $mapping['path'][1] !== 'style') continue;
+
+                    $value = $entry['value'];
+                    $responsive = [];
+                    foreach ($entry['devices'] ?? [] as $device => $device_entry)
+                    {
+                        if (!in_array($device_entry['presence'], ['explicit', 'empty'], true)) continue;
+                        if (!$responsive) $responsive = ['desktop' => $value];
+                        $responsive[$device === 'phone' ? 'mobile' : $device] = $device_entry['value'];
+                    }
+                    $settings['style'][$mapping['path'][2]] = $responsive ?: $value;
+                    continue;
+                }
+
+                if (strpos($mapping['path'][2], 'lsd_uwcs_') !== 0) continue;
+                $changes[$id] = ['presence' => 'explicit', 'value' => $entry['value']];
+            }
+            if ($changes) $settings = $codec->write($element_key, 'lsdtb', ['settings' => $settings], $changes)['settings'];
+        }
 
         $settings = $element->resolve_settings($settings);
 

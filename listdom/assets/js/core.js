@@ -1942,7 +1942,7 @@ jQuery(function($)
                 const allowedExtensionsRaw = (($rulesSource.data('allowed-extensions') || '') + '').toLowerCase();
                 const allowedExtensions = allowedExtensionsRaw
                     ? allowedExtensionsRaw.split(',').map(function (item) {
-                        return $.trim((item || '').toLowerCase().replace(/^\./, ''));
+                        return (item || '').toLowerCase().replace(/^\./, '').trim();
                     }).filter(Boolean)
                     : [];
 
@@ -3778,10 +3778,10 @@ function lsdaddjob_new_category(category, $form)
 /**
  * Google Maps
  */
-let listdom_googlemaps_callbacks = [];
+var listdom_googlemaps_callbacks = window.listdom_googlemaps_callbacks || [];
 function listdom_add_googlemaps_callbacks(func)
 {
-    if(typeof func !== 'undefined' && jQuery.isFunction(func))
+    if(typeof func === 'function')
     {
         // Push the function to callbacks if the callbacks didn't call already
         if(!listdom_did_googlemaps_callbacks) listdom_googlemaps_callbacks.push(func);
@@ -3799,7 +3799,7 @@ function listdom_get_googlemaps_callbacks()
     return listdom_googlemaps_callbacks;
 }
 
-let listdom_did_googlemaps_callbacks = false;
+var listdom_did_googlemaps_callbacks = window.listdom_did_googlemaps_callbacks || false;
 function listdom_googlemaps_callback()
 {
     listdom_did_googlemaps_callbacks = true;
@@ -3827,7 +3827,7 @@ function ListdomButtonLoader($button) {
         const $temp = jQuery('<div>').html(this.originalHtml);
 
         const nodes = $temp.contents().filter(function () {
-            return this.nodeType === 1 || jQuery.trim(this.textContent || '').length;
+            return this.nodeType === 1 || (this.textContent || '').trim().length;
         });
 
         if (!nodes.length) return 'right';
@@ -3866,7 +3866,7 @@ function ListdomButtonLoader($button) {
     };
 }
 
-const ListdomPageScroll = {
+var ListdomPageScroll = window.ListdomPageScroll || {
     isLocked: false,
     lockedClass: 'lsd-modal-scroll-locked',
     blockedKeys: ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '],

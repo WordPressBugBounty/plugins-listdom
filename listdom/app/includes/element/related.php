@@ -17,23 +17,38 @@ class LSD_Element_Related extends LSD_Element
 
     public function get($post_id = null)
     {
+        global $post;
+
         if (is_null($post_id))
         {
-            global $post;
             $post_id = $post->ID;
         }
 
-        // Generate output
-        ob_start();
-        include lsd_template('elements/related.php');
+        // Related cards can render builder templates that replace the parent listing.
+        $previous_post = $post;
+        $payload = [];
+        foreach (['listing', 'single', 'shortcode', 'builder_layout_id'] as $key) $payload[$key] = LSD_Payload::get($key);
 
-        return $this->content(
-            ob_get_clean(),
-            $this,
-            [
-                'post_id' => $post_id,
-            ]
-        );
+        try
+        {
+            ob_start();
+            include lsd_template('elements/related.php');
+
+            $output = ob_get_clean();
+        }
+        finally
+        {
+            foreach ($payload as $key => $value)
+            {
+                if ($value === null) LSD_Payload::remove($key);
+                else LSD_Payload::set($key, $value);
+            }
+
+            $post = $previous_post;
+            if ($post instanceof WP_Post) setup_postdata($post);
+        }
+
+        return $this->content($output, $this, ['post_id' => $post_id]);
     }
 
     protected function general_settings(array $data): string
@@ -46,8 +61,12 @@ class LSD_Element_Related extends LSD_Element
             LSD_Base::TAX_FEATURE => esc_html__('Feature', 'listdom'),
         ];
 
-        $output = '<div class="lsd-w-full"><label class="lsd-fields-label lsd-mb-2">' . esc_html__('Taxonomies', 'listdom') . '</label>';
-        $output .= '<div class="lsd-taxonomy-checkboxes">';
+        $output = '<div class="lsd-elements-section">
+            <div class="lsd-elements-subsection">
+                <h4 class="lsd-m-0">' . esc_html__('Matching Criteria', 'listdom') . '</h4>
+                <div class="lsd-elements-fields">
+                    <div class="lsd-w-full"><label class="lsd-fields-label lsd-mb-2">' . esc_html__('Taxonomies', 'listdom') . '</label>';
+        $output .= '<div class="lsd-elements-fields">';
 
         foreach ($taxonomies as $value => $label)
         {
@@ -80,7 +99,10 @@ class LSD_Element_Related extends LSD_Element
             'placeholder' => esc_attr__('500m', 'listdom'),
         ]) . '</div>';
 
-        $output .= '<div>';
+        $output .= '</div></div>
+            <div class="lsd-elements-subsection">
+                <h4 class="lsd-m-0">' . esc_html__('Display', 'listdom') . '</h4>
+                <div class="lsd-elements-fields"><div>';
         $output .= LSD_Form::label([
             'class' => 'lsd-fields-label-tiny',
             'title' => esc_html__('Shortcode', 'listdom'),
@@ -94,7 +116,7 @@ class LSD_Element_Related extends LSD_Element
             'show_empty' => true,
             'only_archive_skins' => true,
         ]);
-        $output .= '</div>';
+        $output .= '</div></div></div></div>';
 
         return $output;
     }

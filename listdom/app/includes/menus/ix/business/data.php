@@ -3,16 +3,6 @@
 class LSD_Menus_IX_Business_Data extends LSD_Base
 {
     private const TAB = 'business-data';
-    private const HISTORY_OPTION = 'lsd_business_data_history';
-    private const HISTORY_DELETE_UNLOCKED_OPTION = 'lsd_business_data_history_delete_unlocked';
-    private const HISTORY_LIMIT = 10;
-    private const HISTORY_TTL = 2592000;
-    private const CATEGORY_CACHE_TTL = 604800;
-    // New keys leave previously cached 30-day category responses behind.
-    private const CATEGORY_VERSION_TRANSIENT = 'lsd_business_data_taxonomy_version_v2';
-    private const CATEGORY_TRANSIENT_PREFIX = 'lsd_business_data_categories_v2_';
-    // Keep in sync with the Overture API's credits_per_places setting.
-    private const RESULTS_PER_CREDIT = 5;
     private const PREFERENCES_META = 'lsd_business_data_preferences';
     private const NONCE = 'lsd_business_data';
     private const MAINTENANCE_HISTORY_OPTION = 'lsd_business_data_maintenance_history';
@@ -54,7 +44,13 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         if (($hook !== 'listdom_page_listdom-ix' && $page !== 'listdom-ix') || $tab !== self::TAB) return;
         $connected = LSD_Webilia_Connect::hasConnection();
 
-        if (function_exists('wp_set_script_translations') && wp_script_is('lsd-backend', 'registered')) wp_set_script_translations('lsd-backend', 'listdom');
+        if (function_exists('wp_set_script_translations') && wp_script_is('lsd-backend', 'registered'))
+        {
+            // Give installed language packs priority over the bundled JSON.
+            $path = WP_LANG_DIR . '/plugins';
+            if (!load_script_textdomain('lsd-backend', 'listdom', $path)) $path = LSD_ABSPATH . '/i18n/languages';
+            wp_set_script_translations('lsd-backend', 'listdom', $path);
+        }
 
         $mapEnabled = LSD_Assets::leaflet();
         $settings = LSD_Options::settings();
@@ -63,7 +59,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
             'nonce' => wp_create_nonce(self::NONCE),
             'connected' => $connected,
             'mapEnabled' => $mapEnabled,
-            'resultsPerCredit' => self::RESULTS_PER_CREDIT,
+            'resultsPerCredit' => LSD_Business_Data::RESULTS_PER_CREDIT,
             'center' => [
                 'lat' => (float) ($settings['map_backend_lt'] ?? 0),
                 'lng' => (float) ($settings['map_backend_ln'] ?? 0),
@@ -157,6 +153,8 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
                 'historyListings' => __('%d listings', 'listdom'),
                 'historyCredits' => __('%s Webilia Credits', 'listdom'),
                 'historyImports' => __('%d recorded import outcomes (created, updated, or skipped).', 'listdom'),
+                'historyAbilitySearch' => __('AI search', 'listdom'),
+                'historyImportStatuses' => ['created' => __('Draft created', 'listdom'), 'skipped' => __('Skipped', 'listdom'), 'error' => __('Failed', 'listdom')],
                 'charged' => __('Charged %s Webilia Credits.', 'listdom'),
                 'replayed' => __('Earlier paid results were restored without another charge.', 'listdom'),
                 'apply' => __('Apply selected changes', 'listdom'),
@@ -224,7 +222,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         try
         {
             $balance = LSD_Webilia_Connect::creditBalance();
-            $this->respond(['success' => 1, 'credits_balance' => $this->credit_balance($balance)]);
+            $this->respond(['success' => 1, 'credits_balance' => LSD_Business_Data::credit_balance($balance)]);
         }
         catch (Throwable $e)
         {
@@ -241,23 +239,9 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         $cursor = isset($_POST['cursor']) ? sanitize_text_field(wp_unslash($_POST['cursor'])) : '';
         $limit = max(1, min(100, (int) ($_POST['limit'] ?? 50)));
         $refresh = !empty($_POST['refresh']);
-        $query = array_filter(['q' => $q !== '' ? $q : null, 'parent' => $parent !== '' ? $parent : null, 'cursor' => $cursor !== '' ? $cursor : null, 'limit' => $limit], static fn($value) => $value !== null);
-        $version = (string) get_transient(self::CATEGORY_VERSION_TRANSIENT);
-        $key = self::CATEGORY_TRANSIENT_PREFIX . md5($version . '|' . wp_json_encode($query));
-
-        $cached = !$refresh && $version !== '' ? get_transient($key) : false;
-        if (is_array($cached)) $this->respond(['success' => 1, 'data' => $cached]);
-
         try
         {
-            $data = LSD_Webilia_Connect::overtureCategories($query);
-            $taxonomyVersion = sanitize_text_field((string) ($data['taxonomy_version'] ?? ''));
-            if ($taxonomyVersion !== '')
-            {
-                set_transient(self::CATEGORY_VERSION_TRANSIENT, $taxonomyVersion, self::CATEGORY_CACHE_TTL);
-                set_transient(self::CATEGORY_TRANSIENT_PREFIX . md5($taxonomyVersion . '|' . wp_json_encode($query)), $data, self::CATEGORY_CACHE_TTL);
-            }
-
+            $data = LSD_Business_Data::categories(['q' => $q, 'parent' => $parent, 'cursor' => $cursor, 'limit' => $limit], $refresh);
             $this->respond(['success' => 1, 'data' => $data]);
         }
         catch (Throwable $e)
@@ -278,7 +262,8 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         $limit = isset($_POST['limit']) ? (int) wp_unslash($_POST['limit']) : 0;
         $key = isset($_POST['idempotency_key']) ? sanitize_text_field(wp_unslash($_POST['idempotency_key'])) : '';
 
-        if (count($categories) < 1 || count($categories) > 5 || $lat === null || $lat < -90 || $lat > 90 || $lng === null || $lng < -180 || $lng > 180 || $radius <= 0 || $radius > 50 || $limit < 1 || $limit > 100 || !preg_match('/^[0-9a-f-]{36}$/i', $key))
+        $request = LSD_Business_Data::search_request($key, $categories, ['latitude' => $lat, 'longitude' => $lng, 'radius_km' => $radius], $limit);
+        if (is_wp_error($request))
         {
             $this->respond(['success' => 0, 'message' => esc_html__('Please provide one to five categories, a valid map area, and a result limit between 1 and 100.', 'listdom')], 422);
         }
@@ -290,7 +275,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         try
         {
             $balance = LSD_Webilia_Connect::creditBalance();
-            $balanceText = $this->credit_balance($balance);
+            $balanceText = LSD_Business_Data::credit_balance($balance);
             $available = max(0, (int) $balanceText);
         }
         catch (Throwable $balanceError)
@@ -301,28 +286,15 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         if ($available !== null)
         {
             if ($available === 0) $this->respond(['success' => 0, 'message' => esc_html__('A Business Data search requires at least one Webilia Credit.', 'listdom'), 'credits_balance' => $balanceText], 402);
-            $limit = min($limit, 100, $available * self::RESULTS_PER_CREDIT);
+            $limit = min($limit, 100, $available * LSD_Business_Data::RESULTS_PER_CREDIT);
         }
 
         try
         {
-            $data = LSD_Webilia_Connect::overturePlacesSearch([
-                'idempotency_key' => $key,
-                'categories' => $categories,
-                'area' => ['latitude' => $lat, 'longitude' => $lng, 'radius_km' => $radius],
-                'limit' => $limit,
-            ]);
+            $request['limit'] = $limit;
+            $data = LSD_Webilia_Connect::overturePlacesSearch($request);
 
-            $history = $this->pruned_history();
-            $entry = [
-                'id' => wp_generate_uuid4(), 'created_at' => time(),
-                'request' => ['categories' => $categories, 'latitude' => $lat, 'longitude' => $lng, 'radius_km' => $radius, 'limit' => $limit],
-                'places' => array_values((array) ($data['places'] ?? [])), 'meta' => (array) ($data['meta'] ?? []), 'imports' => [],
-            ];
-
-            array_unshift($history, $entry);
-            update_option(self::HISTORY_OPTION, array_slice($history, 0, self::HISTORY_LIMIT), false);
-            $this->can_delete_history($history);
+            $entry = LSD_Business_Data_History::record_search(wp_generate_uuid4(), $request, $data);
 
             $this->respond(['success' => 1, 'entry' => $entry]);
         }
@@ -330,15 +302,15 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         {
             if ((int) $e->getCode() === 402)
             {
-                $required = (int) ceil($limit / self::RESULTS_PER_CREDIT);
+                $required = (int) ceil($limit / LSD_Business_Data::RESULTS_PER_CREDIT);
                 $available = null;
                 $balanceText = null;
                 try
                 {
                     $balance = LSD_Webilia_Connect::creditBalance();
-                    $balanceText = $this->credit_balance($balance);
+                    $balanceText = LSD_Business_Data::credit_balance($balance);
                     $available = max(0, (int) $balanceText);
-                    $maximum = min(100, $available * self::RESULTS_PER_CREDIT);
+                    $maximum = min(100, $available * LSD_Business_Data::RESULTS_PER_CREDIT);
                     $message = $maximum > 0
                         ? sprintf(__('Requesting up to %1$d results requires %2$d Webilia Credits, but you have %3$s. Reduce Maximum results to %4$d or less.', 'listdom'), $limit, $required, $balanceText, $maximum)
                         : sprintf(__('Requesting up to %1$d results requires %2$d Webilia Credits, but your balance is %3$s. Add credits before searching again.', 'listdom'), $limit, $required, $balanceText);
@@ -359,8 +331,8 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
     public function history(): void
     {
         $this->guard();
-        $history = $this->pruned_history();
-        $this->respond(['success' => 1, 'history' => $history, 'can_delete_history' => $this->can_delete_history($history)]);
+        $history = LSD_Business_Data_History::recent();
+        $this->respond(['success' => 1, 'history' => $history, 'can_delete_history' => LSD_Business_Data_History::can_delete($history)]);
     }
 
     public function terms(): void
@@ -400,12 +372,11 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
     {
         $this->guard();
 
-        $history = $this->pruned_history();
-        if (!$this->can_delete_history($history)) $this->respond(['success' => 0, 'message' => esc_html__('Could not update search history.', 'listdom')], 403);
+        $history = LSD_Business_Data_History::recent();
+        if (!LSD_Business_Data_History::can_delete($history)) $this->respond(['success' => 0, 'message' => esc_html__('Could not update search history.', 'listdom')], 403);
 
         $id = isset($_POST['id']) ? sanitize_text_field(wp_unslash($_POST['id'])) : '';
-        if ($id === '') delete_option(self::HISTORY_OPTION);
-        else update_option(self::HISTORY_OPTION, array_values(array_filter($history, static fn(array $entry): bool => ($entry['id'] ?? '') !== $id)), false);
+        LSD_Business_Data_History::clear($id);
 
         $this->respond(['success' => 1]);
     }
@@ -461,9 +432,10 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
 
         if (!$autoCategory && !$selectedTerms['categories']) $this->respond(['success' => 0, 'message' => esc_html__('Choose at least one category, or enable automatic category assignment.', 'listdom')], 422);
 
-        $history = $this->pruned_history();
+        $history = LSD_Business_Data_History::recent();
         $index = array_search($historyId, array_column($history, 'id'), true);
         if ($index === false || $ids === []) $this->respond(['success' => 0, 'message' => esc_html__('Select at least one saved search result.', 'listdom')], 422);
+        if (($history[$index]['channel'] ?? '') === 'ability') $this->respond(['success' => 0, 'message' => esc_html__('Use the Business Data ability to import results from this search.', 'listdom')], 422);
 
         $places = [];
         foreach ((array) ($history[$index]['places'] ?? []) as $place) if (is_array($place) && in_array((string) ($place['id'] ?? ''), $ids, true)) $places[] = $place;
@@ -476,15 +448,15 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         foreach ($places as $place)
         {
             $placeId = sanitize_text_field((string) ($place['id'] ?? ''));
-            $title = sanitize_text_field($this->decode_business_title((string) ($place['name'] ?? '')));
+            $title = sanitize_text_field(LSD_Business_Data::decode_business_title((string) ($place['name'] ?? '')));
             if ($placeId === '' || $title === '')
             {
                 $skipped[] = ['id' => $placeId, 'reason' => esc_html__('This result has no usable name or provider ID.', 'listdom')];
                 continue;
             }
 
-            $details = $this->place_details($place);
-            $existing = $this->existing_listing($placeId);
+            $details = LSD_Business_Data::place_details($place);
+            $existing = LSD_Business_Data::existing_listing($placeId);
             if ($existing)
             {
                 if ($enrichExisting && $this->enrich_existing($existing, $details)) $updated[] = ['id' => $placeId, 'post_id' => $existing, 'edit_url' => get_edit_post_link($existing, 'raw')];
@@ -503,7 +475,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
                     continue;
                 }
 
-                if (!isset($categoryIds[$code])) $categoryIds[$code] = $this->business_category_term($code);
+                if (!isset($categoryIds[$code])) $categoryIds[$code] = LSD_Business_Data::category_term($code, true);
                 if (!$categoryIds[$code])
                 {
                     $skipped[] = ['id' => $placeId, 'reason' => esc_html__('The business category could not be created.', 'listdom')];
@@ -514,7 +486,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
                 $listingCategoryCodes[(string) $categoryIds[$code]] = $code;
                 foreach ($details['alternate_categories'] as $alternate)
                 {
-                    if (!isset($categoryIds[$alternate])) $categoryIds[$alternate] = $this->business_category_term($alternate);
+                    if (!isset($categoryIds[$alternate])) $categoryIds[$alternate] = LSD_Business_Data::category_term($alternate, true);
                     if ($categoryIds[$alternate] && !in_array($categoryIds[$alternate], $listingCategories, true))
                     {
                         $listingCategories[] = $categoryIds[$alternate];
@@ -543,19 +515,15 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
                 if ($selectedTerms[$key]) wp_set_object_terms($postId, $selectedTerms[$key], self::TERM_TAXONOMIES[$key]);
             }
 
-            update_post_meta($postId, 'lsd_business_data_place_id', $placeId);
-            update_post_meta($postId, 'lsd_business_data_metadata', array_merge($details['metadata'], [
-                'source' => sanitize_text_field((string) ($history[$index]['meta']['source'] ?? '')), 'attribution' => sanitize_text_field((string) ($history[$index]['meta']['attribution'] ?? '')),
-                'provider_release' => sanitize_text_field((string) ($history[$index]['meta']['provider_release'] ?? '')), 'search_id' => sanitize_text_field((string) ($history[$index]['meta']['search_id'] ?? '')),
-                'category_term_codes' => $listingCategoryCodes,
-                'last_checked_at' => gmdate('c'), 'last_synced_at' => gmdate('c'),
-            ]));
+            update_post_meta($postId, LSD_Business_Data::META_PLACE_ID, $placeId);
+            update_post_meta($postId, LSD_Business_Data::META_DETAILS, LSD_Business_Data::source_metadata(
+                $details['metadata'], (array) ($history[$index]['meta'] ?? []), $listingCategoryCodes
+            ));
 
             $created[] = ['id' => $placeId, 'post_id' => $postId, 'edit_url' => get_edit_post_link($postId, 'raw')];
         }
 
-        $history[$index]['imports'] = array_merge((array) ($history[$index]['imports'] ?? []), $created, $updated, $skipped);
-        update_option(self::HISTORY_OPTION, $history, false);
+        LSD_Business_Data_History::record_import($historyId, array_merge($created, $updated, $skipped));
 
         $this->respond(['success' => 1, 'created' => $created, 'updated' => $updated, 'skipped' => $skipped]);
     }
@@ -748,7 +716,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
                 if ($mode === 'refresh' && isset($result['places'][$listing['place_id']])) $candidates = [['place' => $result['places'][$listing['place_id']], 'score' => 1]];
                 foreach ($candidates as &$candidate)
                 {
-                    if (isset($candidate['place']['name'])) $candidate['place']['name'] = $this->decode_business_title((string) $candidate['place']['name']);
+                    if (isset($candidate['place']['name'])) $candidate['place']['name'] = LSD_Business_Data::decode_business_title((string) $candidate['place']['name']);
                     $candidate['fields'] = $this->maintenance_source_fields((array) ($candidate['place'] ?? []));
                 }
                 unset($candidate);
@@ -789,13 +757,13 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
             foreach ($entry['candidates'] as $possible) if ((string) ($possible['place']['id'] ?? '') === $placeId) $candidate = $possible['place'];
             if (!$candidate || ($preview['mode'] === 'refresh' && (string) get_post_meta($id, 'lsd_business_data_place_id', true) !== $placeId)) { $skipped[] = $id; continue; }
             if ($preview['mode'] === 'enrich' && (string) get_post_meta($id, 'lsd_business_data_place_id', true) !== (string) $entry['listing']['place_id']) { $skipped[] = $id; continue; }
-            if ($this->existing_listing($placeId, $id)) { $skipped[] = $id; continue; }
+            if (LSD_Business_Data::existing_listing($placeId, $id)) { $skipped[] = $id; continue; }
 
             $changed = $this->apply_maintenance_fields($id, $candidate, $fields);
             $linked = $preview['mode'] === 'enrich' && (string) get_post_meta($id, 'lsd_business_data_place_id', true) !== $placeId;
             if ($linked) update_post_meta($id, 'lsd_business_data_place_id', $placeId);
             $changed = $changed || $linked;
-            $sourceDetails = $this->place_details($candidate);
+            $sourceDetails = LSD_Business_Data::place_details($candidate);
             $sourceMetadata = $sourceDetails['metadata'];
             $metadata = (array) get_post_meta($id, 'lsd_business_data_metadata', true);
             $metadataFields = [
@@ -828,14 +796,24 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
     {
         $this->guard();
         $history = (array) get_option(self::MAINTENANCE_HISTORY_OPTION, []);
-        foreach ($this->pruned_history() as $entry)
+        foreach (LSD_Business_Data_History::recent() as $entry)
         {
-            $history[] = [
+            $summary = [
                 'created_at' => $entry['created_at'], 'operation' => 'search',
                 'count' => $entry['meta']['result_count'] ?? count((array) ($entry['places'] ?? [])),
                 'credits_charged' => $entry['meta']['credits_charged'] ?? null,
                 'import_count' => count((array) ($entry['imports'] ?? [])),
             ];
+            if (($entry['channel'] ?? '') === 'ability')
+            {
+                $names = array_column($entry['places'], 'name', 'id');
+                $summary['channel'] = 'ability';
+                $summary['imports'] = array_map(static function (array $result) use ($names): array
+                {
+                    return $result + ['name' => $names[$result['id']] ?? __('Unknown search result', 'listdom')];
+                }, $entry['imports']);
+            }
+            $history[] = $summary;
         }
         usort($history, static fn(array $a, array $b): int => (int) $b['created_at'] <=> (int) $a['created_at']);
         $this->respond(['success' => 1, 'history' => $history]);
@@ -887,14 +865,9 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         return array_slice(array_values($ids), 0, 100);
     }
 
-    private function decode_business_title(string $title): string
-    {
-        return html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    }
-
     private function maintenance_title(int $id): string
     {
-        return $this->decode_business_title((string) get_post_field('post_title', $id, 'raw'));
+        return LSD_Business_Data::decode_business_title((string) get_post_field('post_title', $id, 'raw'));
     }
 
     private function maintenance_eligible(int $id, string $mode): bool
@@ -923,7 +896,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
 
     private function maintenance_source_fields(array $place): array
     {
-        $details = $this->place_details($place);
+        $details = LSD_Business_Data::place_details($place);
         $categories = $this->maintenance_categories($details);
         return [
             'phone' => $details['phones'][0] ?? '', 'email' => $details['emails'][0] ?? '',
@@ -937,7 +910,7 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
 
     private function apply_maintenance_fields(int $id, array $place, array $fields): bool
     {
-        $details = $this->place_details($place);
+        $details = LSD_Business_Data::place_details($place);
         $changed = false;
         $resolvedCategoryCodes = null;
         foreach (['phone' => ['lsd_phone', $details['phones'][0] ?? ''], 'email' => ['lsd_email', $details['emails'][0] ?? ''],
@@ -1037,91 +1010,6 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         if (!wp_verify_nonce($nonce, self::NONCE) || !current_user_can('manage_options')) $this->respond(['success' => 0, 'message' => esc_html__('You are not allowed to use Webilia Business Data.', 'listdom')], 403);
     }
 
-    private function existing_listing(string $placeId, int $exceptId = 0): int
-    {
-        $ids = get_posts(['post_type' => LSD_Base::PTYPE_LISTING, 'post_status' => ['draft', 'pending', 'publish', 'future', 'private'], 'fields' => 'ids', 'posts_per_page' => 1,
-            'post__not_in' => $exceptId ? [$exceptId] : [], 'meta_query' => [['key' => 'lsd_business_data_place_id', 'value' => $placeId]]]);
-        return isset($ids[0]) ? (int) $ids[0] : 0;
-    }
-
-    private function place_details(array $place): array
-    {
-        $addresses = [];
-        foreach ((array) ($place['addresses'] ?? []) as $address)
-        {
-            if (!is_array($address)) continue;
-            $addresses[] = array_map('sanitize_text_field', [
-                'freeform' => (string) ($address['freeform'] ?? ''), 'locality' => (string) ($address['locality'] ?? ''),
-                'postcode' => (string) ($address['postcode'] ?? ''), 'region' => (string) ($address['region'] ?? ''),
-                'country' => (string) ($address['country'] ?? ''),
-            ]);
-        }
-
-        $parts = [];
-        $firstAddress = $addresses[0] ?? [];
-        foreach (['freeform', 'locality', 'region', 'postcode', 'country'] as $field)
-        {
-            $part = trim($firstAddress[$field] ?? '');
-            if ($part === '') continue;
-            foreach (explode(',', implode(', ', $parts)) as $existingPart)
-            {
-                if (strcasecmp(trim($existingPart), $part) === 0) continue 2;
-            }
-            $parts[] = $part;
-        }
-
-        $address = $parts ? implode(', ', $parts) : sanitize_text_field((string) ($place['address'] ?? ''));
-
-        $phones = $this->place_values($place['phones'] ?? [], 'sanitize_text_field', $place['phone'] ?? '');
-        $websites = $this->place_values($place['websites'] ?? [], 'esc_url_raw', $place['website'] ?? '');
-        $emails = $this->place_values($place['emails'] ?? [], 'sanitize_email', $place['email'] ?? '');
-        $socials = $this->place_values($place['socials'] ?? [], 'esc_url_raw');
-        $taxonomy = $this->place_values($place['taxonomy'] ?? [], 'sanitize_key');
-        $alternates = $this->place_values($place['alternate_categories'] ?? [], 'sanitize_key');
-        $brand = is_array($place['brand'] ?? null) ? $place['brand'] : [];
-
-        $socialChannels = [];
-        foreach ($socials as $url)
-        {
-            $host = strtolower((string) parse_url($url, PHP_URL_HOST));
-            foreach (['facebook' => ['facebook.com', 'fb.com'], 'twitter' => ['twitter.com', 'x.com'], 'instagram' => ['instagram.com'], 'linkedin' => ['linkedin.com'], 'youtube' => ['youtube.com', 'youtu.be'], 'tiktok' => ['tiktok.com']] as $network => $domains)
-            {
-                foreach ($domains as $domain)
-                {
-                    if (($host === $domain || substr($host, -strlen('.' . $domain)) === '.' . $domain) && !isset($socialChannels[$network])) $socialChannels[$network] = $url;
-                }
-            }
-        }
-
-        return [
-            'address' => $address, 'phones' => $phones, 'websites' => $websites, 'emails' => $emails,
-            'social_channels' => $socialChannels,
-            'primary_category' => sanitize_key((string) ($place['primary_category'] ?? '')),
-            'alternate_categories' => $alternates,
-            'metadata' => [
-                'category' => sanitize_key((string) ($place['category'] ?? '')),
-                'primary_category' => sanitize_key((string) ($place['primary_category'] ?? '')),
-                'taxonomy' => $taxonomy, 'alternate_categories' => $alternates,
-                'addresses' => $addresses, 'phones' => $phones, 'websites' => $websites, 'emails' => $emails, 'socials' => $socials,
-                'brand' => ['name' => sanitize_text_field((string) ($brand['name'] ?? '')), 'wikidata' => sanitize_text_field((string) ($brand['wikidata'] ?? ''))],
-                'operating_status' => sanitize_key((string) ($place['operating_status'] ?? '')),
-                'confidence' => isset($place['confidence']) && is_numeric($place['confidence']) ? (float) $place['confidence'] : null,
-                'place_version' => isset($place['place_version']) ? absint($place['place_version']) : null,
-            ],
-        ];
-    }
-
-    private function place_values($values, string $sanitize, $fallback = ''): array
-    {
-        $values = is_array($values) ? $values : [];
-        if (!$values && is_scalar($fallback) && (string) $fallback !== '') $values = [$fallback];
-
-        return array_values(array_unique(array_filter(array_map(static function ($value) use ($sanitize): string
-        {
-            return is_scalar($value) ? (string) $sanitize((string) $value) : '';
-        }, $values), static fn(string $value): bool => $value !== '')));
-    }
-
     private function enrich_existing(int $postId, array $details): bool
     {
         $changed = false;
@@ -1162,57 +1050,9 @@ class LSD_Menus_IX_Business_Data extends LSD_Base
         return $changed;
     }
 
-    private function business_category_term(string $code): int
-    {
-        $slug = sanitize_title($code);
-        $term = get_term_by('slug', $slug, self::TAX_CATEGORY);
-        if ($term) return (int) $term->term_id;
-
-        $words = explode('_', $code);
-        $label = implode(' ', array_map(static function (string $word, int $index): string
-        {
-            if ($index > 0 && in_array($word, ['and', 'or', 'of', 'the'], true)) return $word;
-            return $word === 'b2b' ? 'B2B' : ucfirst($word);
-        }, $words, array_keys($words)));
-
-        $term = get_term_by('name', $label, self::TAX_CATEGORY);
-        if ($term) return (int) $term->term_id;
-
-        $created = wp_insert_term($label, self::TAX_CATEGORY, ['slug' => $slug]);
-        if (is_wp_error($created)) return 0;
-
-        return (int) $created['term_id'];
-    }
-
-    private function can_delete_history(array $history): bool
-    {
-        if (get_option(self::HISTORY_DELETE_UNLOCKED_OPTION, false)) return true;
-        if (count($history) < 2) return false;
-
-        update_option(self::HISTORY_DELETE_UNLOCKED_OPTION, 1, false);
-        return true;
-    }
-
-    private function pruned_history(): array
-    {
-        $history = get_option(self::HISTORY_OPTION, []);
-        $history = is_array($history) ? array_values(array_filter($history, static fn($entry): bool => is_array($entry) && (int) ($entry['created_at'] ?? 0) >= time() - self::HISTORY_TTL)) : [];
-
-        if (count($history) !== count((array) get_option(self::HISTORY_OPTION, []))) update_option(self::HISTORY_OPTION, $history, false);
-        return array_slice($history, 0, self::HISTORY_LIMIT);
-    }
-
     private function failure(Throwable $e): void
     {
         $this->respond(['success' => 0, 'message' => esc_html($e->getMessage())], 502);
-    }
-
-    private function credit_balance(array $balance): string
-    {
-        $value = (string) ($balance['credits_balance'] ?? '0');
-        if (!preg_match('/^-?(?:0|[1-9][0-9]*)(?:\.([0-9]{1,3}))?$/D', $value, $parts)) return '0.000';
-
-        return $value . (strpos($value, '.') !== false ? str_repeat('0', 3 - strlen($parts[1])) : '.000');
     }
 
     private function respond(array $data, int $status = 200): void

@@ -81,12 +81,15 @@ class LSD_Integrations_BE extends LSD_Integrations
         $this->registry->register();
 
         // The original parent block remains registered for existing integrations.
-        register_block_type('listdom/shortcodes', [
+        $legacy_shortcodes = [
             'api_version' => 3,
             'category' => 'listdom',
             'editor_script' => 'lsd-blockeditor',
             'editor_style' => 'lsd-blockeditor',
-        ]);
+        ];
+        $legacy_shortcodes = (new LSD_Controls_Generator_Gutenberg(LSD_Controls::registry()))
+            ->attach('shortcodeslegacy', $legacy_shortcodes);
+        register_block_type('listdom/shortcodes', $legacy_shortcodes);
     }
 
     public function blocks($blocks): array
@@ -129,303 +132,231 @@ class LSD_Integrations_BE extends LSD_Integrations
             'title' => [
                 'title' => esc_html__('Listing Title', 'listdom'),
                 'icon' => 'heading',
-                'attributes' => [
-                    'titleTag' => ['type' => 'string', 'default' => 'h2'],
-                    'linkMethod' => ['type' => 'string', 'default' => 'normal'],
-                ],
+                'attributes' => [],
+                'canonical' => 'title',
             ],
             'address' => [
                 'title' => esc_html__('Listing Address', 'listdom'),
                 'icon' => 'location',
-                'attributes' => ['showIcon' => ['type' => 'boolean', 'default' => true]],
+                'attributes' => [],
+                'canonical' => 'address',
             ],
             'excerpt' => [
                 'title' => esc_html__('Listing Excerpt', 'listdom'),
                 'icon' => 'editor-paragraph',
-                'attributes' => ['words' => ['type' => 'number', 'default' => 12]],
+                'attributes' => [],
+                'canonical' => 'excerpt',
             ],
             'image' => [
                 'title' => esc_html__('Listing Image', 'listdom'),
                 'icon' => 'format-image',
-                'attributes' => ['imageSize' => ['type' => 'string', 'default' => 'full']],
+                'attributes' => [],
+                'canonical' => 'image',
+                'historical' => true,
+                'canonicalStyleIds' => ['image_height', 'image_object_fit'],
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => '',
             ],
             'gallery' => [
                 'title' => esc_html__('Listing Gallery', 'listdom'),
                 'icon' => 'format-gallery',
-                'attributes' => [
-                    'galleryStyle' => ['type' => 'string', 'default' => 'list'],
-                    'lightbox' => ['type' => 'boolean', 'default' => true],
-                    'includeThumbnail' => ['type' => 'boolean', 'default' => false],
-                    'imageLimit' => ['type' => 'number', 'default' => 4],
-                    'autoplay' => ['type' => 'boolean', 'default' => true],
-                    'linkMethod' => ['type' => 'string', 'default' => 'normal'],
-                    'thumbnailStatus' => ['type' => 'string', 'default' => 'image'],
-                    'navigationMethod' => ['type' => 'string', 'default' => 'dots'],
-                    'autoHeight' => ['type' => 'boolean', 'default' => true],
-                    'loop' => ['type' => 'boolean', 'default' => false],
-                ],
+                'canonical' => 'gallery',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'attributes' => [],
             ],
             'content' => [
                 'title' => esc_html__('Listing Content', 'listdom'),
                 'icon' => 'text-page',
-                'attributes' => [
-                    'contentLength' => ['type' => 'number', 'default' => 0],
-                    'autoParagraph' => ['type' => 'boolean', 'default' => false],
-                ],
+                'attributes' => [],
+                'canonical' => 'content',
             ],
             'video' => [
                 'title' => esc_html__('Listing Video', 'listdom'),
                 'icon' => 'video-alt3',
                 'attributes' => [],
+                'canonical' => 'video',
             ],
             'embeds' => [
                 'title' => esc_html__('Listing Embeds', 'listdom'),
                 'icon' => 'embed-generic',
                 'attributes' => [],
+                'canonical' => 'embeds',
             ],
             'faqs' => [
                 'title' => esc_html__('Listing FAQs', 'listdom'),
                 'icon' => 'editor-help',
-                'attributes' => ['faqLimit' => ['type' => 'number', 'default' => 0]],
+                'attributes' => [],
+                'canonical' => 'faq',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
             ],
             'categories' => [
                 'title' => esc_html__('Listing Categories', 'listdom'),
                 'icon' => 'category',
-                'attributes' => [
-                    'showColors' => ['type' => 'boolean', 'default' => true],
-                    'multipleCategories' => ['type' => 'boolean', 'default' => (bool) apply_filters('lsd_listing_display_multiple_categories', false)],
-                    'showNames' => ['type' => 'boolean', 'default' => true],
-                    'showIcons' => ['type' => 'boolean', 'default' => false],
-                    'enableLinks' => ['type' => 'boolean', 'default' => true],
-                ],
-                'controls' => [
-                    ['key' => 'showColors', 'label' => esc_html__('Show Category Colors', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'multipleCategories', 'label' => esc_html__('Show All Categories', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showNames', 'label' => esc_html__('Show Names', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showIcons', 'label' => esc_html__('Show Icons', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'enableLinks', 'label' => esc_html__('Link to Archives', 'listdom'), 'type' => 'toggle'],
-                ],
+                'attributes' => [],
+                'canonical' => 'categories',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => 'color_',
             ],
             'locations' => [
                 'title' => esc_html__('Listing Locations', 'listdom'),
                 'icon' => 'location',
-                'attributes' => ['enableLinks' => ['type' => 'boolean', 'default' => true]],
-                'controls' => [['key' => 'enableLinks', 'label' => esc_html__('Link to Archives', 'listdom'), 'type' => 'toggle']],
+                'attributes' => [],
+                'canonical' => 'locations',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => 'icon',
             ],
             'tags' => [
                 'title' => esc_html__('Listing Tags', 'listdom'),
                 'icon' => 'tag',
-                'attributes' => ['enableLinks' => ['type' => 'boolean', 'default' => true]],
-                'controls' => [['key' => 'enableLinks', 'label' => esc_html__('Link to Archives', 'listdom'), 'type' => 'toggle']],
+                'attributes' => [],
+                'canonical' => 'tags',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
             ],
             'labels' => [
                 'title' => esc_html__('Listing Labels', 'listdom'),
                 'icon' => 'tag',
-                'attributes' => [
-                    'labelStyle' => ['type' => 'string', 'default' => 'tags'],
-                    'enableLinks' => ['type' => 'boolean', 'default' => true],
-                ],
-                'controls' => [
-                    ['key' => 'labelStyle', 'label' => esc_html__('Display Type', 'listdom'), 'type' => 'select', 'options' => [
-                        ['label' => esc_html__('Tags', 'listdom'), 'value' => 'tags'],
-                        ['label' => esc_html__('Links', 'listdom'), 'value' => 'links'],
-                    ]],
-                    ['key' => 'enableLinks', 'label' => esc_html__('Link to Archives', 'listdom'), 'type' => 'toggle'],
-                ],
+                'attributes' => [],
+                'canonical' => 'labels',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
             ],
             'features' => [
                 'title' => esc_html__('Listing Features', 'listdom'),
                 'icon' => 'yes-alt',
-                'attributes' => [
-                    'featureMethod' => ['type' => 'string', 'default' => 'list'],
-                    'featureStyle' => ['type' => 'string', 'default' => 'per-row'],
-                    'showIcons' => ['type' => 'boolean', 'default' => false],
-                    'enableLinks' => ['type' => 'boolean', 'default' => true],
-                ],
-                'controls' => [
-                    ['key' => 'featureMethod', 'label' => esc_html__('Display Type', 'listdom'), 'type' => 'select', 'options' => [
-                        ['label' => esc_html__('List', 'listdom'), 'value' => 'list'],
-                        ['label' => esc_html__('Text', 'listdom'), 'value' => 'text'],
-                    ]],
-                    ['key' => 'featureStyle', 'label' => esc_html__('Layout', 'listdom'), 'type' => 'select', 'when' => ['key' => 'featureMethod', 'value' => 'list'], 'options' => [
-                        ['label' => esc_html__('One Per Row', 'listdom'), 'value' => 'per-row'],
-                        ['label' => esc_html__('Inline', 'listdom'), 'value' => 'inline'],
-                    ]],
-                    ['key' => 'showIcons', 'label' => esc_html__('Show Icons', 'listdom'), 'type' => 'toggle', 'when' => ['key' => 'featureMethod', 'value' => 'list']],
-                    ['key' => 'enableLinks', 'label' => esc_html__('Link to Archives', 'listdom'), 'type' => 'toggle', 'when' => ['key' => 'featureMethod', 'value' => 'list']],
-                ],
+                'attributes' => [],
+                'canonical' => 'features',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
             ],
             'attributes' => [
                 'title' => esc_html__('Listing Attributes', 'listdom'),
                 'icon' => 'list-view',
-                'attributes' => [
-                    'attributeLayout' => ['type' => 'string', 'default' => 'column'],
-                    'showIcons' => ['type' => 'boolean', 'default' => false],
-                    'showTitles' => ['type' => 'boolean', 'default' => true],
-                    'showSeparators' => ['type' => 'boolean', 'default' => false],
-                ],
-                'controls' => [
-                    ['key' => 'attributeLayout', 'label' => esc_html__('Layout', 'listdom'), 'type' => 'select', 'options' => [
-                        ['label' => esc_html__('Default', 'listdom'), 'value' => 'column'],
-                        ['label' => esc_html__('Inline', 'listdom'), 'value' => 'row'],
-                        ['label' => esc_html__('Table', 'listdom'), 'value' => 'table'],
-                    ]],
-                    ['key' => 'showIcons', 'label' => esc_html__('Show Icons', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showTitles', 'label' => esc_html__('Show Field Titles', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showSeparators', 'label' => esc_html__('Show Separators', 'listdom'), 'type' => 'toggle'],
-                ],
+                'canonical' => 'attributes',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'attributes' => [],
             ],
             'price' => [
                 'title' => esc_html__('Listing Price', 'listdom'),
                 'icon' => 'money-alt',
-                'attributes' => ['minimized' => ['type' => 'boolean', 'default' => false]],
-                'controls' => [['key' => 'minimized', 'label' => esc_html__('Minimized Price', 'listdom'), 'type' => 'toggle']],
+                'attributes' => [],
+                'canonical' => 'price',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => '',
             ],
             'price-class' => [
                 'title' => esc_html__('Listing Price Class', 'listdom'),
                 'icon' => 'money-alt',
                 'attributes' => [],
+                'canonical' => 'pc',
             ],
             'availability' => [
                 'title' => esc_html__('Listing Availability', 'listdom'),
                 'icon' => 'clock',
-                'attributes' => ['oneDay' => ['type' => 'boolean', 'default' => true]],
-                'controls' => [['key' => 'oneDay', 'label' => esc_html__('Show Current Day Only', 'listdom'), 'type' => 'toggle']],
+                'canonical' => 'availability',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'attributes' => [],
             ],
             'remark' => [
                 'title' => esc_html__('Listing Remark', 'listdom'),
                 'icon' => 'format-chat',
                 'attributes' => [],
+                'canonical' => 'remark',
             ],
             'rate' => [
                 'title' => esc_html__('Listing Rate', 'listdom'),
                 'icon' => 'star-filled',
-                'attributes' => [
-                    'rateType' => ['type' => 'string', 'default' => 'stars'],
-                    'showCount' => ['type' => 'boolean', 'default' => true],
-                ],
-                'controls' => [
-                    ['key' => 'rateType', 'label' => esc_html__('Display Type', 'listdom'), 'type' => 'select', 'options' => [
-                        ['label' => esc_html__('Stars', 'listdom'), 'value' => 'stars'],
-                        ['label' => esc_html__('Summary', 'listdom'), 'value' => 'summary'],
-                    ]],
-                    ['key' => 'showCount', 'label' => esc_html__('Enable Link', 'listdom'), 'type' => 'toggle', 'when' => ['key' => 'rateType', 'value' => 'stars']],
-                ],
+                'attributes' => [],
+                'canonical' => 'rate',
             ],
             'contact' => [
                 'title' => esc_html__('Listing Contact', 'listdom'),
                 'icon' => 'email',
-                'attributes' => [
-                    'showEmail' => ['type' => 'boolean', 'default' => true],
-                    'showPhone' => ['type' => 'boolean', 'default' => true],
-                    'showWebsite' => ['type' => 'boolean', 'default' => true],
-                    'showAddress' => ['type' => 'boolean', 'default' => true],
-                    'showSocials' => ['type' => 'boolean', 'default' => true],
-                    'showIcons' => ['type' => 'boolean', 'default' => true],
-                    'showLabels' => ['type' => 'boolean', 'default' => false],
-                ],
-                'controls' => [
-                    ['key' => 'showEmail', 'label' => esc_html__('Show Email', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showPhone', 'label' => esc_html__('Show Phone', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showWebsite', 'label' => esc_html__('Show Website', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showAddress', 'label' => esc_html__('Show Address', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showSocials', 'label' => esc_html__('Show Social Networks', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showIcons', 'label' => esc_html__('Show Icons', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showLabels', 'label' => esc_html__('Show Labels', 'listdom'), 'type' => 'toggle'],
-                ],
+                'canonical' => 'contact',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => '',
+                'attributes' => [],
+            ],
+            'contact-item' => [
+                'title' => esc_html__('Contact Item', 'listdom'),
+                'icon' => 'email',
+                'canonical' => 'contactitem',
+                'attributes' => [],
             ],
             'owner' => [
                 'title' => esc_html__('Listing Owner', 'listdom'),
                 'icon' => 'admin-users',
-                'attributes' => [
-                    'showAvatar' => ['type' => 'boolean', 'default' => true],
-                    'showName' => ['type' => 'boolean', 'default' => true],
-                    'showBio' => ['type' => 'boolean', 'default' => true],
-                    'showSocials' => ['type' => 'boolean', 'default' => true],
-                    'showPhone' => ['type' => 'boolean', 'default' => true],
-                    'showEmail' => ['type' => 'boolean', 'default' => true],
-                    'showForm' => ['type' => 'boolean', 'default' => true],
-                ],
-                'controls' => [
-                    ['key' => 'showAvatar', 'label' => esc_html__('Show Avatar', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showName', 'label' => esc_html__('Show Name', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showBio', 'label' => esc_html__('Show Bio', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showSocials', 'label' => esc_html__('Show Social Networks', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showPhone', 'label' => esc_html__('Show Phone', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showEmail', 'label' => esc_html__('Show Email', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'showForm', 'label' => esc_html__('Show Contact Form', 'listdom'), 'type' => 'toggle'],
-                ],
+                'canonical' => 'owner',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => '',
+                'attributes' => [],
+            ],
+            'abuse' => [
+                'title' => esc_html__('Report Abuse', 'listdom'),
+                'icon' => 'warning',
+                'canonical' => 'abuse',
+                'attributes' => [],
             ],
             'map' => [
                 'title' => esc_html__('Listing Map', 'listdom'),
                 'icon' => 'location-alt',
-                'attributes' => [
-                    'mapProvider' => ['type' => 'string', 'default' => 'default'],
-                    'zoomLevel' => ['type' => 'number', 'default' => 14],
-                    'showInfowindow' => ['type' => 'boolean', 'default' => true],
-                ],
-                'controls' => [
-                    ['key' => 'mapProvider', 'label' => esc_html__('Map Provider', 'listdom'), 'type' => 'select', 'options' => [
-                        ['label' => esc_html__('Site Default', 'listdom'), 'value' => 'default'],
-                        ['label' => esc_html__('Leaflet (OpenStreetMap)', 'listdom'), 'value' => LSD_MP_LEAFLET],
-                        ['label' => esc_html__('Google Maps', 'listdom'), 'value' => LSD_MP_GOOGLE],
-                    ]],
-                    ['key' => 'zoomLevel', 'label' => esc_html__('Zoom Level', 'listdom'), 'type' => 'number', 'min' => 4, 'max' => 16],
-                    ['key' => 'showInfowindow', 'label' => esc_html__('Show Infowindow', 'listdom'), 'type' => 'toggle'],
-                ],
+                'canonical' => 'map',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => '',
+                'attributes' => [],
             ],
             'direction' => [
                 'title' => esc_html__('Listing Direction', 'listdom'),
                 'icon' => 'location',
-                'attributes' => [
-                    'directionLabel' => ['type' => 'string', 'default' => esc_html__('Directions', 'listdom')],
-                    'showIcon' => ['type' => 'boolean', 'default' => true],
-                ],
-                'controls' => [
-                    ['key' => 'directionLabel', 'label' => esc_html__('Link Label', 'listdom'), 'type' => 'text'],
-                    ['key' => 'showIcon', 'label' => esc_html__('Show Icon', 'listdom'), 'type' => 'toggle'],
-                ],
+                'canonical' => 'direction',
+                'historical' => true,
+                'canonicalSelection' => 'functional_with_history',
+                'contentPrefix' => '',
+                'attributes' => [],
             ],
             'breadcrumb' => [
                 'title' => esc_html__('Listing Breadcrumb', 'listdom'),
                 'icon' => 'admin-links',
-                'attributes' => [
-                    'showHomeIcon' => ['type' => 'boolean', 'default' => true],
-                    'breadcrumbTaxonomy' => ['type' => 'string', 'default' => LSD_Base::TAX_CATEGORY],
-                ],
-                'controls' => [
-                    ['key' => 'showHomeIcon', 'label' => esc_html__('Show Home Icon', 'listdom'), 'type' => 'toggle'],
-                    ['key' => 'breadcrumbTaxonomy', 'label' => esc_html__('Second Layer', 'listdom'), 'type' => 'select', 'options' => [
-                        ['label' => esc_html__('Category', 'listdom'), 'value' => LSD_Base::TAX_CATEGORY],
-                        ['label' => esc_html__('Location', 'listdom'), 'value' => LSD_Base::TAX_LOCATION],
-                        ['label' => esc_html__('Label', 'listdom'), 'value' => LSD_Base::TAX_LABEL],
-                        ['label' => esc_html__('Tag', 'listdom'), 'value' => LSD_Base::TAX_TAG],
-                        ['label' => esc_html__('Feature', 'listdom'), 'value' => LSD_Base::TAX_FEATURE],
-                    ]],
-                ],
+                'attributes' => [],
+                'canonical' => 'breadcrumb',
             ],
             'share' => [
                 'title' => esc_html__('Listing Share', 'listdom'),
                 'icon' => 'share',
-                'attributes' => ['shareLayout' => ['type' => 'string', 'default' => 'archive']],
-                'controls' => [['key' => 'shareLayout', 'label' => esc_html__('Display Type', 'listdom'), 'type' => 'select', 'options' => [
-                    ['label' => esc_html__('Popup', 'listdom'), 'value' => 'archive'],
-                    ['label' => esc_html__('Inline', 'listdom'), 'value' => 'full'],
-                ]]],
+                'attributes' => [],
+                'canonical' => 'share',
             ],
             'back-button' => [
                 'title' => esc_html__('Listing Back Button', 'listdom'),
                 'icon' => 'undo',
-                'attributes' => ['buttonStyle' => ['type' => 'string', 'default' => 'text']],
-                'controls' => [['key' => 'buttonStyle', 'label' => esc_html__('Button Style', 'listdom'), 'type' => 'select', 'options' => [
-                    ['label' => esc_html__('Text', 'listdom'), 'value' => 'text'],
-                    ['label' => esc_html__('Light', 'listdom'), 'value' => 'light'],
-                    ['label' => esc_html__('Solid', 'listdom'), 'value' => 'solid'],
-                ]]],
+                'attributes' => [],
+                'canonical' => 'backbutton',
+            ],
+            'cta' => [
+                'title' => esc_html__('Call to Action', 'listdom'),
+                'icon' => 'megaphone',
+                'attributes' => [],
+                'canonical' => 'cta',
+            ],
+            'related' => [
+                'title' => esc_html__('Related Listings', 'listdom'),
+                'icon' => 'networking',
+                'attributes' => [],
+                'canonical' => 'related',
             ],
         ] as $kind => $settings)
         {
-            $blocks[] = [
+            $block = [
                 'name' => 'listdom/listing-' . $kind,
                 'title' => $settings['title'],
                 'icon' => $settings['icon'],
@@ -440,10 +371,7 @@ class LSD_Integrations_BE extends LSD_Integrations
                     'kind' => $kind,
                     'controls' => $settings['controls'] ?? [],
                     'panel' => esc_html__('Listing', 'listdom'),
-                    'titleTag' => esc_html__('Title Tag', 'listdom'),
                     'linkMethod' => esc_html__('Link Method', 'listdom'),
-                    'showIcon' => esc_html__('Show Icon', 'listdom'),
-                    'words' => esc_html__('Content Length (words)', 'listdom'),
                     'imageSize' => esc_html__('Image Size', 'listdom'),
                     'imageSizes' => array_merge([['label' => esc_html__('Full Size', 'listdom'), 'value' => 'full']], array_map(function ($size)
                     {
@@ -473,22 +401,20 @@ class LSD_Integrations_BE extends LSD_Integrations
                     ],
                     'autoHeight' => esc_html__('Auto Height', 'listdom'),
                     'loop' => esc_html__('Loop', 'listdom'),
-                    'contentLength' => esc_html__('Content Length (0 for all)', 'listdom'),
-                    'autoParagraph' => esc_html__('Auto Paragraph', 'listdom'),
                     'faqLimit' => esc_html__('Question Count (0 for all)', 'listdom'),
                     'empty' => esc_html__('This listing has no content for this block.', 'listdom'),
-                    'titleTags' => [
-                        ['label' => esc_html__('Heading 1', 'listdom'), 'value' => 'h1'],
-                        ['label' => esc_html__('Heading 2', 'listdom'), 'value' => 'h2'],
-                        ['label' => esc_html__('Heading 3', 'listdom'), 'value' => 'h3'],
-                        ['label' => esc_html__('Heading 4', 'listdom'), 'value' => 'h4'],
-                        ['label' => esc_html__('Paragraph', 'listdom'), 'value' => 'p'],
-                        ['label' => esc_html__('Strong', 'listdom'), 'value' => 'strong'],
-                    ],
-                    'linkMethods' => in_array($kind, ['title', 'gallery'], true) ? $this->listing_link_methods() : [],
+                    'linkMethods' => $kind === 'gallery' ? $this->listing_link_methods() : [],
                     'previewUnavailable' => esc_html__('Preview is unavailable in this WordPress version.', 'listdom'),
                 ],
             ];
+            // Attach each migrated block to its canonical definition and existing wrapper.
+            if (!empty($settings['canonical']))
+            {
+                $block['canonicalStyleAttachment'] = 'existing';
+                $block['canonicalBreakpoints'] = ['tablet' => 1024, 'phone' => 768];
+                $block = (new LSD_Controls_Generator_Gutenberg(LSD_Controls::registry()))->attach($settings['canonical'], $block);
+            }
+            $blocks[] = $block;
         }
 
         return $blocks;
@@ -774,6 +700,18 @@ class LSD_Integrations_BE extends LSD_Integrations
             'shortcodes' => $shortcodes,
             'legacyBlocks' => $this->editor_legacy_blocks(),
             'legacyTitle' => esc_html__('Listdom Shortcode', 'listdom'),
+            'canonicalAdd' => esc_html__('Add', 'listdom'),
+            'canonicalRemove' => esc_html__('Remove', 'listdom'),
+            'canonicalClear' => esc_html__('Clear', 'listdom'),
+            'canonicalDevices' => [
+                'desktop' => esc_html__('Desktop', 'listdom'),
+                'tablet' => esc_html__('Tablet', 'listdom'),
+                'phone' => esc_html__('Phone', 'listdom'),
+            ],
+            'canonicalStates' => [
+                'normal' => esc_html__('Normal', 'listdom'),
+                'hover' => esc_html__('Hover', 'listdom'),
+            ],
         ]);
 
     }
@@ -793,6 +731,7 @@ class LSD_Integrations_BE extends LSD_Integrations
 
         // Native previews need the same frontend assets as the published blocks.
         (new LSD_Assets())->site(true);
+        LSD_Assets::map();
 
         wp_enqueue_style('lsd-blockeditor');
     }

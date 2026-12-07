@@ -37,8 +37,8 @@ class LSD_Personalize_Dashboard extends LSD_Personalize
         $CSS = str_replace("((dashboard_border_hover_color))", $hover['border']['color'], $CSS);
 
         // Dashboard Border Radius
-        $CSS = str_replace("((dashboard_border_radius))", sanitize_text_field($normal['border']['radius']) . 'px', $CSS);
-        $CSS = str_replace("((dashboard_hover_border_radius))", sanitize_text_field($hover['border']['radius']) . 'px', $CSS);
+        $CSS = str_replace("((dashboard_border_radius))", self::border_radius($normal['border'] ?? []), $CSS);
+        $CSS = str_replace("((dashboard_hover_border_radius))", self::border_radius($hover['border'] ?? []), $CSS);
 
         // Typography
         $CSS = str_replace("((dashboard_font_family))", self::font_family($normal['typography']['family'] ?? ''), $CSS);

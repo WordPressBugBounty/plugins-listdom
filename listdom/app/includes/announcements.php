@@ -1,5 +1,7 @@
 <?php
 
+use Webilia\WP\PrivateAnnouncementFeed;
+
 class LSD_Announcements extends LSD_Base
 {
     public const OPTION_KEY = 'lsd_announcements';
@@ -8,10 +10,13 @@ class LSD_Announcements extends LSD_Base
     public const STATE_DISMISSED = 'dismissed';
     public const SOURCE_REMOTE = 'remote';
     public const SOURCE_LOCAL = 'local';
+    public const SOURCE_PRIVATE = 'private';
 
     protected const OPTION_VERSION = 1;
     protected const LOCK_KEY = 'lsd_announcements_refresh_lock';
     protected const LOCK_TTL = 300;
+    private const PRIVATE_ID_PREFIX = 'lsd-private-';
+    private const PRIVATE_DISMISSAL_PREFIX = 'lsd_private_announcement_dismissed_';
 
     protected static ?LSD_Announcements $instance = null;
 
@@ -138,6 +143,117 @@ class LSD_Announcements extends LSD_Base
         return count($this->active());
     }
 
+    public function inbox(): array
+    {
+        $inbox = [
+            self::STATE_ACTIVE => $this->active(),
+            self::STATE_DISMISSED => $this->dismissed(),
+        ];
+
+        foreach ($this->private_items() as $item) $inbox[$item['state']][] = $item;
+
+        return array_map([$this, 'sort_by_created_at'], $inbox);
+    }
+
+    public function invalidate_private(): void
+    {
+        $feed = $this->private_feed();
+        if ($feed) $feed->invalidate();
+    }
+
+    public function purge_private(): void
+    {
+        $this->invalidate_private();
+
+        global $wpdb;
+        $keys = $wpdb->get_col($wpdb->prepare(
+            "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+            $wpdb->esc_like(self::PRIVATE_DISMISSAL_PREFIX) . '%'
+        ));
+        foreach ($keys as $key) delete_option($key);
+    }
+
+    private function private_feed(): ?PrivateAnnouncementFeed
+    {
+        if (!class_exists(PrivateAnnouncementFeed::class)) return null;
+
+        return new PrivateAnnouncementFeed('listdom', [LSD_Webilia_Connect::class, 'announcementConnection']);
+    }
+
+    private function private_items(): array
+    {
+        $feed = $this->private_feed();
+        if (!$feed) return [];
+
+        $notices = $feed->snapshot()['items'];
+        if (!$notices) return [];
+
+        if (function_exists('wp_prime_option_caches'))
+        {
+            wp_prime_option_caches(array_map(static function (array $notice): string
+            {
+                return self::PRIVATE_DISMISSAL_PREFIX . strtolower($notice['id']);
+            }, $notices));
+        }
+
+        $items = [];
+        foreach ($notices as $notice)
+        {
+            $id = strtolower($notice['id']);
+            $item = $this->normalize([
+                'id' => self::PRIVATE_ID_PREFIX . $id,
+                'title' => $notice['title'],
+                'description' => $notice['html'],
+                'url' => $notice['cta_url'],
+                'cta_label' => $notice['cta_label'],
+                'created_at' => $notice['published_at'],
+                'expires_at' => $notice['expires_at'],
+            ]);
+            if (!$item) continue;
+
+            $item['source'] = self::SOURCE_PRIVATE;
+            if (get_option(self::PRIVATE_DISMISSAL_PREFIX . $id))
+            {
+                $item['state'] = self::STATE_DISMISSED;
+            }
+            $items[$item['id']] = $item;
+        }
+
+        return $items;
+    }
+
+    private function dismiss_private(string $id): void
+    {
+        $items = $this->private_items();
+        $dismissed = false;
+        if (isset($items[$id]) && $items[$id]['expires_at'] > $this->now())
+        {
+            // Store the identity only. A dismissal never authorizes content.
+            $key = self::PRIVATE_DISMISSAL_PREFIX . substr($id, strlen(self::PRIVATE_ID_PREFIX));
+            $dismissed = add_option($key, '1', '', false) || (bool) get_option($key);
+            if ($dismissed) $items[$id]['state'] = self::STATE_DISMISSED;
+        }
+
+        $now = microtime(true);
+        $data = ['private_notices' => []];
+        foreach ($items as $item)
+        {
+            $remaining_ms = (int) floor(($item['expires_at'] - $now) * 1000);
+            if ($remaining_ms > 0)
+            {
+                $data['private_notices'][$item['id']] = [
+                    'remaining_ms' => $remaining_ms,
+                    'dismissed' => $item['state'] === self::STATE_DISMISSED,
+                ];
+            }
+        }
+
+        if ($dismissed) wp_send_json_success($data);
+
+        $data['message'] = esc_html__('Announcement could not be dismissed.', 'listdom');
+        wp_send_json_error($data, 400);
+    }
+
     public function dismissed(): array
     {
         $items = $this->items();
@@ -188,6 +304,12 @@ class LSD_Announcements extends LSD_Base
         }
 
         $id = isset($post['id']) ? sanitize_text_field($post['id']) : '';
+        if (($post['private_notice'] ?? '') === '1')
+        {
+            $this->dismiss_private($id);
+            return;
+        }
+
         if (!$this->dismiss($id))
         {
             wp_send_json_error(['message' => esc_html__('Announcement could not be dismissed.', 'listdom')], 400);

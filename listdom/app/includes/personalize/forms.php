@@ -27,14 +27,22 @@ class LSD_Personalize_Forms extends LSD_Personalize
         $CSS = str_replace("((general_form_input_border_width))", self::borders($normal['border'] ?? []), $CSS);
         $CSS = str_replace("((general_form_input_border_style))", sanitize_text_field($normal['border']['style']), $CSS);
         $CSS = str_replace("((general_form_input_border_color))", sanitize_text_field($normal['border']['color']), $CSS);
-        $CSS = str_replace("((general_form_input_border_radius))", sanitize_text_field($normal['border']['radius']) . 'px', $CSS);
+        $CSS = str_replace("((general_form_input_border_radius))", self::border_radius($normal['border'] ?? []), $CSS);
+        foreach (['top_left', 'top_right', 'bottom_right', 'bottom_left'] as $corner)
+        {
+            $CSS = str_replace('((general_form_input_border_radius_' . $corner . '))', self::border_radius($normal['border'] ?? [], 'radius_' . $corner), $CSS);
+        }
 
         // Hover state settings
         $CSS = str_replace("((general_form_input_hover_bg_color))", sanitize_text_field($hover['input_bg_color'] ?: 'inherit'), $CSS);
         $CSS = str_replace("((general_form_input_hover_border_width))", self::borders($hover['border'] ?? []), $CSS);
         $CSS = str_replace("((general_form_input_hover_border_style))", sanitize_text_field($hover['border']['style']), $CSS);
         $CSS = str_replace("((general_form_input_hover_border_color))", sanitize_text_field($hover['border']['color']), $CSS);
-        $CSS = str_replace("((general_form_input_hover_border_radius))", sanitize_text_field($hover['border']['radius']) . 'px', $CSS);
+        $CSS = str_replace("((general_form_input_hover_border_radius))", self::border_radius($hover['border'] ?? []), $CSS);
+        foreach (['top_left', 'top_right', 'bottom_right', 'bottom_left'] as $corner)
+        {
+            $CSS = str_replace('((general_form_input_hover_border_radius_' . $corner . '))', self::border_radius($hover['border'] ?? [], 'radius_' . $corner), $CSS);
+        }
 
         // Typography
         $CSS = str_replace("((general_form_input_font_family))", self::font_family($normal['typography']['family'] ?? ''), $CSS);
@@ -72,14 +80,22 @@ class LSD_Personalize_Forms extends LSD_Personalize
         $CSS = str_replace("((search_form_input_border_width))", self::borders($normal['border'] ?? []), $CSS);
         $CSS = str_replace("((search_form_input_border_style))", sanitize_text_field($normal['border']['style']), $CSS);
         $CSS = str_replace("((search_form_input_border_color))", sanitize_text_field($normal['border']['color']), $CSS);
-        $CSS = str_replace("((search_form_input_border_radius))", sanitize_text_field($normal['border']['radius']) . 'px', $CSS);
+        $CSS = str_replace("((search_form_input_border_radius))", self::border_radius($normal['border'] ?? []), $CSS);
+        foreach (['top_left', 'top_right', 'bottom_right', 'bottom_left'] as $corner)
+        {
+            $CSS = str_replace('((search_form_input_border_radius_' . $corner . '))', self::border_radius($normal['border'] ?? [], 'radius_' . $corner), $CSS);
+        }
 
         // Hover state settings
         $CSS = str_replace("((search_form_input_hover_bg_color))", sanitize_text_field($hover['input_bg_color'] ?: 'inherit'), $CSS);
         $CSS = str_replace("((search_form_input_hover_border_width))", self::borders($hover['border'] ?? []), $CSS);
         $CSS = str_replace("((search_form_input_hover_border_style))", sanitize_text_field($hover['border']['style']), $CSS);
         $CSS = str_replace("((search_form_input_hover_border_color))", sanitize_text_field($hover['border']['color']), $CSS);
-        $CSS = str_replace("((search_form_input_hover_border_radius))", sanitize_text_field($hover['border']['radius']) . 'px', $CSS);
+        $CSS = str_replace("((search_form_input_hover_border_radius))", self::border_radius($hover['border'] ?? []), $CSS);
+        foreach (['top_left', 'top_right', 'bottom_right', 'bottom_left'] as $corner)
+        {
+            $CSS = str_replace('((search_form_input_hover_border_radius_' . $corner . '))', self::border_radius($hover['border'] ?? [], 'radius_' . $corner), $CSS);
+        }
 
         // Typography
         $font_family = self::font_family($normal['typography']['family'] ?? '');
@@ -105,7 +121,7 @@ class LSD_Personalize_Forms extends LSD_Personalize
         $CSS = str_replace('((auth_forms_box_border))', self::borders($box['border'] ?? []), $CSS);
         $CSS = str_replace('((auth_forms_box_border_style))', sanitize_text_field($box['border']['style'] ?: 'none'), $CSS);
         $CSS = str_replace('((auth_forms_box_border_color))', sanitize_text_field($box['border']['color'] ?: 'transparent'), $CSS);
-        $CSS = str_replace('((auth_forms_box_border_radius))', sanitize_text_field($box['border']['radius'] ?: 0) . 'px', $CSS);
+        $CSS = str_replace('((auth_forms_box_border_radius))', self::border_radius($box['border'] ?? []), $CSS);
 
         // Tabs
         foreach (['normal', 'hover', 'active'] as $state)
@@ -118,7 +134,7 @@ class LSD_Personalize_Forms extends LSD_Personalize
             $CSS = str_replace('((auth_forms_tabs_' . $state . '_border))', self::borders($tab['border'] ?? []), $CSS);
             $CSS = str_replace('((auth_forms_tabs_' . $state . '_border_style))', sanitize_text_field($tab['border']['style'] ?: 'none'), $CSS);
             $CSS = str_replace('((auth_forms_tabs_' . $state . '_border_color))', sanitize_text_field($tab['border']['color'] ?: 'inherit'), $CSS);
-            $CSS = str_replace('((auth_forms_tabs_' . $state . '_border_radius))', sanitize_text_field($tab['border']['radius'] ?: 0) . 'px', $CSS);
+            $CSS = str_replace('((auth_forms_tabs_' . $state . '_border_radius))', self::border_radius($tab['border'] ?? []), $CSS);
             $CSS = str_replace('((auth_forms_tabs_' . $state . '_padding))', self::paddings($tab['padding'] ?? []), $CSS);
             $font_family = self::font_family($tab['typography']['family'] ?? '');
             if ($font_family !== 'inherit') $font_family .= ', serif';

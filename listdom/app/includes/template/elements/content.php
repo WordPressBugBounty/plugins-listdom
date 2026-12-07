@@ -18,59 +18,14 @@ class LSD_Template_Elements_Content extends LSD_Template
         return esc_html__('Listing Content', 'listdom');
     }
 
+    /**
+     * Register the complete Content definition with Template Builder.
+     *
+     * @return void
+     */
     public function controls(): void
     {
-        $this->start_controls_section('content_' . $this->key,
-        [
-            'label' => esc_html__('Options', 'listdom'),
-            'tab'   => self::TAB_CONTENT,
-        ]);
-
-        $this->add_control('content_length',
-        [
-            'type'        => 'number',
-            'class'       => 'lsd-admin-input',
-            'label'       => esc_html__('Content Length', 'listdom'),
-            'description' => esc_html__('Length in words', 'listdom'),
-            'default'     => '',
-        ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('style_' . $this->key,
-        [
-            'label'      => esc_html__('Style', 'listdom'),
-            'responsive' => true,
-            'tab'        => self::TAB_STYLE
-        ]);
-
-        $this->add_control('typography',
-        [
-            'type'        => 'typography',
-            'label'       => esc_html__('Typography', 'listdom'),
-            'description' => '',
-            'responsive'  => true,
-            'selectors'   => [
-                '{{WRAPPER}} .lsd-template-element-content' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-content' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('text_color',
-        [
-            'type'        => 'colorpicker',
-            'label'       => esc_html__('Text Color', 'listdom'),
-            'default'     => '#000',
-            'placeholder' => '#000',
-            'description' => '',
-            'responsive'  => true,
-            'selectors'   => [
-                '{{WRAPPER}} .lsd-template-element-content' => 'color:{{VALUE}};',
-                '{{WRAPPER}} .lsdtb-card-content' => 'color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->end_controls_section();
+        $this->register_widget('content');
     }
 
     public function render(array $args = []): string
@@ -80,6 +35,7 @@ class LSD_Template_Elements_Content extends LSD_Template
 
         $settings = isset($args['settings']) && is_array($args['settings']) ? $args['settings'] : [];
         $content_settings = isset($settings['content']) && is_array($settings['content']) ? $settings['content'] : [];
+        $content_settings = array_replace($content_settings, (new LSD_Controls_Adapter_Template(LSD_Controls::registry()))->contents('content', $settings));
 
         $listing = new LSD_Entity_Listing($listing_id);
         if (!$listing->post instanceof WP_Post) return '';
@@ -94,6 +50,7 @@ class LSD_Template_Elements_Content extends LSD_Template
             $words = explode(' ', $content);
             $content = implode(' ', array_slice($words, 0, $length));
         }
+        if (!empty($content_settings['auto_p'])) $content = wpautop($content);
 
         if (trim($content) === '') return '';
 

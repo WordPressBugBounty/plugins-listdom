@@ -116,9 +116,19 @@ class LSD_Integrations_Blockeditor_Elements
         return self::output('contact', $attributes);
     }
 
+    public static function contact_item($attributes): string
+    {
+        return self::output('contact-item', $attributes);
+    }
+
     public static function owner($attributes): string
     {
         return self::output('owner', $attributes);
+    }
+
+    public static function abuse($attributes): string
+    {
+        return self::output('abuse', $attributes);
     }
 
     public static function map($attributes): string
@@ -144,6 +154,16 @@ class LSD_Integrations_Blockeditor_Elements
     public static function back_button($attributes): string
     {
         return self::output('back-button', $attributes);
+    }
+
+    public static function cta($attributes): string
+    {
+        return self::output('cta', $attributes);
+    }
+
+    public static function related($attributes): string
+    {
+        return self::output('related', $attributes);
     }
 
     private static function output(string $kind, $attributes): string
@@ -194,16 +214,28 @@ class LSD_Integrations_Blockeditor_Elements
                     return '<' . $tag . '>' . $listing->get_title_tag($method) . '</' . $tag . '>';
 
                 case 'listdom/listing-address':
-                    return $listing->get_address(!isset($attributes['showIcon']) || (bool) $attributes['showIcon']);
+                    $show_icon = !isset($attributes['showIcon']) || (bool) $attributes['showIcon'];
+                    $address = $listing->get_address($show_icon);
+                    return $show_icon ? LSD_Controls::replace_icon($address, $attributes['lsd_uwcs_address_icon'] ?? '') : $address;
 
                 case 'listdom/listing-excerpt':
                     $words = isset($attributes['words']) ? max(1, (int) $attributes['words']) : 12;
-                    return $listing->get_excerpt($words);
+                    $excerpt_values = (new LSD_Controls_Settings(LSD_Controls::registry(), [LSD_Controls_Mapping::class, 'for_control']))
+                        ->contents('excerpt', 'block', $attributes);
+                    return $listing->get_excerpt(
+                        $words,
+                        (bool) ($excerpt_values['read_more'] ?? ($attributes['read_more'] ?? false)),
+                        (bool) ($excerpt_values['full'] ?? ($attributes['full'] ?? false)),
+                        (bool) ($excerpt_values['auto_p'] ?? true)
+                    );
 
                 case 'listdom/listing-image':
                     $size = $attributes['imageSize'] ?? 'full';
                     if (!in_array($size, get_intermediate_image_sizes(), true) && $size !== 'full') $size = 'full';
-                    return $listing->get_featured_image($size);
+                    $method = $attributes['lsd_uwcs_image_link_method'] ?? null;
+                    $image = $method === null || $method === 'disabled' ? $listing->get_featured_image($size)
+                        : $listing->get_cover_image($size, (string) $method);
+                    return $image . self::image_overlays($listing, $attributes);
 
                 case 'listdom/listing-gallery':
                     $style = $attributes['galleryStyle'] ?? 'list';
@@ -260,8 +292,11 @@ class LSD_Integrations_Blockeditor_Elements
                     return $listing->get_faqs(isset($attributes['faqLimit']) ? max(0, (int) $attributes['faqLimit']) : 0);
 
                 case 'listdom/listing-categories':
+                    $method = $attributes['lsd_uwcs_categories_color_method'] ?? 'bg';
+                    if (!in_array($method, ['bg', 'text'], true)) $method = 'bg';
                     return $listing->get_categories([
                         'show_color' => !isset($attributes['showColors']) || (bool) $attributes['showColors'],
+                        'color_method' => $method,
                         'multiple_categories' => isset($attributes['multipleCategories']) ? (bool) $attributes['multipleCategories'] : (bool) apply_filters('lsd_listing_display_multiple_categories', false),
                         'display_name' => !isset($attributes['showNames']) || (bool) $attributes['showNames'],
                         'display_icon' => !empty($attributes['showIcons']),
@@ -269,7 +304,24 @@ class LSD_Integrations_Blockeditor_Elements
                     ]);
 
                 case 'listdom/listing-locations':
-                    return $listing->get_locations(['enable_link' => !isset($attributes['enableLinks']) || (bool) $attributes['enableLinks']]);
+                    $links = !isset($attributes['enableLinks']) || (bool) $attributes['enableLinks'];
+                    $icon = trim((string) ($attributes['lsd_uwcs_locations_icon'] ?? ''));
+                    if ($icon === '') return $listing->get_locations(['enable_link' => $links]);
+
+                    $classes = implode(' ', array_filter(array_map('sanitize_html_class', preg_split('/\s+/', $icon))));
+                    $icon_html = '<i class="lsd-fe-icon ' . esc_attr($classes) . '" aria-hidden="true"></i>';
+                    $terms = wp_get_post_terms($listing->id(), LSD_Base::TAX_LOCATION);
+                    if (!is_array($terms) || !$terms) return '';
+                    $items = [];
+                    foreach ($terms as $term)
+                    {
+                        $name = esc_html($term->name);
+                        $content = $links
+                            ? '<a class="lsd-fe-icon-wrapper" href="' . esc_url(get_term_link($term->term_id, LSD_Base::TAX_LOCATION)) . '" ' . lsd_schema()->name() . '>' . $icon_html . $name . '</a>'
+                            : '<span class="lsd-single-term lsd-fe-icon-wrapper" ' . lsd_schema()->name() . '>' . $icon_html . $name . '</span>';
+                        $items[] = '<li class="lsd-locations-list-item" ' . lsd_schema()->scope()->type('https://schema.org/Place')->prop('areaServed') . '>' . $content . '</li>';
+                    }
+                    return '<ul class="lsd-locations-list">' . implode('', $items) . '</ul>';
 
                 case 'listdom/listing-tags':
                     return $listing->get_tags(!isset($attributes['enableLinks']) || (bool) $attributes['enableLinks']);
@@ -293,15 +345,25 @@ class LSD_Integrations_Blockeditor_Elements
                 case 'listdom/listing-attributes':
                     $layout = $attributes['attributeLayout'] ?? 'column';
                     if (!in_array($layout, ['column', 'row', 'table'], true)) $layout = 'column';
+                    $attribute_values = (new LSD_Controls_Settings(LSD_Controls::registry(), [LSD_Controls_Mapping::class, 'for_control']))
+                        ->contents('attributes', 'block', $attributes);
                     return $listing->get_attributes(
                         !empty($attributes['showIcons']),
-                        !isset($attributes['showTitles']) || (bool) $attributes['showTitles'],
+                        $attribute_values['show_attribute_title'] ?? (!isset($attributes['showTitles']) || (bool) $attributes['showTitles']),
                         !empty($attributes['showSeparators']),
-                        $layout
+                        $layout,
+                        $attribute_values['hide_empty'] ?? true,
+                        $attribute_values['fields'] ?? null
                     );
 
                 case 'listdom/listing-price':
-                    return (string) $listing->get_price(!empty($attributes['minimized']));
+                    $price = (string) $listing->get_price(!empty($attributes['minimized']));
+                    if ($price === '' || empty($attributes['lsd_uwcs_price_enable_price_link'])) return $price;
+                    $url = trim((string) ($attributes['lsd_uwcs_price_price_link_url'] ?? ''));
+                    if ($url === '') return $price;
+                    $target = !empty($attributes['lsd_uwcs_price_price_link_target']) ? ' target="_blank"' : '';
+                    $rel = !empty($attributes['lsd_uwcs_price_price_link_nofollow']) ? ' rel="nofollow"' : '';
+                    return '<a href="' . esc_url($url) . '"' . $target . $rel . '>' . $price . '</a>';
 
                 case 'listdom/listing-price-class':
                     return $listing->get_price_class();
@@ -310,7 +372,9 @@ class LSD_Integrations_Blockeditor_Elements
                     return (string) $listing->get_availability(!isset($attributes['oneDay']) || (bool) $attributes['oneDay']);
 
                 case 'listdom/listing-remark':
-                    return (string) $listing->get_remark();
+                    $remark = (string) $listing->get_remark();
+                    if (!empty($attributes['lsd_uwcs_remark_auto_p']) && strpos($remark, '<p') === false) $remark = wpautop($remark);
+                    return $remark;
 
                 case 'listdom/listing-rate':
                     $type = $attributes['rateType'] ?? 'stars';
@@ -318,6 +382,8 @@ class LSD_Integrations_Blockeditor_Elements
                     return (string) $listing->get_rate_stars($type === 'summary' ? 'summary' : 'stars', !isset($attributes['showCount']) || (bool) $attributes['showCount']);
 
                 case 'listdom/listing-contact':
+                    if (($attributes['lsd_uwcs_contact_style_type'] ?? 'default') === 'custom')
+                        return self::contact_fields($listing, $attributes['lsd_uwcs_contact_fields'] ?? []);
                     return (string) $listing->get_contact_info([
                         'show_email' => !isset($attributes['showEmail']) || (bool) $attributes['showEmail'],
                         'show_phone' => !isset($attributes['showPhone']) || (bool) $attributes['showPhone'],
@@ -328,8 +394,19 @@ class LSD_Integrations_Blockeditor_Elements
                         'display_label' => !empty($attributes['showLabels']),
                     ]);
 
+                case 'listdom/listing-contact-item':
+                    $settings = new LSD_Controls_Settings(LSD_Controls::registry(), [LSD_Controls_Mapping::class, 'for_control']);
+                    $values = $settings->contents('contactitem', 'block', $attributes);
+                    $field = [
+                        'field_id' => $values['field_id'] ?? 'email',
+                        'field_icon' => $values['field_icon'] ?? '',
+                        'field_display_name' => !empty($values['display_label']),
+                        'custom_display_name' => $values['custom_display_name'] ?? '',
+                    ];
+                    return self::contact_fields($listing, [$field]);
+
                 case 'listdom/listing-owner':
-                    return (string) $listing->get_owner('details', [
+                    $owner_options = [
                         'display_avatar' => !isset($attributes['showAvatar']) || (bool) $attributes['showAvatar'],
                         'display_name' => !isset($attributes['showName']) || (bool) $attributes['showName'],
                         'display_bio' => !isset($attributes['showBio']) || (bool) $attributes['showBio'],
@@ -339,7 +416,23 @@ class LSD_Integrations_Blockeditor_Elements
                         'display_email' => !isset($attributes['showEmail']) || (bool) $attributes['showEmail'],
                         'display_form' => !isset($attributes['showForm']) || (bool) $attributes['showForm'],
                         'form_id' => '1000000000' . ++self::$instance_count,
-                    ]);
+                    ];
+                    $owner_fields = [
+                        'author_link' => 'author_link', 'link_avatar' => 'link_avatar',
+                        'show_job_title' => 'display_job_title', 'show_website' => 'display_website',
+                        'show_fax' => 'display_fax', 'show_tel' => 'display_tel',
+                        'show_mobile' => 'display_mobile', 'name_field' => 'name_field',
+                        'phone_field' => 'phone_field', 'pc_enabled' => 'pc_enabled',
+                        'pc_label' => 'pc_label', 'form_layout' => 'form_layout',
+                        'form_label' => 'form_label',
+                    ];
+                    foreach ($owner_fields as $control => $option)
+                    {
+                        if (in_array($control, ['show_tel', 'show_mobile'], true) && isset($attributes['showPhone']) && !$attributes['showPhone']) continue;
+                        $key = 'lsd_uwcs_owner_' . $control;
+                        if (array_key_exists($key, $attributes)) $owner_options[$option] = $attributes[$key];
+                    }
+                    return (string) $listing->get_owner('details', $owner_options);
 
                 case 'listdom/listing-map':
                     if (!LSD_Components::map()) return '';
@@ -362,12 +455,22 @@ class LSD_Integrations_Blockeditor_Elements
 
                     $zoom = isset($attributes['zoomLevel']) ? (int) $attributes['zoomLevel'] : 14;
                     if ($zoom < 4 || $zoom > 16) $zoom = 14;
+                    $mapcontrols = LSD_Options::defaults('mapcontrols');
+                    $map_settings = new LSD_Controls_Settings(LSD_Controls::registry(), [LSD_Controls_Mapping::class, 'for_control']);
+                    foreach ($map_settings->contents('map', 'block', $attributes, 'control_') as $id => $value)
+                    {
+                        if ($value !== '') $mapcontrols[substr($id, strlen('control_'))] = $value;
+                    }
                     return (string) $listing->get_map([
                         // Map templates use this ID as an unquoted JavaScript number.
                         'id' => '1000000000' . ++self::$instance_count,
                         'provider' => LSD_Map_Provider::get($attributes['mapProvider'] ?? null),
+                        'style' => $attributes['lsd_uwcs_map_style'] ?? null,
+                        'gplaces' => $attributes['lsd_uwcs_map_gplaces'] ?? 0,
                         'zoomlevel' => $zoom,
                         'infowindow' => !isset($attributes['showInfowindow']) || (bool) $attributes['showInfowindow'],
+                        'map_height' => $attributes['lsd_uwcs_map_map_height'] ?? null,
+                        'mapcontrols' => $mapcontrols,
                     ]);
 
                 case 'listdom/listing-direction':
@@ -383,7 +486,11 @@ class LSD_Integrations_Blockeditor_Elements
 
                     $label = trim((string) ($attributes['directionLabel'] ?? ''));
                     if ($label === '') $label = esc_html__('Directions', 'listdom');
-                    return (new LSDPACAM\Direction())->link($listing, esc_html($label), !isset($attributes['showIcon']) || (bool) $attributes['showIcon']);
+                    $icon = '<i class="lsd-fe-icon fas fa-directions" aria-hidden="true"></i>';
+                    if (array_key_exists('lsd_uwcs_direction_icon', $attributes))
+                        $icon = LSD_Controls::replace_icon($icon, $attributes['lsd_uwcs_direction_icon']);
+                    return (new LSDPACAM\Direction())->link($listing, esc_html($label),
+                        !isset($attributes['showIcon']) || (bool) $attributes['showIcon'], $icon);
 
                 case 'listdom/listing-breadcrumb':
                     $taxonomy = $attributes['breadcrumbTaxonomy'] ?? LSD_Base::TAX_CATEGORY;
@@ -399,7 +506,35 @@ class LSD_Integrations_Blockeditor_Elements
                 case 'listdom/listing-back-button':
                     $style = $attributes['buttonStyle'] ?? 'text';
                     if (!in_array($style, ['text', 'light', 'solid'], true)) $style = 'text';
-                    return (string) (new LSD_Element_Backbutton())->get($listing->id(), ['button_style' => $style]);
+                    $button_args = ['button_style' => $style];
+                    $settings = new LSD_Controls_Settings(LSD_Controls::registry(), [LSD_Controls_Mapping::class, 'for_control']);
+                    $button_args = array_merge($button_args,
+                        $settings->contents('backbutton', 'block', $attributes));
+                    return (string) (new LSD_Element_Backbutton())->get($listing->id(), $button_args);
+
+                case 'listdom/listing-cta':
+                case 'listdom/listing-related':
+                    // Reuse the existing template element and its canonical content settings.
+                    $widget = $name === 'listdom/listing-cta' ? 'cta' : 'related';
+                    $settings = new LSD_Controls_Settings(LSD_Controls::registry(), [LSD_Controls_Mapping::class, 'for_control']);
+                    $values = $settings->contents($widget, 'block', $attributes);
+                    $element = $widget === 'cta' ? new LSD_Template_Elements_Cta() : new LSD_Template_Elements_Related();
+                    return $element->render([
+                        'listing_id' => $listing->id(),
+                        'settings' => ['content' => $values],
+                    ]);
+
+                case 'listdom/listing-abuse':
+                    $settings = new LSD_Controls_Settings(LSD_Controls::registry(), [LSD_Controls_Mapping::class, 'for_control']);
+                    $values = $settings->contents('abuse', 'block', $attributes);
+                    $form = $listing->get_abuse($values);
+                    if ($form === '' || ($values['form_layout'] ?? '') !== 'dropdown') return $form;
+
+                    $label = trim((string) ($values['form_label'] ?? ''));
+                    if ($label === '') $label = esc_html__('Report this listing', 'listdom');
+
+                    return '<details class="lsd-form-dropdown"><summary class="lsd-general-button">'
+                        . esc_html($label) . '</summary><div class="lsd-form-panel">' . $form . '</div></details>';
             }
 
             return '';
@@ -408,7 +543,15 @@ class LSD_Integrations_Blockeditor_Elements
         if (trim($html) === '') return '';
 
         $class = 'wp-block-listdom-listing-' . $kind;
+        $class .= ' lsd-listing-block wui ' . str_replace('listdom/', 'lsd-', $name);
+        if ($kind === 'image') $class .= ' lsdadddiv-card-image';
+        if (!empty($attributes['lsdCanonicalClass'])) $class .= ' ' . sanitize_html_class($attributes['lsdCanonicalClass']);
         $class .= ' lsd-listing-block lsd-font-m wui ' . str_replace('listdom/', 'lsd-', $name);
+
+        // Match legacy block slugs to canonical control widget IDs.
+        $widget = ['faqs' => 'faq', 'price-class' => 'pc', 'back-button' => 'backbutton', 'contact-item' => 'contactitem'][$kind] ?? $kind;
+        $visibility = LSD_Controls::visibility_classes($widget, 'block', $attributes);
+        if ($visibility !== '') $class .= ' ' . $visibility;
 
         $typography = $attributes['style']['typography'] ?? [];
         $colors = $attributes['style']['color'] ?? [];
@@ -422,7 +565,8 @@ class LSD_Integrations_Blockeditor_Elements
         if (defined('REST_REQUEST') && REST_REQUEST && !empty($_REQUEST['lsd_editor_preview']))
         {
             // useBlockProps applies block supports and theme block styles to the outer editor wrapper.
-            $wrapper = 'class="' . esc_attr('lsd-listing-block lsd-font-m wui ' . str_replace('listdom/', 'lsd-', $name) . $support_class) . '"';
+            $preview_class = !empty($attributes['lsdCanonicalClass']) ? $class : 'lsd-listing-block wui ' . str_replace('listdom/', 'lsd-', $name) . $support_class . ($visibility !== '' ? ' ' . $visibility : '');
+            $wrapper = 'class="' . esc_attr($preview_class) . '"';
         }
         elseif (function_exists('get_block_wrapper_attributes'))
         {
@@ -439,5 +583,119 @@ class LSD_Integrations_Blockeditor_Elements
         }
 
         return LSD_Integrations_Blockeditor_Assets::frontend($styles_before) . '<div ' . $wrapper . '>' . $html . '</div>';
+    }
+
+    /**
+     * Apply saved image overlay settings.
+     *
+     * @param LSD_Entity_Listing $listing Listing entity.
+     * @param array $attributes
+     * @return string
+     */
+    private static function image_overlays(LSD_Entity_Listing $listing, array $attributes): string
+    {
+        // Render selected modules in each image overlay position.
+        $positions = ['top_left', 'top_right', 'bottom_left', 'bottom_right'];
+        $output = '';
+        foreach ($positions as $position)
+        {
+            $modules = $attributes['lsd_uwcs_image_' . $position] ?? [];
+            if (!is_array($modules) || !$modules) continue;
+
+            $items = '';
+            foreach ($modules as $module)
+            {
+                $item = '';
+                switch ($module)
+                {
+                    case 'availability': $item = $listing->get_availability(true); break;
+                    case 'labels':
+                        $labels = $listing->get_labels('tags', true,
+                            !isset($attributes['lsd_uwcs_image_labels_default_colors'])
+                                || (bool) $attributes['lsd_uwcs_image_labels_default_colors']);
+                        $item = '<div class="lsdadddiv-labels-module">' . $labels . '</div>';
+                        break;
+                    case 'owner': $item = $listing->get_owner('image-name'); break;
+                    case 'share': $item = $listing->get_share_buttons(); break;
+                    case 'categories':
+                        $item = '<div class="lsdadddiv-categories-module">' . $listing->get_categories([
+                            'show_color' => !isset($attributes['lsd_uwcs_image_categories_default_colors'])
+                                || (bool) $attributes['lsd_uwcs_image_categories_default_colors'],
+                            'multiple_categories' => (bool) apply_filters('lsd_listing_display_multiple_categories', false),
+                            'display_name' => !isset($attributes['lsd_uwcs_image_categories_display_name'])
+                                || (bool) $attributes['lsd_uwcs_image_categories_display_name'],
+                            'display_icon' => !empty($attributes['lsd_uwcs_image_categories_display_icon']),
+                        ]) . '</div>';
+                        break;
+                    case 'price': $item = '<div class="lsdadddiv-price-module">' . $listing->get_price(true) . '</div>'; break;
+                    case 'locations': $item = $listing->get_locations(); break;
+                    case 'tags': $item = '<div class="lsdadddiv-tags-module">' . $listing->get_tags() . '</div>'; break;
+                    case 'features': $item = '<div class="lsdadddiv-features-module">' . $listing->get_features('list', true, true, 'inline') . '</div>'; break;
+                    default: $item = apply_filters('lsdaddelm_image_module_output', '', $module, $listing,
+                        str_replace('_', '-', $position), $modules);
+                }
+                if (trim((string) $item) !== '')
+                    $items .= '<div class="lsdadddiv-card-image-module lsd-block-image-module-' . sanitize_html_class((string) $module) . '">'
+                        . $item . '</div>';
+            }
+            $items = (string) apply_filters('lsdaddelm_image_modules_output', $items, $listing,
+                str_replace('_', '-', $position), $modules);
+            if ($items !== '') $output .= '<div class="lsdadddiv-card-image-overlay-' . str_replace('_', '-', $position)
+                . ' lsd-block-image-overlay-' . str_replace('_', '-', $position) . '">' . $items . '</div>';
+        }
+
+        return $output === '' ? '' : '<div class="lsdadddiv-card-image-overlay lsd-block-image-overlay">' . $output . '</div>';
+    }
+
+    /**
+     * Contact fields.
+     *
+     * @param LSD_Entity_Listing $listing Listing entity.
+     * @param mixed $fields
+     * @return string
+     */
+    private static function contact_fields(LSD_Entity_Listing $listing, $fields): string
+    {
+        if (!is_array($fields) || !$fields) return '';
+
+        // Render contact rows with the matching link format.
+        $items = '';
+        foreach ($fields as $field)
+        {
+            if (!is_array($field)) continue;
+            $id = sanitize_key((string) ($field['field_id'] ?? ''));
+            if ($id === '') continue;
+            $value = get_post_meta($listing->id(), 'lsd_' . $id, true);
+            if (is_array($value) || trim((string) $value) === '') continue;
+
+            $name = trim((string) ($field['custom_display_name'] ?? ''));
+            if ($name === '') $name = ucfirst(str_replace('_', ' ', $id));
+            $icon = $field['field_icon'] ?? '';
+            if (is_array($icon)) $icon = $icon['icon'] ?? ($icon['value'] ?? '');
+            $item = '<li>';
+            if ($icon !== '') $item .= '<i class="' . esc_attr((string) $icon) . '"></i> ';
+            if (!empty($field['field_display_name'])) $item .= '<span class="lsd-contact-name">' . esc_html($name) . ': </span>';
+
+            if (LSD_Base::is_url($value))
+            {
+                $action = $id === 'website' ? 'website_click' : ($id === 'whatsapp' ? 'whatsapp_click' : '');
+                $tracking = $action !== '' ? ' data-lsd-stats-action="' . $action . '" data-lsd-stats-listing="' . esc_attr($listing->id()) . '"' : '';
+                $content = '<a href="' . esc_url($value) . '" target="_blank" rel="noopener"' . $tracking . '>' . esc_html(LSD_Base::remove_protocols($value)) . '</a>';
+            }
+            elseif (is_email($value))
+                $content = '<a href="mailto:' . esc_attr($value) . '" data-lsd-stats-action="email_click" data-lsd-stats-listing="' . esc_attr($listing->id()) . '">' . esc_html($value) . '</a>';
+            elseif ($id === 'phone')
+                $content = '<a href="tel:' . esc_attr($value) . '" data-lsd-stats-action="phone_click" data-lsd-stats-listing="' . esc_attr($listing->id()) . '">' . esc_html($value) . '</a>';
+            elseif ($id === 'whatsapp')
+            {
+                $phone = str_replace([' ', '-', '(', ')'], '', (string) $value);
+                $content = '<a href="https://wa.me/' . esc_attr($phone) . '" data-lsd-stats-action="whatsapp_click" data-lsd-stats-listing="' . esc_attr($listing->id()) . '">' . esc_html($value) . '</a>';
+            }
+            else $content = esc_html($value);
+
+            $items .= $item . '<span class="lsd-contact-value">' . $content . '</span></li>';
+        }
+
+        return $items === '' ? '' : '<div class="lsd-no-bullets"><div class="lsd-contact-info"><ul>' . $items . '</ul></div></div>';
     }
 }

@@ -1,0 +1,32 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "pl_PL",
+        "plural-forms": "nplurals=3; plural=(n == 1) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);"
+      },
+      "%d result": [
+        "%d wynik",
+        "%d wyniki",
+        "%d wyników"
+      ],
+      "%d credit charged": [
+        "Pobrano %d kredyt",
+        "Pobrano %d kredyty",
+        "Pobrano %d kredytów"
+      ],
+      "%d credit remaining": [
+        "Pozostał %d kredyt",
+        "Pozostały %d kredyty",
+        "Pozostało %d kredytów"
+      ],
+      "%d credit": [
+        "%d kredyt",
+        "%d kredyty",
+        "%d kredytów"
+      ]
+    }
+  }
+}

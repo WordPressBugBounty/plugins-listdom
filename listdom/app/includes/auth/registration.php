@@ -4,7 +4,8 @@ class LSD_Auth_Registration
 {
     public static function collision(): WP_Error
     {
-        return new WP_Error('lsd_auth_email_conflict', __('This email is unavailable for a new account. Sign in to your existing account, then connect this provider from Account Security.', 'listdom'));
+        if (!LSD_Auth_Accounts::enabled()) return new WP_Error('lsd_auth_email_conflict', __('This email is unavailable for a new account. If it is yours, sign in with an existing method or contact the site administrator.', 'listdom'));
+        return new WP_Error('lsd_auth_email_conflict', __('This email is unavailable for a new account. If it is yours, sign in with an existing method to verify ownership, then connect this provider from Account Security.', 'listdom'));
     }
 
     public static function valid(array $data)

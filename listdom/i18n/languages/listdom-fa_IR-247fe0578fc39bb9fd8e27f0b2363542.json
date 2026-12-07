@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "fa_IR",
+        "plural-forms": "nplurals=2; plural=n > 1;"
+      },
+      "%d result": [
+        "%d نتیجه",
+        "%d نتیجه"
+      ],
+      "%d credit charged": [
+        "%d اعتبار کسر شد",
+        "%d اعتبار کسر شد"
+      ],
+      "%d credit remaining": [
+        "اعتبار باقیمانده: %d",
+        "اعتبار باقیمانده: %d"
+      ],
+      "%d credit": [
+        "%d اعتبار",
+        "%d اعتبار"
+      ]
+    }
+  }
+}

@@ -18,90 +18,14 @@ class LSD_Template_Elements_Remark extends LSD_Template
         return esc_html__('Listing Remark', 'listdom');
     }
 
+    /**
+     * Register the canonical Remark controls in Template Builder.
+     *
+     * @return void
+     */
     public function controls(): void
     {
-        $this->start_controls_section('content_' . $this->key,
-        [
-            'label' => esc_html__('Options', 'listdom'),
-            'tab'   => self::TAB_CONTENT,
-        ]);
-
-        $this->add_control('auto_p',
-        [
-            'type'    => 'switcher',
-            'label'   => esc_html__('Auto Paragraph', 'listdom'),
-            'default' => 0,
-        ]);
-
-        $this->end_controls_section();
-
-        $this->start_controls_section('style_' . $this->key,
-        [
-            'label'      => esc_html__('Style', 'listdom'),
-            'responsive' => true,
-            'tab'        => self::TAB_STYLE,
-        ]);
-
-        $this->add_control('typography',
-        [
-            'type'       => 'typography',
-            'label'      => esc_html__('Typography', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-remark' => '{{VALUE}}',
-                '{{WRAPPER}} .lsd-template-element-remark p' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-remark' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-remark p' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('text_color',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Text Color', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-remark' => 'color:{{VALUE}};',
-                '{{WRAPPER}} .lsd-template-element-remark p' => 'color:{{VALUE}};',
-                '{{WRAPPER}} .lsdtb-card-remark' => 'color:{{VALUE}};',
-                '{{WRAPPER}} .lsdtb-card-remark p' => 'color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('background_color',
-        [
-            'type'       => 'colorpicker',
-            'label'      => esc_html__('Background Color', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-remark' => 'background-color:{{VALUE}};',
-                '{{WRAPPER}} .lsdtb-card-remark' => 'background-color:{{VALUE}};',
-            ],
-        ]);
-
-        $this->add_control('border',
-        [
-            'type'       => 'border',
-            'label'      => esc_html__('Border', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-remark' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-remark' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->add_control('padding',
-        [
-            'type'       => 'padding',
-            'label'      => esc_html__('Padding', 'listdom'),
-            'responsive' => true,
-            'selectors'  => [
-                '{{WRAPPER}} .lsd-template-element-remark' => '{{VALUE}}',
-                '{{WRAPPER}} .lsdtb-card-remark' => '{{VALUE}}',
-            ],
-        ]);
-
-        $this->end_controls_section();
+        $this->register_widget('remark');
     }
 
     public function render(array $args = []): string

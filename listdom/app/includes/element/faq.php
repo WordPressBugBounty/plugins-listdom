@@ -97,10 +97,17 @@ class LSD_Element_Faq extends LSD_Element
     {
         $count = isset($data['count']) ? (int) $data['count'] : 0;
 
-        return '<div>
-            <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_count">' . esc_html__('Question Count', 'listdom') . '</label>
-            <input class="lsd-admin-input" type="number" min="0" step="1" name="lsd[elements][' . esc_attr($this->key) . '][count]" id="lsd_elements_' . esc_attr($this->key) . '_count" value="' . esc_attr($count) . '">
-            <p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2">' . esc_html__('Use 0 to show all questions.', 'listdom') . '</p>
+        return '<div class="lsd-elements-section">
+            <div class="lsd-elements-subsection">
+                <h4 class="lsd-m-0">' . esc_html__('Questions', 'listdom') . '</h4>
+                <div class="lsd-elements-fields">
+                    <div>
+                        <label class="lsd-fields-label-tiny" for="lsd_elements_' . esc_attr($this->key) . '_count">' . esc_html__('Question Count', 'listdom') . '</label>
+                        <input class="lsd-admin-input" type="number" min="0" step="1" name="lsd[elements][' . esc_attr($this->key) . '][count]" id="lsd_elements_' . esc_attr($this->key) . '_count" value="' . esc_attr($count) . '">
+                        <p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2">' . esc_html__('Use 0 to show all questions.', 'listdom') . '</p>
+                    </div>
+                </div>
+            </div>
         </div>';
     }
 }

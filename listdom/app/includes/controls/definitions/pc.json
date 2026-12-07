@@ -1,0 +1,164 @@
+{
+  "id": "pc",
+  "label": {
+    "text": "Pc"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "style": [
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "price_typography",
+            "label": {
+              "text": "Price Typography"
+            },
+            "target": "pc.price_typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsdaddelm-card-price-class"
+                }
+              },
+              "block": {
+                "nativeFields": {
+                  "size": "fontSize",
+                  "line_height": "lineHeight"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "style_section",
+                "order": 10
+              }
+            },
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "fonts",
+                "element": "price_class",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "bodyFont",
+                "element": "content",
+                "state": "normal",
+                "component": "divi/font-body"
+              }
+            },
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "pc.text_color",
+        "type": "color",
+        "nativeEquivalents": {
+          "block": {
+            "group": "color",
+            "element": "root",
+            "state": "normal"
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-card-price-class": "color: {{VALUE}}"
+              }
+            }
+          }
+        },
+        "nativeUi": {
+          "elementor": {
+            "section": "style_section",
+            "order": 20
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "style_section": "shared_style"
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "pc.price_typography": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price-class"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price-class"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-price-class"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price-class"
+      ],
+      "block": [
+        "{{WRAPPER}} > span"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-pc"
+      ]
+    },
+    "pc.text_color": {
+      "divi5": [
+        ".lsdadddiv-card-price-class"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-price-class"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-price-class"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-price-class"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-pc"
+      ]
+    }
+  },
+  "nativeStyleExceptions": {
+    "elementor": [
+      "price_typography",
+      "text_color"
+    ]
+  },
+  "compatibility": {
+    "price_typography": {
+      "elementor": "self"
+    },
+    "text_color": {
+      "divi5": {
+        "compact": "module.advanced.desktop",
+        "defaults": [
+          ""
+        ]
+      },
+      "elementor": "self"
+    }
+  }
+}

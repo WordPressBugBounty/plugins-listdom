@@ -4,6 +4,24 @@ class LSD_Customizer
 {
     protected $fields;
 
+    /**
+     * Expand an older uniform border radius into four editable corners.
+     *
+     * @param array $border Border defaults or stored values.
+     * @param mixed $fallback Default radius when none is stored.
+     * @return array Four corner defaults.
+     */
+    protected static function corners(array $border, $fallback): array
+    {
+        $radius = $border['radius'] ?? $fallback;
+        return [
+            'radius_top_left' => $border['radius_top_left'] ?? $radius,
+            'radius_top_right' => $border['radius_top_right'] ?? $radius,
+            'radius_bottom_right' => $border['radius_bottom_right'] ?? $radius,
+            'radius_bottom_left' => $border['radius_bottom_left'] ?? $radius,
+        ];
+    }
+
     public function __construct()
     {
         $this->fields = new LSD_Customizer_Fields();

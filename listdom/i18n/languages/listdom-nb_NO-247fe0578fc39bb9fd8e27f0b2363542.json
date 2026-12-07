@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "nb_NO",
+    "plural-forms": "nplurals=2; plural=n != 1;"
+   },
+   "%d result": [
+    "%d resultat",
+    "%d resultater"
+   ],
+   "%d credit charged": [
+    "%d kreditt belastet",
+    "%d studiepoeng belastet"
+   ],
+   "%d credit remaining": [
+    "%d kreditt gjenværende",
+    "%d studiepoeng igjen"
+   ],
+   "%d credit": [
+    "%d kreditt",
+    "%d studiepoeng"
+   ]
+  }
+ }
+}

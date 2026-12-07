@@ -28,6 +28,7 @@ class LSD_Abilities
         (new LSD_Abilities_Settings())->register();
         (new LSD_Abilities_Search())->register();
         (new LSD_Abilities_Listings())->register();
+        (new LSD_Abilities_Business())->register();
         (new LSD_Abilities_Taxonomies())->register();
         (new LSD_Abilities_Management())->register();
         (new LSD_Abilities_Contact())->register();

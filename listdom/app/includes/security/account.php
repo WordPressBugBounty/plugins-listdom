@@ -12,6 +12,10 @@ class LSD_Security_Account extends LSD_Base
         add_action('manage_erase-personal-data_custom_column', [$this, 'privacy_column'], 10, 2);
         add_filter('manage_export-personal-data_columns', [$this, 'privacy_columns']);
         add_filter('manage_erase-personal-data_columns', [$this, 'privacy_columns']);
+        add_action('template_redirect', [$this, 'deletion_page']);
+        add_action('wp_privacy_personal_data_erased', [$this, 'complete_deletion']);
+        add_filter('user_request_action_email_subject', [$this, 'deletion_subject'], 10, 3);
+        add_filter('user_request_action_email_content', [$this, 'deletion_email'], 10, 2);
     }
 
     public static function input(string $key, ?array $source = null): string
@@ -74,7 +78,7 @@ class LSD_Security_Account extends LSD_Base
         if (!$user) return new WP_Error('lsd_authentication_required', __('Please sign in again.', 'listdom'));
         $settings = LSD_Security::settings();
         if (strpos($operation, 'email_') === 0 && empty($settings['sections']['email']['enabled'])) return new WP_Error('lsd_email_change_disabled', __('Email changes are disabled by the administrator.', 'listdom'));
-        if (strpos($operation, 'privacy_') === 0 && empty($settings['sections']['privacy']['enabled'])) return new WP_Error('lsd_privacy_disabled', __('Privacy requests are disabled by the administrator.', 'listdom'));
+        if (strpos($operation, 'privacy_') === 0 && $operation !== 'privacy_delete' && empty($settings['sections']['privacy']['enabled'])) return new WP_Error('lsd_privacy_disabled', __('Privacy requests are disabled by the administrator.', 'listdom'));
         if (strpos($operation, 'sessions_') === 0 && empty($settings['sections']['sessions']['enabled'])) return new WP_Error('lsd_sessions_disabled', __('Session management is disabled by the administrator.', 'listdom'));
         if (strpos($operation, 'totp_') === 0 && !LSD_Security_Totp::offered($user_id)) return new WP_Error('lsd_totp_disabled', __('Two-factor authentication is disabled by the administrator.', 'listdom'));
         if ($operation !== 'sessions_current')
@@ -144,10 +148,11 @@ class LSD_Security_Account extends LSD_Base
             return ['message' => __('You are signed out.', 'listdom'), 'redirect' => wp_login_url()];
         }
         $export = $operation === 'privacy_export';
-        if (empty($settings['sections']['privacy'][$export ? 'export' : 'erasure'])) return new WP_Error('lsd_privacy_disabled', __('This request type is disabled by the administrator.', 'listdom'));
+        if ($operation !== 'privacy_delete' && empty($settings['sections']['privacy'][$export ? 'export' : 'erasure'])) return new WP_Error('lsd_privacy_disabled', __('This request type is disabled by the administrator.', 'listdom'));
         if (self::input('confirm', $input) !== '1') return new WP_Error('lsd_confirmation_required', __('Please confirm this request.', 'listdom'));
         $limit = LSD_Security_Rate::check('privacy', (string) $user_id);
         if (is_wp_error($limit)) return $limit;
+        if ($operation === 'privacy_delete') return self::request_deletion($user);
         $request = wp_create_user_request($user->user_email, $export ? 'export_personal_data' : 'remove_personal_data', ['lsd_delete_account' => $operation === 'privacy_delete', 'lsd_user_id' => $user_id]);
         if (is_wp_error($request)) return $request;
         if (!function_exists('wp_send_user_request')) require_once ABSPATH . 'wp-admin/includes/user.php';
@@ -155,6 +160,112 @@ class LSD_Security_Account extends LSD_Base
         if (is_wp_error($sent)) return $sent;
         do_action('lsd_security_privacy_requested', $request, $user_id, $operation);
         return ['message' => __('Check your email to confirm the request. An administrator will review it; your account and business records have not been deleted.', 'listdom')];
+    }
+
+    private static function request_deletion(WP_User $user)
+    {
+        if (is_multisite() && (!is_user_member_of_blog($user->ID) || is_super_admin($user->ID))) return new WP_Error('lsd_deletion_role', __('This account cannot be deleted here. Contact the site administrator.', 'listdom'));
+
+        foreach ($user->roles as $role)
+            if (!LSD_Security::safe_role($role)) return new WP_Error('lsd_deletion_role', __('This account cannot be deleted here. Contact the site administrator.', 'listdom'));
+        $request = wp_create_user_request($user->user_email, 'remove_personal_data', ['lsd_delete_account' => 1, 'lsd_user_id' => $user->ID]);
+        if (is_wp_error($request)) return $request;
+
+        // Core erasers may anonymize comments before the completion hook runs.
+        update_post_meta($request, '_lsd_deletion_comments', get_comments(['user_id' => $user->ID, 'status' => 'any', 'fields' => 'ids', 'number' => 0]));
+        if (!function_exists('wp_send_user_request')) require_once ABSPATH . 'wp-admin/includes/user.php';
+        $sent = wp_send_user_request($request);
+        if (is_wp_error($sent))
+        {
+            wp_delete_post($request, true);
+            return $sent;
+        }
+        do_action('lsd_security_privacy_requested', $request, $user->ID, 'privacy_delete');
+        return ['message' => __('Check your email to confirm account deletion. An administrator will complete the erasure request before your account and listings are removed.', 'listdom')];
+    }
+
+    public function deletion_subject(string $subject, string $sitename, array $email): string
+    {
+        if (empty($email['request']->request_data['lsd_delete_account'])) return $subject;
+        /* translators: %s: Site name. */
+        return sprintf(__('[%s] Confirm account and listing deletion', 'listdom'), $sitename);
+    }
+
+    public function deletion_email(string $content, array $email): string
+    {
+        if (empty($email['request']->request_data['lsd_delete_account'])) return $content;
+        return str_replace('###DESCRIPTION###', __('Permanently delete your account and listings after administrator review. Records that must be retained may remain.', 'listdom'), $content);
+    }
+
+    /** A public entry point for a store listing's account-deletion URL. */
+    public function deletion_page(): void
+    {
+        if (!isset($_GET['listdom_delete_account'])) return;
+        nocache_headers();
+        $message = '';
+        $submitted = false;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            if (!wp_verify_nonce(self::input('_wpnonce'), 'lsd_deletion_web')) $message = __('Please reload the page and try again.', 'listdom');
+            else
+            {
+                $email = sanitize_email(self::input('email'));
+                if (!is_email($email)) $message = __('Enter a valid email address.', 'listdom');
+                else
+                {
+                    $limit = LSD_Security_Rate::check('privacy_web', $email);
+                    if (is_wp_error($limit)) $message = $limit->get_error_message();
+                    else
+                    {
+                        $user = get_user_by('email', $email);
+                        if ($user instanceof WP_User) self::request_deletion($user);
+                        $submitted = true;
+                        $message = __('If this address belongs to an account, check its inbox for a confirmation email. If no email arrives, contact the site administrator about any existing request.', 'listdom');
+                    }
+                }
+            }
+        }
+        (new LSD_Assets())->site(true);
+        include lsd_template('auth/deletion-request.php');
+        exit;
+    }
+
+    /** WordPress runs every registered eraser before marking the request complete. */
+    public function complete_deletion(int $request_id): void
+    {
+        $request = wp_get_user_request($request_id);
+        if (!$request || empty($request->request_data['lsd_delete_account'])) return;
+        $user_id = (int) ($request->request_data['lsd_user_id'] ?? 0);
+        $user = $user_id ? get_userdata($user_id) : false;
+        if (!$user || strcasecmp($user->user_email, $request->email) !== 0) return;
+        if (is_multisite() && (!is_user_member_of_blog($user_id) || is_super_admin($user_id))) return;
+        foreach ($user->roles as $role) if (!LSD_Security::safe_role($role)) return;
+        // Retained comments still identify the user; leave their account and posts for manual review.
+        if (get_comments(['user_id' => $user_id, 'status' => 'any', 'count' => true])) return;
+
+        // Pending claims can block user deletion even when the user owns no listings.
+        if (class_exists(\LSDPACCLM\Addon::class) && method_exists(\LSDPACCLM\Addon::class, 'delete_user')) (new \LSDPACCLM\Addon())->delete_user($user_id);
+
+        // Include all review statuses, even those no longer registered by a disabled add-on.
+        foreach (get_posts(['post_type' => 'listdom-review', 'post_status' => array_merge(['any'], array_keys(get_post_stati())), 'meta_key' => 'lsd_user', 'meta_value' => $user_id, 'numberposts' => -1, 'fields' => 'ids']) as $review_id)
+        {
+            update_post_meta($review_id, 'lsd_name', __('Anonymous', 'listdom'));
+            update_post_meta($review_id, 'lsd_email', '');
+            update_post_meta($review_id, 'lsd_user', 0);
+        }
+
+        $comment_ids = (array) get_post_meta($request_id, '_lsd_deletion_comments', true);
+        foreach (array_unique(array_map('absint', $comment_ids)) as $comment_id)
+            if ($comment_id) wp_delete_comment($comment_id, true);
+        // A billing or ownership integration may veto listing deletion; preserve uploads in that case.
+        foreach (get_posts(['post_type' => LSD_Base::PTYPE_LISTING, 'post_status' => array_keys(get_post_stati()), 'author' => $user_id, 'numberposts' => -1, 'fields' => 'ids']) as $listing_id)
+            if (!wp_delete_post($listing_id, true)) return;
+        foreach (get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'author' => $user_id, 'numberposts' => -1, 'fields' => 'ids']) as $attachment_id)
+            wp_delete_attachment($attachment_id, true);
+        do_action('lsd_account_deletion_cleanup', $user_id, $request_id);
+        if (!function_exists('wp_delete_user')) require_once ABSPATH . 'wp-admin/includes/user.php';
+        // On multisite WordPress removes only current-site membership and authored posts.
+        wp_delete_user($user_id);
     }
 
     public static function validate_email(int $user_id, string $email)
@@ -258,6 +369,6 @@ class LSD_Security_Account extends LSD_Base
     public function privacy_column(string $column, $request): void
     {
         if ($column !== 'lsd_account_intent') return;
-        if ($request && !empty($request->request_data['lsd_delete_account'])) echo esc_html__('Account deletion requested. Review ownership, subscriptions, payments, and retained records before deleting the user manually.', 'listdom');
+        if ($request && !empty($request->request_data['lsd_delete_account'])) echo esc_html__('Account deletion requested. Review ownership, subscriptions, payments, and retained records before completing erasure. Completing erasure removes a standard user and their posts from this site; accounts with retained comments or privileged roles need manual review.', 'listdom');
     }
 }

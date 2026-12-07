@@ -9,6 +9,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
     public $content;
     public $id = 0;
     public $listing_id = null;
+    public $event = '';
 
     public function boot($id): LSD_Notifications_Email_Sender
     {
@@ -68,6 +69,13 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
 
         // Remove the HTML Email filter
         remove_filter('wp_mail_content_type', [$this, 'html']);
+
+        // Record the transport result, including failed attempts.
+        LSD_Notifications_Logs::add((int) $this->id, $this->event ?: (string) get_post_meta($this->id, 'lsd_hook', true), html_entity_decode(stripslashes($this->subject), ENT_HTML5), [
+            'to' => $this->to,
+            'cc' => array_values(array_filter((array) $this->cc, 'is_email')),
+            'bcc' => array_values(array_filter((array) $this->bcc, 'is_email')),
+        ], $response);
 
         // Trigger Action
         do_action('lsd_email_notification_sent', $this->id, $this->listing_id);

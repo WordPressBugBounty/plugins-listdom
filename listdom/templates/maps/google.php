@@ -7,7 +7,7 @@ defined('ABSPATH') || die();
 
 // Include Google Maps Assets to the page
 $assets = new LSD_Assets();
-$assets->googlemaps();
+if (!(class_exists(\Elementor\Plugin::class) && \Elementor\Plugin::instance()->editor->is_edit_mode())) $assets->googlemaps();
 
 // Listdom
 $main = new LSD_Main();
@@ -62,58 +62,69 @@ jQuery(document).ready(function()
 {
     listdom_add_googlemaps_callbacks(function()
     {
-        const lsdMap = jQuery("#lsd_map'.$id.'").listdomGoogleMaps(
+        const initializeMap = function()
         {
-            latitude: "'.$latitude.'",
-            longitude: "'.$longitude.'",
-            id: '.$id.',
-            ajax_url: "'.admin_url('admin-ajax.php', null).'",
-            zoom: '.$zoomlevel.',
-            objects: '.wp_json_encode($objects, JSON_NUMERIC_CHECK).',
-            args: "'.http_build_query(['args'=>$args], '', '&').'",
-            richmarker: "'.$assets->lsd_asset_url('packages/richmarker/richmarker.min.js').'",
-            infobox: "'.$assets->lsd_asset_url('packages/infobox/infobox.min.js').'",
-            clustering: '.(isset($args['clustering']) && $args['clustering'] ? '"'.$assets->lsd_asset_url('packages/clusterer/markerclusterer.min.js').'"' : 'false').',
-            clustering_images: "'.(isset($args['clustering_images']) && strpos($args['clustering_images'], 'cluster-color') === 0 ? esc_js($args['clustering_images']) : $assets->lsd_asset_url(isset($args['clustering_images']) && trim($args['clustering_images']) ? $args['clustering_images'] : 'img/cluster1/m')).'",
-            clustering_color: "'.esc_js($args['clustering_color'] ?? '#3f51b5').'",
-        clustering_text_color: "'.esc_js(sanitize_hex_color($args['clustering_text_color'] ?? '') ?: '').'",
-            styles: '.(trim($style) != '' ? $assets->get_googlemap_style($style) : "''").',
-            mapcontrols: '.wp_json_encode($mapcontrols, JSON_NUMERIC_CHECK).',
-            fill_color: "'.$settings['map_shape_fill_color'].'",
-            fill_opacity: '.$settings['map_shape_fill_opacity'].',
-            stroke_color: "'.$settings['map_shape_stroke_color'].'",
-            stroke_opacity: '.$settings['map_shape_stroke_opacity'].',
-            stroke_weight: '.$settings['map_shape_stroke_weight'].',
-            atts: "'.http_build_query(['atts'=>$atts], '', '&').'",
-            mapsearch: '.($mapsearch ? 'true' : 'false').',
-            autoGPS: '.($autoGPS ? 'true' : 'false').',
-            mousewheel_zoom: '.($mousewheel_zoom ? 'true' : 'false').',
-            display_infowindow: '.($infowindow ? 'true' : 'false').',
-            infowindow_trigger: "'.esc_js($infowindow_trigger).'",
-            connected_shortcodes: '.wp_json_encode($connected_shortcodes, JSON_NUMERIC_CHECK).',
-            geo_request: '.($main->is_geo_request() ? 'true' : 'false').',
-            gps_zoom: {
-                zl: '.$gps_zl.',
-                current: '.$gps_zl_current.'
-            },
-            max_bounds: '.wp_json_encode($max_bounds, JSON_NUMERIC_CHECK).',
-            gplaces: '.($gplaces ? 'true' : 'false').',
-            layers: '.wp_json_encode(apply_filters('lsd_map_layers', [], LSD_MP_GOOGLE), JSON_NUMERIC_CHECK).',
-            direction: {
-                status: '.($direction ? 'true' : 'false').',
-                listing_id: '.absint($objects[0]['id'] ?? 0).',
-                destination:
-                {
-                    latitude: "'.($objects[0]['latitude'] ?? 0).'",
-                    longitude: "'.($objects[0]['longitude'] ?? 0).'",
+            const mapCanvas = jQuery("#lsd_map'.$id.'");
+            if (!mapCanvas.length) return;
+            if (mapCanvas.data("lsd-googlemap-ready")) return;
+
+            const lsdMap = mapCanvas.listdomGoogleMaps(
+            {
+                latitude: "'.$latitude.'",
+                longitude: "'.$longitude.'",
+                id: '.$id.',
+                ajax_url: "'.admin_url('admin-ajax.php', null).'",
+                zoom: '.$zoomlevel.',
+                objects: '.wp_json_encode($objects, JSON_NUMERIC_CHECK).',
+                args: "'.http_build_query(['args'=>$args], '', '&').'",
+                richmarker: "'.$assets->lsd_asset_url('packages/richmarker/richmarker.min.js').'",
+                infobox: "'.$assets->lsd_asset_url('packages/infobox/infobox.min.js').'",
+                clustering: '.(isset($args['clustering']) && $args['clustering'] ? '"'.$assets->lsd_asset_url('packages/clusterer/markerclusterer.min.js').'"' : 'false').',
+                clustering_images: "'.(isset($args['clustering_images']) && strpos($args['clustering_images'], 'cluster-color') === 0 ? esc_js($args['clustering_images']) : $assets->lsd_asset_url(isset($args['clustering_images']) && trim($args['clustering_images']) ? $args['clustering_images'] : 'img/cluster1/m')).'",
+                clustering_color: "'.esc_js($args['clustering_color'] ?? '#3f51b5').'",
+                clustering_text_color: "'.esc_js(sanitize_hex_color($args['clustering_text_color'] ?? '') ?: '').'",
+                styles: '.(trim($style) != '' ? $assets->get_googlemap_style($style) : "''").',
+                mapcontrols: '.wp_json_encode($mapcontrols, JSON_NUMERIC_CHECK).',
+                fill_color: "'.$settings['map_shape_fill_color'].'",
+                fill_opacity: '.$settings['map_shape_fill_opacity'].',
+                stroke_color: "'.$settings['map_shape_stroke_color'].'",
+                stroke_opacity: '.$settings['map_shape_stroke_opacity'].',
+                stroke_weight: '.$settings['map_shape_stroke_weight'].',
+                atts: "'.http_build_query(['atts'=>$atts], '', '&').'",
+                mapsearch: '.($mapsearch ? 'true' : 'false').',
+                autoGPS: '.($autoGPS ? 'true' : 'false').',
+                mousewheel_zoom: '.($mousewheel_zoom ? 'true' : 'false').',
+                display_infowindow: '.($infowindow ? 'true' : 'false').',
+                infowindow_trigger: "'.esc_js($infowindow_trigger).'",
+                connected_shortcodes: '.wp_json_encode($connected_shortcodes, JSON_NUMERIC_CHECK).',
+                geo_request: '.($main->is_geo_request() ? 'true' : 'false').',
+                gps_zoom: {
+                    zl: '.$gps_zl.',
+                    current: '.$gps_zl_current.'
                 },
-                start_marker: "'.apply_filters('lsd_direction_start_icon', $assets->lsd_asset_url('img/markers/green.png')).'",
-                end_marker: "'.apply_filters('lsd_direction_end_icon', $assets->lsd_asset_url('img/markers/red.png')).'"
-            }
-        });
+                max_bounds: '.wp_json_encode($max_bounds, JSON_NUMERIC_CHECK).',
+                gplaces: '.($gplaces ? 'true' : 'false').',
+                layers: '.wp_json_encode(apply_filters('lsd_map_layers', [], LSD_MP_GOOGLE), JSON_NUMERIC_CHECK).',
+                direction: {
+                    status: '.($direction ? 'true' : 'false').',
+                    listing_id: '.absint($objects[0]['id'] ?? 0).',
+                    destination:
+                    {
+                        latitude: "'.($objects[0]['latitude'] ?? 0).'",
+                        longitude: "'.($objects[0]['longitude'] ?? 0).'",
+                    },
+                    start_marker: "'.apply_filters('lsd_direction_start_icon', $assets->lsd_asset_url('img/markers/green.png')).'",
+                    end_marker: "'.apply_filters('lsd_direction_end_icon', $assets->lsd_asset_url('img/markers/red.png')).'"
+                }
+            });
         
-        // Listdom Maps
-        (new ListdomMaps(lsdMap.id)).set(lsdMap);
+            // Listdom Maps
+            (new ListdomMaps(lsdMap.id)).set(lsdMap);
+            mapCanvas.data("lsd-googlemap-ready", true);
+        };
+
+        if (window.elementorFrontend && elementorFrontend.isEditMode()) requestAnimationFrame(initializeMap);
+        else initializeMap();
     });
 });
 </script>');

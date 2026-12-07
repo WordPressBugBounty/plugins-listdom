@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "eu",
+    "plural-forms": "nplurals=2; plural=n != 1;"
+   },
+   "%d result": [
+    "%d emaitza",
+    "%d emaitza"
+   ],
+   "%d credit charged": [
+    "%d kreditu kobratua",
+    "%d kreditu kobratuta"
+   ],
+   "%d credit remaining": [
+    "%d kreditu geratzen da",
+    "%d kreditu geratzen dira"
+   ],
+   "%d credit": [
+    "%d kreditu",
+    "%d kreditu"
+   ]
+  }
+ }
+}

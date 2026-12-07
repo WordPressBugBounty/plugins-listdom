@@ -8,6 +8,17 @@ class LSD_Auth_Accounts
         return !empty(LSD_Security::settings()['sections']['connections']['enabled']);
     }
 
+    public static function connection_url(): string
+    {
+        if (!self::enabled()) return '';
+        $url = LSD_Security_Account::url();
+        if ($url !== '') return $url;
+        $settings = LSD_Options::settings();
+        if ((int) ($settings['dashboard_menu_builtin']['profile']['show_security'] ?? 1) !== 1 || (int) ($settings['dashboard_menu_builtin_status']['profile'] ?? 1) !== 1) return '';
+        $dashboard = LSD_Portal::url('account');
+        return $dashboard !== '' ? add_query_arg('mode', 'profile', $dashboard) : '';
+    }
+
     public static function request(string $action, array $context, bool $json = false): void
     {
         $user_id = get_current_user_id();
@@ -73,6 +84,7 @@ class LSD_Auth_Accounts
         global $wpdb;
         [$action, $target] = explode(':', $operation, 2);
         $context['return'] = remove_query_arg('lsd_auth_flow', $context['return']);
+        $message = __('Account security updated.', 'listdom');
         if ($action === 'link')
         {
             (new LSD_Auth())->start($target, $context, ['phase' => 'link', 'operation' => $operation, 'user' => $user->ID, 'session' => hash('sha256', wp_get_session_token()), 'fingerprint' => LSD_Security_Challenge::fingerprint($user)]);
@@ -93,9 +105,10 @@ class LSD_Auth_Accounts
         }
         else if ($action === 'passkey_delete')
         {
-            $wpdb->delete($wpdb->prefix . 'lsd_passkeys', ['id' => absint($target), 'user_id' => $user->ID]);
+            if ($wpdb->delete($wpdb->prefix . 'lsd_passkeys', ['id' => absint($target), 'user_id' => $user->ID]) !== 1) LSD_Auth::failure(new WP_Error('lsd_passkey_remove_failed', __('This passkey could not be removed. Refresh Account Security and try again.', 'listdom')), $context, '', $json);
             update_user_meta($user->ID, '_lsd_security_epoch', wp_generate_password(32, false));
             do_action('lsd_auth_passkey_deleted', $user->ID);
+            $message = __('Passkey removed.', 'listdom');
         }
         else if ($action === 'passkey_rename')
         {
@@ -104,7 +117,7 @@ class LSD_Auth_Accounts
             if ($label === '') $label = $context['credential_label'] ?? __('Passkey', 'listdom');
             $wpdb->update($wpdb->prefix . 'lsd_passkeys', ['label' => substr($label, 0, 191)], ['id' => absint($target), 'user_id' => $user->ID]);
         }
-        LSD_Auth::show(['stage' => 'message', 'message' => __('Account security updated.', 'listdom')], $context);
+        LSD_Auth::show(['stage' => 'message', 'message' => $message], $context);
     }
 
     public static function form(string $operation, string $label, bool $name = false, array $context = [], string $proof = ''): void

@@ -1,0 +1,4882 @@
+{
+  "background": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "background",
+      "label": {
+        "text": "Background"
+      },
+      "scope": "style",
+      "type": "background"
+    }
+  ],
+  "borders": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "border",
+      "label": {
+        "text": "Border"
+      },
+      "scope": "style",
+      "type": "border"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "border_radius",
+      "label": {
+        "text": "Border radius"
+      },
+      "scope": "style",
+      "type": "dimension"
+    }
+  ],
+  "button_links": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "label",
+      "label": {
+        "text": "Label"
+      },
+      "scope": "content",
+      "type": "text"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "url",
+      "label": {
+        "text": "URL"
+      },
+      "scope": "content",
+      "type": "url"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "button_color",
+      "label": {
+        "text": "Button color"
+      },
+      "scope": "style",
+      "states": [
+        "normal",
+        "hover",
+        "focus"
+      ],
+      "type": "color"
+    }
+  ],
+  "colors": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "color",
+      "label": {
+        "text": "Color"
+      },
+      "scope": "style",
+      "type": "color"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "hover_color",
+      "label": {
+        "text": "Hover color"
+      },
+      "scope": "style",
+      "states": [
+        "normal",
+        "hover"
+      ],
+      "type": "color"
+    }
+  ],
+  "conditional": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "enabled",
+      "label": {
+        "text": "Enabled"
+      },
+      "scope": "content",
+      "type": "switch"
+    },
+    {
+      "condition": {
+        "control": "enabled",
+        "operator": "eq",
+        "value": true
+      },
+      "defaultPolicy": "inherited",
+      "id": "value",
+      "label": {
+        "text": "Value"
+      },
+      "scope": "content",
+      "type": "text"
+    }
+  ],
+  "effects": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "shadow",
+      "label": {
+        "text": "Shadow"
+      },
+      "scope": "style",
+      "type": "shadow"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "opacity",
+      "label": {
+        "text": "Opacity"
+      },
+      "scope": "style",
+      "states": [
+        "normal",
+        "hover"
+      ],
+      "type": "number"
+    }
+  ],
+  "layout": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "alignment",
+      "label": {
+        "text": "Alignment"
+      },
+      "options": {
+        "left": "Left",
+        "center": "Center",
+        "right": "Right"
+      },
+      "scope": "style",
+      "type": "choice"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "width",
+      "label": {
+        "text": "Width"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "scope": "style",
+      "type": "dimension"
+    }
+  ],
+  "media": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "icon",
+      "label": {
+        "text": "Icon"
+      },
+      "scope": "content",
+      "type": "icon"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "image",
+      "label": {
+        "text": "Image"
+      },
+      "scope": "content",
+      "type": "image"
+    }
+  ],
+  "spacing": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "padding",
+      "label": {
+        "text": "Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "scope": "style",
+      "type": "spacing"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "margin",
+      "label": {
+        "text": "Margin"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "scope": "style",
+      "type": "spacing"
+    },
+    {
+      "defaultPolicy": "inherited",
+      "id": "gap",
+      "label": {
+        "text": "Gap"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "scope": "style",
+      "type": "dimension"
+    }
+  ],
+  "typography": [
+    {
+      "defaultPolicy": "inherited",
+      "id": "typography",
+      "label": {
+        "text": "Typography"
+      },
+      "scope": "style",
+      "type": "typography"
+    }
+  ],
+  "visibility": [
+    {
+      "defaultPolicy": "builder",
+      "id": "hide_on_desktop",
+      "label": {
+        "text": "Hide on Desktop"
+      },
+      "scope": "advanced",
+      "type": "switch"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "hide_on_mobile",
+      "label": {
+        "text": "Hide on Mobile"
+      },
+      "scope": "advanced",
+      "type": "switch"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "hide_on_tablet",
+      "label": {
+        "text": "Hide on Tablet"
+      },
+      "scope": "advanced",
+      "type": "switch"
+    }
+  ],
+  "compound_border": [
+    {
+      "defaultPolicy": "builder",
+      "id": "border",
+      "nativeEquivalents": {},
+      "label": {
+        "text": "Border"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "states": [
+        "normal"
+      ],
+      "target": {},
+      "type": "border",
+      "valueShape": [
+        {
+          "id": "style",
+          "label": {
+            "text": "Style"
+          },
+          "type": "choice",
+          "options": {
+            "none": "None",
+            "solid": "Solid",
+            "dashed": "Dashed",
+            "dotted": "Dotted",
+            "double": "Double",
+            "groove": "Groove",
+            "ridge": "Ridge",
+            "inset": "Inset",
+            "outset": "Outset"
+          }
+        },
+        {
+          "id": "color",
+          "label": {
+            "text": "Color"
+          },
+          "type": "color"
+        },
+        {
+          "id": "top",
+          "label": {
+            "text": "Top width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Right width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Left width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius",
+          "label": {
+            "text": "Radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_top_left",
+          "label": {
+            "text": "Top left radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_top_right",
+          "label": {
+            "text": "Top right radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_bottom_right",
+          "label": {
+            "text": "Bottom right radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_bottom_left",
+          "label": {
+            "text": "Bottom left radius"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "border-style",
+            "value": "{{VALUE.style}}"
+          },
+          {
+            "property": "border-color",
+            "value": "{{VALUE.color}}"
+          },
+          {
+            "property": "border-top-width",
+            "value": "{{VALUE.top}}"
+          },
+          {
+            "property": "border-right-width",
+            "value": "{{VALUE.right}}"
+          },
+          {
+            "property": "border-bottom-width",
+            "value": "{{VALUE.bottom}}"
+          },
+          {
+            "property": "border-left-width",
+            "value": "{{VALUE.left}}"
+          },
+          {
+            "property": "border-radius",
+            "value": "{{VALUE.radius}}"
+          },
+          {
+            "property": "border-top-left-radius",
+            "value": "{{VALUE.radius_top_left}}"
+          },
+          {
+            "property": "border-top-right-radius",
+            "value": "{{VALUE.radius_top_right}}"
+          },
+          {
+            "property": "border-bottom-right-radius",
+            "value": "{{VALUE.radius_bottom_right}}"
+          },
+          {
+            "property": "border-bottom-left-radius",
+            "value": "{{VALUE.radius_bottom_left}}"
+          }
+        ]
+      },
+      "nativeUi": {},
+      "scope": "style"
+    }
+  ],
+  "compound_padding": [
+    {
+      "css": {
+        "declarations": [
+          {
+            "property": "padding-top",
+            "value": "{{VALUE.top}}"
+          },
+          {
+            "property": "padding-right",
+            "value": "{{VALUE.right}}"
+          },
+          {
+            "property": "padding-bottom",
+            "value": "{{VALUE.bottom}}"
+          },
+          {
+            "property": "padding-left",
+            "value": "{{VALUE.left}}"
+          }
+        ]
+      },
+      "defaultPolicy": "builder",
+      "id": "padding",
+      "nativeEquivalents": {},
+      "label": {
+        "text": "Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "states": [
+        "normal"
+      ],
+      "target": {},
+      "type": "spacing",
+      "valueShape": [
+        {
+          "id": "linked",
+          "label": {
+            "text": "Link sides"
+          },
+          "type": "switch"
+        },
+        {
+          "id": "top",
+          "label": {
+            "text": "Top"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Left"
+          },
+          "type": "text"
+        }
+      ],
+      "linkedFields": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "nativeUi": {},
+      "scope": "style"
+    }
+  ],
+  "compound_typography": [
+    {
+      "defaultPolicy": "builder",
+      "id": "typography",
+      "nativeEquivalents": {},
+      "label": {
+        "text": "Typography"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "states": [
+        "normal"
+      ],
+      "target": {},
+      "type": "typography",
+      "valueShape": [
+        {
+          "id": "family",
+          "label": {
+            "text": "Font family"
+          },
+          "type": "text"
+        },
+        {
+          "id": "weight",
+          "label": {
+            "text": "Font weight"
+          },
+          "type": "text"
+        },
+        {
+          "id": "style",
+          "label": {
+            "text": "Font style"
+          },
+          "type": "choice",
+          "options": {
+            "normal": "Normal",
+            "italic": "Italic",
+            "oblique": "Oblique"
+          }
+        },
+        {
+          "id": "size",
+          "label": {
+            "text": "Font size"
+          },
+          "type": "text"
+        },
+        {
+          "id": "line_height",
+          "label": {
+            "text": "Line height"
+          },
+          "type": "text"
+        },
+        {
+          "id": "letter_spacing",
+          "label": {
+            "text": "Letter spacing"
+          },
+          "type": "text"
+        },
+        {
+          "id": "word_spacing",
+          "label": {
+            "text": "Word spacing"
+          },
+          "type": "text"
+        },
+        {
+          "id": "transform",
+          "label": {
+            "text": "Text transform"
+          },
+          "type": "choice",
+          "options": {
+            "none": "None",
+            "uppercase": "Uppercase",
+            "lowercase": "Lowercase",
+            "capitalize": "Capitalize"
+          }
+        },
+        {
+          "id": "decoration",
+          "label": {
+            "text": "Text decoration"
+          },
+          "type": "choice",
+          "options": {
+            "none": "None",
+            "underline": "Underline",
+            "overline": "Overline",
+            "line-through": "Line through"
+          }
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "font-family",
+            "value": "{{VALUE.family}}"
+          },
+          {
+            "property": "font-weight",
+            "value": "{{VALUE.weight}}"
+          },
+          {
+            "property": "font-style",
+            "value": "{{VALUE.style}}"
+          },
+          {
+            "property": "font-size",
+            "value": "{{VALUE.size}}"
+          },
+          {
+            "property": "line-height",
+            "value": "{{VALUE.line_height}}"
+          },
+          {
+            "property": "letter-spacing",
+            "value": "{{VALUE.letter_spacing}}"
+          },
+          {
+            "property": "word-spacing",
+            "value": "{{VALUE.word_spacing}}"
+          },
+          {
+            "property": "text-transform",
+            "value": "{{VALUE.transform}}"
+          },
+          {
+            "property": "text-decoration",
+            "value": "{{VALUE.decoration}}"
+          }
+        ]
+      },
+      "nativeUi": {},
+      "scope": "style"
+    }
+  ],
+  "compound_padding_independent": [
+    {
+      "defaultPolicy": "builder",
+      "id": "padding",
+      "label": {
+        "text": "Padding"
+      },
+      "scope": "style",
+      "type": "spacing",
+      "valueShape": [
+        {
+          "id": "linked",
+          "label": {
+            "text": "Link sides"
+          },
+          "type": "switch"
+        },
+        {
+          "id": "top",
+          "label": {
+            "text": "Top"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Left"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "padding-top",
+            "value": "{{VALUE.top}}"
+          },
+          {
+            "property": "padding-right",
+            "value": "{{VALUE.right}}"
+          },
+          {
+            "property": "padding-bottom",
+            "value": "{{VALUE.bottom}}"
+          },
+          {
+            "property": "padding-left",
+            "value": "{{VALUE.left}}"
+          }
+        ]
+      }
+    }
+  ],
+  "compound_corner_radius": [
+    {
+      "defaultPolicy": "builder",
+      "id": "radius",
+      "label": {
+        "text": "Border Radius"
+      },
+      "scope": "style",
+      "type": "spacing",
+      "valueShape": [
+        {
+          "id": "top",
+          "label": {
+            "text": "Top left"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Top right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Bottom left"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "border-top-left-radius",
+            "value": "{{VALUE.top}} !important"
+          },
+          {
+            "property": "border-top-right-radius",
+            "value": "{{VALUE.right}} !important"
+          },
+          {
+            "property": "border-bottom-right-radius",
+            "value": "{{VALUE.bottom}} !important"
+          },
+          {
+            "property": "border-bottom-left-radius",
+            "value": "{{VALUE.left}} !important"
+          }
+        ]
+      }
+    }
+  ],
+  "taxonomy_hide_empty": [
+    {
+      "defaultPolicy": "builder",
+      "id": "hide_empty",
+      "label": {
+        "text": "Hide Empty"
+      },
+      "type": "switch",
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 70
+        }
+      },
+      "scope": "content"
+    }
+  ],
+  "taxonomy_limit": [
+    {
+      "defaultPolicy": "builder",
+      "id": "limit",
+      "label": {
+        "text": "Limit"
+      },
+      "max": 100,
+      "min": 1,
+      "type": "number",
+      "nativeUi": {
+        "elementor": {
+          "section": "layout",
+          "order": 40
+        }
+      },
+      "scope": "content"
+    }
+  ],
+  "taxonomy_order": [
+    {
+      "defaultPolicy": "builder",
+      "id": "order",
+      "label": {
+        "text": "Order"
+      },
+      "options": {
+        "ASC": "Ascending",
+        "DESC": "Descending"
+      },
+      "type": "choice",
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 60
+        }
+      },
+      "scope": "content"
+    }
+  ],
+  "taxonomy_orderby": [
+    {
+      "defaultPolicy": "builder",
+      "id": "orderby",
+      "label": {
+        "text": "Order By"
+      },
+      "options": {
+        "ID": "ID",
+        "count": "Count",
+        "name": "Name"
+      },
+      "type": "choice",
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 50
+        }
+      },
+      "scope": "content"
+    }
+  ],
+  "taxonomy_source": [
+    {
+      "defaultPolicy": "builder",
+      "id": "source",
+      "label": {
+        "text": "Source"
+      },
+      "options": {
+        "all": "Show All",
+        "manual": "Manual Selection",
+        "parent": "Parent",
+        "search": "Search"
+      },
+      "type": "choice",
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 10
+        }
+      },
+      "scope": "content"
+    }
+  ],
+  "taxonomy_style": [
+    {
+      "defaultPolicy": "builder",
+      "id": "style",
+      "label": {
+        "text": "Style"
+      },
+      "type": "choice",
+      "optionsProvider": "listdom.taxonomy_styles",
+      "nativeUi": {
+        "elementor": {
+          "section": "layout",
+          "order": 10
+        }
+      },
+      "scope": "content"
+    }
+  ],
+  "taxonomy_count_icon_color": [
+    {
+      "defaultPolicy": "builder",
+      "id": "count_icon_color",
+      "label": {
+        "text": "Icon Text Color"
+      },
+      "target": {
+        "ref": "common.taxonomy.count_icon_color"
+      },
+      "type": "color",
+      "css": {
+        "property": "color",
+        "value": "{{VALUE}}"
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "icon",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "taxonomy_item_hover_text_color": [
+    {
+      "defaultPolicy": "builder",
+      "id": "item_hover_text_color",
+      "label": {
+        "text": "Text Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": {
+        "ref": "common.taxonomy.item_hover_text_color"
+      },
+      "type": "color",
+      "css": {
+        "property": "color",
+        "value": "{{VALUE}}"
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "items",
+          "order": 10,
+          "tab": "hover"
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "taxonomy_items_normal_heading": [
+    {
+      "defaultPolicy": "builder",
+      "id": "items_normal_heading",
+      "label": {
+        "text": "Normal"
+      },
+      "states": [
+        "normal"
+      ],
+      "type": "heading",
+      "nativeUi": {
+        "elementor": {
+          "section": "items",
+          "order": 10,
+          "tab": "normal",
+          "presentation": true
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "taxonomy_term_circle_background_color": [
+    {
+      "defaultPolicy": "builder",
+      "id": "term_circle_background_color",
+      "label": {
+        "text": "Term Circle Background Color"
+      },
+      "target": {
+        "ref": "common.taxonomy.term_circle_background_color"
+      },
+      "type": "color",
+      "css": {
+        "property": "background-color",
+        "value": "{{VALUE}}"
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "icon",
+          "order": 10
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "pricing_content": [
+    {
+      "defaultPolicy": "builder",
+      "description": {
+        "domain": "listdom",
+        "text": "Space-separated classes on the shortcode container."
+      },
+      "id": "html_class",
+      "label": {
+        "text": "Additional CSS Classes"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": ""
+          },
+          "type": "text"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 40
+        }
+      },
+      "scope": "content"
+    },
+    {
+      "defaultPolicy": "builder",
+      "description": {
+        "domain": "listdom",
+        "text": "Use -1 for all packages."
+      },
+      "id": "limit",
+      "label": {
+        "text": "Limit"
+      },
+      "min": -1,
+      "type": "number",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": -1
+          },
+          "type": "number"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 10
+        }
+      },
+      "scope": "content"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "order",
+      "label": {
+        "text": "Order"
+      },
+      "options": {
+        "ASC": "Ascending",
+        "DESC": "Descending"
+      },
+      "type": "choice",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "ASC"
+          },
+          "type": "select"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 30
+        }
+      },
+      "scope": "content"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "orderby",
+      "label": {
+        "text": "Order By"
+      },
+      "options": {
+        "ID": "ID",
+        "date": "Date",
+        "menu_order": "Menu Order",
+        "modified": "Modified",
+        "post__in": "Included IDs Order",
+        "rand": "Random",
+        "title": "Title"
+      },
+      "type": "choice",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "menu_order"
+          },
+          "type": "select"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 20
+        }
+      },
+      "scope": "content"
+    },
+    {
+      "defaultPolicy": "builder",
+      "description": {
+        "domain": "listdom",
+        "text": "Compatibility alias for the shortcode. Overrides Include Purchased Packages when set."
+      },
+      "id": "show_purchased_items",
+      "label": {
+        "text": "Purchased Items Override"
+      },
+      "options": {
+        "": "Use Include Purchased Packages",
+        "0": "Hide",
+        "1": "Show"
+      },
+      "type": "choice",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": ""
+          },
+          "type": "select"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 10
+        }
+      },
+      "scope": "content"
+    }
+  ],
+  "pricing_card": [
+    {
+      "defaultPolicy": "builder",
+      "id": "active_title",
+      "label": {
+        "text": "Active Title"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "Active Packages"
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "heading",
+          "order": 40
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "available_title",
+      "label": {
+        "text": "Available Title"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "Available Packages"
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "heading",
+          "order": 30
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "card_background",
+      "label": {
+        "text": "Card"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-package-card, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-card": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 110
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "card_border",
+      "label": {
+        "text": "Card Border"
+      },
+      "target": [],
+      "type": "border",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-package-card, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-card"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 160
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "card_gap",
+      "label": {
+        "text": "Card Gap"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "units": [
+        "px",
+        "em"
+      ],
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-subscription-packages, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-packages": "gap: {{SIZE}}{{UNIT}};"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 70
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "card_padding",
+      "label": {
+        "text": "Card Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-package-card, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-card": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 150
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "card_radius",
+      "label": {
+        "text": "Card Border Radius"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "units": [
+        "px",
+        "em"
+      ],
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-package-card, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-card": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 40
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "cell_background",
+      "label": {
+        "text": "Cell"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table th, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table td": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 120
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "cell_border",
+      "label": {
+        "text": "Cell Border"
+      },
+      "target": [],
+      "type": "border",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table th, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table td"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 180
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "cell_padding",
+      "label": {
+        "text": "Cell Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table th, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table td": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 170
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "columns",
+      "label": {
+        "text": "Columns"
+      },
+      "max": 6,
+      "min": 1,
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "number",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-subscription-packages": "grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));"
+            },
+            "default": ""
+          },
+          "type": "number"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "pricing_comparison_action": [
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_background",
+      "label": {
+        "text": "Comparison Action Background"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 180
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_border",
+      "label": {
+        "text": "Comparison Action Border"
+      },
+      "target": [],
+      "type": "border",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a",
+            "fields_options": {
+              "border": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-style: {{VALUE}} !important;"
+                }
+              },
+              "width": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                }
+              },
+              "color": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-color: {{VALUE}} !important;"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 50
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_border_radius",
+      "label": {
+        "text": "Comparison Action Border Radius"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 160
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_color",
+      "label": {
+        "text": "Comparison Action Color"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 170
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_disabled_background",
+      "label": {
+        "text": "Comparison Action Disabled Background"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:disabled, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a[aria-disabled=\"true\"]": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 100
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_disabled_color",
+      "label": {
+        "text": "Comparison Action Disabled Color"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:disabled, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a[aria-disabled=\"true\"]": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 90
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_focus_outline",
+      "label": {
+        "text": "Comparison Action Focus Outline"
+      },
+      "target": [],
+      "type": "color",
+      "states": [
+        "focus"
+      ],
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:focus-visible": "outline: 2px solid {{VALUE}}; outline-offset: 3px;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 110
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_gap",
+      "label": {
+        "text": "Comparison Action Gap"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a": "display: inline-flex; align-items: center; justify-content: center; gap: {{SIZE}}{{UNIT}};"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 130
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_height",
+      "label": {
+        "text": "Comparison Action Height"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a": "height: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 30
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_hover_background",
+      "label": {
+        "text": "Comparison Action Hover Background"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:hover, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:focus-visible": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 70
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_hover_border_color",
+      "label": {
+        "text": "Comparison Action Hover Border Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:hover, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:focus-visible": "border-color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 80
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_hover_color",
+      "label": {
+        "text": "Comparison Action Hover Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:hover, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:focus-visible, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:hover i, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:focus-visible i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_hover_icon_color",
+      "label": {
+        "text": "Comparison Action Hover Icon Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:hover i, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a:focus-visible i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 140
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_icon_size",
+      "label": {
+        "text": "Comparison Action Icon Size"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a i": "font-size: {{SIZE}}{{UNIT}} !important; width: auto; height: auto; line-height: 1;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 120
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_padding",
+      "label": {
+        "text": "Comparison Action Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 150
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_shadow_remove",
+      "label": {
+        "text": "Comparison Action Shadow Remove"
+      },
+      "target": [],
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "return_value": "yes",
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a": "box-shadow: none !important;"
+            },
+            "default": ""
+          },
+          "type": "switcher"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 40
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_typography",
+      "label": {
+        "text": "Comparison Action Typography"
+      },
+      "target": [],
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 10
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_action_width",
+      "label": {
+        "text": "Comparison Action Width"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-comparison-actions a": "width: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "comparison_action_design",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "pricing_text": [
+    {
+      "defaultPolicy": "builder",
+      "id": "comparison_title",
+      "label": {
+        "text": "Comparison Title"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "Packages Comparison"
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "heading",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "description",
+      "label": {
+        "text": "Description"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": ""
+          },
+          "type": "textarea",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "heading",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "description_color",
+      "label": {
+        "text": "Description"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-fe-description, {{WRAPPER}} .lsdaddelm-pricing .lsd-fe-description-small, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-description": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 40
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "description_typography",
+      "label": {
+        "text": "Description"
+      },
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-fe-description, {{WRAPPER}} .lsdaddelm-pricing .lsd-fe-description-small, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-description"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 30
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "empty_message",
+      "label": {
+        "text": "Empty Message"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "No memberships or packages are available right now."
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "heading",
+          "order": 70
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "exclude_ids",
+      "label": {
+        "text": "Exclude Ids"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": ""
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "expired_title",
+      "label": {
+        "text": "Expired Title"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "Expired Packages"
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "heading",
+          "order": 50
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "features_color",
+      "label": {
+        "text": "Features"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-package-details li": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 80
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "features_typography",
+      "label": {
+        "text": "Features"
+      },
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-package-details li"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 70
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "header_background",
+      "label": {
+        "text": "Table Header Background"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table thead th": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "header_color",
+      "label": {
+        "text": "Table Header Text"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table thead th, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table thead th span": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 30
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "heading_color",
+      "label": {
+        "text": "Heading"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-fe-title": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "heading_typography",
+      "label": {
+        "text": "Heading"
+      },
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-fe-title"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 10
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "only_purchasable",
+      "label": {
+        "text": "Only Purchasable"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": ""
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 80
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "package_ids",
+      "label": {
+        "text": "Package Ids"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": ""
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "query",
+          "order": 50
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "panel_background",
+      "label": {
+        "text": "Panel"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscriptions": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 100
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "panel_border",
+      "label": {
+        "text": "Panel Border"
+      },
+      "target": [],
+      "type": "border",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscriptions"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 140
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "panel_padding",
+      "label": {
+        "text": "Panel Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscriptions": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 130
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "panel_radius",
+      "label": {
+        "text": "Panel Border Radius"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "units": [
+        "px",
+        "em"
+      ],
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscriptions": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 90
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "panel_shadow_remove",
+      "label": {
+        "text": "Remove Panel Shadow"
+      },
+      "target": [],
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "yes",
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscriptions": "box-shadow: none !important;"
+            },
+            "default": ""
+          },
+          "type": "switcher"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 80
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "price_color",
+      "label": {
+        "text": "Price"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-price, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-price": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "price_typography",
+      "label": {
+        "text": "Price"
+      },
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-price, {{WRAPPER}} .lsdaddelm-pricing .lsd-membership-active-package-price"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 50
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "pricing_purchase_action": [
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_background",
+      "label": {
+        "text": "Purchase Background"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 180
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_border",
+      "label": {
+        "text": "Purchase Border"
+      },
+      "target": [],
+      "type": "border",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)",
+            "fields_options": {
+              "border": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-style: {{VALUE}} !important;"
+                }
+              },
+              "width": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                }
+              },
+              "color": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-color: {{VALUE}} !important;"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 50
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_border_radius",
+      "label": {
+        "text": "Purchase Border Radius"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 160
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_color",
+      "label": {
+        "text": "Purchase Color"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button), {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button) i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 170
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_disabled_background",
+      "label": {
+        "text": "Purchase Disabled Background"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):disabled, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)[aria-disabled=\"true\"]": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 100
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_disabled_color",
+      "label": {
+        "text": "Purchase Disabled Color"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):disabled, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)[aria-disabled=\"true\"]": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 90
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_focus_outline",
+      "label": {
+        "text": "Purchase Focus Outline"
+      },
+      "target": [],
+      "type": "color",
+      "states": [
+        "focus"
+      ],
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):focus-visible": "outline: 2px solid {{VALUE}}; outline-offset: 3px;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 110
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_gap",
+      "label": {
+        "text": "Purchase Gap"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)": "display: inline-flex; align-items: center; justify-content: center; gap: {{SIZE}}{{UNIT}};"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 130
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_height",
+      "label": {
+        "text": "Purchase Height"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)": "height: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 30
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_hover_background",
+      "label": {
+        "text": "Purchase Hover Background"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):hover, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):focus-visible": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 70
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_hover_border_color",
+      "label": {
+        "text": "Purchase Hover Border Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):hover, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):focus-visible": "border-color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 80
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_hover_color",
+      "label": {
+        "text": "Purchase Hover Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):hover, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):focus-visible, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):hover i, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):focus-visible i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_hover_icon_color",
+      "label": {
+        "text": "Purchase Hover Icon Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):hover i, {{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button):focus-visible i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 140
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_icon_size",
+      "label": {
+        "text": "Purchase Icon Size"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button) i": "font-size: {{SIZE}}{{UNIT}} !important; width: auto; height: auto; line-height: 1;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 120
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_padding",
+      "label": {
+        "text": "Purchase Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 150
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_shadow_remove",
+      "label": {
+        "text": "Purchase Shadow Remove"
+      },
+      "target": [],
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "return_value": "yes",
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)": "box-shadow: none !important;"
+            },
+            "default": ""
+          },
+          "type": "switcher"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 40
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_typography",
+      "label": {
+        "text": "Purchase Typography"
+      },
+      "target": [],
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 10
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "purchase_width",
+      "label": {
+        "text": "Purchase Width"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing :is(.lsd-package-checkout-form .lsd-button-wrapper button.lsd-light-button, .lsd-membership-expired-packages-table tbody td .lsd-light-button)": "width: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "purchase_design",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "pricing_select_action": [
+    {
+      "defaultPolicy": "builder",
+      "id": "select_background",
+      "label": {
+        "text": "Select Background"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 180
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_border",
+      "label": {
+        "text": "Select Border"
+      },
+      "target": [],
+      "type": "border",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a",
+            "fields_options": {
+              "border": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-style: {{VALUE}} !important;"
+                }
+              },
+              "width": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                }
+              },
+              "color": {
+                "selectors": {
+                  "{{SELECTOR}}": "border-color: {{VALUE}} !important;"
+                }
+              }
+            }
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 50
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_border_radius",
+      "label": {
+        "text": "Select Border Radius"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 160
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_color",
+      "label": {
+        "text": "Select Color"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 170
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_disabled_background",
+      "label": {
+        "text": "Select Disabled Background"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:disabled, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a[aria-disabled=\"true\"]": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 100
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_disabled_color",
+      "label": {
+        "text": "Select Disabled Color"
+      },
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:disabled, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a[aria-disabled=\"true\"]": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 90
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_focus_outline",
+      "label": {
+        "text": "Select Focus Outline"
+      },
+      "target": [],
+      "type": "color",
+      "states": [
+        "focus"
+      ],
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:focus-visible": "outline: 2px solid {{VALUE}}; outline-offset: 3px;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 110
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_gap",
+      "label": {
+        "text": "Select Gap"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a": "display: inline-flex; align-items: center; justify-content: center; gap: {{SIZE}}{{UNIT}};"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 130
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_height",
+      "label": {
+        "text": "Select Height"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a": "height: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 30
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_hover_background",
+      "label": {
+        "text": "Select Hover Background"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:hover, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:focus-visible": "background: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 70
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_hover_border_color",
+      "label": {
+        "text": "Select Hover Border Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:hover, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:focus-visible": "border-color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 80
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_hover_color",
+      "label": {
+        "text": "Select Hover Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:hover, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:focus-visible, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:hover i, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:focus-visible i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_hover_icon_color",
+      "label": {
+        "text": "Select Hover Icon Color"
+      },
+      "states": [
+        "hover"
+      ],
+      "target": [],
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:hover i, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a:focus-visible i": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 140
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_icon_size",
+      "label": {
+        "text": "Select Icon Size"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a i": "font-size: {{SIZE}}{{UNIT}} !important; width: auto; height: auto; line-height: 1;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 120
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_padding",
+      "label": {
+        "text": "Select Padding"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+            },
+            "default": {
+              "unit": "px",
+              "top": "",
+              "right": "",
+              "bottom": "",
+              "left": "",
+              "isLinked": true
+            }
+          },
+          "type": "dimensions"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 150
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_shadow_remove",
+      "label": {
+        "text": "Select Shadow Remove"
+      },
+      "target": [],
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "return_value": "yes",
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a": "box-shadow: none !important;"
+            },
+            "default": ""
+          },
+          "type": "switcher"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 40
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_typography",
+      "label": {
+        "text": "Select Typography"
+      },
+      "target": [],
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 10
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "select_width",
+      "label": {
+        "text": "Select Width"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "target": [],
+      "type": "dimension",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "condition": [],
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-subscription-select a": "width: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+            },
+            "default": {
+              "unit": "px",
+              "size": "",
+              "sizes": []
+            }
+          },
+          "type": "slider"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "select_design",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "pricing_visibility": [
+    {
+      "defaultPolicy": "builder",
+      "id": "show_actions",
+      "label": {
+        "text": "Show Actions"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 150
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_active",
+      "label": {
+        "text": "Show Active"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": ""
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 40
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_available",
+      "label": {
+        "text": "Show Available"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 30
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_badge",
+      "label": {
+        "text": "Show Badge"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 100
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_billing_label",
+      "label": {
+        "text": "Show Billing Label"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 120
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_comparison",
+      "label": {
+        "text": "Show Comparison"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": ""
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 60
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_empty",
+      "label": {
+        "text": "Show Empty"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 190
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_expired",
+      "label": {
+        "text": "Show Expired"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": ""
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 50
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_features",
+      "label": {
+        "text": "Show Features"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 130
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_image",
+      "label": {
+        "text": "Show Image"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 90
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_package_description",
+      "label": {
+        "text": "Show Package Description"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": ""
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 140
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_price",
+      "label": {
+        "text": "Show Price"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 110
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_purchase_again_button",
+      "label": {
+        "text": "Show Purchase Again Button"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 170
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_purchase_button",
+      "label": {
+        "text": "Show Purchase Button"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 160
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_purchased",
+      "label": {
+        "text": "Show Purchased"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 70
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_select_button",
+      "label": {
+        "text": "Show Select Button"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 180
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "show_title",
+      "label": {
+        "text": "Show Title"
+      },
+      "type": "switch",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "return_value": "1",
+            "default": "1"
+          },
+          "type": "switcher",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "visibility",
+          "order": 20
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "pricing_table": [
+    {
+      "defaultPolicy": "builder",
+      "id": "table_color",
+      "label": {
+        "text": "Table"
+      },
+      "type": "color",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table th, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table td": "color: {{VALUE}} !important;"
+            },
+            "default": ""
+          },
+          "type": "color"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 100
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "table_layout",
+      "label": {
+        "text": "Table Layout"
+      },
+      "options": {
+        "": "Default",
+        "auto": "Auto",
+        "fixed": "Fixed Columns"
+      },
+      "target": [],
+      "type": "choice",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": "",
+            "selectors": {
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table": "table-layout: {{VALUE}};",
+              "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table th, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table td": "overflow-wrap: anywhere;"
+            }
+          },
+          "type": "select"
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "boxes",
+          "order": 10
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "table_typography",
+      "label": {
+        "text": "Table"
+      },
+      "type": "typography",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "selector": "{{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table th, {{WRAPPER}} .lsdaddelm-pricing .lsd-dashboard-packages-comparison-table td"
+          }
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "text_style",
+          "order": 90
+        }
+      },
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "title",
+      "label": {
+        "text": "Title"
+      },
+      "type": "text",
+      "nativeFormat": {
+        "elementor": {
+          "field": {
+            "default": ""
+          },
+          "type": "text",
+          "nativeStyle": true
+        }
+      },
+      "nativeUi": {
+        "elementor": {
+          "section": "heading",
+          "order": 10
+        }
+      },
+      "scope": "style"
+    }
+  ],
+  "compound_border_radius": [
+    {
+      "defaultPolicy": "builder",
+      "id": "border",
+      "nativeEquivalents": {},
+      "label": {
+        "text": "Border"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "states": [
+        "normal"
+      ],
+      "target": {},
+      "type": "border",
+      "valueShape": [
+        {
+          "id": "style",
+          "label": {
+            "text": "Style"
+          },
+          "type": "choice",
+          "options": {
+            "none": "None",
+            "solid": "Solid",
+            "dashed": "Dashed",
+            "dotted": "Dotted",
+            "double": "Double",
+            "groove": "Groove",
+            "ridge": "Ridge",
+            "inset": "Inset",
+            "outset": "Outset"
+          }
+        },
+        {
+          "id": "color",
+          "label": {
+            "text": "Color"
+          },
+          "type": "color"
+        },
+        {
+          "id": "top",
+          "label": {
+            "text": "Top width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Right width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Left width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius",
+          "label": {
+            "text": "Radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_top_left",
+          "label": {
+            "text": "Top left radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_top_right",
+          "label": {
+            "text": "Top right radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_bottom_right",
+          "label": {
+            "text": "Bottom right radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_bottom_left",
+          "label": {
+            "text": "Bottom left radius"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "border-style",
+            "value": "{{VALUE.style}}"
+          },
+          {
+            "property": "border-color",
+            "value": "{{VALUE.color}}"
+          },
+          {
+            "property": "border-top-width",
+            "value": "{{VALUE.top}}"
+          },
+          {
+            "property": "border-right-width",
+            "value": "{{VALUE.right}}"
+          },
+          {
+            "property": "border-bottom-width",
+            "value": "{{VALUE.bottom}}"
+          },
+          {
+            "property": "border-left-width",
+            "value": "{{VALUE.left}}"
+          },
+          {
+            "property": "border-radius",
+            "value": "{{VALUE.radius}}"
+          },
+          {
+            "property": "border-top-left-radius",
+            "value": "{{VALUE.radius_top_left}}"
+          },
+          {
+            "property": "border-top-right-radius",
+            "value": "{{VALUE.radius_top_right}}"
+          },
+          {
+            "property": "border-bottom-right-radius",
+            "value": "{{VALUE.radius_bottom_right}}"
+          },
+          {
+            "property": "border-bottom-left-radius",
+            "value": "{{VALUE.radius_bottom_left}}"
+          }
+        ]
+      },
+      "nativeUi": {},
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "radius",
+      "label": {
+        "text": "Border Radius"
+      },
+      "scope": "style",
+      "type": "spacing",
+      "valueShape": [
+        {
+          "id": "top",
+          "label": {
+            "text": "Top left"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Top right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Bottom left"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "border-top-left-radius",
+            "value": "{{VALUE.top}} !important"
+          },
+          {
+            "property": "border-top-right-radius",
+            "value": "{{VALUE.right}} !important"
+          },
+          {
+            "property": "border-bottom-right-radius",
+            "value": "{{VALUE.bottom}} !important"
+          },
+          {
+            "property": "border-bottom-left-radius",
+            "value": "{{VALUE.left}} !important"
+          }
+        ]
+      }
+    }
+  ],
+  "compound_border_radius_padding": [
+    {
+      "defaultPolicy": "builder",
+      "id": "border",
+      "nativeEquivalents": {},
+      "label": {
+        "text": "Border"
+      },
+      "responsive": [
+        "desktop",
+        "tablet",
+        "phone"
+      ],
+      "states": [
+        "normal"
+      ],
+      "target": {},
+      "type": "border",
+      "valueShape": [
+        {
+          "id": "style",
+          "label": {
+            "text": "Style"
+          },
+          "type": "choice",
+          "options": {
+            "none": "None",
+            "solid": "Solid",
+            "dashed": "Dashed",
+            "dotted": "Dotted",
+            "double": "Double",
+            "groove": "Groove",
+            "ridge": "Ridge",
+            "inset": "Inset",
+            "outset": "Outset"
+          }
+        },
+        {
+          "id": "color",
+          "label": {
+            "text": "Color"
+          },
+          "type": "color"
+        },
+        {
+          "id": "top",
+          "label": {
+            "text": "Top width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Right width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Left width"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius",
+          "label": {
+            "text": "Radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_top_left",
+          "label": {
+            "text": "Top left radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_top_right",
+          "label": {
+            "text": "Top right radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_bottom_right",
+          "label": {
+            "text": "Bottom right radius"
+          },
+          "type": "text"
+        },
+        {
+          "id": "radius_bottom_left",
+          "label": {
+            "text": "Bottom left radius"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "border-style",
+            "value": "{{VALUE.style}}"
+          },
+          {
+            "property": "border-color",
+            "value": "{{VALUE.color}}"
+          },
+          {
+            "property": "border-top-width",
+            "value": "{{VALUE.top}}"
+          },
+          {
+            "property": "border-right-width",
+            "value": "{{VALUE.right}}"
+          },
+          {
+            "property": "border-bottom-width",
+            "value": "{{VALUE.bottom}}"
+          },
+          {
+            "property": "border-left-width",
+            "value": "{{VALUE.left}}"
+          },
+          {
+            "property": "border-radius",
+            "value": "{{VALUE.radius}}"
+          },
+          {
+            "property": "border-top-left-radius",
+            "value": "{{VALUE.radius_top_left}}"
+          },
+          {
+            "property": "border-top-right-radius",
+            "value": "{{VALUE.radius_top_right}}"
+          },
+          {
+            "property": "border-bottom-right-radius",
+            "value": "{{VALUE.radius_bottom_right}}"
+          },
+          {
+            "property": "border-bottom-left-radius",
+            "value": "{{VALUE.radius_bottom_left}}"
+          }
+        ]
+      },
+      "nativeUi": {},
+      "scope": "style"
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "radius",
+      "label": {
+        "text": "Border Radius"
+      },
+      "scope": "style",
+      "type": "spacing",
+      "valueShape": [
+        {
+          "id": "top",
+          "label": {
+            "text": "Top left"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Top right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Bottom left"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "border-top-left-radius",
+            "value": "{{VALUE.top}} !important"
+          },
+          {
+            "property": "border-top-right-radius",
+            "value": "{{VALUE.right}} !important"
+          },
+          {
+            "property": "border-bottom-right-radius",
+            "value": "{{VALUE.bottom}} !important"
+          },
+          {
+            "property": "border-bottom-left-radius",
+            "value": "{{VALUE.left}} !important"
+          }
+        ]
+      }
+    },
+    {
+      "defaultPolicy": "builder",
+      "id": "padding",
+      "label": {
+        "text": "Padding"
+      },
+      "scope": "style",
+      "type": "spacing",
+      "valueShape": [
+        {
+          "id": "linked",
+          "label": {
+            "text": "Link sides"
+          },
+          "type": "switch"
+        },
+        {
+          "id": "top",
+          "label": {
+            "text": "Top"
+          },
+          "type": "text"
+        },
+        {
+          "id": "right",
+          "label": {
+            "text": "Right"
+          },
+          "type": "text"
+        },
+        {
+          "id": "bottom",
+          "label": {
+            "text": "Bottom"
+          },
+          "type": "text"
+        },
+        {
+          "id": "left",
+          "label": {
+            "text": "Left"
+          },
+          "type": "text"
+        }
+      ],
+      "css": {
+        "declarations": [
+          {
+            "property": "padding-top",
+            "value": "{{VALUE.top}}"
+          },
+          {
+            "property": "padding-right",
+            "value": "{{VALUE.right}}"
+          },
+          {
+            "property": "padding-bottom",
+            "value": "{{VALUE.bottom}}"
+          },
+          {
+            "property": "padding-left",
+            "value": "{{VALUE.left}}"
+          }
+        ]
+      }
+    }
+  ]
+}

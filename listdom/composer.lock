@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "23c2d3a4e018a1695e69185c95df889e",
+    "content-hash": "535ad8e1cce1bc81caa4bb79c01ab170",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2088,16 +2088,16 @@
         },
         {
             "name": "webilia/connect",
-            "version": "v1.2.0",
+            "version": "v1.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/webilia-connect.git",
-                "reference": "27fdc7790a6ea9f8f9a0e4578bf5f819748a5f30"
+                "reference": "81bd320f743d2265329c9dc94d6449ddd3fd3b43"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/webilia-connect/zipball/27fdc7790a6ea9f8f9a0e4578bf5f819748a5f30",
-                "reference": "27fdc7790a6ea9f8f9a0e4578bf5f819748a5f30",
+                "url": "https://api.github.com/repos/webilia/webilia-connect/zipball/81bd320f743d2265329c9dc94d6449ddd3fd3b43",
+                "reference": "81bd320f743d2265329c9dc94d6449ddd3fd3b43",
                 "shasum": ""
             },
             "require": {
@@ -2121,9 +2121,35 @@
             "description": "Webilia Connect SDK for WordPress products.",
             "support": {
                 "issues": "https://github.com/webilia/webilia-connect/issues",
-                "source": "https://github.com/webilia/webilia-connect/tree/v1.2.0"
+                "source": "https://github.com/webilia/webilia-connect/tree/v1.2.2"
             },
-            "time": "2026-10-13T21:17:00+00:00"
+            "time": "2026-12-01T16:57:32+00:00"
+        },
+        {
+            "name": "webilia/listdom-p-connect",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../../packages/listdom/connect",
+                "reference": "bcd75a758999b5e88e9b4c336b453b67bfc5664d"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "LSDPACCON\\": "app"
+                }
+            },
+            "authors": [
+                {
+                    "name": "Webilia",
+                    "email": "hello@webilia.com"
+                }
+            ],
+            "description": "Listdom Connect Package",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "webilia/listdom-p-visibility",
@@ -2153,16 +2179,16 @@
         },
         {
             "name": "webilia/ui",
-            "version": "v1.5.2",
+            "version": "v1.5.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/webilia-ui.git",
-                "reference": "dccaeeb398da144d163e08663edc4a9182c63f1d"
+                "reference": "ad98d43ebb037e30383fe39a489e7b80305fe1e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/webilia-ui/zipball/dccaeeb398da144d163e08663edc4a9182c63f1d",
-                "reference": "dccaeeb398da144d163e08663edc4a9182c63f1d",
+                "url": "https://api.github.com/repos/webilia/webilia-ui/zipball/ad98d43ebb037e30383fe39a489e7b80305fe1e0",
+                "reference": "ad98d43ebb037e30383fe39a489e7b80305fe1e0",
                 "shasum": ""
             },
             "require": {
@@ -2179,23 +2205,23 @@
             ],
             "description": "Modular UI components for Webilia PHP projects.",
             "support": {
-                "source": "https://github.com/webilia/webilia-ui/tree/v1.5.2",
+                "source": "https://github.com/webilia/webilia-ui/tree/v1.5.4",
                 "issues": "https://github.com/webilia/webilia-ui/issues"
             },
-            "time": "2026-10-29T12:22:04+00:00"
+            "time": "2026-11-06T17:05:49+00:00"
         },
         {
             "name": "webilia/wp",
-            "version": "v1.2.0",
+            "version": "v1.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/wp.git",
-                "reference": "3a845cfafe1618184579f3df4f26abb33b40d36a"
+                "reference": "997de50548ca392f52ed29c882a711aac395704f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/wp/zipball/3a845cfafe1618184579f3df4f26abb33b40d36a",
-                "reference": "3a845cfafe1618184579f3df4f26abb33b40d36a",
+                "url": "https://api.github.com/repos/webilia/wp/zipball/997de50548ca392f52ed29c882a711aac395704f",
+                "reference": "997de50548ca392f52ed29c882a711aac395704f",
                 "shasum": ""
             },
             "require": {
@@ -2235,9 +2261,9 @@
             "description": "A handy set of libraries for WordPress developments.",
             "support": {
                 "issues": "https://github.com/webilia/wp/issues",
-                "source": "https://github.com/webilia/wp/tree/v1.2.0"
+                "source": "https://github.com/webilia/wp/tree/v1.2.4"
             },
-            "time": "2026-10-26T23:20:19+00:00"
+            "time": "2026-12-02T14:57:28+00:00"
         }
     ],
     "packages-dev": [
@@ -4057,6 +4083,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "webilia/listdom-p-connect": 20,
         "webilia/listdom-p-visibility": 20
     },
     "prefer-stable": false,

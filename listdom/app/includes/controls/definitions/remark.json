@@ -1,0 +1,510 @@
+{
+  "id": "remark",
+  "label": {
+    "text": "Remark"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "auto_p",
+        "label": {
+          "text": "Auto Paragraph"
+        },
+        "type": "switch",
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content_remark",
+            "order": 10
+          }
+        }
+      }
+    ],
+    "style": [
+      {
+        "id": "background_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "responsive": "devices",
+        "target": "remark.container",
+        "type": "color",
+        "css": {
+          "property": "background-color"
+        },
+        "cssByBuilder": {
+          "elementor": {
+            "property": "background"
+          }
+        }
+      },
+      {
+        "id": "remark_body_color",
+        "label": {
+          "text": "Remark Body Color"
+        },
+        "target": "remark.container",
+        "type": "color",
+        "css": {
+          "property": "color"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "remark_body_typography",
+            "label": {
+              "text": "Remark Body Typography"
+            },
+            "target": "remark.container",
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "fonts",
+                "element": "remarkBody",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "font",
+                "element": "remarkBody",
+                "state": "normal"
+              }
+            },
+            "states": null,
+            "nativeUi": {
+              "elementor": {
+                "section": "remark_panel",
+                "order": 60
+              },
+              "lsdtb": {
+                "section": "style_remark",
+                "order": 1030
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "remark_border",
+            "label": {
+              "text": "Remark Border"
+            },
+            "target": "remark.container",
+            "states": null,
+            "nativeUi": {
+              "elementor": {
+                "section": "remark_panel",
+                "order": 20
+              },
+              "lsdtb": {
+                "section": "style_remark",
+                "order": 40
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "remark_border_radius",
+        "label": {
+          "text": "Remark Border Radius"
+        },
+        "responsive": "devices",
+        "target": "remark.container",
+        "type": "spacing",
+        "valueShape": [
+          {
+            "id": "top",
+            "label": {
+              "text": "Top left"
+            },
+            "type": "text"
+          },
+          {
+            "id": "right",
+            "label": {
+              "text": "Top right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "bottom",
+            "label": {
+              "text": "Bottom right"
+            },
+            "type": "text"
+          },
+          {
+            "id": "left",
+            "label": {
+              "text": "Bottom left"
+            },
+            "type": "text"
+          }
+        ],
+        "css": {
+          "declarations": [
+            {
+              "property": "border-top-left-radius",
+              "value": "{{VALUE.top}}"
+            },
+            {
+              "property": "border-top-right-radius",
+              "value": "{{VALUE.right}}"
+            },
+            {
+              "property": "border-bottom-right-radius",
+              "value": "{{VALUE.bottom}}"
+            },
+            {
+              "property": "border-bottom-left-radius",
+              "value": "{{VALUE.left}}"
+            }
+          ]
+        },
+        "nativeFormat": {
+          "elementor": {
+            "cssProperty": "border-radius",
+            "units": [
+              "px",
+              "em"
+            ]
+          }
+        },
+        "nativeEquivalents": {
+          "bricks": {
+            "group": "border",
+            "element": "remark",
+            "state": "normal",
+            "control": "remark_border"
+          },
+          "divi4": {
+            "group": "borders",
+            "element": "remark",
+            "state": "normal",
+            "control": "remark_border"
+          },
+          "divi5": {
+            "group": "border",
+            "element": "remark",
+            "state": "normal",
+            "control": "remark_border"
+          },
+          "lsdtb": {
+            "group": "border",
+            "element": "remark",
+            "state": "normal",
+            "control": "remark_border"
+          }
+        }
+      },
+      {
+        "preset": "compound_padding",
+        "overrides": {
+          "padding": {
+            "id": "remark_padding",
+            "label": {
+              "text": "Remark Padding"
+            },
+            "target": "remark.container",
+            "nativeFormat": {
+              "elementor": {
+                "cssProperty": "padding",
+                "units": [
+                  "px",
+                  "em"
+                ]
+              }
+            },
+            "states": null,
+            "nativeUi": {
+              "elementor": {
+                "section": "remark_panel",
+                "order": 40
+              },
+              "lsdtb": {
+                "section": "style_remark",
+                "order": 50
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "remark_shadow",
+        "label": {
+          "text": "Remark Shadow"
+        },
+        "target": "remark.container",
+        "type": "shadow",
+        "css": {
+          "property": "box-shadow"
+        },
+        "nativeEquivalents": {
+          "divi4": {
+            "group": "box_shadow",
+            "element": "remark",
+            "state": "normal"
+          },
+          "divi5": {
+            "group": "boxShadow",
+            "element": "remark",
+            "state": "normal"
+          }
+        }
+      },
+      {
+        "id": "text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "target": "remark.text",
+        "type": "color",
+        "css": {
+          "property": "color"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "target": "remark.text",
+            "nativeEquivalents": {
+              "divi4": {
+                "group": "fonts",
+                "element": "remark",
+                "state": "normal"
+              },
+              "divi5": {
+                "group": "font",
+                "element": "remark",
+                "state": "normal"
+              }
+            },
+            "states": null,
+            "nativeUi": {
+              "lsdtb": {
+                "section": "style_remark",
+                "order": 10
+              },
+              "elementor": {
+                "section": "remark_panel",
+                "order": 1040
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "targets": {
+    "remark.container": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-remark"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-remark"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-remark"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-remark"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-remark"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "remark.text": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-remark, {{WRAPPER}} .lsdaddelm-card-remark p"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-remark, {{WRAPPER}} .lsdaddbrx-card-remark p"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-remark, {{WRAPPER}} .lsdadddiv-card-remark p"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-remark, .lsdadddiv-card-remark p"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-remark, {{WRAPPER}} .lsdtb-card-remark p"
+      ],
+      "block": [
+        "{{WRAPPER}}, {{WRAPPER}} p"
+      ]
+    }
+  },
+  "ui": {
+    "lsdtb": {
+      "groups": {
+        "content_remark": {
+          "label": {
+            "text": "Options"
+          }
+        },
+        "style_remark": {
+          "label": {
+            "text": "Style"
+          }
+        }
+      },
+      "standardGroups": true
+    },
+    "elementor": {
+      "groups": {
+        "remark_panel": {
+          "label": {
+            "text": "Panel"
+          }
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "uiAssignments": {
+    "lsdtb": {
+      "style_remark": [
+        "typography",
+        "text_color",
+        "background_color",
+        "remark_border",
+        "remark_padding",
+        {
+          "remark_body_color": 1020
+        },
+        {
+          "remark_body_typography": 1030
+        },
+        {
+          "remark_shadow": 1040
+        }
+      ]
+    },
+    "elementor": {
+      "remark_panel": [
+        "background_color",
+        "remark_border",
+        "remark_shadow",
+        "remark_padding",
+        "remark_border_radius",
+        "remark_body_typography",
+        "remark_body_color",
+        {
+          "text_color": 1030
+        },
+        {
+          "typography": 1040
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "auto_p": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          0
+        ],
+        "ids": [
+          "auto_p"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "auto_p"
+        ]
+      }
+    },
+    "background_color": {
+      "lsdtb": {
+        "compact": "settings.style",
+        "legacyPaths": [["settings", "style", "lsd_uwcs_remark_remark_background"]],
+        "legacyCss": {"property": "background"}
+      },
+      "elementor": {
+        "compact": "self",
+        "savedId": "remark_background",
+        "label": {"text": "Remark Background"},
+        "legacyPaths": [["lsd_uwcs_remark_background_color"]],
+        "legacyCss": {"property": "background-color"}
+      },
+      "bricks": {
+        "compact": "self",
+        "savedId": "lsd_uwcs_remark_background_color",
+        "legacyPaths": [["lsd_uwcs_remark_remark_background"]],
+        "legacyCss": {"property": "background"}
+      },
+      "divi4": {
+        "compact": "self",
+        "savedId": "lsd_uwcs_remark_background_color",
+        "legacyPaths": [["lsd_uwcs_remark_remark_background"]],
+        "legacyCss": {"property": "background"}
+      },
+      "block": {
+        "ids": ["lsd_uwcs_remark_background_color"],
+        "path": ["lsd_uwcs_remark_background_color"],
+        "legacyPaths": [["lsd_uwcs_remark_remark_background"]],
+        "legacyCss": {"property": "background"}
+      },
+      "divi5": {
+        "ids": ["lsd_uwcs_remark_background_color"],
+        "path": ["module", "advanced", "lsd_uwcs_remark_background_color", "desktop", "value"],
+        "legacyPaths": [["module", "advanced", "lsd_uwcs_remark_remark_background", "desktop", "value"]],
+        "legacyCss": {"property": "background"}
+      }
+    },
+    "remark_body_color": {
+      "elementor": "self"
+    },
+    "remark_body_typography": {
+      "elementor": "self"
+    },
+    "remark_border": {
+      "elementor": "self",
+      "lsdtb": {
+        "compact": "settings.style",
+        "savedId": "border",
+        "label": {
+          "text": "Border"
+        }
+      }
+    },
+    "remark_border_radius": {
+      "elementor": "self"
+    },
+    "remark_padding": {
+      "elementor": "self",
+      "lsdtb": {
+        "compact": "settings.style",
+        "savedId": "padding",
+        "label": {
+          "text": "Padding"
+        }
+      }
+    },
+    "remark_shadow": {
+      "elementor": "self"
+    },
+    "text_color": {
+      "lsdtb": "settings.style"
+    },
+    "typography": {
+      "lsdtb": "settings.style"
+    }
+  }
+}

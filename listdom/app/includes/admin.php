@@ -272,13 +272,10 @@ class LSD_Admin extends LSD_Base
     {
         $post_types = [
             LSD_Base::PTYPE_LISTING,
-            LSD_Base::PTYPE_SHORTCODE,
-            LSD_Base::PTYPE_TEMPLATE,
-            LSD_Base::PTYPE_SEARCH,
             LSD_Base::PTYPE_NOTIFICATION,
         ];
 
-        return apply_filters('lsd_backend_header_post_types', $post_types);
+        return apply_filters('lsd_backend_header_post_types', array_merge($post_types, array_keys(LSD_Menus::directory_tools())));
     }
 
     public function backend_post_type_header()
@@ -332,12 +329,14 @@ class LSD_Admin extends LSD_Base
         }
 
         $menus = apply_filters('lsd_post_type_header_menus', [], $screen);
+        $title = apply_filters('lsd_post_type_header_title', $title, $screen);
 
         $this->include_html_file('plugin/post-type-header.php', [
             'parameters' => [
                 'title' => $title,
                 'url' => $url,
                 'menus' => $menus,
+                'directory_builder' => LSD_Menus::is_directory_screen($screen),
                 'notice' => LSD_Admin::get_header_notice(),
             ],
         ]);

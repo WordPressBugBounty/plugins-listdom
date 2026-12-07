@@ -56,7 +56,7 @@ class LSD_Ajax extends LSD_Base
         $tracking_filters = $track_search ? (isset($post['sf']) && is_array($post['sf']) ? $post['sf'] : $SKO->get_sf()) : [];
 
         // Start the skin
-        $SKO->start($atts);
+        $SKO->start_public_search($atts);
         $SKO->after_start();
 
         // Current View

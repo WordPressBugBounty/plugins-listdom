@@ -1,0 +1,73 @@
+{
+  "id": "spacer",
+  "label": {
+    "text": "Spacer"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "style": [
+      {
+        "id": "height",
+        "label": {
+          "text": "Height"
+        },
+        "responsive": "devices",
+        "target": "spacer.height",
+        "type": "number",
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-template-element-spacer": "height:{{VALUE}}px; min-height:{{VALUE}}px;"
+              }
+            },
+            "tab": "content"
+          }
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "content_spacer",
+            "order": 10,
+            "crossScope": true
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "lsdtb": {
+      "groups": {
+        "content_spacer": {
+          "label": {
+            "text": "Options"
+          },
+          "scope": "content"
+        }
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "spacer.height": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-template-element-spacer"
+      ]
+    }
+  },
+  "compatibility": {
+    "height": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          32
+        ]
+      }
+    }
+  }
+}

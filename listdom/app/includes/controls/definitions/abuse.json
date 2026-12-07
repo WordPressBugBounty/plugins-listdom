@@ -1,0 +1,4252 @@
+{
+  "id": "abuse",
+  "label": {
+    "text": "Abuse"
+  },
+  "metadata": {
+    "category": "listdom",
+    "contexts": [
+      "single-listing"
+    ],
+    "description": {
+      "text": "Displays the listing report form."
+    },
+    "icon": {
+      "elementor": "eicon-alert"
+    }
+  },
+  "render": {
+    "contract": "legacy",
+    "reference": "LSD_Entity_Listing::get_abuse",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "content": [
+      {
+        "id": "form_label",
+        "label": {
+          "text": "Button Text"
+        },
+        "type": "text",
+        "condition": "dropdown_layout"
+      },
+      {
+        "id": "form_layout",
+        "label": {
+          "text": "Form Display"
+        },
+        "options": {
+          "dropdown": "Collapsible",
+          "inline": "Inline"
+        },
+        "type": "choice"
+      },
+      {
+        "id": "name_field",
+        "label": {
+          "text": "Name Field"
+        },
+        "type": "switch"
+      },
+      {
+        "id": "pc_enabled",
+        "label": {
+          "text": "Privacy Consent"
+        },
+        "type": "switch"
+      },
+      {
+        "description": {
+          "domain": "listdom",
+          "text": "Leave empty to use the default label. Use {{privacy_policy}} to include the default privacy policy link."
+        },
+        "id": "pc_label",
+        "label": {
+          "text": "Consent Label"
+        },
+        "type": "text",
+        "condition": {
+          "control": "pc_enabled",
+          "operator": "eq",
+          "value": true
+        },
+        "nativeFormat": {
+          "lsdtb": {
+            "field": {}
+          }
+        }
+      },
+      {
+        "id": "phone_field",
+        "label": {
+          "text": "Phone Field"
+        },
+        "type": "switch"
+      }
+    ],
+    "style": [
+      {
+        "id": "box_background",
+        "label": {
+          "text": "Background"
+        },
+        "responsive": "devices",
+        "target": "abuse.box_background",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "box",
+            "order": 10
+          }
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "box_border",
+            "target": "abuse.box_background",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "box",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "box_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "abuse.box_background",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "box",
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "condition": {
+          "control": "pc_enabled",
+          "operator": "eq",
+          "value": true
+        },
+        "id": "consent_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "target": "abuse.consent_text_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "consent",
+            "order": 10
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "condition": {
+              "control": "pc_enabled",
+              "operator": "eq",
+              "value": true
+            },
+            "id": "consent_typography",
+            "target": "abuse.consent_text_color",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "consent",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "form_checkbox_color",
+        "requires": [
+          "core:report-consent"
+        ],
+        "label": {
+          "text": "Form Checkbox Color"
+        },
+        "target": "abuse.form_checkbox_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target:abuse.form_checkbox_color": "accent-color: {{VALUE}};"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "accent-color",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "divi4": {
+            "group": "lsdUwcsStyleConsent"
+          },
+          "divi5": {
+            "group": "lsdUwcsStyleConsent"
+          }
+        }
+      },
+      {
+        "id": "form_column_gap",
+        "label": {
+          "text": "Form Column Gap"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_column_gap",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "selectors": {
+                "@target:abuse.form_icon_inset": "--lsd-fe-form-column-gap: {{SIZE}}{{UNIT}};",
+                "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]": "column-gap: {{SIZE}}{{UNIT}};",
+                "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div": "float: none; width: auto; max-width: none; flex: 1 1 160px; padding: 0;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "--lsd-fe-form-column-gap",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "form_columns",
+        "label": {
+          "text": "Form Columns"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_columns",
+        "type": "choice",
+        "options": {
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]": "display: grid; grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr)); margin-left: 0; margin-right: 0;",
+                "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div": "float: none; width: auto; max-width: none; min-width: 0; padding-left: 0; padding-right: 0;"
+              }
+            }
+          },
+          "bricks": {
+            "runtimeCss": true
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "display",
+              "value": "grid"
+            },
+            {
+              "property": "grid-template-columns",
+              "value": "repeat({{VALUE}}, minmax(0, 1fr))"
+            }
+          ]
+        }
+      },
+      {
+        "id": "form_consent_color",
+        "requires": [
+          "core:report-consent"
+        ],
+        "label": {
+          "text": "Form Consent Color"
+        },
+        "target": "abuse.form_consent_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "divi4": {
+            "group": "lsdUwcsStyleConsent"
+          },
+          "divi5": {
+            "group": "lsdUwcsStyleConsent"
+          }
+        }
+      },
+      {
+        "id": "form_consent_gap",
+        "requires": [
+          "core:report-consent"
+        ],
+        "label": {
+          "text": "Form Consent Gap"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_consent_gap",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label": "display: flex; align-items: flex-start; gap: {{SIZE}}{{UNIT}};",
+                "@target:abuse.form_checkbox_color": "flex-shrink: 0; margin: 0;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "gap",
+          "value": "{{VALUE}}"
+        },
+        "nativeUi": {
+          "divi4": {
+            "group": "lsdUwcsStyleConsent"
+          },
+          "divi5": {
+            "group": "lsdUwcsStyleConsent"
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_consent_typography",
+            "requires": [
+              "core:report-consent"
+            ],
+            "label": {
+              "text": "Form Consent Typography"
+            },
+            "target": "abuse.form_consent_color",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_feedback",
+                "order": 100
+              },
+              "divi4": {
+                "group": "lsdUwcsStyleConsent"
+              },
+              "divi5": {
+                "group": "lsdUwcsStyleConsent"
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "form_error_background_color",
+        "label": {
+          "text": "Form Error Background Color"
+        },
+        "target": "abuse.form_error_background_color",
+        "type": "color",
+        "states": "error",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "form_error_color",
+        "label": {
+          "text": "Form Error Color"
+        },
+        "target": "abuse.form_error_background_color",
+        "type": "color",
+        "states": "error",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_error_typography",
+            "label": {
+              "text": "Form Error Typography"
+            },
+            "target": "abuse.form_error_background_color",
+            "states": [
+              "error"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-error"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_feedback",
+                "order": 50
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null
+          }
+        }
+      },
+      {
+        "id": "form_field_background",
+        "label": {
+          "text": "Form Field Background"
+        },
+        "target": "abuse.form_field_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "form_field_border",
+            "label": {
+              "text": "Form Field Border"
+            },
+            "target": "abuse.form_field_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select",
+                  "fields_options": {
+                    "border": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-style: {{VALUE}} !important;"
+                      }
+                    },
+                    "width": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                      }
+                    },
+                    "color": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-color: {{VALUE}} !important;"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_design",
+                "order": 70
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "form_field_color",
+        "label": {
+          "text": "Form Field Color"
+        },
+        "target": "abuse.form_field_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "form_field_padding",
+            "label": {
+              "text": "Form Field Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "abuse.form_field_padding",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;",
+                    "{{WRAPPER}} .lsd-report-abuse-form": "--lsd-fe-form-field-start: {{LEFT}}{{UNIT}}; --lsd-fe-form-field-end: {{RIGHT}}{{UNIT}};",
+                    "{{WRAPPER}} .lsd-report-abuse-form:dir(rtl)": "--lsd-fe-form-field-start: {{RIGHT}}{{UNIT}}; --lsd-fe-form-field-end: {{LEFT}}{{UNIT}};",
+                    "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):has(+ i.lsd-fe-icon)": "padding-inline-start: var(--lsd-fe-form-hidden-icon-padding-start, var(--lsd-fe-form-icon-padding-start, var(--lsd-fe-form-field-start, 15px))) !important; padding-inline-end: var(--lsd-fe-form-hidden-icon-padding-end, var(--lsd-fe-form-icon-padding-end, calc(var(--lsd-fe-form-icon-offset, var(--lsd-fe-form-field-end, 15px)) + var(--lsd-fe-form-icon-space, 2em)))) !important;"
+                  }
+                },
+                "cssProperty": "padding"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_design",
+                "order": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "form_field_radius",
+            "label": {
+              "text": "Form Field Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "abuse.form_field_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                  }
+                },
+                "cssProperty": "border-radius"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_design",
+                "order": 200
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_field_typography",
+            "label": {
+              "text": "Form Field Typography"
+            },
+            "target": "abuse.form_field_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select",
+                  "fields_options": {
+                    "font_family": {
+                      "selectors": {
+                        "{{SELECTOR}}": "font-family: \"{{VALUE}}\", Sans-serif !important;"
+                      }
+                    },
+                    "font_size": {
+                      "selectors": {
+                        "{{SELECTOR}}": "font-size: {{SIZE}}{{UNIT}} !important;"
+                      }
+                    },
+                    "font_weight": {
+                      "selectors": {
+                        "{{SELECTOR}}": "font-weight: {{VALUE}} !important;"
+                      }
+                    },
+                    "line_height": {
+                      "selectors": {
+                        "{{SELECTOR}}": "line-height: {{SIZE}}{{UNIT}} !important;"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_design",
+                "order": 10
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "form_focus_background_color",
+        "label": {
+          "text": "Form Focus Background Color"
+        },
+        "target": "abuse.form_focus_background_color",
+        "type": "color",
+        "states": "focus",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background-color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "form_focus_border",
+        "label": {
+          "text": "Form Focus Border"
+        },
+        "target": "abuse.form_focus_background_color",
+        "type": "color",
+        "states": "focus",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "border-color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "form_focus_color",
+        "label": {
+          "text": "Form Focus Color"
+        },
+        "target": "abuse.form_focus_background_color",
+        "type": "color",
+        "states": "focus",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "form_help_color",
+        "requires": [
+          "core:report-consent"
+        ],
+        "label": {
+          "text": "Form Help Color"
+        },
+        "target": "abuse.form_help_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_help_typography",
+            "requires": [
+              "core:report-consent"
+            ],
+            "label": {
+              "text": "Form Help Typography"
+            },
+            "target": "abuse.form_help_color",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-description"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_feedback",
+                "order": 140
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "form_hide_icons",
+        "label": {
+          "text": "Form Hide Icons"
+        },
+        "target": "abuse.form_hide_icons",
+        "type": "switch",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "return_value": "yes",
+              "default": "",
+              "selectors": {
+                "@target:abuse.form_icon_inset": "--lsd-fe-form-icon-space: 0px; --lsd-fe-form-hidden-icon-padding-start: var(--lsd-fe-form-field-start, 15px); --lsd-fe-form-hidden-icon-padding-end: var(--lsd-fe-form-field-end, 15px);",
+                "{{WRAPPER}} .lsd-report-abuse-form i.lsd-fe-icon": "display: none !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "display",
+          "value": "none !important"
+        }
+      },
+      {
+        "id": "form_icon_color",
+        "label": {
+          "text": "Form Icon Color"
+        },
+        "target": "abuse.form_hide_icons",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "condition": {
+                "form_hide_icons!": "yes"
+              },
+              "nativeCss": {
+                "property": "color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "form_icon_inset",
+        "label": {
+          "text": "Form Icon Inset"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_icon_inset",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "range": {
+                "px": {
+                  "min": 0,
+                  "max": 80
+                }
+              },
+              "condition": {
+                "form_hide_icons!": "yes"
+              },
+              "nativeCss": "--lsd-fe-form-icon-offset"
+            }
+          }
+        },
+        "css": {
+          "property": "--lsd-fe-form-icon-offset",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "form_icon_position",
+        "label": {
+          "text": "Form Icon Position"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_icon_inset",
+        "type": "choice",
+        "options": {
+          "start": {
+            "text": "Start",
+            "domain": "listdom-elementor"
+          },
+          "end": {
+            "text": "End",
+            "domain": "listdom-elementor"
+          }
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "default": "start",
+              "condition": {
+                "form_hide_icons!": "yes"
+              },
+              "selectors": {
+                "@target": "{{VALUE}}"
+              },
+              "selectors_dictionary": {
+                "start": "--lsd-fe-form-icon-align: start; --lsd-fe-form-icon-inset-start: var(--lsd-fe-form-icon-offset, var(--lsd-fe-form-field-start, 15px)); --lsd-fe-form-icon-inset-end: auto; --lsd-fe-form-icon-padding-start: calc(var(--lsd-fe-form-icon-offset, var(--lsd-fe-form-field-start, 15px)) + var(--lsd-fe-form-icon-space, 2em)); --lsd-fe-form-icon-padding-end: var(--lsd-fe-form-field-end, 15px);",
+                "end": "--lsd-fe-form-icon-align: end; --lsd-fe-form-icon-inset-start: auto; --lsd-fe-form-icon-inset-end: var(--lsd-fe-form-icon-offset, var(--lsd-fe-form-field-end, 15px)); --lsd-fe-form-icon-padding-start: var(--lsd-fe-form-field-start, 15px); --lsd-fe-form-icon-padding-end: calc(var(--lsd-fe-form-icon-offset, var(--lsd-fe-form-field-end, 15px)) + var(--lsd-fe-form-icon-space, 2em));"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "--lsd-fe-form-icon-align",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "form_invalid_border",
+        "label": {
+          "text": "Form Invalid Border"
+        },
+        "target": "abuse.form_invalid_border",
+        "type": "color",
+        "states": "invalid",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):user-invalid, {{WRAPPER}} .lsd-report-abuse-form textarea:user-invalid, {{WRAPPER}} .lsd-report-abuse-form select:user-invalid, {{WRAPPER}} .lsd-report-abuse-form [aria-invalid=\"true\"]": "border-color: {{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "form_label_color",
+        "label": {
+          "text": "Form Label Color"
+        },
+        "target": "abuse.form_label_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "form_label_gap",
+        "label": {
+          "text": "Form Label Gap"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_label_gap",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form label:not(.lsd-privacy-consent-label)": "display: block; padding-bottom: {{SIZE}}{{UNIT}};"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "padding-bottom",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_label_typography",
+            "label": {
+              "text": "Form Label Typography"
+            },
+            "target": "abuse.form_label_color",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form label"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_design",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "form_message_border_radius",
+            "label": {
+              "text": "Form Message Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "abuse.form_message_border_radius",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  }
+                },
+                "cssProperty": "border-radius"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_feedback",
+                "order": 90
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "form_message_padding",
+            "label": {
+              "text": "Form Message Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "abuse.form_message_border_radius",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  }
+                },
+                "cssProperty": "padding"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_feedback",
+                "order": 80
+              }
+            }
+          }
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_message_typography",
+            "label": {
+              "text": "Form Message Typography"
+            },
+            "target": "abuse.form_message_border_radius",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_feedback",
+                "order": 10
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "form_placeholder_color",
+        "label": {
+          "text": "Form Placeholder Color"
+        },
+        "target": "abuse.form_placeholder_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target": "color: {{VALUE}} !important; opacity: 1;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_placeholder_typography",
+            "label": {
+              "text": "Form Placeholder Typography"
+            },
+            "target": "abuse.form_placeholder_color",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"])::placeholder, {{WRAPPER}} .lsd-report-abuse-form textarea::placeholder"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_design",
+                "order": 30
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "form_row_gap",
+        "label": {
+          "text": "Form Row Gap"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_icon_inset",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "nativeCss": "--lsd-fe-form-row-gap"
+            }
+          }
+        },
+        "css": {
+          "property": "--lsd-fe-form-row-gap",
+          "value": "{{VALUE}}"
+        },
+        "cssByBuilder": {
+          "bricks": {
+            "property": "--lsd-fe-form-row-gap",
+            "value": "{{VALUE}} !important"
+          }
+        }
+      },
+      {
+        "id": "form_submit_alignment",
+        "label": {
+          "text": "Form Submit Alignment"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_submit_row",
+        "type": "choice",
+        "options": {
+          "flex-start": {
+            "text": "Start",
+            "domain": "listdom-elementor"
+          },
+          "center": {
+            "text": "Center",
+            "domain": "listdom-elementor"
+          },
+          "flex-end": {
+            "text": "End",
+            "domain": "listdom-elementor"
+          }
+        },
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "@target": "display: flex; {{VALUE}}"
+              },
+              "selectors_dictionary": {
+                "flex-start": "margin-inline-start: 0; margin-inline-end: auto;",
+                "center": "margin-inline-start: auto; margin-inline-end: auto;",
+                "flex-end": "margin-inline-start: auto; margin-inline-end: 0;"
+              }
+            }
+          }
+        },
+        "css": {
+          "variants": {
+            "flex-start": [
+              {"property": "display", "value": "flex"},
+              {"property": "margin-inline-start", "value": "0"},
+              {"property": "margin-inline-end", "value": "auto"}
+            ],
+            "center": [
+              {"property": "display", "value": "flex"},
+              {"property": "margin-inline-start", "value": "auto"},
+              {"property": "margin-inline-end", "value": "auto"}
+            ],
+            "flex-end": [
+              {"property": "display", "value": "flex"},
+              {"property": "margin-inline-start", "value": "auto"},
+              {"property": "margin-inline-end", "value": "0"}
+            ]
+          }
+        },
+        "cssByBuilder": {
+          "bricks": {
+            "variants": {
+              "flex-start": [
+                {"property": "display", "value": "flex"},
+                {"property": "justify-content", "value": "flex-start"}
+              ],
+              "center": [
+                {"property": "display", "value": "flex"},
+                {"property": "justify-content", "value": "center"}
+              ],
+              "flex-end": [
+                {"property": "display", "value": "flex"},
+                {"property": "justify-content", "value": "flex-end"}
+              ]
+            }
+          },
+          "lsdtb": {
+            "declarations": [
+              {"property": "display", "value": "flex"},
+              {"property": "justify-content", "value": "{{VALUE}}"}
+            ]
+          }
+        },
+        "nativeUi": {
+          "elementor": {
+            "section": "form_actions",
+            "order": 10
+          }
+        }
+      },
+      {
+        "id": "form_success_background_color",
+        "label": {
+          "text": "Form Success Background Color"
+        },
+        "target": "abuse.form_success_background_color",
+        "type": "color",
+        "states": "success",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background-color"
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "form_success_color",
+        "label": {
+          "text": "Form Success Color"
+        },
+        "target": "abuse.form_success_background_color",
+        "type": "color",
+        "states": "success",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color"
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "form_success_typography",
+            "label": {
+              "text": "Form Success Typography"
+            },
+            "target": "abuse.form_success_background_color",
+            "states": [
+              "success"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-success"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "form_feedback",
+                "order": 20
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null
+          }
+        }
+      },
+      {
+        "id": "form_textarea_height",
+        "label": {
+          "text": "Form Textarea Height"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_textarea_height",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "range": {
+                "px": {
+                  "min": 50,
+                  "max": 600
+                }
+              },
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form textarea": "height: {{SIZE}}{{UNIT}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "height",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "icon_color",
+        "label": {
+          "text": "Color"
+        },
+        "responsive": "devices",
+        "target": "abuse.icon_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "icon_size",
+        "label": {
+          "text": "Size"
+        },
+        "responsive": "devices",
+        "target": "abuse.icon_color",
+        "type": "number",
+        "css": {
+          "property": "font-size",
+          "value": "{{VALUE}}px"
+        }
+      },
+      {
+        "id": "input_bg_color",
+        "label": {
+          "text": "Background"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "abuse.input_bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "input_border",
+            "target": "abuse.input_bg_color",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "fields",
+                "order": 40,
+                "tab": "normal"
+              }
+            },
+            "nativeEquivalents": null
+          }
+        }
+      },
+      {
+        "id": "input_hover_bg_color",
+        "label": {
+          "text": "Background"
+        },
+        "responsive": "devices",
+        "states": [
+          "focus",
+          "hover"
+        ],
+        "target": "abuse.input_hover_bg_color",
+        "type": "color",
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "input_hover_border",
+            "states": [
+              "focus",
+              "hover"
+            ],
+            "target": "abuse.input_hover_bg_color",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "fields",
+                "order": 100,
+                "tab": "focus"
+              }
+            },
+            "nativeEquivalents": null
+          }
+        }
+      },
+      {
+        "id": "input_hover_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "states": [
+          "focus",
+          "hover"
+        ],
+        "target": "abuse.input_hover_bg_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "input_padding",
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "states": [
+              "normal"
+            ],
+            "target": "abuse.input_bg_color",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "fields",
+                "order": 50,
+                "tab": "normal"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "input_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "abuse.input_bg_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "input_typography",
+            "target": "abuse.input_bg_color",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "fields",
+                "order": 10,
+                "tab": "normal"
+              }
+            },
+            "nativeEquivalents": null
+          }
+        }
+      },
+      {
+        "id": "panel_background",
+        "label": {
+          "text": "Panel Background"
+        },
+        "type": "color",
+        "condition": "dropdown_layout",
+        "target": "abuse.panel_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "background"
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "id": "panel_border",
+            "label": {
+              "text": "Panel Border"
+            },
+            "condition": {
+              "control": "form_layout",
+              "operator": "eq",
+              "value": "dropdown"
+            },
+            "target": "abuse.panel_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel",
+                  "condition": {
+                    "form_layout": "dropdown"
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "panel_design",
+                "order": 40
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          },
+          "radius": {
+            "id": "panel_border_radius",
+            "label": {
+              "text": "Panel Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "condition": {
+              "control": "form_layout",
+              "operator": "eq",
+              "value": "dropdown"
+            },
+            "target": "abuse.panel_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "condition": {
+                    "form_layout": "dropdown"
+                  }
+                },
+                "cssProperty": "border-radius"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "panel_design",
+                "order": 30
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "panel_gap",
+        "label": {
+          "text": "Panel Gap"
+        },
+        "responsive": "devices",
+        "type": "dimension",
+        "condition": "dropdown_layout",
+        "target": "abuse.panel_gap",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "selectors": {
+                "{{WRAPPER}} .lsd-form-dropdown": "display: grid; row-gap: {{SIZE}}{{UNIT}};"
+              }
+            }
+          }
+        },
+        "css": {
+          "declarations": [
+            {
+              "property": "display",
+              "value": "grid"
+            },
+            {
+              "property": "row-gap",
+              "value": "{{VALUE}}"
+            }
+          ]
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "panel_padding",
+            "label": {
+              "text": "Panel Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "condition": {
+              "control": "form_layout",
+              "operator": "eq",
+              "value": "dropdown"
+            },
+            "target": "abuse.panel_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                  },
+                  "condition": {
+                    "form_layout": "dropdown"
+                  }
+                },
+                "cssProperty": "padding"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "panel_design",
+                "order": 20
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "placeholder_color",
+        "label": {
+          "text": "Placeholder Color"
+        },
+        "responsive": "devices",
+        "states": "normal",
+        "target": "abuse.placeholder_color",
+        "type": "color",
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "placeholder_typography",
+            "label": {
+              "text": "Placeholder Typography"
+            },
+            "target": "abuse.placeholder_color",
+            "nativeUi": {
+              "lsdtb": {
+                "section": "fields",
+                "order": 70,
+                "tab": "normal"
+              }
+            },
+            "nativeEquivalents": null
+          }
+        }
+      },
+      {
+        "id": "row_gap",
+        "label": {
+          "text": "Row Gap"
+        },
+        "responsive": "devices",
+        "target": "abuse.row_gap",
+        "type": "number",
+        "css": {
+          "property": "margin-bottom",
+          "value": "{{VALUE}}px"
+        },
+        "cssByBuilder": {
+          "bricks": {
+            "property": "--lsd-fe-form-row-gap",
+            "value": "{{VALUE}}px"
+          }
+        },
+        "nativeUi": {
+          "lsdtb": {
+            "section": "form",
+            "order": 10
+          }
+        }
+      },
+      {
+        "id": "submit_background",
+        "label": {
+          "text": "Submit Background"
+        },
+        "target": "abuse.form_submit_alignment",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "id": "submit_border",
+            "label": {
+              "text": "Submit Border"
+            },
+            "target": "abuse.form_submit_alignment",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]",
+                  "fields_options": {
+                    "border": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-style: {{VALUE}} !important;"
+                      }
+                    },
+                    "width": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                      }
+                    },
+                    "color": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-color: {{VALUE}} !important;"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "submit_design",
+                "order": 50
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          },
+          "radius": {
+            "id": "submit_border_radius",
+            "label": {
+              "text": "Submit Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "abuse.form_submit_alignment",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                  }
+                },
+                "cssProperty": "border-radius"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "submit_design",
+                "order": 130
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "submit_color",
+        "label": {
+          "text": "Submit Color"
+        },
+        "target": "abuse.submit_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"], {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"] i": "color: {{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_disabled_background",
+        "label": {
+          "text": "Submit Disabled Background"
+        },
+        "target": "abuse.submit_disabled_background",
+        "type": "color",
+        "states": "disabled",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_disabled_color",
+        "label": {
+          "text": "Submit Disabled Color"
+        },
+        "target": "abuse.submit_disabled_background",
+        "type": "color",
+        "states": "disabled",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_focus_outline",
+        "label": {
+          "text": "Submit Focus Outline"
+        },
+        "target": "abuse.submit_focus_outline",
+        "type": "color",
+        "states": "focus",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible": "outline: 2px solid {{VALUE}}; outline-offset: 3px;"
+              }
+            }
+          },
+          "bricks": {
+            "cssProperty": "--lsd-abuse-submit-focus-color"
+          }
+        },
+        "css": {
+          "property": "outline",
+          "value": "2px solid {{VALUE}}"
+        }
+      },
+      {
+        "id": "submit_height",
+        "label": {
+          "text": "Submit Height"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_submit_alignment",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "range": {
+                "px": {
+                  "min": 0,
+                  "max": 400
+                },
+                "%": {
+                  "min": 0,
+                  "max": 100
+                }
+              },
+              "selectors": {
+                "@target": "height: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "height",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_hover_background",
+        "label": {
+          "text": "Submit Hover Background"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "abuse.submit_hover_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_hover_border_color",
+        "label": {
+          "text": "Submit Hover Border Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "abuse.submit_hover_background",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "border-color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "submit_hover_color",
+        "label": {
+          "text": "Submit Hover Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "target": "abuse.submit_hover_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover i, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible i": "color: {{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "submit_padding",
+            "label": {
+              "text": "Submit Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "abuse.form_submit_alignment",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                  }
+                },
+                "cssProperty": "padding"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "submit_design",
+                "order": 120
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "submit_shadow_remove",
+        "label": {
+          "text": "Submit Shadow Remove"
+        },
+        "target": "abuse.form_submit_alignment",
+        "type": "switch",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "return_value": "yes",
+              "selectors": {
+                "@target": "box-shadow: none !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "box-shadow",
+          "value": "none !important"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "submit_typography",
+            "label": {
+              "text": "Submit Typography"
+            },
+            "target": "abuse.form_submit_alignment",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "submit_design",
+                "order": 10
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "submit_width",
+        "label": {
+          "text": "Submit Width"
+        },
+        "responsive": "devices",
+        "target": "abuse.form_submit_alignment",
+        "type": "dimension",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em",
+                "%"
+              ],
+              "range": {
+                "px": {
+                  "min": 0,
+                  "max": 400
+                },
+                "%": {
+                  "min": 0,
+                  "max": 100
+                }
+              },
+              "selectors": {
+                "@target": "width: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "width",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "trigger_background",
+        "label": {
+          "text": "Trigger Background"
+        },
+        "type": "color",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_border_radius",
+        "overrides": {
+          "border": {
+            "id": "trigger_border",
+            "label": {
+              "text": "Trigger Border"
+            },
+            "condition": {
+              "control": "form_layout",
+              "operator": "eq",
+              "value": "dropdown"
+            },
+            "target": "abuse.trigger_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-form-dropdown > summary",
+                  "fields_options": {
+                    "border": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-style: {{VALUE}} !important;"
+                      }
+                    },
+                    "width": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                      }
+                    },
+                    "color": {
+                      "selectors": {
+                        "{{SELECTOR}}": "border-color: {{VALUE}} !important;"
+                      }
+                    }
+                  },
+                  "condition": {
+                    "form_layout": "dropdown"
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "trigger_design",
+                "order": 50
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          },
+          "radius": {
+            "id": "trigger_border_radius",
+            "label": {
+              "text": "Trigger Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "condition": {
+              "control": "form_layout",
+              "operator": "eq",
+              "value": "dropdown"
+            },
+            "target": "abuse.trigger_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-form-dropdown > summary": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                  },
+                  "condition": {
+                    "form_layout": "dropdown"
+                  }
+                },
+                "cssProperty": "border-radius"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "trigger_design",
+                "order": 130
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "trigger_color",
+        "label": {
+          "text": "Trigger Color"
+        },
+        "type": "color",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-form-dropdown > summary, {{WRAPPER}} .lsd-form-dropdown > summary i": "color: {{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "trigger_disabled_background",
+        "label": {
+          "text": "Trigger Disabled Background"
+        },
+        "type": "color",
+        "condition": "dropdown_layout",
+        "states": "disabled",
+        "target": "abuse.trigger_disabled_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "trigger_disabled_color",
+        "label": {
+          "text": "Trigger Disabled Color"
+        },
+        "type": "color",
+        "condition": "dropdown_layout",
+        "states": "disabled",
+        "target": "abuse.trigger_disabled_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "trigger_focus_outline",
+        "label": {
+          "text": "Trigger Focus Outline"
+        },
+        "type": "color",
+        "condition": "dropdown_layout",
+        "states": "focus",
+        "target": "abuse.trigger_focus_outline",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-form-dropdown > summary:focus-visible": "outline: 2px solid {{VALUE}}; outline-offset: 3px;"
+              }
+            }
+          },
+          "bricks": {
+            "cssProperty": "--lsd-abuse-trigger-focus-color"
+          }
+        },
+        "css": {
+          "property": "outline",
+          "value": "2px solid {{VALUE}}"
+        }
+      },
+      {
+        "id": "trigger_height",
+        "label": {
+          "text": "Trigger Height"
+        },
+        "responsive": "devices",
+        "type": "dimension",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em"
+              ],
+              "range": {
+                "px": {
+                  "min": 0,
+                  "max": 400
+                },
+                "%": {
+                  "min": 0,
+                  "max": 100
+                }
+              },
+              "selectors": {
+                "@target": "height: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "height",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "trigger_hover_background",
+        "label": {
+          "text": "Trigger Hover Background"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "type": "color",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_hover_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "background",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "trigger_hover_border_color",
+        "label": {
+          "text": "Trigger Hover Border Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "type": "color",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_hover_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "border-color",
+                "important": true
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "border-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "trigger_hover_color",
+        "label": {
+          "text": "Trigger Hover Color"
+        },
+        "states": [
+          "hover",
+          "focus"
+        ],
+        "type": "color",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_hover_color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible, {{WRAPPER}} .lsd-form-dropdown > summary:hover i, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible i": "color: {{VALUE}} !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_padding_independent",
+        "overrides": {
+          "padding": {
+            "id": "trigger_padding",
+            "label": {
+              "text": "Trigger Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "condition": {
+              "control": "form_layout",
+              "operator": "eq",
+              "value": "dropdown"
+            },
+            "target": "abuse.trigger_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "size_units": [
+                    "px",
+                    "em",
+                    "%"
+                  ],
+                  "selectors": {
+                    "{{WRAPPER}} .lsd-form-dropdown > summary": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;"
+                  },
+                  "condition": {
+                    "form_layout": "dropdown"
+                  }
+                },
+                "cssProperty": "padding"
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "trigger_design",
+                "order": 120
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "trigger_shadow_remove",
+        "label": {
+          "text": "Trigger Shadow Remove"
+        },
+        "type": "switch",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "return_value": "yes",
+              "selectors": {
+                "@target": "box-shadow: none !important;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "box-shadow",
+          "value": "none !important"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "trigger_typography",
+            "label": {
+              "text": "Trigger Typography"
+            },
+            "condition": {
+              "control": "form_layout",
+              "operator": "eq",
+              "value": "dropdown"
+            },
+            "target": "abuse.trigger_background",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "{{WRAPPER}} .lsd-form-dropdown > summary",
+                  "condition": {
+                    "form_layout": "dropdown"
+                  }
+                }
+              }
+            },
+            "nativeUi": {
+              "elementor": {
+                "section": "trigger_design",
+                "order": 10
+              }
+            },
+            "nativeEquivalents": null,
+            "responsive": null,
+            "states": null
+          }
+        }
+      },
+      {
+        "id": "trigger_width",
+        "label": {
+          "text": "Trigger Width"
+        },
+        "responsive": "devices",
+        "type": "dimension",
+        "condition": "dropdown_layout",
+        "target": "abuse.trigger_background",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "size_units": [
+                "px",
+                "em",
+                "%"
+              ],
+              "range": {
+                "px": {
+                  "min": 0,
+                  "max": 400
+                },
+                "%": {
+                  "min": 0,
+                  "max": 100
+                }
+              },
+              "selectors": {
+                "@target": "width: {{SIZE}}{{UNIT}} !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;"
+              }
+            }
+          }
+        },
+        "css": {
+          "property": "width",
+          "value": "{{VALUE}} !important"
+        }
+      }
+    ]
+  },
+  "ui": {
+    "lsdtb": {
+      "groups": {
+        "content": {
+          "id": "content_abuse",
+          "label": {
+            "text": "Options"
+          }
+        },
+        "box": {
+          "id": "box_abuse",
+          "label": {
+            "text": "Box"
+          }
+        },
+        "form": {
+          "id": "form_abuse",
+          "label": {
+            "text": "Form"
+          }
+        },
+        "fields": {
+          "id": "fields_abuse",
+          "label": {
+            "text": "Fields"
+          },
+          "tabs": {
+            "id": "abuse_fields_tabs",
+            "items": {
+              "normal": {
+                "id": "abuse_fields_normal_tab",
+                "label": {
+                  "text": "Normal"
+                }
+              },
+              "focus": {
+                "id": "abuse_fields_focus_tab",
+                "label": {
+                  "text": "Focus"
+                }
+              }
+            }
+          }
+        },
+        "icon": {
+          "id": "icon_abuse",
+          "label": {
+            "text": "Icon"
+          }
+        },
+        "consent": {
+          "id": "consent_abuse",
+          "label": {
+            "text": "Consent"
+          },
+          "nativeCondition": {
+            "pc_enabled": true
+          }
+        },
+        "advanced": "advanced",
+        "style": "style"
+      }
+    },
+    "elementor": {
+      "groups": {
+        "layout": {
+          "label": {
+            "text": "Layout"
+          },
+          "scope": "style"
+        },
+        "trigger_design": {
+          "label": {
+            "text": "Form Toggle"
+          },
+          "nativeCondition": {
+            "form_layout": "dropdown"
+          }
+        },
+        "panel_design": {
+          "label": {
+            "text": "Form Panel"
+          },
+          "nativeCondition": {
+            "form_layout": "dropdown"
+          }
+        },
+        "form_design": "shared_form_design",
+        "submit_design": "shared_submit_design",
+        "form_actions": "shared_form_actions",
+        "form_feedback": "shared_form_feedback"
+      },
+      "standardGroups": true
+    }
+  },
+  "targets": {
+    "abuse.box_background": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-abuse"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-abuse"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-abuse"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-abuse"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse"
+      ],
+      "block": [
+        "{{WRAPPER}}"
+      ]
+    },
+    "abuse.consent_text_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-privacy-consent-label span",
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-privacy-consent-description",
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-privacy-consent-description a"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-privacy-consent-label span",
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-privacy-consent-description",
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-privacy-consent-description a"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-privacy-consent-label span",
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-privacy-consent-description",
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-privacy-consent-description a"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-privacy-consent-label span",
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-privacy-consent-description",
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-privacy-consent-description a"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-privacy-consent-label span",
+        ".lsdadddiv-card-abuse .lsd-privacy-consent-description",
+        ".lsdadddiv-card-abuse .lsd-privacy-consent-description a"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-privacy-consent-label span",
+        "{{WRAPPER}} .lsd-privacy-consent-description",
+        "{{WRAPPER}} .lsd-privacy-consent-description a"
+      ]
+    },
+    "abuse.form_consent_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form .lsd-privacy-consent-label"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label"
+      ]
+    },
+    "abuse.form_error_background_color": {
+      "elementor": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-error"
+      ],
+      "bricks": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-error"
+      ],
+      "divi4": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-error"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse [class$=\"form-alert\"] .lsd-alert.lsd-error"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-error"
+      ],
+      "block": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-error"
+      ]
+    },
+    "abuse.form_field_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), .lsdadddiv-card-abuse .lsd-report-abuse-form textarea, .lsdadddiv-card-abuse .lsd-report-abuse-form select"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ]
+    },
+    "abuse.form_focus_background_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):focus, {{WRAPPER}} .lsd-report-abuse-form textarea:focus, {{WRAPPER}} .lsd-report-abuse-form select:focus"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):focus, {{WRAPPER}} .lsd-report-abuse-form textarea:focus, {{WRAPPER}} .lsd-report-abuse-form select:focus"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):focus, {{WRAPPER}} .lsd-report-abuse-form textarea:focus, {{WRAPPER}} .lsd-report-abuse-form select:focus"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):focus, .lsdadddiv-card-abuse .lsd-report-abuse-form textarea:focus, .lsdadddiv-card-abuse .lsd-report-abuse-form select:focus"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):focus, {{WRAPPER}} .lsd-report-abuse-form textarea:focus, {{WRAPPER}} .lsd-report-abuse-form select:focus"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):focus, {{WRAPPER}} .lsd-report-abuse-form textarea:focus, {{WRAPPER}} .lsd-report-abuse-form select:focus"
+      ]
+    },
+    "abuse.form_help_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-description"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-description"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-description"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form .lsd-privacy-consent-description"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-description"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-description"
+      ]
+    },
+    "abuse.form_hide_icons": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form i.lsd-fe-icon"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form i.lsd-fe-icon"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form i.lsd-fe-icon"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form i.lsd-fe-icon"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form i.lsd-fe-icon"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form i.lsd-fe-icon"
+      ]
+    },
+    "abuse.form_icon_inset": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form"
+      ]
+    },
+    "abuse.form_label_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form label"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form label"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form label"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form label"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form label"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form label"
+      ]
+    },
+    "abuse.form_message_border_radius": {
+      "elementor": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert"
+      ],
+      "bricks": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert"
+      ],
+      "divi4": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse [class$=\"form-alert\"] .lsd-alert"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert"
+      ],
+      "block": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert"
+      ]
+    },
+    "abuse.form_placeholder_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"])::placeholder, {{WRAPPER}} .lsd-report-abuse-form textarea::placeholder"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"])::placeholder, {{WRAPPER}} .lsd-report-abuse-form textarea::placeholder"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"])::placeholder, {{WRAPPER}} .lsd-report-abuse-form textarea::placeholder"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"])::placeholder, .lsdadddiv-card-abuse .lsd-report-abuse-form textarea::placeholder"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"])::placeholder, {{WRAPPER}} .lsd-report-abuse-form textarea::placeholder"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"])::placeholder, {{WRAPPER}} .lsd-report-abuse-form textarea::placeholder"
+      ]
+    },
+    "abuse.form_submit_alignment": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ]
+    },
+    "abuse.form_submit_row": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form-third-row"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form-third-row"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]"
+      ]
+    },
+    "abuse.form_success_background_color": {
+      "elementor": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-success"
+      ],
+      "bricks": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-success"
+      ],
+      "divi4": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-success"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse [class$=\"form-alert\"] .lsd-alert.lsd-success"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-success"
+      ],
+      "block": [
+        "{{WRAPPER}} [class$=\"form-alert\"] .lsd-alert.lsd-success"
+      ]
+    },
+    "abuse.icon_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-report-abuse-form-row .lsd-fe-icon"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-report-abuse-form-row .lsd-fe-icon"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-report-abuse-form-row .lsd-fe-icon"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-report-abuse-form-row .lsd-fe-icon"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form-row .lsd-fe-icon"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form-row .lsd-fe-icon"
+      ]
+    },
+    "abuse.input_bg_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-input",
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-textarea"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-input",
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-textarea"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-input",
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-textarea"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-input",
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-textarea"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-control-input",
+        ".lsdadddiv-card-abuse .lsd-form-control-textarea"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-control-input",
+        "{{WRAPPER}} .lsd-form-control-textarea"
+      ]
+    },
+    "abuse.input_hover_bg_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-input:hover",
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-input:focus",
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-textarea:hover",
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-textarea:focus"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-input:hover",
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-input:focus",
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-textarea:hover",
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-textarea:focus"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-input:hover",
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-input:focus",
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-textarea:hover",
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-textarea:focus"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-input:hover",
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-input:focus",
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-textarea:hover",
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-textarea:focus"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-control-input:hover",
+        ".lsdadddiv-card-abuse .lsd-form-control-input:focus",
+        ".lsdadddiv-card-abuse .lsd-form-control-textarea:hover",
+        ".lsdadddiv-card-abuse .lsd-form-control-textarea:focus"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-control-input{{STATE}}",
+        "{{WRAPPER}} .lsd-form-control-textarea{{STATE}}"
+      ]
+    },
+    "abuse.panel_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown > .lsd-form-panel"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown > .lsd-form-panel"
+      ]
+    },
+    "abuse.placeholder_color": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-input::placeholder",
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-form-control-textarea::placeholder"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-input::placeholder",
+        "{{WRAPPER}} .lsdaddbrx-card-abuse .lsd-form-control-textarea::placeholder"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-input::placeholder",
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-form-control-textarea::placeholder"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-input::placeholder",
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-form-control-textarea::placeholder"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-control-input::placeholder",
+        ".lsdadddiv-card-abuse .lsd-form-control-textarea::placeholder"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-control-input::placeholder",
+        "{{WRAPPER}} .lsd-form-control-textarea::placeholder"
+      ]
+    },
+    "abuse.submit_disabled_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:disabled, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"][aria-disabled=\"true\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:disabled, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"][aria-disabled=\"true\"]"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:disabled, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"][aria-disabled=\"true\"]"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:disabled, .lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"][aria-disabled=\"true\"]"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:disabled, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"][aria-disabled=\"true\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:disabled, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"][aria-disabled=\"true\"]"
+      ]
+    },
+    "abuse.submit_hover_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:hover, .lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]{{STATE}}"
+      ]
+    },
+    "abuse.trigger_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown > summary"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary"
+      ]
+    },
+    "abuse.trigger_disabled_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:disabled, {{WRAPPER}} .lsd-form-dropdown > summary[aria-disabled=\"true\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:disabled, {{WRAPPER}} .lsd-form-dropdown > summary[aria-disabled=\"true\"]"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:disabled, {{WRAPPER}} .lsd-form-dropdown > summary[aria-disabled=\"true\"]"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown > summary:disabled, .lsdadddiv-card-abuse .lsd-form-dropdown > summary[aria-disabled=\"true\"]"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:disabled, {{WRAPPER}} .lsd-form-dropdown > summary[aria-disabled=\"true\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:disabled, {{WRAPPER}} .lsd-form-dropdown > summary[aria-disabled=\"true\"]"
+      ]
+    },
+    "abuse.trigger_hover_background": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown > summary:hover, .lsdadddiv-card-abuse .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary{{STATE}}"
+      ]
+    },
+    "abuse.form_checkbox_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ]
+    },
+    "abuse.form_column_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form",
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]",
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div"
+      ]
+    },
+    "abuse.form_columns": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]",
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"] > div"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form > div[class$=\"name-email-phone-wrapper\"]"
+      ]
+    },
+    "abuse.form_consent_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label",
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label",
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label",
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form .lsd-privacy-consent-label",
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label",
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label",
+        "{{WRAPPER}} .lsd-report-abuse-form .lsd-privacy-consent-label input"
+      ]
+    },
+    "abuse.form_invalid_border": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):user-invalid, {{WRAPPER}} .lsd-report-abuse-form textarea:user-invalid, {{WRAPPER}} .lsd-report-abuse-form select:user-invalid, {{WRAPPER}} .lsd-report-abuse-form [aria-invalid=\"true\"]"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):user-invalid, {{WRAPPER}} .lsd-report-abuse-form textarea:user-invalid, {{WRAPPER}} .lsd-report-abuse-form select:user-invalid, {{WRAPPER}} .lsd-report-abuse-form [aria-invalid=\"true\"]"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):user-invalid, {{WRAPPER}} .lsd-report-abuse-form textarea:user-invalid, {{WRAPPER}} .lsd-report-abuse-form select:user-invalid, {{WRAPPER}} .lsd-report-abuse-form [aria-invalid=\"true\"]"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):user-invalid, .lsdadddiv-card-abuse .lsd-report-abuse-form textarea:user-invalid, .lsdadddiv-card-abuse .lsd-report-abuse-form select:user-invalid, .lsdadddiv-card-abuse .lsd-report-abuse-form [aria-invalid=\"true\"]"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):user-invalid, {{WRAPPER}} .lsd-report-abuse-form textarea:user-invalid, {{WRAPPER}} .lsd-report-abuse-form select:user-invalid, {{WRAPPER}} .lsd-report-abuse-form [aria-invalid=\"true\"]"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):user-invalid, {{WRAPPER}} .lsd-report-abuse-form textarea:user-invalid, {{WRAPPER}} .lsd-report-abuse-form select:user-invalid, {{WRAPPER}} .lsd-report-abuse-form [aria-invalid=\"true\"]"
+      ]
+    },
+    "abuse.form_label_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form label:not(.lsd-privacy-consent-label)"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form label:not(.lsd-privacy-consent-label)"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form label:not(.lsd-privacy-consent-label)"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form label:not(.lsd-privacy-consent-label)"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form label:not(.lsd-privacy-consent-label)"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form label:not(.lsd-privacy-consent-label)"
+      ]
+    },
+    "abuse.form_textarea_height": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form textarea"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form textarea"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form textarea"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form textarea"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form textarea"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form textarea"
+      ]
+    },
+    "abuse.panel_gap": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown"
+      ]
+    },
+    "abuse.row_gap": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-abuse .lsd-report-abuse-form-row"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-abuse .lsd-report-abuse-form-row"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-abuse .lsd-report-abuse-form-row"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form-row"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form-row"
+      ]
+    },
+    "abuse.submit_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"], {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"] i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"], {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"] i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"], {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"] i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"], .lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"] i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"], {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"] i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"], {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"] i"
+      ]
+    },
+    "abuse.submit_focus_outline": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible"
+      ]
+    },
+    "abuse.submit_hover_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover i, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover i, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover i, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:hover, .lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:focus-visible, .lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:hover i, .lsdadddiv-card-abuse .lsd-report-abuse-form button[type=\"submit\"]:focus-visible i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:hover i, {{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]:focus-visible i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]{{STATE}}",
+        "{{WRAPPER}} .lsd-report-abuse-form button[type=\"submit\"]{{STATE}} i"
+      ]
+    },
+    "abuse.trigger_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary, {{WRAPPER}} .lsd-form-dropdown > summary i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary, {{WRAPPER}} .lsd-form-dropdown > summary i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary, {{WRAPPER}} .lsd-form-dropdown > summary i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown > summary, .lsdadddiv-card-abuse .lsd-form-dropdown > summary i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary, {{WRAPPER}} .lsd-form-dropdown > summary i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary, {{WRAPPER}} .lsd-form-dropdown > summary i"
+      ]
+    },
+    "abuse.trigger_focus_outline": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:focus-visible"
+      ]
+    },
+    "abuse.trigger_hover_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible, {{WRAPPER}} .lsd-form-dropdown > summary:hover i, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible, {{WRAPPER}} .lsd-form-dropdown > summary:hover i, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible i"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible, {{WRAPPER}} .lsd-form-dropdown > summary:hover i, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible i"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-form-dropdown > summary:hover, .lsdadddiv-card-abuse .lsd-form-dropdown > summary:focus-visible, .lsdadddiv-card-abuse .lsd-form-dropdown > summary:hover i, .lsdadddiv-card-abuse .lsd-form-dropdown > summary:focus-visible i"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary:hover, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible, {{WRAPPER}} .lsd-form-dropdown > summary:hover i, {{WRAPPER}} .lsd-form-dropdown > summary:focus-visible i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-form-dropdown > summary{{STATE}}",
+        "{{WRAPPER}} .lsd-form-dropdown > summary{{STATE}} i"
+      ]
+    },
+    "abuse.form_field_padding": {
+      "elementor": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select",
+        "{{WRAPPER}} .lsd-report-abuse-form",
+        "{{WRAPPER}} .lsd-report-abuse-form:dir(rtl)",
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):has(+ i.lsd-fe-icon)"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-abuse .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), .lsdadddiv-card-abuse .lsd-report-abuse-form textarea, .lsdadddiv-card-abuse .lsd-report-abuse-form select"
+      ],
+      "lsdtb": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-report-abuse-form input:not([type=\"hidden\"]):not([type=\"checkbox\"]):not([type=\"submit\"]), {{WRAPPER}} .lsd-report-abuse-form textarea, {{WRAPPER}} .lsd-report-abuse-form select"
+      ]
+    }
+  },
+  "nativeStyleExceptions": {
+    "elementor": [
+      "form_checkbox_color",
+      "form_column_gap",
+      "form_columns",
+      "form_consent_color",
+      "form_consent_gap",
+      "form_consent_typography",
+      "form_error_background_color",
+      "form_error_color",
+      "form_error_typography",
+      "form_field_background",
+      "form_field_border",
+      "form_field_color",
+      "form_field_padding",
+      "form_field_radius",
+      "form_field_typography",
+      "form_focus_background_color",
+      "form_focus_border",
+      "form_focus_color",
+      "form_help_color",
+      "form_help_typography",
+      "form_hide_icons",
+      "form_icon_color",
+      "form_icon_inset",
+      "form_icon_position",
+      "form_invalid_border",
+      "form_label_color",
+      "form_label_gap",
+      "form_label_typography",
+      "form_message_border_radius",
+      "form_message_padding",
+      "form_message_typography",
+      "form_placeholder_color",
+      "form_placeholder_typography",
+      "form_row_gap",
+      "form_submit_alignment",
+      "form_success_background_color",
+      "form_success_color",
+      "form_success_typography",
+      "form_textarea_height",
+      "panel_background",
+      "panel_border",
+      "panel_border_radius",
+      "panel_gap",
+      "panel_padding",
+      "submit_background",
+      "submit_border",
+      "submit_border_radius",
+      "submit_color",
+      "submit_disabled_background",
+      "submit_disabled_color",
+      "submit_focus_outline",
+      "submit_height",
+      "submit_hover_background",
+      "submit_hover_border_color",
+      "submit_hover_color",
+      "submit_padding",
+      "submit_shadow_remove",
+      "submit_typography",
+      "submit_width",
+      "trigger_background",
+      "trigger_border",
+      "trigger_border_radius",
+      "trigger_color",
+      "trigger_disabled_background",
+      "trigger_disabled_color",
+      "trigger_focus_outline",
+      "trigger_height",
+      "trigger_hover_background",
+      "trigger_hover_border_color",
+      "trigger_hover_color",
+      "trigger_padding",
+      "trigger_shadow_remove",
+      "trigger_typography",
+      "trigger_width"
+    ]
+  },
+  "uiAssignments": {
+    "elementor": {
+      "layout": [
+        "form_layout",
+        "form_label"
+      ],
+      "form_feedback": [
+        "form_message_typography",
+        "form_success_typography",
+        "form_success_color",
+        "form_success_background_color",
+        "form_error_typography",
+        "form_error_color",
+        "form_error_background_color",
+        "form_message_padding",
+        "form_message_border_radius",
+        "form_consent_typography",
+        "form_consent_color",
+        "form_consent_gap",
+        "form_checkbox_color",
+        "form_help_typography",
+        "form_help_color"
+      ],
+      "form_design": [
+        "form_field_typography",
+        "form_label_typography",
+        "form_placeholder_typography",
+        "form_placeholder_color",
+        "form_label_color",
+        "form_field_padding",
+        "form_field_border",
+        "form_row_gap",
+        "form_label_gap",
+        "form_focus_border",
+        "form_focus_color",
+        "form_focus_background_color",
+        "form_invalid_border",
+        "form_hide_icons",
+        "form_icon_position",
+        "form_icon_inset",
+        "form_icon_color",
+        "form_field_color",
+        "form_field_background",
+        "form_field_radius",
+        "form_column_gap",
+        "form_columns",
+        "form_textarea_height"
+      ],
+      "panel_design": [
+        "panel_background",
+        "panel_padding",
+        "panel_border_radius",
+        "panel_border",
+        "panel_gap"
+      ],
+      "submit_design": [
+        "submit_typography",
+        "submit_width",
+        "submit_height",
+        "submit_shadow_remove",
+        "submit_border",
+        "submit_hover_color",
+        "submit_hover_background",
+        "submit_hover_border_color",
+        "submit_disabled_color",
+        "submit_disabled_background",
+        "submit_focus_outline",
+        "submit_padding",
+        "submit_border_radius",
+        "submit_color",
+        "submit_background"
+      ],
+      "trigger_design": [
+        "trigger_typography",
+        "trigger_width",
+        "trigger_height",
+        "trigger_shadow_remove",
+        "trigger_border",
+        "trigger_hover_color",
+        "trigger_hover_background",
+        "trigger_hover_border_color",
+        "trigger_disabled_color",
+        "trigger_disabled_background",
+        "trigger_focus_outline",
+        "trigger_padding",
+        "trigger_border_radius",
+        "trigger_color",
+        "trigger_background"
+      ]
+    },
+    "lsdtb": {
+      "content": [
+        "name_field",
+        "phone_field",
+        "pc_enabled",
+        "pc_label"
+      ],
+      "icon": [
+        "icon_color",
+        "icon_size"
+      ],
+      "fields|normal": [
+        "input_typography",
+        "input_text_color",
+        "input_bg_color",
+        "input_border",
+        "input_padding",
+        "placeholder_color",
+        "placeholder_typography"
+      ],
+      "fields|focus": [
+        {
+          "input_hover_text_color": 80
+        },
+        {
+          "input_hover_bg_color": 90
+        },
+        {
+          "input_hover_border": 100
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "box_background": {
+      "lsdtb": "settings.style"
+    },
+    "box_border": {
+      "lsdtb": "settings.style"
+    },
+    "box_padding": {
+      "lsdtb": "settings.style"
+    },
+    "consent_text_color": {
+      "lsdtb": "settings.style"
+    },
+    "consent_typography": {
+      "lsdtb": "settings.style"
+    },
+    "form_checkbox_color": {
+      "elementor": "self"
+    },
+    "form_column_gap": {
+      "elementor": "self"
+    },
+    "form_columns": {
+      "elementor": "self"
+    },
+    "form_consent_color": {
+      "elementor": "self"
+    },
+    "form_consent_gap": {
+      "elementor": "self"
+    },
+    "form_consent_typography": {
+      "elementor": "self"
+    },
+    "form_error_background_color": {
+      "elementor": "self"
+    },
+    "form_error_color": {
+      "elementor": "self"
+    },
+    "form_error_typography": {
+      "elementor": "self"
+    },
+    "form_field_background": {
+      "elementor": "self"
+    },
+    "form_field_border": {
+      "elementor": "self"
+    },
+    "form_field_color": {
+      "elementor": "self"
+    },
+    "form_field_padding": {
+      "elementor": "self"
+    },
+    "form_field_radius": {
+      "elementor": "self"
+    },
+    "form_field_typography": {
+      "elementor": "self"
+    },
+    "form_focus_background_color": {
+      "elementor": "self"
+    },
+    "form_focus_border": {
+      "elementor": "self"
+    },
+    "form_focus_color": {
+      "elementor": "self"
+    },
+    "form_help_color": {
+      "elementor": "self"
+    },
+    "form_help_typography": {
+      "elementor": "self"
+    },
+    "form_hide_icons": {
+      "elementor": {
+        "boolean": "yes_empty",
+        "ids": [
+          "form_hide_icons"
+        ],
+        "path": [
+          "form_hide_icons"
+        ]
+      }
+    },
+    "form_icon_color": {
+      "elementor": "self"
+    },
+    "form_icon_inset": {
+      "elementor": "self"
+    },
+    "form_icon_position": {
+      "elementor": "self"
+    },
+    "form_invalid_border": {
+      "elementor": "self"
+    },
+    "form_label": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "Report this listing"
+        ]
+      }
+    },
+    "form_label_color": {
+      "elementor": "self"
+    },
+    "form_label_gap": {
+      "elementor": "self"
+    },
+    "form_label_typography": {
+      "elementor": "self"
+    },
+    "form_layout": {
+      "elementor": {
+        "compact": "self",
+        "defaults": [
+          "inline"
+        ]
+      }
+    },
+    "form_message_border_radius": {
+      "elementor": "self"
+    },
+    "form_message_padding": {
+      "elementor": "self"
+    },
+    "form_message_typography": {
+      "elementor": "self"
+    },
+    "form_placeholder_color": {
+      "elementor": "self"
+    },
+    "form_placeholder_typography": {
+      "elementor": "self"
+    },
+    "form_row_gap": {
+      "elementor": "self"
+    },
+    "form_submit_alignment": {
+      "elementor": "self"
+    },
+    "form_success_background_color": {
+      "elementor": "self"
+    },
+    "form_success_color": {
+      "elementor": "self"
+    },
+    "form_success_typography": {
+      "elementor": "self"
+    },
+    "form_textarea_height": {
+      "elementor": "self"
+    },
+    "icon_color": {
+      "lsdtb": "settings.style"
+    },
+    "icon_size": {
+      "lsdtb": "settings.style"
+    },
+    "input_bg_color": {
+      "lsdtb": "settings.style"
+    },
+    "input_border": {
+      "lsdtb": "settings.style"
+    },
+    "input_hover_bg_color": {
+      "lsdtb": "settings.style"
+    },
+    "input_hover_border": {
+      "lsdtb": "settings.style"
+    },
+    "input_hover_text_color": {
+      "lsdtb": "settings.style"
+    },
+    "input_padding": {
+      "lsdtb": "settings.style"
+    },
+    "input_text_color": {
+      "lsdtb": "settings.style"
+    },
+    "input_typography": {
+      "lsdtb": "settings.style"
+    },
+    "name_field": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "name_field"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "name_field"
+        ]
+      }
+    },
+    "panel_background": {
+      "elementor": "self"
+    },
+    "panel_border": {
+      "elementor": "self"
+    },
+    "panel_border_radius": {
+      "elementor": "self"
+    },
+    "panel_gap": {
+      "elementor": "self"
+    },
+    "panel_padding": {
+      "elementor": "self"
+    },
+    "pc_enabled": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "pc_enabled"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "pc_enabled"
+        ]
+      }
+    },
+    "pc_label": {
+      "lsdtb": {
+        "compact": "settings.content",
+        "defaults": [
+          ""
+        ]
+      }
+    },
+    "phone_field": {
+      "lsdtb": {
+        "boolean": "integer",
+        "defaults": [
+          1
+        ],
+        "ids": [
+          "phone_field"
+        ],
+        "path": [
+          "settings",
+          "content",
+          "phone_field"
+        ]
+      }
+    },
+    "placeholder_color": {
+      "lsdtb": "settings.style"
+    },
+    "placeholder_typography": {
+      "lsdtb": "settings.style"
+    },
+    "row_gap": {
+      "lsdtb": "settings.style"
+    },
+    "submit_background": {
+      "elementor": "self"
+    },
+    "submit_border": {
+      "elementor": "self"
+    },
+    "submit_border_radius": {
+      "elementor": "self"
+    },
+    "submit_color": {
+      "elementor": "self"
+    },
+    "submit_disabled_background": {
+      "elementor": "self"
+    },
+    "submit_disabled_color": {
+      "elementor": "self"
+    },
+    "submit_focus_outline": {
+      "elementor": "self"
+    },
+    "submit_height": {
+      "elementor": "self"
+    },
+    "submit_hover_background": {
+      "elementor": "self"
+    },
+    "submit_hover_border_color": {
+      "elementor": "self"
+    },
+    "submit_hover_color": {
+      "elementor": "self"
+    },
+    "submit_padding": {
+      "elementor": "self"
+    },
+    "submit_shadow_remove": {
+      "elementor": {
+        "boolean": "yes_empty",
+        "ids": [
+          "submit_shadow_remove"
+        ],
+        "path": [
+          "submit_shadow_remove"
+        ]
+      }
+    },
+    "submit_typography": {
+      "elementor": "self"
+    },
+    "submit_width": {
+      "elementor": "self"
+    },
+    "trigger_background": {
+      "elementor": "self"
+    },
+    "trigger_border": {
+      "elementor": "self"
+    },
+    "trigger_border_radius": {
+      "elementor": "self"
+    },
+    "trigger_color": {
+      "elementor": "self"
+    },
+    "trigger_disabled_background": {
+      "elementor": "self"
+    },
+    "trigger_disabled_color": {
+      "elementor": "self"
+    },
+    "trigger_focus_outline": {
+      "elementor": "self"
+    },
+    "trigger_height": {
+      "elementor": "self"
+    },
+    "trigger_hover_background": {
+      "elementor": "self"
+    },
+    "trigger_hover_border_color": {
+      "elementor": "self"
+    },
+    "trigger_hover_color": {
+      "elementor": "self"
+    },
+    "trigger_padding": {
+      "elementor": "self"
+    },
+    "trigger_shadow_remove": {
+      "elementor": {
+        "boolean": "yes_empty",
+        "ids": [
+          "trigger_shadow_remove"
+        ],
+        "path": [
+          "trigger_shadow_remove"
+        ]
+      }
+    },
+    "trigger_typography": {
+      "elementor": "self"
+    },
+    "trigger_width": {
+      "elementor": "self"
+    }
+  }
+}

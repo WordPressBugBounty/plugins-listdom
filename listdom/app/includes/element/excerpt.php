@@ -12,8 +12,17 @@ class LSD_Element_Excerpt extends LSD_Element_Content
         $this->label = esc_html__('Listing Excerpt', 'listdom');
     }
 
-    public function get($post_id, $limit = 15, $read_more = false, $full = false)
+    /**
+     * Forward excerpt options to the shared content renderer.
+     *
+     * @param mixed $post_id
+     * @param mixed $limit
+     * @param mixed $read_more
+     * @param mixed $full
+     * @param mixed $auto_p
+     */
+    public function get($post_id, $limit = 15, $read_more = false, $full = false, $auto_p = true)
     {
-        return $this->excerpt($post_id, $limit, $read_more, $full);
+        return $this->excerpt($post_id, $limit, $read_more, $full, $auto_p);
     }
 }

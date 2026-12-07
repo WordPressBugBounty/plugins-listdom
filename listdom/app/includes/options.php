@@ -819,6 +819,7 @@ class LSD_Options extends LSD_Base
                     'submission_tax_listdom-location_method' => 'checkboxes',
                     'submission_tax_listdom-feature_method' => 'checkboxes',
                     'submission_tax_listdom-tag_method' => 'textarea',
+                    'submission_featured_image_from_gallery' => 0,
                     'submission_term_builder_'.LSD_Base::TAX_CATEGORY => 'disabled',
                     'submission_term_builder_'.LSD_Base::TAX_LOCATION => 'disabled',
                     'submission_term_builder_'.LSD_Base::TAX_LABEL => 'disabled',

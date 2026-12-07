@@ -15,18 +15,6 @@ class LSD_Upgrade extends LSD_Base
 
     public function upgrade()
     {
-        if (!get_option('lsd_email_change_templates_seeded'))
-        {
-            LSD_Notifications_Security::split_email_change_templates();
-            foreach (['confirmation', 'requested', 'completed'] as $event) $this->seed_notification('lsd_user_email_change_' . $event);
-            update_option('lsd_email_change_templates_seeded', 1, false);
-        }
-        if (!get_option('lsd_totp_recovery_templates_seeded'))
-        {
-            LSD_Notifications_Security::split_totp_templates();
-            foreach (['requested', 'completed'] as $event) $this->seed_notification('lsd_user_totp_recovery_' . $event);
-            update_option('lsd_totp_recovery_templates_seeded', 1, false);
-        }
         $this->seed_default_notifications();
 
         $version = get_option('lsd_version', '1.0.0');
@@ -68,11 +56,45 @@ class LSD_Upgrade extends LSD_Base
 
     public function seed_default_notifications(): void
     {
-        if (get_option(self::DEFAULT_NOTIFICATIONS_SEEDED_OPTION)) return;
+        if (get_option(self::DEFAULT_NOTIFICATIONS_SEEDED_OPTION)
+            && get_option('lsd_email_change_templates_seeded')
+            && get_option('lsd_totp_recovery_templates_seeded')
+            && get_option(LSD_Notifications_Auth::SEEDED_OPTION)) return;
 
-        foreach (array_keys($this->default_notifications()) as $hook) $this->seed_notification($hook);
+        global $wpdb;
 
-        update_option(self::DEFAULT_NOTIFICATIONS_SEEDED_OPTION, 1, false);
+        // The first requests after activation can overlap after the post type is registered.
+        // Keep each site's template lookup and insertion in the same database lock.
+        $lock = 'lsd_notification_seed_' . md5(DB_NAME . ':' . $wpdb->options);
+        if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return;
+
+        try
+        {
+            (new LSD_Notifications_Auth())->seed();
+
+            if (!get_option('lsd_email_change_templates_seeded'))
+            {
+                LSD_Notifications_Security::split_email_change_templates();
+                foreach (['confirmation', 'requested', 'completed'] as $event) $this->seed_notification('lsd_user_email_change_' . $event);
+                update_option('lsd_email_change_templates_seeded', 1, false);
+            }
+            if (!get_option('lsd_totp_recovery_templates_seeded'))
+            {
+                LSD_Notifications_Security::split_totp_templates();
+                foreach (['requested', 'completed'] as $event) $this->seed_notification('lsd_user_totp_recovery_' . $event);
+                update_option('lsd_totp_recovery_templates_seeded', 1, false);
+            }
+
+            if (!get_option(self::DEFAULT_NOTIFICATIONS_SEEDED_OPTION))
+            {
+                foreach (array_keys($this->default_notifications()) as $hook) $this->seed_notification($hook);
+                update_option(self::DEFAULT_NOTIFICATIONS_SEEDED_OPTION, 1, false);
+            }
+        }
+        finally
+        {
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+        }
     }
 
     private function default_notifications(): array

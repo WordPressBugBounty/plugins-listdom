@@ -114,7 +114,7 @@ $custom_fields_mapping = isset($custom_fields_config['mapping']) ? sanitize_key(
         $valuesWrap.toggleClass('lsd-util-hide', choiceTypes.indexOf($type.val()) === -1);
 
         const $name = $row.find('.lsd-ix-custom-field-name');
-        const name = $.trim($name.val());
+        const name = String($name.val() ?? '').trim();
         const automaticName = $name.data('automatic-name');
         const selectedName = $row.find('.lsd-ix-custom-field-column option:selected').data('label') || '';
         if (!name || name === automaticName)

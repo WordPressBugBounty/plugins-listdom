@@ -63,7 +63,7 @@ class LSD_Auth extends LSD_Base
     {
         if (is_multisite() && function_exists('wp_is_site_initialized') && !wp_is_site_initialized(get_current_blog_id())) return;
         // Frontend callbacks may be the first request after an update or site switch.
-        if (get_option('lsd_settings') && (int) get_option('lsd_db_version', 0) < 4) LSD_Plugin_Hooks::db_update();
+        if (get_option('lsd_settings') && (int) get_option('lsd_db_version', 0) < self::DB_VERSION) LSD_Plugin_Hooks::db_update();
     }
 
     public static function context(string $form = 'login', string $role = '', string $redirect = '', bool $explicit = false): array
@@ -122,7 +122,7 @@ class LSD_Auth extends LSD_Base
         $data = LSD_Auth_State::read('view', $token);
         $result = self::$page_result;
         if (($result['token'] ?? '') === $token && !empty($result['data'])) $data = $result['data'];
-        if (is_user_logged_in() && !empty($data['context']['inline_passkey'])) return false;
+        if (is_user_logged_in() && (!empty($data['context']['inline_passkey']) || !empty($data['context']['inline_connections']))) return false;
         $dropdown = strtolower((string) ($atts['layout'] ?? '')) === 'dropdown';
         return $dropdown === !empty($data['context']['dropdown']);
     }
@@ -163,6 +163,7 @@ class LSD_Auth extends LSD_Base
         if ($token === '') wp_die(esc_html__('Enable cookies and try again.', 'listdom'));
         $return = $context['return'] ?? self::url('screen');
         if (!empty($context['inline_passkey'])) $return = explode('#', $return, 2)[0] . '#lsd-account-passkeys';
+        if (!empty($context['inline_connections'])) $return = explode('#', $return, 2)[0] . '#lsd-account-connections';
         wp_safe_redirect(add_query_arg('lsd_auth_flow', $token, self::local_url($return)));
         exit;
     }
@@ -177,7 +178,7 @@ class LSD_Auth extends LSD_Base
             $data = $error->get_error_data();
             wp_send_json(['success' => 0, 'message' => $message, 'countdown' => is_array($data) ? ($data['countdown'] ?? null) : null]);
         }
-        self::show(['stage' => 'message', 'message' => $message, 'error' => true], $context);
+        self::show(['stage' => 'message', 'message' => $message, 'error' => true, 'error_code' => $error->get_error_code()], $context);
     }
 
     public function route(): void
@@ -311,7 +312,7 @@ class LSD_Auth extends LSD_Base
             $result = self::complete((int) $linked['user_id'], $state['context'], $provider);
             self::failure($result, $state['context'], $provider);
         }
-        if (!LSD_Security::registration_allowed()) self::failure(new WP_Error('lsd_registration_disabled', __('Public registration is disabled. Sign in to an existing account to connect this identity.', 'listdom')), $state['context']);
+        if (!LSD_Security::registration_allowed()) self::failure(new WP_Error('lsd_registration_disabled', LSD_Auth_Accounts::enabled() ? __('Public registration is disabled. If you have an account, sign in with an existing method to connect this provider.', 'listdom') : __('Public registration is disabled. If you have an account, sign in with an existing method or contact the site administrator.', 'listdom')), $state['context']);
         if ($identity['email'] !== '' && email_exists($identity['email'])) self::failure(LSD_Auth_Registration::collision(), $state['context']);
         self::show(['stage' => 'register', 'identity' => $identity, 'config' => $state['config']], $state['context']);
     }

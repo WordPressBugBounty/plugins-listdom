@@ -1,0 +1,28 @@
+{
+ "domain": "messages",
+ "locale_data": {
+  "messages": {
+   "": {
+    "domain": "messages",
+    "lang": "hu_HU",
+    "plural-forms": "nplurals=2; plural=n != 1;"
+   },
+   "%d result": [
+    "%d találat",
+    "%d találat"
+   ],
+   "%d credit charged": [
+    "%d felszámított hitel",
+    "%d felszámított kredit"
+   ],
+   "%d credit remaining": [
+    "%d kredit fennmaradó",
+    "%d kredit maradt"
+   ],
+   "%d credit": [
+    "%d kredit",
+    "%d kredit"
+   ]
+  }
+ }
+}

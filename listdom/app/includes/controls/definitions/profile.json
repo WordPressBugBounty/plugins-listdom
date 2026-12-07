@@ -1,0 +1,894 @@
+{
+  "id": "profile",
+  "label": {
+    "text": "Profile"
+  },
+  "metadata": {
+    "category": "listdom"
+  },
+  "render": {
+    "contract": "legacy",
+    "wrapper": "builder"
+  },
+  "sections": {
+    "style": [
+      {
+        "id": "container_bg",
+        "label": {
+          "text": "Background Color"
+        },
+        "target": "profile.container_bg",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background-color",
+                "important": true
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_padding",
+        "overrides": {
+          "padding": {
+            "id": "container_padding",
+            "label": {
+              "text": "Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "profile.container_bg",
+            "type": "dimension",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "nativeCss": {
+                    "property": "padding",
+                    "value": "sides"
+                  },
+                  "default": {
+                    "unit": "px",
+                    "top": "",
+                    "right": "",
+                    "bottom": "",
+                    "left": "",
+                    "isLinked": true
+                  }
+                },
+                "type": "dimensions"
+              },
+              "bricks": {
+                "type": "dimensions",
+                "cssProperty": "padding"
+              }
+            },
+            "linkedFields": null
+          }
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "container_border",
+            "label": {
+              "text": "Container Border"
+            },
+            "target": "profile.container_bg",
+            "type": "border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "container_border_radius",
+            "label": {
+              "text": "Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "profile.container_bg",
+            "type": "dimension",
+            "units": [
+              "px",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "nativeCss": {
+                    "property": "border-radius",
+                    "value": "sides"
+                  },
+                  "default": {
+                    "unit": "px",
+                    "top": "",
+                    "right": "",
+                    "bottom": "",
+                    "left": "",
+                    "isLinked": true
+                  }
+                },
+                "type": "dimensions"
+              },
+              "bricks": {
+                "type": "dimensions",
+                "cssProperty": "border-radius"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "title_text_color",
+        "label": {
+          "text": "Title Text Color"
+        },
+        "target": "profile.title_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "title_typography",
+            "label": {
+              "text": "Heading Typography"
+            },
+            "target": "profile.title_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      },
+      {
+        "id": "name_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "profile.name_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "name_typography",
+            "label": {
+              "text": "Name Typography"
+            },
+            "target": "profile.name_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      },
+      {
+        "id": "job_title_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "profile.job_title_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "job_title_typography",
+            "label": {
+              "text": "Job Title Typography"
+            },
+            "target": "profile.job_title_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      },
+      {
+        "id": "count_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "profile.count_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "count_icon_color",
+        "label": {
+          "text": "Icon Color"
+        },
+        "target": "profile.count_icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-author-listing-count i": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "count_typography",
+            "label": {
+              "text": "Listing Count Typography"
+            },
+            "target": "profile.count_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      },
+      {
+        "id": "contact_info_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "profile.contact_info_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box .lsd-profile-information a": "color: {{VALUE}};",
+                "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box .lsd-profile-information div": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "contact_info_icon_color",
+        "label": {
+          "text": "Icon Color"
+        },
+        "target": "profile.contact_info_icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-information i": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "contact_info_social_icon_color",
+        "label": {
+          "text": "Social Icon Color"
+        },
+        "target": "profile.contact_info_social_icon_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "selectors": {
+                "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-details .lsd-profile-box .lsd-profile-socials ul li i": "color: {{VALUE}};"
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "id": "button_bg_color",
+        "label": {
+          "text": "Background Color"
+        },
+        "target": "profile.button_bg_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "background",
+                "important": true
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "background-color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "id": "button_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "profile.button_bg_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": {
+                "property": "color",
+                "important": true
+              },
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}} !important"
+        }
+      },
+      {
+        "preset": "compound_padding",
+        "overrides": {
+          "padding": {
+            "id": "button_padding",
+            "label": {
+              "text": "Padding"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "profile.button_bg_color",
+            "type": "dimension",
+            "units": [
+              "px",
+              "%",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "nativeCss": {
+                    "property": "padding",
+                    "value": "sides",
+                    "important": true
+                  },
+                  "default": {
+                    "unit": "px",
+                    "top": "",
+                    "right": "",
+                    "bottom": "",
+                    "left": "",
+                    "isLinked": true
+                  }
+                },
+                "type": "dimensions"
+              },
+              "bricks": {
+                "type": "dimensions",
+                "cssProperty": "padding"
+              }
+            },
+            "linkedFields": null
+          }
+        }
+      },
+      {
+        "preset": "compound_border",
+        "overrides": {
+          "border": {
+            "id": "button_border",
+            "label": {
+              "text": "Button Border"
+            },
+            "target": "profile.button_bg_color",
+            "type": "border",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      },
+      {
+        "preset": "compound_corner_radius",
+        "overrides": {
+          "radius": {
+            "id": "button_border_radius",
+            "label": {
+              "text": "Border Radius"
+            },
+            "responsive": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "target": "profile.button_bg_color",
+            "type": "dimension",
+            "units": [
+              "px",
+              "em"
+            ],
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "nativeCss": {
+                    "property": "border-radius",
+                    "value": "sides",
+                    "important": true
+                  },
+                  "default": {
+                    "unit": "px",
+                    "top": "",
+                    "right": "",
+                    "bottom": "",
+                    "left": "",
+                    "isLinked": true
+                  }
+                },
+                "type": "dimensions"
+              },
+              "bricks": {
+                "type": "dimensions",
+                "cssProperty": "border-radius"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "bio_text_color",
+        "label": {
+          "text": "Text Color"
+        },
+        "target": "profile.bio_text_color",
+        "type": "color",
+        "nativeFormat": {
+          "elementor": {
+            "field": {
+              "nativeCss": "color",
+              "default": ""
+            }
+          }
+        },
+        "css": {
+          "property": "color",
+          "value": "{{VALUE}}"
+        }
+      },
+      {
+        "preset": "compound_typography",
+        "overrides": {
+          "typography": {
+            "id": "bio_typography",
+            "label": {
+              "text": "Biography Typography"
+            },
+            "target": "profile.bio_text_color",
+            "type": "typography",
+            "nativeFormat": {
+              "elementor": {
+                "field": {
+                  "selector": "@target"
+                }
+              }
+            },
+            "responsive": null
+          }
+        }
+      }
+    ]
+  },
+  "ui": {
+    "elementor": {
+      "groups": {
+        "container": {
+          "id": "section_profile_section",
+          "label": {
+            "text": "Container"
+          }
+        },
+        "name": {
+          "id": "section_author_name",
+          "label": {
+            "text": "Author Name"
+          }
+        },
+        "job": {
+          "id": "section_job_title",
+          "label": {
+            "text": "Job Title"
+          }
+        },
+        "count": {
+          "id": "section_count",
+          "label": {
+            "text": "Listing Count"
+          }
+        },
+        "contact": {
+          "id": "section_contact_info",
+          "label": {
+            "text": "Contact Info"
+          }
+        },
+        "button": {
+          "id": "section_button",
+          "label": {
+            "text": "Button"
+          }
+        },
+        "bio": {
+          "id": "section_bio",
+          "label": {
+            "text": "Bio"
+          }
+        }
+      }
+    }
+  },
+  "targets": {
+    "profile.container_bg": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box"
+      ]
+    },
+    "profile.title_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-title"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-profile-title"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-profile-title"
+      ]
+    },
+    "profile.name_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-name"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-profile-name"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-profile-name"
+      ]
+    },
+    "profile.job_title_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-job-title"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-job-title"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-job-title"
+      ]
+    },
+    "profile.count_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-author-listing-count span"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-author-listing-count span"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-author-listing-count span"
+      ]
+    },
+    "profile.button_bg_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-message-modal-button"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-message-modal-button"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-message-modal-button"
+      ]
+    },
+    "profile.bio_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box p.lsd-profile-bio"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-profile-bio"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-profile-bio"
+      ]
+    },
+    "profile.count_icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-author-listing-count i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-author-listing-count i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-author-listing-count i"
+      ]
+    },
+    "profile.contact_info_text_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box .lsd-profile-information a",
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-wrapper .lsd-profile-details .lsd-profile-box .lsd-profile-information div"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-profile-information a",
+        "{{WRAPPER}} .lsd-profile-information > div"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-profile-information a",
+        "{{WRAPPER}} .lsd-profile-information > div"
+      ]
+    },
+    "profile.contact_info_icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-information i"
+      ],
+      "bricks": [
+        "{{WRAPPER}}  .lsd-profile-information i"
+      ],
+      "block": [
+        "{{WRAPPER}}  .lsd-profile-information i"
+      ]
+    },
+    "profile.contact_info_social_icon_color": {
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-profile-shortcode .lsd-profile-details .lsd-profile-box .lsd-profile-socials ul li i"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsd-profile-socials i"
+      ],
+      "block": [
+        "{{WRAPPER}} .lsd-profile-socials i"
+      ]
+    }
+  },
+  "uiAssignments": {
+    "elementor": {
+      "container": [
+        "container_bg",
+        "container_padding",
+        "container_border",
+        "container_border_radius",
+        "title_text_color",
+        "title_typography"
+      ],
+      "name": [
+        "name_text_color",
+        "name_typography"
+      ],
+      "job": [
+        "job_title_text_color",
+        "job_title_typography"
+      ],
+      "count": [
+        "count_text_color",
+        "count_icon_color",
+        "count_typography"
+      ],
+      "contact": [
+        "contact_info_text_color",
+        "contact_info_icon_color",
+        "contact_info_social_icon_color"
+      ],
+      "button": [
+        "button_bg_color",
+        "button_text_color",
+        "button_padding",
+        "button_border",
+        "button_border_radius"
+      ],
+      "bio": [
+        "bio_text_color",
+        "bio_typography"
+      ]
+    }
+  },
+  "compatibility": {
+    "bio_text_color": {
+      "elementor": "self"
+    },
+    "bio_typography": {
+      "elementor": "self"
+    },
+    "button_bg_color": {
+      "elementor": "self"
+    },
+    "button_border": {
+      "elementor": "self"
+    },
+    "button_border_radius": {
+      "elementor": "self"
+    },
+    "button_padding": {
+      "elementor": "self"
+    },
+    "button_text_color": {
+      "elementor": "self"
+    },
+    "contact_info_icon_color": {
+      "elementor": "self"
+    },
+    "contact_info_social_icon_color": {
+      "elementor": "self"
+    },
+    "contact_info_text_color": {
+      "elementor": "self"
+    },
+    "container_bg": {
+      "elementor": "self"
+    },
+    "container_border": {
+      "elementor": "self"
+    },
+    "container_border_radius": {
+      "elementor": "self"
+    },
+    "container_padding": {
+      "elementor": "self"
+    },
+    "count_icon_color": {
+      "elementor": "self"
+    },
+    "count_text_color": {
+      "elementor": "self"
+    },
+    "count_typography": {
+      "elementor": "self"
+    },
+    "job_title_text_color": {
+      "elementor": "self"
+    },
+    "job_title_typography": {
+      "elementor": "self"
+    },
+    "name_text_color": {
+      "elementor": "self"
+    },
+    "name_typography": {
+      "elementor": "self"
+    },
+    "title_text_color": {
+      "elementor": "self"
+    },
+    "title_typography": {
+      "elementor": "self"
+    }
+  }
+}

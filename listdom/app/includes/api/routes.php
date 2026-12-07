@@ -110,6 +110,30 @@ class LSD_API_Routes extends LSD_API
             'permission_callback' => [$profile, 'permission'],
         ]);
 
+        register_rest_route($this->namespace, 'account/deletion-request', [
+            'methods' => 'POST',
+            'callback' => [$profile, 'deletion_request'],
+            'permission_callback' => [$profile, 'permission'],
+        ]);
+
+        register_rest_route($this->namespace, 'privacy-policy', [
+            'methods' => 'GET',
+            'callback' => [$profile, 'privacy_policy'],
+            'permission_callback' => [$profile, 'guest'],
+        ]);
+
+        $moderation = new LSD_API_Controllers_Moderation();
+        register_rest_route($this->namespace, 'moderation/report', [
+            'methods' => 'POST',
+            'callback' => [$moderation, 'report'],
+            'permission_callback' => [$moderation, 'permission'],
+        ]);
+        register_rest_route($this->namespace, 'moderation/blocked', [
+            ['methods' => 'GET', 'callback' => [$moderation, 'blocked'], 'permission_callback' => [$moderation, 'permission']],
+            ['methods' => 'POST', 'callback' => [$moderation, 'block'], 'permission_callback' => [$moderation, 'permission']],
+            ['methods' => 'DELETE', 'callback' => [$moderation, 'unblock'], 'permission_callback' => [$moderation, 'permission']],
+        ]);
+
         // Taxonomies Controller
         $taxonomies = new LSD_API_Controllers_Taxonomies();
 

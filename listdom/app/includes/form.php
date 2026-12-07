@@ -144,7 +144,7 @@ class LSD_Form extends LSD_Base
         $required = isset($args['required']) && $args['required'];
 
         return '<select name="' . (isset($args['name']) ? esc_attr($args['name']) : '') . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : '') . '" ' . trim($attributes) . ' ' . ($required ? 'required' : '') . '>
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -241,7 +241,7 @@ class LSD_Form extends LSD_Base
         foreach ($fonts as $font => $code) $options .= '<option value="' . esc_attr($font) . '" ' . ((isset($args['value']) and $args['value'] == $font) ? 'selected="selected"' : '') . '>' . esc_html($font) . '</option>';
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-iconpicker') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -472,7 +472,7 @@ class LSD_Form extends LSD_Base
         foreach ($styles as $code => $label) $options .= '<option value="' . esc_attr($code) . '" ' . ((isset($args['value']) and $args['value'] == $code) ? 'selected="selected"' : '') . '>' . esc_html($label) . '</option>';
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-mapstyle') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -492,7 +492,7 @@ class LSD_Form extends LSD_Base
         foreach ($fonts as $code => $font) $options .= '<option value="' . esc_attr($code) . '" ' . ((isset($args['value']) and $args['value'] == $code) ? 'selected="selected"' : '') . '>' . esc_html($font['label']) . '</option>';
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-font-picker') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -538,7 +538,7 @@ class LSD_Form extends LSD_Base
         foreach ($shortcodes as $shortcode) $options .= '<option value="' . esc_attr($shortcode->ID) . '" ' . ((isset($args['value']) and $args['value'] == $shortcode->ID) ? 'selected="selected"' : '') . '>' . esc_html($shortcode->post_title) . '</option>';
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-shortcode') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -570,7 +570,7 @@ class LSD_Form extends LSD_Base
         foreach ($listings as $listing) $options .= '<option value="' . esc_attr($listing->ID) . '" ' . ((isset($args['value']) and $args['value'] == $listing->ID) ? 'selected="selected"' : '') . '>' . esc_html($listing->post_title) . '</option>';
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-listing') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -683,7 +683,7 @@ class LSD_Form extends LSD_Base
         }
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-search') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -718,7 +718,7 @@ class LSD_Form extends LSD_Base
         }
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-currency') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -744,7 +744,7 @@ class LSD_Form extends LSD_Base
         }
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-package') . '">
-            ' . $options . '                       
+            ' . $options . '
         </select>';
     }
 
@@ -981,7 +981,7 @@ class LSD_Form extends LSD_Base
 
         return '<select name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-franchise-dropdown') . '">
             <option value="0" ' . ((isset($args['value']) and $args['value'] == '') ? 'selected="selected"' : '') . '>' . ((isset($args['empty_label']) and trim($args['empty_label'])) ? esc_html($args['empty_label']) : '-----') . '</option>
-            ' . self::franchiseOptions($args) . '                    
+            ' . self::franchiseOptions($args) . '
         </select>';
     }
 
@@ -1070,10 +1070,10 @@ class LSD_Form extends LSD_Base
     }
 
     /**
-     * Renders the chain toggle button for multi-value controls.
+     * Check whether all values in a multi-side control match.
      *
-     * @param string $id
-     * @return string
+     * @param array $values
+     * @return bool
      */
     private static function are_multi_values_linked(array $values): bool
     {
@@ -1085,6 +1085,13 @@ class LSD_Form extends LSD_Base
         return count(array_unique($normalized, SORT_STRING)) <= 1;
     }
 
+    /**
+     * Render the shared chain toggle for multi-value controls.
+     *
+     * @param string $id Toggle ID.
+     * @param bool $linked Whether the current values match.
+     * @return string Chain button markup.
+     */
     public static function chain_button(string $id, bool $linked = true): string
     {
         $id_attr = esc_attr($id);
@@ -1263,6 +1270,7 @@ class LSD_Form extends LSD_Base
     {
         if (!count($args)) return '';
 
+        // Prepare linked row and column values.
         $id   = sanitize_key($args['id'] ?? 'lsd_multi_number_chain');
         $name = $args['name'] ?? $id;
         $labels = isset($args['labels']) && is_array($args['labels']) ? $args['labels'] : [];
@@ -1293,6 +1301,7 @@ class LSD_Form extends LSD_Base
 
         $is_linked = self::are_multi_values_linked([$row_value, $column_value]);
 
+        // Render both inputs with their chain toggle.
         return sprintf(
             '<div class="lsd-gap-wrapper" data-lsd-gap-wrapper="%s">
                 <div class="lsd-multi-field-group" data-lsd-multi-field>
@@ -1326,12 +1335,92 @@ class LSD_Form extends LSD_Base
         );
     }
 
+    /**
+     * Render linked corner inputs with their existing saved keys.
+     *
+     * @param array $args Field name, ID, and saved values.
+     * @param array $corners Saved keys mapped to corner labels.
+     * @param mixed $fallback Legacy uniform radius for unset corners.
+     * @param string $wrapper Form wrapper classes.
+     * @return string Four editable corner values and a chain toggle.
+     */
+    private static function radius_fields(array $args, array $corners, $fallback = '', string $wrapper = 'lsd-border-radius-wrapper lsd-flex-2'): string
+    {
+        // Build the four saved corner inputs.
+        $id = $args['id'] ?? 'lsd_corner_radius';
+        $name = $args['name'] ?? 'corner_radius';
+        $value = is_array($args['value'] ?? null) ? $args['value'] : [];
+        $values = [];
+        $fields = '';
+        $marks = ['TL', 'TR', 'BR', 'BL'];
+        $index = 0;
+
+        foreach ($corners as $key => $label)
+        {
+            $field_id = $id . '_' . $key;
+            $values[$key] = isset($value[$key]) && $value[$key] !== '' ? $value[$key] : $fallback;
+            $fields .= '<div class="lsd-border-radius-' . esc_attr(str_replace('_', '-', $key)) . '">'
+                . self::label(['class' => 'lsd-fields-label-tiny', 'title' => $marks[$index++],
+                    'for' => $field_id, 'attributes' => ['title' => $label]])
+                . self::text(['class' => 'lsd-admin-input', 'id' => $field_id,
+                    'name' => $name . '[' . $key . ']', 'value' => $values[$key],
+                    'attributes' => ['aria-label' => $label]])
+                . '</div>';
+        }
+
+        return '<div class="' . esc_attr($wrapper) . '">'
+            . '<div class="lsd-multi-field-group" data-lsd-multi-field>'
+            . '<div class="lsd-fields">' . $fields . '</div>'
+            . self::chain_button($id . '_radius', self::are_multi_values_linked($values))
+            . '</div></div>';
+    }
+
+    /**
+     * Render the Template Builder's four saved corner values.
+     *
+     * @param array $args Field name, shape, and saved values.
+     * @return string Linked corner inputs.
+     */
+    public static function corner_radius(array $args): string
+    {
+        $shape = array_column($args['valueShape'] ?? [], null, 'id');
+        $corners = [];
+        foreach (['top', 'right', 'bottom', 'left'] as $side)
+        {
+            $label = $shape[$side]['label'] ?? ['text' => ucfirst($side)];
+            $corners[$side] = LSD_Controls_Labels::text($label);
+        }
+
+        return self::radius_fields($args, $corners, '', 'lsd-corner-radius-wrapper lsd-border-radius-wrapper lsd-flex-2');
+    }
+
+    /**
+     * Render legacy and canonical border values with one four-corner radius group.
+     *
+     * @param array $args Field name, shape, and saved values.
+     * @return string Border inputs with saved keys preserved.
+     */
     public static function border(array $args): string
     {
         $id = $args['id'] ?? 'lsd_border';
         $name = $args['name'] ?? 'border';
         $value = $args['value'] ?? [];
         if (!is_array($value)) $value = is_numeric($value) ? ['radius' => $value] : [];
+        $shape = array_column($args['valueShape'] ?? [], null, 'id');
+
+        // Canonical dimensions accept units; legacy border fields retain their number input.
+        $dimension = static function (array $input) use ($shape): string
+        {
+            return $shape ? LSD_Form::text($input) : LSD_Form::number($input);
+        };
+        $args['value'] = $value;
+        $corners = self::radius_fields($args, [
+            'radius_top_left' => __('Top Left', 'listdom'),
+            'radius_top_right' => __('Top Right', 'listdom'),
+            'radius_bottom_right' => __('Bottom Right', 'listdom'),
+            'radius_bottom_left' => __('Bottom Left', 'listdom'),
+        ], $value['radius'] ?? 0);
+        $hidden = !isset($value['style']) || in_array($value['style'], ['', 'none'], true) ? ' lsd-util-hide' : '';
 
         $is_linked = self::are_multi_values_linked([
             $value['top'] ?? 0,
@@ -1341,7 +1430,7 @@ class LSD_Form extends LSD_Base
         ]);
 
         return '<div class="lsd-border-wrapper">
-            <div class="lsd-border-width-wrapper lsd-flex-2">
+            <div class="lsd-border-width-wrapper lsd-flex-2' . $hidden . '">
                 <div class="lsd-multi-field-group" data-lsd-multi-field>
                     <div class="lsd-fields">
                         <div class="lsd-border-width-top">
@@ -1350,7 +1439,7 @@ class LSD_Form extends LSD_Base
                                 'title' => esc_html__('Top', 'listdom'),
                                 'for' => $id.'_top'
                             ]).'
-                            '.LSD_Form::number([
+                            '.$dimension([
                                 'class' => 'lsd-admin-input',
                                 'id' => $id.'_top',
                                 'name' => $name.'[top]',
@@ -1369,7 +1458,7 @@ class LSD_Form extends LSD_Base
                                 'title' => esc_html__('Right', 'listdom'),
                                 'for' => $id.'_right'
                             ]).'
-                            '.LSD_Form::number([
+                            '.$dimension([
                                 'class' => 'lsd-admin-input',
                                 'id' => $id.'_right',
                                 'name' => $name.'[right]',
@@ -1388,7 +1477,7 @@ class LSD_Form extends LSD_Base
                                 'title' => esc_html__('Bottom', 'listdom'),
                                 'for' => $id.'_bottom'
                             ]).'
-                            '.LSD_Form::number([
+                            '.$dimension([
                                 'class' => 'lsd-admin-input',
                                 'id' => $id.'_bottom',
                                 'name' => $name.'[bottom]',
@@ -1407,7 +1496,7 @@ class LSD_Form extends LSD_Base
                                 'title' => esc_html__('Left', 'listdom'),
                                 'for' => $id.'_left'
                             ]).'
-                            '.LSD_Form::number([
+                            '.$dimension([
                                 'class' => 'lsd-admin-input',
                                 'id' => $id.'_left',
                                 'name' => $name.'[left]',
@@ -1424,25 +1513,6 @@ class LSD_Form extends LSD_Base
                     '.LSD_Form::chain_button($id.'_border', $is_linked).'
                 </div>
             </div>
-            <div class="lsd-border-radius-wrapper lsd-flex-1">
-                '.LSD_Form::label([
-                    'class' => 'lsd-fields-label-tiny',
-                    'title' => esc_html__('Border Radius', 'listdom'),
-                    'for' => $id.'_radius'
-                ]).'
-                '.LSD_Form::number([
-                    'class' => 'lsd-admin-input',
-                    'id' => $id.'_radius',
-                    'name' => $name.'[radius]',
-                    'placeholder' => esc_attr__('Radius', 'listdom'),
-                    'attributes' => [
-                        'min' => 0,
-                        'max' => 50,
-                        'increment' => 1
-                    ],
-                    'value' => $value['radius'] ?? 0
-                ]).'
-            </div>
             <div class="lsd-border-style-wrapper lsd-flex-1">
                 '.LSD_Form::label([
                     'class' => 'lsd-fields-label-tiny',
@@ -1453,7 +1523,7 @@ class LSD_Form extends LSD_Base
                     'class' => 'lsd-admin-input',
                     'id' => $id.'_style',
                     'name' => $name.'[style]',
-                    'options' => [
+                    'options' => $shape['style']['options'] ?? [
                         'none' => esc_html__('None', 'listdom'),
                         'solid' => esc_html__('Solid', 'listdom'),
                         'dashed' => esc_html__('Dashed', 'listdom'),
@@ -1463,7 +1533,7 @@ class LSD_Form extends LSD_Base
                     'value' => $value['style'] ?? 'none'
                 ]).'
             </div>
-            <div class="lsd-border-color-wrapper lsd-flex-1">
+            <div class="lsd-border-color-wrapper' . $hidden . '">
                 '.LSD_Form::label([
                 'class' => 'lsd-fields-label-tiny',
                 'title' => esc_html__('Color', 'listdom'),
@@ -1475,11 +1545,24 @@ class LSD_Form extends LSD_Base
                 'value' => $value['color'] ?? ''
             ]).'
             </div>
+            ' . $corners . '
         </div>';
+    }
+
+    /**
+     * Reuse the linked four-side inputs for border widths.
+     *
+     * @param array $args
+     * @return string
+     */
+    public static function border_width(array $args): string
+    {
+        return self::padding($args);
     }
 
     public static function padding(array $args): string
     {
+        // Prepare saved side values and linked state.
         $id = $args['id'] ?? 'lsd_padding';
         $name = $args['name'] ?? 'padding';
         $value = isset($args['value']) && is_array($args['value']) ? $args['value'] : [];
@@ -1491,6 +1574,7 @@ class LSD_Form extends LSD_Base
             $value['left'] ?? 0,
         ]);
 
+        // Render the four side inputs.
         return '<div class="lsd-padding-wrapper">
             <div class="lsd-padding-width-wrapper lsd-flex-1">
                 <div class="lsd-multi-field-group" data-lsd-multi-field>
@@ -1574,13 +1658,58 @@ class LSD_Form extends LSD_Base
         </div>';
     }
 
+    /**
+     * Render linked margin inputs while retaining legacy text values.
+     *
+     * @param array $args
+     * @return string
+     */
+    public static function margin(array $args): string
+    {
+        // Older CTA layouts used the fallback text input for this control.
+        if (isset($args['value']) && is_string($args['value']) && $args['value'] !== '') return self::text($args);
+        $id = $args['id'] ?? 'lsd_margin';
+        $name = $args['name'] ?? 'margin';
+        $value = isset($args['value']) && is_array($args['value']) ? $args['value'] : [];
+
+        // Build one input per side using the existing linked-field layout.
+        $labels = [
+            'top' => esc_html__('Top', 'listdom'),
+            'right' => esc_html__('Right', 'listdom'),
+            'bottom' => esc_html__('Bottom', 'listdom'),
+            'left' => esc_html__('Left', 'listdom'),
+        ];
+
+        $fields = '';
+        foreach ($labels as $side => $label)
+        {
+            $field_id = $id . '_' . $side;
+            $fields .= '<div class="lsd-padding-' . esc_attr($side) . '">'
+                . self::label(['class' => 'lsd-fields-label-tiny', 'title' => $label, 'for' => $field_id])
+                . self::number([
+                    'class' => 'lsd-admin-input', 'id' => $field_id, 'name' => $name . '[' . $side . ']',
+                    'placeholder' => $label, 'attributes' => ['step' => 1], 'value' => $value[$side] ?? 0,
+                ]) . '</div>';
+        }
+
+        $linked = self::are_multi_values_linked([
+            $value['top'] ?? 0, $value['right'] ?? 0, $value['bottom'] ?? 0, $value['left'] ?? 0,
+        ]);
+
+        return '<div class="lsd-padding-wrapper"><div class="lsd-padding-width-wrapper lsd-flex-1">'
+            . '<div class="lsd-multi-field-group" data-lsd-multi-field><div class="lsd-fields">'
+            . $fields . '</div>' . self::chain_button($id . '_margin', $linked) . '</div></div></div>';
+    }
+
     public static function typography(array $args): string
     {
+        // Prepare the supported font fields.
         $id = $args['id'] ?? 'lsd_typography';
         $name = $args['name'] ?? 'typography';
         $include = isset($args['include']) && is_array($args['include']) ? $args['include'] : [];
         $value = isset($args['value']) && is_array($args['value']) ? $args['value'] : [];
 
+        // Build the family, weight, and alignment row.
         $row1 =
             (!$include || in_array('family', $include) ? '<div class="lsd-typography-family-wrapper lsd-flex-2">
                 '.LSD_Form::label([
@@ -1643,6 +1772,7 @@ class LSD_Form extends LSD_Base
                 ]).'
             </div>' : '' );
 
+        // Build size and line height inputs.
         $row2 =
             (!$include || in_array('size', $include) ? '<div class="lsd-typography-size-wrapper lsd-flex-1">'.
                 LSD_Form::label([
@@ -1673,9 +1803,27 @@ class LSD_Form extends LSD_Base
                 ]).'
             </div>' : '' );
 
+        // Add fields from the canonical value shape.
+        $extras = '';
+        foreach ($args['valueShape'] ?? [] as $field)
+        {
+            $key = $field['id'];
+            if (in_array($key, ['family', 'weight', 'size', 'line_height'], true)) continue;
+            $input = [
+                'class' => 'lsd-admin-input', 'id' => $id . '_' . $key,
+                'name' => $name . '[' . $key . ']', 'value' => $value[$key] ?? '',
+            ];
+            if ($field['type'] === 'choice') $input['options'] = $field['options'];
+            $extras .= '<div class="lsd-typography-' . esc_attr($key) . '-wrapper lsd-flex-1">'
+                . LSD_Form::label(['class' => 'lsd-fields-label-tiny', 'title' => $field['label']['text'], 'for' => $input['id']])
+                . ($field['type'] === 'choice' ? LSD_Form::select($input) : LSD_Form::text($input))
+                . '</div>';
+        }
+
         return '<div class="lsd-typography-wrapper">'
             . ($row1 ? '<div class="lsd-typography-row">' . $row1 . '</div>' : '')
             . ($row2 ? '<div class="lsd-typography-row">' . $row2 . '</div>' : '')
+            . ($extras ? '<div class="lsd-typography-row">' . $extras . '</div>' : '')
             . '</div>';
     }
 
