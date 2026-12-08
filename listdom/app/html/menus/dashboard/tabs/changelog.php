@@ -3,6 +3,12 @@
 defined('ABSPATH') || die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v6.6.1 <span>December 6th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Enabled the compact admin menu and the built-in Listdom payment engine by default on new installations.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed duplicate default email notification templates on new installations.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed the selected menu item on the Notification Logs screen and removed duplicate separators in the compact admin menu.', 'listdom'); ?></li>
+    </ul>
     <h2>v6.6.0 <span>December 6th, 2026</span></h2>
     <ul class="lsd-changelog">
         <li><?php esc_html_e('Added contact inquiries to Listdom Free, with received and sent inquiries available in the Frontend Dashboard.', 'listdom'); ?></li>

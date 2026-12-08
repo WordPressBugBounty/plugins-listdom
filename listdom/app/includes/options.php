@@ -336,6 +336,17 @@ class LSD_Options extends LSD_Base
         return $addon ? ($addons[$addon] ?? []) : $addons;
     }
 
+    /**
+     * Defaults stored at activation for a new installation.
+     */
+    public static function installation_defaults(): array
+    {
+        return [
+            'lsd_payments' => ['listdom' => 1],
+            'lsd_settings' => array_replace(self::defaults(), ['compact_menu' => 1]),
+        ];
+    }
+
     public static function defaults($option = 'settings')
     {
         switch ($option)

@@ -5,7 +5,7 @@ Tags: business directory, listings, classifieds, local business directory, class
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 6.6.0
+Stable tag: 6.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -412,6 +412,11 @@ You can translate Listdom using translation plugins like Loco Translate or by cr
 17. Guided Setup and Directory Health Checklist
 
 == Changelog ==
+
+= 6.6.1 =
+* Enabled the compact admin menu and the built-in Listdom payment engine by default on new installations.
+* Fixed duplicate default email notification templates on new installations.
+* Fixed the selected menu item on the Notification Logs screen and removed duplicate separators in the compact admin menu.
 
 = 6.6.0 =
 * Added contact inquiries to Listdom Free, with received and sent inquiries available in the Frontend Dashboard.

@@ -80,13 +80,18 @@ class LSD_Plugin_Hooks
      */
     public function install(int $blog_id = 1)
     {
-        // Mark new installations before settings are seeded; upgrades keep legacy registration.
-        if (!get_option('lsd_settings')) LSD_Security::upgrade();
+        $stored_settings = get_option('lsd_settings');
 
-        // Default Settings
-        $settings = LSD_Options::defaults();
-        if (!get_option('lsd_installed_at') && !get_option('lsd_version')) $settings['compact_menu'] = 1;
-        add_option('lsd_settings', $settings);
+        // Mark new installations before settings are seeded; upgrades keep legacy registration.
+        if (!$stored_settings) LSD_Security::upgrade();
+
+        if ($stored_settings === false && !get_option('lsd_installed_at') && !get_option('lsd_version'))
+        {
+            foreach (LSD_Options::installation_defaults() as $option => $defaults) add_option($option, $defaults);
+            LSD_Options::clear_settings_cache();
+            LSD_Payments_Engine::clear_cache();
+        }
+        else add_option('lsd_settings', LSD_Options::defaults());
 
         // Installed Version
         add_option('lsd_version', LSD_VERSION);

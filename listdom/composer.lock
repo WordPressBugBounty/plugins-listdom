@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "535ad8e1cce1bc81caa4bb79c01ab170",
+    "content-hash": "5f4c3f1786a7dacb4ea1293e4f8f6ce1",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2212,16 +2212,16 @@
         },
         {
             "name": "webilia/wp",
-            "version": "v1.2.4",
+            "version": "v1.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/wp.git",
-                "reference": "997de50548ca392f52ed29c882a711aac395704f"
+                "reference": "1d247cdcf52358dcd01ff623210e68d4f0d2a4a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/wp/zipball/997de50548ca392f52ed29c882a711aac395704f",
-                "reference": "997de50548ca392f52ed29c882a711aac395704f",
+                "url": "https://api.github.com/repos/webilia/wp/zipball/1d247cdcf52358dcd01ff623210e68d4f0d2a4a0",
+                "reference": "1d247cdcf52358dcd01ff623210e68d4f0d2a4a0",
                 "shasum": ""
             },
             "require": {
@@ -2261,9 +2261,9 @@
             "description": "A handy set of libraries for WordPress developments.",
             "support": {
                 "issues": "https://github.com/webilia/wp/issues",
-                "source": "https://github.com/webilia/wp/tree/v1.2.4"
+                "source": "https://github.com/webilia/wp/tree/v1.2.6"
             },
-            "time": "2026-12-02T14:57:28+00:00"
+            "time": "2026-12-07T02:35:35+00:00"
         }
     ],
     "packages-dev": [

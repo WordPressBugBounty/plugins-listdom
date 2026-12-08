@@ -371,9 +371,9 @@
             'dev_requirement' => false,
         ),
         'webilia/wp' => array(
-            'pretty_version' => 'v1.2.4',
-            'version' => '1.2.4.0',
-            'reference' => '997de50548ca392f52ed29c882a711aac395704f',
+            'pretty_version' => 'v1.2.6',
+            'version' => '1.2.6.0',
+            'reference' => '1d247cdcf52358dcd01ff623210e68d4f0d2a4a0',
             'type' => 'library',
             'install_path' => __DIR__ . '/../webilia/wp',
             'aliases' => array(),

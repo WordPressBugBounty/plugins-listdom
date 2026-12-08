@@ -3,7 +3,7 @@
  * Plugin Name: Listdom: Agent-Ready Business Directory & Classified Ads
  * Plugin URI: https://listdom.net
  * Description: Listdom is a powerful yet easy-to-use tool for listing anything on your website. It offers modern, responsive skins such as List, Grid, Map, and Masonry to showcase your content beautifully.
- * Version: 6.6.0
+ * Version: 6.6.1
  * Author: Webilia
  * Author URI: https://webilia.com/
  * Requires at least: 5.0

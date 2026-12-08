@@ -1049,8 +1049,11 @@ class Boot extends Base
         wp_enqueue_style('webilia-wp-demo-import', $ui_url . '/dist/wordpress/css/demo-import.css',
             ['webilia-ui-v1-demo-import'], \Webilia\UI\Version::VALUE);
         $handle = 'webilia-wp-demo-import';
-        wp_enqueue_script($handle, rtrim($this->base_url, '/') . '/assets/js/demo-import.js',
-            ['jquery', 'webilia-ui-v1-demo-import', 'webilia-ui-v1-modal'], \Webilia\WP\Version::VALUE, true);
+        $script = '/assets/js/demo-import.js';
+        // Refresh the adapter when its content changes, including within the same package version.
+        $version = hash_file('sha256', dirname(__DIR__, 2) . $script) ?: \Webilia\WP\Version::VALUE;
+        wp_enqueue_script($handle, rtrim($this->base_url, '/') . $script,
+            ['jquery', 'webilia-ui-v1-demo-import', 'webilia-ui-v1-modal'], $version, true);
         wp_localize_script($handle, 'webiliaWPImportLabels', $this->js_translations());
         // Product builds scope PHP/UI symbols; the WP adapter remains a shared asset.
         wp_localize_script($handle, 'webiliaWPImportConfig', [
@@ -1416,6 +1419,7 @@ class Boot extends Base
             'batch_stage_customizer' => __('Customizer', $this->text_domain()),
             'batch_stage_finalize' => __('Finalizing', $this->text_domain()),
             'progress' => __('%1$s: %2$d/%3$d processed; %4$d successful, %5$d skipped, %6$d failed.', $this->text_domain()),
+            'batch_progress' => __('%1$s batch: %2$d successful, %3$d skipped, %4$d failed.', $this->text_domain()),
             'pending' => __('A demo import is pending.', $this->text_domain()),
             'discarded' => __('Pending import discarded. Previously imported content was kept.', $this->text_domain()),
             'error_connection' => __('The request failed. Check your connection and server logs, then Resume.', $this->text_domain()),
@@ -1446,7 +1450,7 @@ class Boot extends Base
             'log_running_post_import' => esc_html__('Running post-import tasks.', $this->text_domain()),
             'log_plugin_failed' => esc_html__('Plugin installation failed: %s', $this->text_domain()),
             'log_content_failed' => esc_html__('Content import failed: %s', $this->text_domain()),
-            'log_content_success' => esc_html__('Content import completed successfully.', $this->text_domain()),
+            'log_content_success' => esc_html__('Content import finished.', $this->text_domain()),
             'log_import_started' => esc_html__('Import started for "%s".', $this->text_domain()),
             'log_plugin_step_completed' => esc_html__('Plugin installation step completed.', $this->text_domain()),
             'log_content_started' => esc_html__('Starting content import for "%s".', $this->text_domain()),

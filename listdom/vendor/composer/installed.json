@@ -2317,17 +2317,17 @@
         },
         {
             "name": "webilia/wp",
-            "version": "v1.2.4",
-            "version_normalized": "1.2.4.0",
+            "version": "v1.2.6",
+            "version_normalized": "1.2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/wp.git",
-                "reference": "997de50548ca392f52ed29c882a711aac395704f"
+                "reference": "1d247cdcf52358dcd01ff623210e68d4f0d2a4a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/wp/zipball/997de50548ca392f52ed29c882a711aac395704f",
-                "reference": "997de50548ca392f52ed29c882a711aac395704f",
+                "url": "https://api.github.com/repos/webilia/wp/zipball/1d247cdcf52358dcd01ff623210e68d4f0d2a4a0",
+                "reference": "1d247cdcf52358dcd01ff623210e68d4f0d2a4a0",
                 "shasum": ""
             },
             "require": {
@@ -2343,7 +2343,7 @@
             "suggest": {
                 "webilia/ui": "^1.5 for opt-in Demo Importer, Settings Panel, announcements and deactivation UI"
             },
-            "time": "2026-12-02T14:57:28+00:00",
+            "time": "2026-12-07T02:35:35+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2369,7 +2369,7 @@
             "description": "A handy set of libraries for WordPress developments.",
             "support": {
                 "issues": "https://github.com/webilia/wp/issues",
-                "source": "https://github.com/webilia/wp/tree/v1.2.4"
+                "source": "https://github.com/webilia/wp/tree/v1.2.6"
             },
             "install-path": "../webilia/wp"
         }

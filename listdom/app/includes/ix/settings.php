@@ -172,23 +172,63 @@ class LSD_IX_Settings extends LSD_Base
 
     public static function import(string $file, bool $delete = true): bool
     {
+        return !is_wp_error(self::import_file($file, $delete, false));
+    }
+
+    /**
+     * @return array{auth_warning?: string}|WP_Error
+     */
+    public static function import_demo(string $file, bool $delete = true)
+    {
+        return self::import_file($file, $delete, true);
+    }
+
+    /**
+     * @return array{auth_warning?: string}|WP_Error
+     */
+    private static function import_file(string $file, bool $delete, bool $allow_rejected_auth)
+    {
         $JSON = LSD_File::read($file);
         if ($delete) LSD_File::delete($file);
 
         $options = is_string($JSON) ? json_decode($JSON, true) : null;
-        if (!is_array($options)) return false;
+        if (!is_array($options))
+        {
+            return new WP_Error('lsd_settings_invalid', __('The Listdom settings file does not contain valid JSON.', 'listdom'));
+        }
 
         $sections = array_filter(array_intersect_key($options, self::MERGED_OPTIONS + self::USER_FIELD_OPTIONS), 'is_array');
         $pattern = $options['details_page_pattern'] ?? '';
         $has_pattern = is_string($pattern) && trim($pattern) !== '';
-        if (!$sections && !$has_pattern) return false;
+        if (!$sections && !$has_pattern)
+        {
+            return new WP_Error('lsd_settings_empty', __('The file does not contain any Listdom settings.', 'listdom'));
+        }
+
+        $result = [];
 
         // Validate the effective auth policy before writing any section.
         if (isset($sections['auth']))
         {
             $auth = array_replace(LSD_Options::auth(), $sections['auth']);
-            if (is_wp_error(LSD_Security::validate_settings($auth))) return false;
-            $sections['auth'] = $auth;
+            $validation = LSD_Security::validate_settings($auth);
+            if (is_wp_error($validation))
+            {
+                if (!$allow_rejected_auth || $validation->get_error_code() !== 'lsd_registration_role') return $validation;
+
+                unset($sections['auth'], $options['auth']);
+                if (!$sections && !$has_pattern) return $validation;
+
+                $result['auth_warning'] = sprintf(
+                    /* translators: %s: Reason the demo registration policy was rejected. */
+                    __('Warning. The demo authentication settings were skipped and the site’s existing authentication settings were kept. %s', 'listdom'),
+                    $validation->get_error_message()
+                );
+            }
+            else
+            {
+                $sections['auth'] = $auth;
+            }
         }
 
         foreach (self::MERGED_OPTIONS as $section => $option)
@@ -214,7 +254,7 @@ class LSD_IX_Settings extends LSD_Base
         do_action('lsd_ix_settings_imported', $options);
         LSD_Settings_Service::after_save(true);
 
-        return true;
+        return $result;
     }
 
     public static function get_export_url(): string
