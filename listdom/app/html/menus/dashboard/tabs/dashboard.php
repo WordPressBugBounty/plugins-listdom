@@ -193,11 +193,11 @@ defined('ABSPATH') || die();
             <img class="lsd-icon" src="<?php echo esc_url($this->lsd_asset_url('img/dashboard/listdom-mobile.png')); ?>" alt="">
             <div class="lsd-banner-right-side">
                 <div>
-                    <span class="lsd-admin-title"><?php esc_html_e('Get Your Directory Mobile App', 'listdom'); ?></span>
-                    <p class="lsd-m-0"><?php esc_html_e('Bring your directory to users’ fingertips with the Listdom Mobile App. Browse listings, contact authors, get directions, and receive real-time updates. All from an intuitive, fast, and fully customizable mobile experience for Android and iOS.', 'listdom'); ?></p>
+                    <span class="lsd-admin-title"><?php esc_html_e('Listdom Mobile App', 'listdom'); ?></span>
+                    <p class="lsd-m-0"><?php esc_html_e('Give your Listdom directory its own branded app for iOS and Android. Visitors can find listings, get directions, and contact listing owners right from their phones. Your existing WordPress site powers the app.', 'listdom'); ?></p>
                 </div>
                 <a class="lsd-primary-button" href="<?php echo esc_url(LSD_Base::getMobileApp()); ?>" target="_blank">
-                    <span><?php esc_html_e('Show Me the Features', 'listdom'); ?></span>
+                    <span><?php esc_html_e('Get the Mobile App', 'listdom'); ?></span>
                     <i class="wui-icon wui-icon--right-arrow"></i>
                 </a>
             </div>

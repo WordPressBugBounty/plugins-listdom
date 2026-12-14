@@ -5751,7 +5751,7 @@ form button[type="submit"].lsd-primary-button {
   flex-direction: row;
   gap: 12px;
   white-space: nowrap;
-  background: linear-gradient(90deg, #1841CE 0%, #8241FF 100%);
+  background: linear-gradient(90deg, #1841ce 0%, #8241ff 100%);
   padding: 8px 16px;
   font-size: 14px;
   font-weight: 400;
@@ -5796,7 +5796,7 @@ form input[type="submit"].lsd-primary-button:hover,
 form input[type="submit"].lsd-primary-button:active,
 form button[type="submit"].lsd-primary-button:hover,
 form button[type="submit"].lsd-primary-button:active {
-  background: linear-gradient(90deg, #003AFF 0%, #5018B9 100%);
+  background: linear-gradient(90deg, #003aff 0%, #5018b9 100%);
   color: #ffffff;
 }
 button.lsd-primary-button:active,
@@ -6143,7 +6143,7 @@ form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all,
   display: flex;
   align-items: center;
   font-size: 14px;
-  color: #8241FF !important;
+  color: #8241ff !important;
   gap: 12px;
   text-decoration: none !important;
   justify-content: center;
@@ -6192,7 +6192,7 @@ form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all i.w
   height: 18px;
   font-size: 18px;
   line-height: 18px;
-  color: #8241FF;
+  color: #8241ff;
   transition: all 0.2s ease-in-out;
   display: flex;
   align-items: center;
@@ -6211,8 +6211,8 @@ form .lsd-analytics-page input[type="submit"].lsd-analytics-report-view-all:hove
 form button[type="submit"].lsd-text-button:hover,
 form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all:hover,
 .lsd-analytics-page form button[type="submit"].lsd-analytics-report-view-all:hover {
-  background: #F3F3F3;
-  color: #5018B9;
+  background: #f3f3f3;
+  color: #5018b9;
   outline: none;
 }
 button.lsd-text-button:hover i, .lsd-analytics-page button.lsd-analytics-report-view-all:hover i,
@@ -6242,7 +6242,7 @@ form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all:hov
 form button[type="submit"].lsd-text-button:hover i.wui-icon,
 form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all:hover i.wui-icon,
 .lsd-analytics-page form button[type="submit"].lsd-analytics-report-view-all:hover i.wui-icon {
-  color: #8241FF;
+  color: #8241ff;
 }
 button.lsd-text-button:active, .lsd-analytics-page button.lsd-analytics-report-view-all:active,
 button[type="button"].lsd-text-button:active,
@@ -6257,7 +6257,7 @@ form .lsd-analytics-page input[type="submit"].lsd-analytics-report-view-all:acti
 form button[type="submit"].lsd-text-button:active,
 form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all:active,
 .lsd-analytics-page form button[type="submit"].lsd-analytics-report-view-all:active {
-  background: #E8E4F2;
+  background: #e8e4f2;
   color: #351179;
   outline: none;
 }
@@ -6288,7 +6288,7 @@ form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all:act
 form button[type="submit"].lsd-text-button:active i.wui-icon,
 form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all:active i.wui-icon,
 .lsd-analytics-page form button[type="submit"].lsd-analytics-report-view-all:active i.wui-icon {
-  color: #8241FF;
+  color: #8241ff;
 }
 button.lsd-text-button:disabled, .lsd-analytics-page button.lsd-analytics-report-view-all:disabled,
 button[type="button"].lsd-text-button:disabled,
@@ -6303,7 +6303,7 @@ form .lsd-analytics-page input[type="submit"].lsd-analytics-report-view-all:disa
 form button[type="submit"].lsd-text-button:disabled,
 form .lsd-analytics-page button[type="submit"].lsd-analytics-report-view-all:disabled,
 .lsd-analytics-page form button[type="submit"].lsd-analytics-report-view-all:disabled {
-  background: #CECECE80;
+  background: #cecece80;
   color: #35117980;
 }
 
@@ -8011,7 +8011,7 @@ i.listdom-icon,
   flex-direction: column;
   gap: 12px;
 }
-.lsd-settings-group-wrapper .lsd-settings-fields-wrapper, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable {
+.lsd-settings-group-wrapper .lsd-settings-fields-wrapper, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable {
   border: var(--lsd-admin-panel-border, 1px solid #E8E8E8);
   border-radius: var(--lsd-admin-panel-border-radius, 10px);
   padding: var(--lsd-admin-panel-padding, 24px);
@@ -8019,10 +8019,10 @@ i.listdom-icon,
   flex-direction: column;
   gap: 24px;
 }
-.lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-form-row, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module .lsd-form-row, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module .lsd-form-row, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module .lsd-form-row, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module .lsd-form-row, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-form-row, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-admin-title, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module .lsd-admin-title, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module .lsd-admin-title, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module .lsd-admin-title, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module .lsd-admin-title, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-admin-title, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-group-wrapper .lsd-settings-fields-wrapper h2, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module h2, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module h2, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module h2, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module h2, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-group-wrapper .lsd-checkboxes-scrollable h2, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-group-wrapper .lsd-settings-fields-wrapper h3, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module h3, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module h3, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module h3, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module h3, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-group-wrapper .lsd-checkboxes-scrollable h3, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-group-wrapper .lsd-settings-fields-wrapper strong, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module strong, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module strong, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module strong, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module strong, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-group-wrapper .lsd-checkboxes-scrollable strong, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-group-wrapper .lsd-settings-fields-wrapper strong, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module strong, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module strong, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module strong, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module strong, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-group-wrapper .lsd-checkboxes-scrollable strong {
+.lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-form-row, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-form-row, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-admin-title, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-admin-title, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-group-wrapper .lsd-settings-fields-wrapper h2, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-group-wrapper .lsd-checkboxes-scrollable h2, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-group-wrapper .lsd-settings-fields-wrapper h3, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-group-wrapper .lsd-checkboxes-scrollable h3, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-group-wrapper .lsd-settings-fields-wrapper strong, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-group-wrapper .lsd-checkboxes-scrollable strong, .lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-group-wrapper .lsd-settings-fields-wrapper strong, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-group-wrapper .lsd-checkboxes-scrollable strong {
   margin: 0;
 }
-.lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-settings-fields-sub-wrapper, .lsd-settings-group-wrapper #lsd_addons_form .lsd-home-module .lsd-settings-fields-sub-wrapper, #lsd_addons_form .lsd-settings-group-wrapper .lsd-home-module .lsd-settings-fields-sub-wrapper, .lsd-settings-group-wrapper #lsd_toolkits_form .lsd-home-module .lsd-settings-fields-sub-wrapper, #lsd_toolkits_form .lsd-settings-group-wrapper .lsd-home-module .lsd-settings-fields-sub-wrapper, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-settings-fields-sub-wrapper {
+.lsd-settings-group-wrapper .lsd-settings-fields-wrapper .lsd-settings-fields-sub-wrapper, .lsd-settings-group-wrapper .lsd-checkboxes-scrollable .lsd-settings-fields-sub-wrapper {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -8078,12 +8078,14 @@ i.listdom-icon,
 
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus,
-#lsd-user-field-settings .lsd-settings-dashboard-menus {
+#lsd-user-field-settings .lsd-settings-dashboard-menus,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus {
   margin-bottom: 0;
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item,
-#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item {
+#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item {
   padding: 10px 15px;
   margin-bottom: 5px;
   cursor: move;
@@ -8094,13 +8096,15 @@ i.listdom-icon,
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item.lsd-dashboard-menu-item-disabled,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item.lsd-dashboard-menu-item-disabled,
-#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item.lsd-dashboard-menu-item-disabled {
+#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item.lsd-dashboard-menu-item-disabled,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item.lsd-dashboard-menu-item-disabled {
   background-color: #f2f2f2;
   border-color: #d6d6d6;
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item:before,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item:before,
-#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item:before {
+#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item:before,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item:before {
   content: "\f0b2";
   font-weight: 900;
   font-family: "Font Awesome 5 Free";
@@ -8108,25 +8112,29 @@ i.listdom-icon,
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item > p,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item > p,
-#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item > p {
+#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item > p,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item > p {
   margin: 0;
   padding-left: 30px;
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item i.lsd-icon,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item i.lsd-icon,
-#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item i.lsd-icon {
+#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item i.lsd-icon,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item i.lsd-icon {
   margin-right: 8px;
   display: inline-block;
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-default-label,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-default-label,
-#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-default-label {
+#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-default-label,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-default-label {
   font-size: 0.9em;
   color: #939393;
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-content,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-content,
-#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-content {
+#lsd-user-field-settings .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-content,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus > .lsd-dashboard-menu-item .lsd-dashboard-menu-content {
   padding: 12px 0 4px 0;
   display: flex;
   flex-direction: column;
@@ -8134,7 +8142,8 @@ i.listdom-icon,
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus .lsd-custom-menu-list,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus .lsd-custom-menu-list,
-#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list {
+#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list {
   padding: 10px 15px;
   margin-bottom: 5px;
   cursor: move;
@@ -8144,7 +8153,8 @@ i.listdom-icon,
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content,
-#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content {
+#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -8152,7 +8162,8 @@ i.listdom-icon,
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-dashboard-menu-editor,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-dashboard-menu-editor,
-#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-dashboard-menu-editor {
+#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-dashboard-menu-editor,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-dashboard-menu-editor {
   width: 100%;
   box-sizing: border-box;
 }
@@ -8168,18 +8179,25 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
 #lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap input[type='text'],
 body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content input[type='text'],
 #lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap input[type='text'],
-body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content input[type='text'] {
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content input[type='text'],
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content input.lsd-admin-input,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap input[type='text'],
+body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content input[type='text'],
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap input[type='text'],
+body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-colorpicker-wrapper .wp-picker-container .wp-picker-holder .lsd-colorpicker-holder-actions .wp-picker-input-wrap #lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content input[type='text'] {
   display: block;
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-simple-error-message,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-simple-error-message,
-#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-simple-error-message {
+#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-simple-error-message,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-custom-menu-list .lsd-custom-menu-content .lsd-simple-error-message {
   margin: 8px 0;
   color: red;
 }
 #lsd_settings_frontend_dashboard .lsd-settings-dashboard-menus .lsd-menu-actions,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus .lsd-menu-actions,
-#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-menu-actions {
+#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-menu-actions,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-menu-actions {
   cursor: pointer;
   display: flex;
   flex-direction: row;
@@ -8191,7 +8209,9 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
 #lsd_panel_auth_security .lsd-settings-dashboard-menus .lsd-menu-actions .lsd-dashboard-menu-toggle,
 #lsd_panel_auth_security .lsd-settings-dashboard-menus .lsd-menu-actions .lsd-user-field-action,
 #lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-menu-actions .lsd-dashboard-menu-toggle,
-#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-menu-actions .lsd-user-field-action {
+#lsd-user-field-settings .lsd-settings-dashboard-menus .lsd-menu-actions .lsd-user-field-action,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-menu-actions .lsd-dashboard-menu-toggle,
+#lsd_panel_addons_ma .lsd-settings-dashboard-menus .lsd-menu-actions .lsd-user-field-action {
   background: none;
   border: none;
   padding: 0;
@@ -8206,16 +8226,20 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
   box-sizing: content-box;
 }
 
+#lsd_settings_frontend_dashboard
+.lsd-dashboard-menu-content
+select.lsd-admin-input,
+#lsd-user-field-settings .lsd-dashboard-menu-content select.lsd-admin-input,
+.lsd-sort-helper .lsd-dashboard-menu-content select.lsd-admin-input,
+#lsd_addons_ma_modules_container select.lsd-admin-input {
+  width: 100%;
+  max-width: none;
+}
+
 #lsd_settings_frontend_dashboard .lsd-dashboard-menu-content .lsd-icons-selector + select.lsd-iconpicker,
 #lsd-user-field-settings .lsd-dashboard-menu-content .lsd-icons-selector + select.lsd-iconpicker,
 .lsd-sort-helper .lsd-dashboard-menu-content .lsd-icons-selector + select.lsd-iconpicker {
   position: absolute !important;
-}
-#lsd_settings_frontend_dashboard .lsd-dashboard-menu-content select.lsd-admin-input,
-#lsd-user-field-settings .lsd-dashboard-menu-content select.lsd-admin-input,
-.lsd-sort-helper .lsd-dashboard-menu-content select.lsd-admin-input {
-  width: 100%;
-  max-width: none;
 }
 #lsd_settings_frontend_dashboard .lsd-dashboard-menu-content label,
 #lsd_settings_frontend_dashboard .lsd-dashboard-menu-content p,
@@ -8607,24 +8631,6 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
 
 #lsd_addons_form #lsd_addons_ma_logo_light_img img, #lsd_addons_form #lsd_addons_ma_logo_dark_img img, #lsd_toolkits_form #lsd_addons_ma_logo_light_img img, #lsd_toolkits_form #lsd_addons_ma_logo_dark_img img {
   width: unset;
-}
-#lsd_addons_form #lsd_addons_ma_modules_container, #lsd_toolkits_form #lsd_addons_ma_modules_container {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-#lsd_addons_form .lsd-home-module, #lsd_toolkits_form .lsd-home-module {
-  background: #ffffff;
-}
-#lsd_addons_form .lsd-home-module .lsd-module-actions, #lsd_toolkits_form .lsd-home-module .lsd-module-actions {
-  display: flex;
-  flex-direction: row;
-  justify-content: end;
-  align-items: end;
-  gap: 12px;
-}
-#lsd_addons_form .lsd-home-module .lsd-module-actions .lsd-icon, #lsd_toolkits_form .lsd-home-module .lsd-module-actions .lsd-icon {
-  font-size: 1rem;
 }
 
 .lsd-checkboxes-scrollable {
@@ -12661,28 +12667,20 @@ body[class*="_page_listdom-analytics"] .notice {
   .lsd-settings-wrap-general .lsd-settings-panel .lsd-settings-wrap .lsd-tab-content .lsd-settings-group-wrapper {
     padding: 0 18px;
   }
-  .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row, .lsd-settings-wrap-general #lsd_addons_form .lsd-home-module .lsd-form-row, #lsd_addons_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row, .lsd-settings-wrap-general #lsd_toolkits_form .lsd-home-module .lsd-form-row, #lsd_toolkits_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row, .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row {
+  .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row, .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row > [class*="lsd-col-"], .lsd-settings-wrap-general #lsd_addons_form .lsd-home-module .lsd-form-row > [class*="lsd-col-"], #lsd_addons_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row > [class*="lsd-col-"], .lsd-settings-wrap-general #lsd_toolkits_form .lsd-home-module .lsd-form-row > [class*="lsd-col-"], #lsd_toolkits_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row > [class*="lsd-col-"], .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row > [class*="lsd-col-"] {
+  .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row > [class*="lsd-col-"], .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row > [class*="lsd-col-"] {
     width: 100%;
     max-width: 100%;
     min-width: 0;
   }
-  .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row select, .lsd-settings-wrap-general #lsd_addons_form .lsd-home-module .lsd-form-row select, #lsd_addons_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row select, .lsd-settings-wrap-general #lsd_toolkits_form .lsd-home-module .lsd-form-row select, #lsd_toolkits_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row select, .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row select,
+  .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row select, .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row select,
   .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row input,
-  .lsd-settings-wrap-general #lsd_addons_form .lsd-home-module .lsd-form-row input,
-  #lsd_addons_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row input,
-  .lsd-settings-wrap-general #lsd_toolkits_form .lsd-home-module .lsd-form-row input,
-  #lsd_toolkits_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row input,
   .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row input,
   .lsd-settings-wrap-general .lsd-settings-fields-wrapper .lsd-form-row textarea,
-  .lsd-settings-wrap-general #lsd_addons_form .lsd-home-module .lsd-form-row textarea,
-  #lsd_addons_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row textarea,
-  .lsd-settings-wrap-general #lsd_toolkits_form .lsd-home-module .lsd-form-row textarea,
-  #lsd_toolkits_form .lsd-settings-wrap-general .lsd-home-module .lsd-form-row textarea,
   .lsd-settings-wrap-general .lsd-checkboxes-scrollable .lsd-form-row textarea {
     max-width: 100%;
   }
@@ -14007,17 +14005,17 @@ body.lsd-welcome-wizard-page #wpbody-content {
 .lsd-ix-wrap .lsd-ix-mapping-template select, .lsd-ix-wrap .lsd-ix-mapping-template .lsd-col-6 {
   height: 100%;
 }
-.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable {
+.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable {
   position: relative;
   padding: 24px 0 0 0;
 }
-.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > .lsd-admin-title, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > .lsd-admin-title, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-fields-wrapper > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > h2, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-home-module > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > h2, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-home-module > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > h2, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-home-module > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > h2, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-home-module > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-checkboxes-scrollable > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-fields-wrapper > h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > h3, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-announcement-item .lsd-announcement-item-heading .lsd-home-module > h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > h3, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcement-item .lsd-announcement-item-heading .lsd-home-module > h3, .lsd-announcement-item .lsd-announcement-item-heading #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > h3, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-announcement-item .lsd-announcement-item-heading .lsd-home-module > h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > h3, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcement-item .lsd-announcement-item-heading .lsd-home-module > h3, .lsd-announcement-item .lsd-announcement-item-heading #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcement-item .lsd-announcement-item-heading .lsd-checkboxes-scrollable > h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-fields-wrapper > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > strong, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > strong, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-checkboxes-scrollable > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-fields-wrapper > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > strong, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > strong, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-home-module > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-checkboxes-scrollable > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > p, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > p, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > p, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > p, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > p, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > p {
+.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-settings-fields-wrapper > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-checkboxes-scrollable > h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcement-item .lsd-announcement-item-heading .lsd-settings-fields-wrapper > h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-announcement-item .lsd-announcement-item-heading .lsd-checkboxes-scrollable > h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-settings-fields-wrapper > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-checkboxes-scrollable > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-settings-fields-wrapper > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-checkboxes-scrollable > strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > p, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > p {
   padding: 0 24px;
 }
-.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper .lsd-alert, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module .lsd-alert, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module .lsd-alert, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module .lsd-alert, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module .lsd-alert, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable .lsd-alert {
+.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper .lsd-alert, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable .lsd-alert {
   margin: 0 24px 24px 24px;
 }
-.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper select.lsd-admin-input, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module select.lsd-admin-input, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module select.lsd-admin-input, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module select.lsd-admin-input, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module select.lsd-admin-input, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable select.lsd-admin-input {
+.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper select.lsd-admin-input, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable select.lsd-admin-input {
   max-width: unset;
 }
 .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-form-row:not(.lsd-settings-submit-wrapper) {
@@ -14026,7 +14024,7 @@ body.lsd-welcome-wizard-page #wpbody-content {
 .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-submit-wrapper button {
   justify-self: end;
 }
-.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div .lsd-admin-title, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div .lsd-admin-title, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div h2, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div h2, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div h2, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div h2, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div h3, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div h3, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div h3, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div h3, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div strong, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div strong, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_addons_form .lsd-home-module > div strong, #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div #lsd_addons_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import #lsd_toolkits_form .lsd-home-module > div strong, #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div #lsd_toolkits_form .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-home-module > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div strong {
+.lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-admin-title, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject h2, .lsd-announcements-panel .lsd-announcements-panel-header .lsd-announcements-panel-heading .lsd-announcements-panel-subject .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div h2, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-announcement-item .lsd-announcement-item-heading h3, .lsd-announcement-item .lsd-announcement-item-heading .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div h3, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-gauge__inner .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-settings-fields-wrapper > div strong, .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div strong, .lsd-wrap .lsd-launch-checklist-page .lsd-launch-checklist-stat > div .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-checkboxes-scrollable > div strong {
   padding: 0 24px;
 }
 .lsd-ix-wrap #lsd_panel_csv_auto-import .lsd-ix-auto-import-existing-jobs {
@@ -16548,6 +16546,7 @@ body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-e
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
 }
 body.post-type-listdom-template .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-template-editor-repeater .lsd-template-editor-repeater__items,
 body.lsd-template-editor .lsd-template-editor-workspace__content .lsd-template-editor-workspace__inner .lsd-template-editor-sidebar .lsd-template-editor-settings-panel__row .lsd-template-editor-settings-field .lsd-template-editor-repeater .lsd-template-editor-repeater__items {
@@ -20532,6 +20531,20 @@ body.taxonomy-listdom-attribute .wp-list-table img.lsd-image-icon, body.taxonomy
 #lsd_metabox_attributes .lsd-metabox-attributes .lsd-attribute-checkbox label, #lsd_metabox_attributes .lsd-metabox-attributes .lsd-attribute-checkbox input, #lsd_metabox_attributes .lsd-metabox-attributes .lsd-attribute-radio label, #lsd_metabox_attributes .lsd-metabox-attributes .lsd-attribute-radio input {
   margin: 0;
   padding: 0;
+}
+
+#web-dfd-wrapper-listdom #web-dfd-form-caption,
+#web-dfd-wrapper-listdom-pro #web-dfd-form-caption {
+  background: linear-gradient(90deg, #8241ff 0%, #1841ce 100%) !important;
+}
+#web-dfd-wrapper-listdom #web-dfd-form #web-dfd-form-body .web-dfd-input-wrapper:hover,
+#web-dfd-wrapper-listdom-pro #web-dfd-form #web-dfd-form-body .web-dfd-input-wrapper:hover {
+  border: 1px solid #8241ff !important;
+  color: #8241ff !important;
+}
+#web-dfd-wrapper-listdom #web-dfd-form #web-dfd-form-body .web-dfd-input-wrapper.selected,
+#web-dfd-wrapper-listdom-pro #web-dfd-form #web-dfd-form-body .web-dfd-input-wrapper.selected {
+  background: #8241ff !important;
 }
 
 .lsd-modal-scroll-locked {

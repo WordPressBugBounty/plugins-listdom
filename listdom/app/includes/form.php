@@ -268,7 +268,7 @@ class LSD_Form extends LSD_Base
         $value = $args['value'] ?? '';
 
         return '<div class="lsd-colorpicker-wrapper">
-            <input type="text" name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-colorpicker') . '" value="' . $value . '" data-default-color="' . (isset($args['default']) ? esc_attr($args['default']) : '') . '">
+            <input type="text" name="' . esc_attr($args['name']) . '" id="' . (isset($args['id']) ? esc_attr($args['id']) : '') . '" class="' . (isset($args['class']) ? esc_attr($args['class']) : 'lsd-colorpicker') . '" value="' . esc_attr($value) . '" data-default-color="' . (isset($args['default']) ? esc_attr($args['default']) : '') . '">
             ' . ($transparency ? '<label><input type="checkbox" ' . (trim($value) === '' ? 'checked' : '') . ' class="lsd-colorpicker-transparent">' . esc_html__('Transparent', 'listdom') . '</label>' : '') . '
         </div>';
     }
@@ -810,12 +810,12 @@ class LSD_Form extends LSD_Base
             if ($source === 'users')
             {
                 $user = get_user_by('id', $value);
-                $current .= '<span class="lsd-tooltip lsd-autosuggest-items-' . $user->ID . '" data-lsd-tooltip="' . esc_attr__('Click twice to delete', 'listdom') . '">' . $user->user_email . ' <i class="lsd-icon far fa-trash-alt" data-value="' . esc_attr($user->ID) . '" data-confirm="0"></i><input type="hidden" name="' . $name . '[]" value="' . $user->ID . '"></span>';
+                $current .= '<span class="lsd-tooltip lsd-autosuggest-items-' . esc_attr($user->ID) . '" data-lsd-tooltip="' . esc_attr__('Click twice to delete', 'listdom') . '">' . esc_html($user->user_email) . ' <i class="lsd-icon far fa-trash-alt" data-value="' . esc_attr($user->ID) . '" data-confirm="0"></i><input type="hidden" name="' . esc_attr($name) . '[]" value="' . esc_attr($user->ID) . '"></span>';
             }
             else if (in_array($source, get_taxonomies()))
             {
                 $term = get_term($value);
-                $current .= '<span class="lsd-tooltip lsd-autosuggest-items-' . esc_attr($term->term_id) . '" data-lsd-tooltip="' . esc_attr__('Click twice to delete', 'listdom') . '">' . esc_html($term->name) . ' <i class="lsd-icon far fa-trash-alt" data-value="' . esc_attr($term->term_id) . '" data-confirm="0"></i><input type="hidden" name="' . $name . '[]" value="' . esc_attr($term->term_id) . '"></span>';
+                $current .= '<span class="lsd-tooltip lsd-autosuggest-items-' . esc_attr($term->term_id) . '" data-lsd-tooltip="' . esc_attr__('Click twice to delete', 'listdom') . '">' . esc_html($term->name) . ' <i class="lsd-icon far fa-trash-alt" data-value="' . esc_attr($term->term_id) . '" data-confirm="0"></i><input type="hidden" name="' . esc_attr($name) . '[]" value="' . esc_attr($term->term_id) . '"></span>';
             }
             else
             {
@@ -824,7 +824,7 @@ class LSD_Form extends LSD_Base
 
                 if ($post_type && $post->post_type !== $post_type) continue;
 
-                $current .= '<span class="lsd-tooltip lsd-autosuggest-items-' . $post->ID . '" data-lsd-tooltip="' . esc_attr__('Click twice to delete', 'listdom') . '">' . esc_html($post->post_title) . ' <i class="lsd-icon far fa-trash-alt" data-value="' . esc_attr($post->ID) . '" data-confirm="0"></i><input type="hidden" name="' . $name . '[]" value="' . $post->ID . '"></span>';
+                $current .= '<span class="lsd-tooltip lsd-autosuggest-items-' . esc_attr($post->ID) . '" data-lsd-tooltip="' . esc_attr__('Click twice to delete', 'listdom') . '">' . esc_html($post->post_title) . ' <i class="lsd-icon far fa-trash-alt" data-value="' . esc_attr($post->ID) . '" data-confirm="0"></i><input type="hidden" name="' . esc_attr($name) . '[]" value="' . esc_attr($post->ID) . '"></span>';
             }
         }
 
@@ -841,7 +841,7 @@ class LSD_Form extends LSD_Base
         $output .= '<div class="lsd-autosuggest-current" id="' . esc_attr($id) . '">' . $current . '</div>';
 
         // Show Help
-        if (trim($description)) $output .= '<p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2 '.$description_class.'">' . esc_html($description) . '</p>';
+        if (trim($description)) $output .= '<p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2 ' . esc_attr($description_class) . '">' . esc_html($description) . '</p>';
 
         // Close Wrapper
         $output .= '</div>';

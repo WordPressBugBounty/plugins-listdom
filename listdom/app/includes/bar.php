@@ -122,10 +122,10 @@ class LSD_Bar extends LSD_Base
         }
 
         // Listdom Bar Menu
-        $menu = '<li id="wp-admin-bar-listdom" class="menupop"><a aria-haspopup="true" class="ab-item" href="' . admin_url('admin.php?page=listdom') . '"><span class="lsd-bar-link-title"><img src="' . $main->lsd_asset_url('img/listdom-icon.svg') . '" alt=""><span>' . $brand_name . '</span></span></a><div class="ab-sub-wrapper"><ul class="ab-submenu" id="wp-admin-bar-listdom-default">' . $items . '</ul></div></li>';
+        $menu = '<li id="wp-admin-bar-listdom" class="menupop"><a aria-haspopup="true" class="ab-item" href="' . esc_url(admin_url('admin.php?page=listdom')) . '"><span class="lsd-bar-link-title"><img src="' . esc_url($main->lsd_asset_url('img/listdom-icon.svg')) . '" alt=""><span>' . $brand_name . '</span></span></a><div class="ab-sub-wrapper"><ul class="ab-submenu" id="wp-admin-bar-listdom-default">' . $items . '</ul></div></li>';
 
         // Add to WP Bar
-        echo "<script>jQuery('#wp-admin-bar-root-default').append('" . $menu . "')</script>";
+        echo "<script>jQuery('#wp-admin-bar-root-default').append(" . wp_json_encode($menu, JSON_HEX_TAG) . ")</script>";
     }
 
     public function add(int $id)

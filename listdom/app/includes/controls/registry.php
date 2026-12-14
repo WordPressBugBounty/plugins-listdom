@@ -421,7 +421,8 @@ class LSD_Controls_Registry
      */
     public function available(string $id): bool
     {
-        $widget = $this->get($id);
+        $widget = $this->widgets[$id] ?? null;
+        if ($widget === null) return false;
         foreach ($widget['requires'] ?? [] as $feature)
         {
             if (!isset($this->features[$feature]) || !call_user_func($this->features[$feature])) return false;
@@ -463,6 +464,12 @@ class LSD_Controls_Registry
     {
         if (!isset($this->widgets[$id])) throw new InvalidArgumentException('Unknown widget: ' . $id);
         return $this->widgets[$id];
+    }
+
+    /** Return the controls supplied by an installed widget. */
+    public function controls(string $id): array
+    {
+        return $this->widgets[$id]['controls'] ?? [];
     }
 
     /**
@@ -522,7 +529,7 @@ class LSD_Controls_Registry
     {
         if (!in_array($builder, self::builders(), true)) throw new InvalidArgumentException('Unknown builder: ' . $builder . '.');
         $ids = [];
-        foreach ($this->get($widget)['controls'] as $control)
+        foreach ($this->controls($widget) as $control)
             if (!in_array($control['type'], ['heading', 'divider'], true)
                 && !($builder === 'lsdtb' && $control['scope'] === 'advanced' && in_array($control['id'], ['hide_on_desktop', 'hide_on_tablet', 'hide_on_mobile'], true))
                 && ($control['type'] !== 'html' || isset($control['nativeUi'][$builder]['rawHtml']))

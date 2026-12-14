@@ -55,11 +55,6 @@ abstract class LSD_Template extends LSD_Base
      * Must be implemented by children
      * ------------------------- */
 
-    public function style_settings(array $data): string
-    {
-        return $this->render_controls_tab('style', $data);
-    }
-
     public function controls(): void
     {
     }
@@ -84,27 +79,61 @@ abstract class LSD_Template extends LSD_Base
     }
 
     /**
-     * Include opt-in canonical advanced sections in template settings.
+     * Return shared visibility and canonical advanced controls.
      *
-     * @param array $data
-     * @return string
+     * @return array
      */
-    public function advanced_settings(array $data): string
+    protected function advanced_controls(): array
     {
         $sections = LSD_Template_Presets_Advanced::responsive_visibility($this->key);
 
-        // Canonical advanced controls are opt-in and share the existing settings renderer.
+        // Canonical advanced controls remain opt-in.
         foreach ($this->filter_controls_sections('advanced', $this->get_controls_sections()) as $id => $section)
         {
             if (strpos($id, 'lsd_uwcs_') === 0) $sections[$id] = $section;
         }
 
-        return $this->settings_sections($data, $sections);
+        return $sections;
     }
 
-    public function element_settings(array $data): string
+    /**
+     * Return the native editor definitions, including shared advanced controls.
+     *
+     * @return array
+     */
+    public function editor_controls(): array
     {
-        return $this->render_controls_tab('content', $data);
+        $sections = $this->get_controls_sections();
+
+        return apply_filters('lsd_template_editor_controls', [
+            'content' => $this->filter_controls_sections('content', $sections),
+            'style' => $this->filter_controls_sections('style', $sections),
+            'advanced' => $this->advanced_controls(),
+        ], $this);
+    }
+
+    /**
+     * Reuse native form markup for a value-independent browser prototype.
+     *
+     * @param array $field
+     * @return string
+     */
+    public function control_markup(array $field): string
+    {
+        $type = $field['type'] ?? 'text';
+        $id = $field['id'] ?? '';
+        $field['id'] = 'lsd_control';
+        $field['name'] = 'lsd_control';
+        $field['value'] = in_array($type, ['border', 'padding', 'margin', 'gap', 'corner_radius', 'border_width', 'typography', 'unit_number'], true) ? [] : '';
+        $field['default'] = '';
+        if ($type === 'select') $field['options'] = [];
+
+        if ($type === 'iconpicker') $field['class'] = trim(($field['class'] ?? '') . ' lsd-iconpicker');
+
+        $html = method_exists(LSD_Form::class, $type) ? LSD_Form::$type($field) : LSD_Form::text($field);
+        $html = $this->content($html, $this, ['id' => $id, 'type' => $type, 'value' => null, 'prototype' => true]);
+
+        return LSD_Kses::form(apply_filters('lsd_template_control_prototype', $html, $type, $field, $this));
     }
 
     abstract public function render(array $args = []): string;
@@ -160,21 +189,6 @@ abstract class LSD_Template extends LSD_Base
         return $content;
     }
 
-    /**
-     * Safely read a setting value with a fallback.
-     *
-     * @param array $data
-     * @param string $key
-     * @param mixed $default
-     * @return mixed|null
-     */
-    protected function get_setting_value(array $data, string $key, $default = null)
-    {
-        if (array_key_exists($key, $data) && $data[$key] !== '') return $data[$key];
-
-        return $default;
-    }
-
     public function set_settings(array $settings = []): void
     {
         $this->settings = $this->resolve_settings($settings);
@@ -208,6 +222,55 @@ abstract class LSD_Template extends LSD_Base
         }
 
         return $resolved;
+    }
+
+    /**
+     * Prepare historical editor values without changing persisted settings.
+     *
+     * @param array $settings
+     * @return array
+     */
+    public function editor_settings(array $settings): array
+    {
+        // Show historical content and style values in their current editor fields.
+        $registry = LSD_Controls::registry();
+        if (isset($registry->widgets()[$this->get_key()]))
+        {
+            $codec = new LSD_Controls_Settings($registry, [LSD_Controls_Mapping::class, 'for_control']);
+            $values = $codec->read($this->get_key(), 'lsdtb', ['settings' => $settings]);
+            $changes = [];
+            foreach ($registry->get($this->get_key())['controls'] as $control)
+            {
+                $id = $control['id'];
+                $entry = $values[$id] ?? [];
+                $mapping = $registry->mapping($this->get_key(), $id, 'lsdtb');
+                if (!in_array($control['scope'], ['content', 'style'], true)
+                    || !in_array($entry['origin'] ?? '', ['legacy', 'legacy-components'], true)
+                    || ($entry['presence'] ?? '') !== 'explicit' || !isset($mapping['path'][2])) continue;
+
+                if ($control['scope'] === 'style')
+                {
+                    if ($mapping['path'][0] !== 'settings' || $mapping['path'][1] !== 'style') continue;
+
+                    $value = $entry['value'];
+                    $responsive = [];
+                    foreach ($entry['devices'] ?? [] as $device => $device_entry)
+                    {
+                        if (!in_array($device_entry['presence'], ['explicit', 'empty'], true)) continue;
+                        if (!$responsive) $responsive = ['desktop' => $value];
+                        $responsive[$device === 'phone' ? 'mobile' : $device] = $device_entry['value'];
+                    }
+                    $settings['style'][$mapping['path'][2]] = $responsive ?: $value;
+                    continue;
+                }
+
+                if (strpos($mapping['path'][2], 'lsd_uwcs_') !== 0) continue;
+                $changes[$id] = ['presence' => 'explicit', 'value' => $entry['value']];
+            }
+            if ($changes) $settings = $codec->write($this->get_key(), 'lsdtb', ['settings' => $settings], $changes)['settings'];
+        }
+
+        return $this->resolve_settings($settings);
     }
 
     protected function get_default_settings(): array
@@ -271,31 +334,6 @@ abstract class LSD_Template extends LSD_Base
         }
 
         return $settings;
-    }
-
-    /**
-     * Render grouped settings sections using config arrays.
-     *
-     * @param array $data
-     * @param array $sections
-     * @return string
-     */
-    protected function settings_sections(array $data, array $sections): string
-    {
-        if(empty($sections)) return '';
-
-        ob_start();
-        include lsd_template('template-builder/settings.php');
-
-        return $this->content(
-            ob_get_clean(),
-            $this,
-            [
-                'element_key' => $this->key,
-                'data'        => $data,
-                'sections'    => $sections,
-            ]
-        );
     }
 
     /**
@@ -464,20 +502,6 @@ abstract class LSD_Template extends LSD_Base
     }
 
     /**
-     * Render controls for a specific tab.
-     *
-     * @param string $tab
-     * @param array $data
-     * @return string
-     */
-    protected function render_controls_tab(string $tab, array $data): string
-    {
-        $sections = $this->filter_controls_sections($tab, $this->get_controls_sections());
-
-        return $this->settings_sections($data, $sections);
-    }
-
-    /**
      * Filter controls sections for a specific tab.
      *
      * @param string $tab
@@ -527,162 +551,6 @@ abstract class LSD_Template extends LSD_Base
         }
 
         return $filtered;
-    }
-
-    /* -------------------------
-     * Condition helpers
-     * ------------------------- */
-
-    protected function condition_matches(array $condition, array $data): bool
-    {
-        if (empty($condition)) return true;
-
-        foreach ($condition as $control_id => $expected)
-        {
-            $control_id = (string) $control_id;
-            $current = $this->get_condition_control_value($data, $control_id);
-
-            if (!$this->condition_value_matches($current, $expected))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    protected function condition_value_matches($current, $expected): bool
-    {
-        if (is_array($expected))
-        {
-            foreach ($expected as $single_expected)
-            {
-                if ($this->condition_value_matches($current, $single_expected))
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        return $this->normalize_condition_value($current) === $this->normalize_condition_value($expected);
-    }
-
-    protected function normalize_condition_value($value): string
-    {
-        if (is_bool($value))
-        {
-            return $value ? '1' : '0';
-        }
-
-        if (is_int($value) || is_float($value))
-        {
-            return (string) $value;
-        }
-
-        if ($value === null)
-        {
-            return '';
-        }
-
-        $value = strtolower(trim((string) $value));
-
-        if (in_array($value, ['true', 'yes', 'on', 'checked'], true))
-        {
-            return '1';
-        }
-
-        if (in_array($value, ['false', 'no', 'off', 'unchecked'], true))
-        {
-            return '0';
-        }
-
-        return $value;
-    }
-
-    protected function get_condition_control_value(array $data, string $control_id)
-    {
-        if (array_key_exists($control_id, $data) && $data[$control_id] !== '')
-        {
-            return $data[$control_id];
-        }
-
-        $field = $this->find_control_field($control_id);
-
-        if (is_array($field) && array_key_exists('default', $field))
-        {
-            return $field['default'];
-        }
-
-        return null;
-    }
-
-    protected function find_control_field(string $control_id): ?array
-    {
-        foreach ($this->get_controls_sections() as $section)
-        {
-            $fields = isset($section['fields']) && is_array($section['fields']) ? $section['fields'] : [];
-
-            foreach ($fields as $field)
-            {
-                if (($field['id'] ?? '') === $control_id) return $field;
-            }
-        }
-
-        return null;
-    }
-
-    protected function field_initially_visible(array $data, array $field): bool
-    {
-        $condition = isset($field['condition']) && is_array($field['condition'])
-            ? $field['condition']
-            : [];
-
-        return $this->condition_matches($condition, $data);
-    }
-
-    protected function control_condition_attrs(array $field): string
-    {
-        $condition = $field['condition'] ?? [];
-
-        if (!is_array($condition) || empty($condition)) return '';
-
-        return ' data-lsd-control-condition="' . esc_attr(wp_json_encode($condition)) . '"';
-    }
-
-    protected function control_wrapper_attrs(string $id, array $field): string
-    {
-        return ' data-lsd-control-id="' . esc_attr($id) . '"' . $this->control_condition_attrs($field);
-    }
-
-    /**
-     * Render a single field based on its configuration.
-     *
-     * @param array $data
-     * @param array $field
-     * @return string
-     */
-    protected function fields(array $data, array $field): string
-    {
-        if(empty($field['id'])) return '';
-
-        $id    = (string) $field['id'];
-        $type  = isset($field['type']) ? (string) $field['type'] : 'text';
-        $value = $this->get_setting_value($data, $id, $field['default'] ?? null);
-
-        ob_start();
-        include lsd_template('template-builder/fields.php');
-
-        return $this->content(
-            ob_get_clean(),
-            $this,
-            [
-                'id' => $id,
-                'type' => $type,
-                'value' => $value,
-            ]
-        );
     }
 
     /**
@@ -1396,221 +1264,6 @@ abstract class LSD_Template extends LSD_Base
 
         // Filter the Results
         return apply_filters($hook, $content, $element, $args);
-    }
-
-    protected function template_field_input_id(string $id, string $suffix = ''): string
-    {
-        $input_id = 'lsd_template_elements_' . esc_attr($this->key) . '_' . sanitize_key($id);
-
-        if ($suffix !== '') $input_id .= '_' . sanitize_key($suffix);
-
-        return $input_id;
-    }
-
-    protected function template_field_input_name(string $id, string $suffix = ''): string
-    {
-        $name = 'lsd[template_elements][' . esc_attr($this->key) . '][' . esc_attr($id) . ']';
-
-        if ($suffix !== '') $name .= '[' . esc_attr($suffix) . ']';
-
-        return $name;
-    }
-
-    protected function template_field_base_args(string $id, array $field, $value, $default = null): array
-    {
-        $base = array_merge($field, [
-            'id'      => $this->template_field_input_id($id),
-            'name'    => $this->template_field_input_name($id),
-            'value'   => $value,
-            'default' => $default,
-        ]);
-
-        if (!empty($field['multiple']))
-        {
-            $base['name'] .= '[]';
-            $base['attributes'] = isset($base['attributes']) && is_array($base['attributes']) ? $base['attributes'] : [];
-
-            if (!isset($base['attributes']['multiple'])) $base['attributes']['multiple'] = 'multiple';
-
-            $base['class'] = trim((isset($base['class']) ? (string) $base['class'] : '') . ' lsd-template-editor-select2');
-        }
-
-        return $base;
-    }
-
-    protected function template_field_label_html(string $label, string $for = '', string $class = 'lsd-fields-label-tiny'): string
-    {
-        if ($label === '') return '';
-
-        $for_attr = $for !== '' ? ' for="' . esc_attr($for) . '"' : '';
-
-        return '<label class="' . esc_attr($class) . '"' . $for_attr . '>' . esc_html($label) . '</label>';
-    }
-
-    protected function template_field_description_html(string $description): string
-    {
-        if ($description === '') return '';
-
-        return '<p class="lsd-admin-description-tiny lsd-mb-0 lsd-mt-2">' . esc_html($description) . '</p>';
-    }
-
-    protected function template_field_is_iconset(string $type): bool
-    {
-        return strncmp($type, 'iconset_', 8) === 0;
-    }
-
-    protected function template_field_devices(): array
-    {
-        return ['desktop' => 'desktop', 'tablet'  => 'tablet', 'mobile'  => 'mobile',];
-    }
-
-    protected function template_field_is_responsive_value($value): bool
-    {
-        return is_array($value) && (isset($value['desktop']) || isset($value['tablet']) || isset($value['mobile']));
-    }
-
-    protected function template_field_is_empty_value($value): bool
-    {
-        return $value === null || $value === '';
-    }
-
-    protected function template_field_resolve_device_value($source, string $device)
-    {
-        if (!is_array($source)) return $source;
-
-        if (!$this->template_field_is_responsive_value($source)) return $source;
-
-        $desktop_value = $source['desktop'] ?? ($source['tablet'] ?? ($source['mobile'] ?? null));
-        $device_value = $source[$device] ?? null;
-
-        if ($device !== 'desktop' && $this->template_field_is_empty_value($device_value)) $device_value = $desktop_value;
-
-        if (is_array($desktop_value) && is_array($device_value))
-        {
-            $merged = $desktop_value;
-
-            foreach ($device_value as $key => $val)
-            {
-                if ($this->template_field_is_empty_value($val)) continue;
-
-                $merged[$key] = $val;
-            }
-
-            return $merged;
-        }
-
-        return $device_value;
-    }
-
-    protected function template_field_device_context(string $id, array $base, $value, $default, string $device_key): array
-    {
-        $has_responsive_value = $this->template_field_is_responsive_value($value);
-        $has_responsive_default = $this->template_field_is_responsive_value($default);
-
-        $desktop_value = $has_responsive_value && is_array($value) && array_key_exists('desktop', $value) ? $value['desktop'] : null;
-
-        $device_has_explicit = $has_responsive_value && is_array($value) && array_key_exists($device_key, $value) && ($device_key === 'desktop' || !array_key_exists('desktop', $value) || $value[$device_key] !== $desktop_value);
-
-        $desktop_resolved = $has_responsive_value ? $this->template_field_resolve_device_value($value, 'desktop') : $value;
-
-        $device_value = $has_responsive_value ? $this->template_field_resolve_device_value($value, $device_key) : $value;
-
-        $device_default = $has_responsive_default ? $this->template_field_resolve_device_value($default, $device_key) : $default;
-
-        $device_placeholder = '';
-
-        if ($device_key !== 'desktop' && !$device_has_explicit && is_scalar($desktop_resolved))
-        {
-            $device_value = '';
-            $device_placeholder = trim((string) $desktop_resolved);
-        }
-
-        $device_base = array_merge($base, [
-            'id'      => $this->template_field_input_id($id, $device_key),
-            'name'    => $this->template_field_input_name($id, $device_key),
-            'value'   => $device_value,
-            'default' => $device_default,
-        ]);
-
-        if ($device_placeholder !== '' && empty($device_base['placeholder'])) $device_base['placeholder'] = $device_placeholder;
-
-        return [
-            'args' => $device_base,
-            'has_explicit_value' => $device_has_explicit,
-        ];
-    }
-
-    protected function template_field_form_html(string $type, array $args): string
-    {
-        if ($type === 'iconpicker')
-        {
-            $class = isset($args['class']) ? trim((string) $args['class']) : '';
-            if (!preg_match('/(^|\s)lsd-iconpicker(\s|$)/', $class)) $args['class'] = trim($class . ' lsd-iconpicker');
-        }
-
-        if (method_exists(LSD_Form::class, $type)) return LSD_Form::$type($args);
-
-        return LSD_Form::text($args);
-    }
-
-    protected function template_field_repeater_items($value, $default): array
-    {
-        $items = is_array($value) ? $value : [];
-
-        if (!$items && is_array($default)) $items = $default;
-
-        return array_values(array_filter($items, static function ($item) {
-            return is_array($item);
-        }));
-    }
-
-    protected function template_field_repeater_base_name(string $id): string
-    {
-        return $this->template_field_input_name($id);
-    }
-
-    protected function template_field_repeater_base_id(string $id): string
-    {
-        return $this->template_field_input_id($id);
-    }
-
-    protected function template_field_repeater_subfield_condition_attrs(array $subfield, string $sub_id): string
-    {
-        $attrs = ' data-lsd-repeater-control-id="' . esc_attr($sub_id) . '"';
-
-        $condition = isset($subfield['condition']) && is_array($subfield['condition']) ? $subfield['condition'] : [];
-
-        if (!empty($condition)) $attrs .= ' data-lsd-repeater-control-condition="' . esc_attr(wp_json_encode($condition)) . '"';
-
-        return $attrs;
-    }
-
-    protected function template_field_repeater_subfield_html(array $subfield, array $item_value, $index, string $base_name, string $base_id): string
-    {
-        $sub_id = isset($subfield['id']) ? sanitize_key((string) $subfield['id']) : '';
-        if ($sub_id === '') return '';
-
-        $sub_type = isset($subfield['type']) ? (string) $subfield['type'] : 'text';
-        $sub_label = isset($subfield['label']) ? (string) $subfield['label'] : '';
-        $sub_default = $subfield['default'] ?? null;
-
-        $input_id = $base_id . '_' . $index . '_' . $sub_id;
-        $name = $base_name . '[' . $index . '][' . $sub_id . ']';
-
-        $sub_args = array_merge($subfield, [
-            'id'    => $input_id,
-            'name'  => $name,
-            'value' => $item_value[$sub_id] ?? $sub_default,
-        ]);
-
-        $condition_attrs = ' data-lsd-control-id="' . esc_attr($sub_id) . '"';
-
-        if (isset($subfield['condition']) && is_array($subfield['condition'])) $condition_attrs .= ' data-lsd-control-condition="' . esc_attr(wp_json_encode($subfield['condition'])) . '"';
-
-        return '<div class="lsd-template-editor-repeater__field lsd-template-editor-settings-field-' . esc_attr($sub_type) . '"' . $condition_attrs . '>'
-            . $this->template_field_label_html($sub_label, $input_id)
-            . $this->template_field_form_html($sub_type, $sub_args)
-            . '</div>';
     }
 
     protected function enabled(array $settings, string $key, bool $default = false): int

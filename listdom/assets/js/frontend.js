@@ -453,10 +453,28 @@ function ListdomRequest(id, settings) {
         // Push to Object
         const cachedParameters = new URLSearchParams(rendered);
         cachedParameters.delete("lsd_search_submit");
+        cachedParameters.delete("map_objects");
+        cachedParameters.delete("map_sidebar");
         listdomRequests[this.id] = cachedParameters.toString();
 
         // Return Rendered Parameters
         return rendered;
+    };
+
+    this.search = function (request, atts, clearKeys = []) {
+        const parameters = new URLSearchParams(this.get(request, atts, clearKeys));
+        parameters.delete("map_objects");
+        parameters.delete("map_sidebar");
+
+        // Recalculate for this destination, including connected shortcodes and collapsed maps.
+        const skin = document.getElementById("lsd_skin" + this.id);
+        const map = new ListdomMaps(this.id).get();
+        if (skin || map) {
+            parameters.set("map_objects", map || skin.querySelector(".lsd-map-canvas") ? "1" : "0");
+            if (skin) parameters.set("map_sidebar", skin.querySelector(".lsd-map-sidebar-listings") ? "1" : "0");
+        }
+
+        return parameters.toString();
     };
 
     this.apply = function (source_qs, new_qs, clearKeys = []) {
@@ -4115,11 +4133,40 @@ function ListdomDetails(id, link, settings) {
         }
 
         function setListeners() {
+            const observeWidth = typeof ResizeObserver !== "undefined";
             masonry.isotope({
                 filter: "*",
                 transitionDuration: settings.duration,
                 originLeft: !settings.rtl,
+                resize: !observeWidth,
             });
+
+            // Update the columns when the wrapper changes width, including in a background tab.
+            if (observeWidth) {
+                masonry.each(function () {
+                    const wrapper = this;
+                    const $wrapper = $(wrapper);
+                    if ($wrapper.data("lsd-masonry-resize-observer")) return;
+
+                    let width = wrapper.clientWidth;
+                    const observer = new ResizeObserver(function () {
+                        if (!wrapper.isConnected) {
+                            observer.disconnect();
+                            $wrapper.removeData("lsd-masonry-resize-observer");
+                            return;
+                        }
+
+                        const currentWidth = wrapper.clientWidth;
+                        if (currentWidth === width) return;
+
+                        width = currentWidth;
+                        if (width) $wrapper.isotope("layout");
+                    });
+
+                    $wrapper.data("lsd-masonry-resize-observer", observer);
+                    observer.observe(wrapper);
+                });
+            }
 
             // Set load more listener
             if (parseInt(settings.load_more)) {
@@ -5246,7 +5293,7 @@ function ListdomDetails(id, link, settings) {
 
             $.ajax({
                 url: settings.ajax_url,
-                data: "action=lsd_ajax_search&" + req.get(request, settings.args, clearKeys),
+                data: "action=lsd_ajax_search&" + req.search(request, settings.args, clearKeys),
                 dataType: "json",
                 type: "post",
                 success: function (response) {
@@ -7152,7 +7199,7 @@ function ListdomDetails(id, link, settings) {
 
             $.ajax({
                 url: settings.ajax_url,
-                data: "action=lsd_ajax_search&" + req.get(request, settings.args, clearKeys),
+                data: "action=lsd_ajax_search&" + req.search(request, settings.args, clearKeys),
                 dataType: "json",
                 type: "post",
                 success: function (response) {
@@ -8803,7 +8850,7 @@ function ListdomDetails(id, link, settings) {
                         url: settings.ajax_url,
                         data:
                             "action=lsd_ajax_search&" +
-                            req.get(formRequest + "&page=1&view=" + $skin.data('view') + (submitted ? "&lsd_search_submit=1" : ""), "", clearKeys),
+                            req.search(formRequest + "&page=1&view=" + $skin.data('view') + (submitted ? "&lsd_search_submit=1" : ""), "", clearKeys),
                         dataType: "json",
                         type: "post",
                         success: function (response) {

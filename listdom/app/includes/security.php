@@ -93,6 +93,8 @@ class LSD_Security extends LSD_Base
         if (!$definition || in_array($role, ['administrator', 'editor'], true)) return false;
         // A capability ceiling also catches a renamed or modified administrative role.
         $ceiling = ['read', 'level_0', 'level_1', 'level_2', 'edit_posts', 'delete_posts', 'publish_posts', 'edit_published_posts', 'delete_published_posts', 'upload_files', 'edit_listings', 'delete_listings', 'edit_listing'];
+        // Wordfence uses this capability only to show the Login Security menu.
+        $ceiling[] = 'wfls_show_login_security';
         $ceiling = apply_filters('lsd_security_public_role_capabilities', $ceiling, $role);
         $administrative = ['manage_options', 'edit_users', 'create_users', 'delete_users', 'promote_users', 'list_users', 'edit_others_posts', 'delete_others_posts', 'edit_pages', 'manage_categories', 'unfiltered_html', 'activate_plugins', 'install_plugins', 'edit_plugins', 'switch_themes', 'edit_theme_options', 'update_core', 'manage_network', 'manage_sites'];
         foreach ($definition->capabilities as $capability => $granted)

@@ -31,7 +31,7 @@
         "yoast/phpunit-polyfills": "^1.0"
     },
     "require": {
-        "webilia/ui": "^1.4.1",
+        "webilia/ui": "^1.5.5",
         "webilia/connect": "^1.2.2",
         "webilia/wp": "^1.2.6",
         "webilia/listdom-p-visibility": "@dev",

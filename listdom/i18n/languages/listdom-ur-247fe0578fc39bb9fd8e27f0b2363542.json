@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "ur",
+        "plural-forms": "nplurals=2; plural=n != 1;"
+      },
+      "%d result": [
+        "%d نتیجہ",
+        "%d نتائج"
+      ],
+      "%d credit charged": [
+        "%d کریڈٹ کاٹا گیا",
+        "%d کریڈٹ کاٹے گئے"
+      ],
+      "%d credit remaining": [
+        "%d کریڈٹ باقی ہے",
+        "%d کریڈٹ باقی ہیں"
+      ],
+      "%d credit": [
+        "%d کریڈٹ",
+        "%d کریڈٹس"
+      ]
+    }
+  }
+}

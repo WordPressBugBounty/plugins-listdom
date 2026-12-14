@@ -72,7 +72,7 @@ $query = new WP_Query($args);
 
             <?php if ($refine): ?>
                 <div class="lsd-inquiries-refine">
-                    <form action="<?php echo $listdom->current_url(); ?>" method="get">
+                    <form action="<?php echo esc_url($listdom->current_url()); ?>" method="get">
                         <div class="lsd-row">
                             <div class="lsd-col-9">
                                 <input type="hidden" name="mode" value="inquiries">
@@ -107,7 +107,7 @@ $query = new WP_Query($args);
                                 <div class="lsd-row">
                                     <div class="lsd-col-12">
                                         <h3>
-                                            <a href="<?php echo get_permalink($listing); ?>" target="_blank"><?php echo esc_html($listing->post_title); ?></a>
+                                            <a href="<?php echo esc_url(get_permalink($listing)); ?>" target="_blank"><?php echo esc_html($listing->post_title); ?></a>
                                             <span class="lsdaddcon-sub-heading"><?php echo sprintf(esc_html__('Inquiry Date: %s'), $listdom->datetime($inquiry->post_date)); ?></span>
                                         </h3>
                                     </div>
@@ -122,7 +122,7 @@ $query = new WP_Query($args);
                                 </div>
 
                                 <?php if ($message): ?>
-                                    <div class="lsdaddcon-message lsd-mt-4"><?php echo wpautop($message); ?></div>
+                                    <div class="lsdaddcon-message lsd-mt-4"><?php echo wpautop(esc_html($message)); ?></div>
                                 <?php endif; ?>
                             </div>
                         </li>

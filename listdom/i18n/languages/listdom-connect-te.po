@@ -1,0 +1,203 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Listdom Connect\n"
+"POT-Creation-Date: 2026-02-20 11:28-0800\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Last-Translator: Codex\n"
+"Language-Team: te\n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.8\n"
+"X-Poedit-Basepath: ../..\n"
+"X-Poedit-KeywordsList: __;_e;esc_html__;esc_html_e;_x;_ex;esc_attr__;esc_attr_e;esc_attr_x;_n;_nx\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: node_modules\n"
+"X-Poedit-SearchPathExcluded-1: .sass-cache\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+
+#: plugin/Hooks.php:33
+msgid "Listdom Connect"
+msgstr "Listdom కనెక్ట్"
+
+#: plugin/Hooks.php:47
+msgid "Settings"
+msgstr "సెట్టింగ్‌లు"
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:11
+msgid "HTML file is empty."
+msgstr "HTML ఫైలు ఖాళీగా ఉంది."
+
+#: vendor/webilia/listdom-p-connect/app/Base.php:20
+msgid "HTML file does not exist! Check the file path."
+msgstr "HTML ఫైలు ఉనికిలో లేదు! ఫైల్ మార్గం తనిఖీ."
+
+#: vendor/webilia/listdom-p-connect/app/Boot.php:78
+msgid "Connect Addon"
+msgstr "యాడ్ఆన్ ను కనెక్ట్ చేయండి"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:20
+#: vendor/webilia/listdom-p-connect/app/Menus.php:19
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:35
+msgid "Inquiries"
+msgstr "విచారణలు"
+
+#: vendor/webilia/listdom-p-connect/app/Dashboard.php:33
+msgid "Connect Settings"
+msgstr "అమరికలను అనుసంధానించు"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:36
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:96
+msgid "Inquiry"
+msgstr "విచారణ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:37
+msgid "Add Inquiry"
+msgstr "విచారణ జోడించండి"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:38
+msgid "Add New Inquiry"
+msgstr "కొత్త విచారణ జోడించండి"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:39
+msgid "Edit Inquiry"
+msgstr "విచారణను సవరించండి"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:40
+msgid "New Inquiry"
+msgstr "కొత్త విచారణ"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:41
+msgid "View Inquiry"
+msgstr "విచారణ చూడండి"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:42
+msgid "View Inquiries"
+msgstr "విచారణలను చూడండి"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:43
+msgid "Search Inquiries"
+msgstr "శోధన విచారణలు"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:44
+msgid "No inquiries found!"
+msgstr "విచారణలు లేవు!"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:45
+msgid "No inquiries found in Trash!"
+msgstr "చెత్తలో ఎటువంటి విచారణ కనుగొనబడలేదు!"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:46
+msgid "All Inquiries"
+msgstr "అన్ని విచారణలు"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:47
+msgid "Inquiry Archives"
+msgstr "విచారణ ఆర్కైవ్స్"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:77
+#: vendor/webilia/listdom-p-connect/html/metabox.php:34
+msgid "Source"
+msgstr "మూలం"
+
+#: vendor/webilia/listdom-p-connect/app/PTypes/Inquiry.php:172
+#, php-format
+msgid "Inquiry to %s"
+msgstr "విచారణ %s"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:8
+msgid "Connect"
+msgstr "అనుసంధానము"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:12
+msgid "Shortcodes"
+msgstr "చిన్న సంకేతాలు"
+
+#: vendor/webilia/listdom-p-connect/html/form.php:14
+msgid ""
+"Use this shortcode to display received inquiries. They will also appear as a separate tab "
+"in the Listdom Frontend Dashboard."
+msgstr ""
+"అందుకున్న విచారణలను ప్రదర్శించడానికి ఈ షార్ట్ కోడ్ ను ఉపయోగించండి. వారు Listdom ఫ్రంట్ ఎండ్"
+" డాష్ బోర్డ్ లో ప్రత్యేక ట్యాబ్ గా కూడా కనిపిస్తారు."
+
+#: vendor/webilia/listdom-p-connect/html/form.php:16
+msgid "Use this shortcode to display inquiries sent by the current user."
+msgstr "ప్రస్తుత వినియోగదారు పంపిన ప్రశ్నలను ప్రదర్శించడానికి ఈ షార్ట్కోడ్ను ఉపయోగించండి."
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:24
+msgid "Name"
+msgstr "పేరు"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:25
+msgid "Email"
+msgstr "ఈమెయిలు"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:27
+msgid "Phone"
+msgstr "ఫోన్"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:37
+msgid "Listing"
+msgstr "లిస్టింగ్"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:41
+msgid "Sender"
+msgstr "పంపినవారు"
+
+#: vendor/webilia/listdom-p-connect/html/metabox.php:45
+msgid "Receiver"
+msgstr "రిసీవర్"
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+#, php-format
+msgid "Please %s first."
+msgstr "దయచేసి మొదట %s."
+
+#: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
+msgid "log in"
+msgstr "లాగిన్"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:79
+msgid "Search"
+msgstr "వెతకండి"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:80
+msgid "Search ..."
+msgstr "శోధన ."
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:85
+msgid "Filter"
+msgstr "ఫిల్టర్ చేయండి"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:112
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:61
+#, php-format
+msgid "Inquiry Date: %s"
+msgstr "విచారణ తేదీ: %s"
+
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:149
+#: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:91
+msgid "No inquiries found."
+msgstr "అనే దానిపై విచారణ జరగలేదు."
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:11
+#: vendor/webilia/listdom-p-connect/app/Block.php:23
+msgid "Listdom Inquiries"
+msgstr "Listdom విచారణలు"
+
+#: vendor/webilia/listdom-p-connect/app/Block.php:24
+#: vendor/webilia/listdom-p-connect/app/Block.php:86
+msgid "Inquiries appear on the published page."
+msgstr "ఈ మేరకు ప్రచురించిన పేజీలో విచారణలు జరుగుతున్నాయి."
+
+#: vendor/webilia/listdom-p-connect/app/Menus.php:22
+msgid "Contact"
+msgstr "సంప్రదించండి"

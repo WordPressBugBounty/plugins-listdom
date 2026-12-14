@@ -1006,7 +1006,7 @@ class LSD_Shortcodes_Search extends LSD_Shortcodes
             $current = $this->current($name, $min_default);
 
             $output .= '<select name="' . esc_attr($name) . '" id="' . esc_attr($id) . '" placeholder="' . esc_attr($min_placeholder) . '" data-enhanced="' . ($dropdown_style === 'enhanced' ? 1 : 0) . '">';
-            $output .= '<option value="">' . $min_placeholder . '</option>';
+            $output .= '<option value="">' . esc_html($min_placeholder) . '</option>';
 
             $i = $min;
             while ($i <= $max)

@@ -15,8 +15,11 @@ class LSD_Controls_Adapter_Bricks extends LSD_Controls_Adapter
     /** Render recipes that have no equivalent native Bricks CSS declaration. */
     private function unmapped_css(string $widget, array $saved, string $selector, int $tablet, int $phone): string
     {
+        $styles = $this->generated_style_ids($widget);
+        if (!$styles) return '';
+
         $ids = [];
-        $entries = $this->compile($widget, false, $this->generated_style_ids($widget))['sections']['style'];
+        $entries = $this->compile($widget, false, $styles)['sections']['style'];
         foreach ($entries as $entry)
         {
             $id = $entry['canonicalId'];

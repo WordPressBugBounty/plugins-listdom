@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "nn_NO",
+        "plural-forms": "nplurals=2; plural=(n != 1);"
+      },
+      "%d result": [
+        "%d resultat",
+        "%d resultat"
+      ],
+      "%d credit charged": [
+        "%d kreditt trekt",
+        "%d kredittar trekte"
+      ],
+      "%d credit remaining": [
+        "%d kreditt att",
+        "%d kredittar att"
+      ],
+      "%d credit": [
+        "%d kreditt",
+        "%d kredittar"
+      ]
+    }
+  }
+}

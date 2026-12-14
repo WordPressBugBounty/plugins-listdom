@@ -84,7 +84,7 @@ class LSD_Controls_Adapter_Divi4 extends LSD_Controls_Adapter
         }
 
         // Hidden fields retain shortcode attributes for saved styles owned by native design groups.
-        foreach ($this->registry->get($widget)['controls'] as $control)
+        foreach ($this->registry->controls($widget) as $control)
         {
             if (empty($control['nativeEquivalents']['divi4']['preserveCss'])) continue;
             $mapping = $this->registry->mapping($widget, $control['id'], 'divi4');
@@ -119,12 +119,11 @@ class LSD_Controls_Adapter_Divi4 extends LSD_Controls_Adapter
     {
         $this->widget = $widget;
         $groups = ['general' => ['toggles' => []], 'advanced' => ['toggles' => []]];
-        $definition = $this->registry->get($widget);
         $ids = array_flip($this->generated_ids($widget));
         $hover = [];
 
         // Collect visible components and their state-specific controls.
-        foreach ($definition['controls'] as $control)
+        foreach ($this->registry->controls($widget) as $control)
         {
             if (!isset($ids[$control['id']])) continue;
             [$slug, $label, $order] = $this->group($control);
@@ -227,7 +226,7 @@ class LSD_Controls_Adapter_Divi4 extends LSD_Controls_Adapter
         // Select style recipes supported by Divi 4's runtime renderer.
         $ids = [];
         $targets = $this->registry->targets();
-        foreach ($this->registry->get($widget)['controls'] as $control)
+        foreach ($this->registry->controls($widget) as $control)
         {
             if ($control['scope'] !== 'style' || !$this->registry->control_available($widget, $control['id'], 'divi4')) continue;
             if (isset($control['nativeEquivalents']['divi4'])) continue;
@@ -412,6 +411,8 @@ class LSD_Controls_Adapter_Divi4 extends LSD_Controls_Adapter
      */
     public function fields(string $widget, array $selected = []): array
     {
+        if (!$this->registry->available($widget)) return [];
+
         // Preserve explicit native ordering when every field declares it.
         $fields = [];
         $sections = $this->compile($widget, false, $selected)['sections'];
@@ -441,7 +442,7 @@ class LSD_Controls_Adapter_Divi4 extends LSD_Controls_Adapter
     {
         // Attach canonical targets to the native design groups.
         $this->widget = $widget;
-        foreach ($this->registry->get($widget)['controls'] as $control)
+        foreach ($this->registry->controls($widget) as $control)
         {
             $native = $control['nativeEquivalents']['divi4'] ?? null;
             if ($native === null) continue;
@@ -506,7 +507,13 @@ class LSD_Controls_Adapter_Divi4 extends LSD_Controls_Adapter
      */
     public function style_rules(string $widget, array $saved, array $selected, string $wrapper): array
     {
-        $compiled = $this->compile($widget, false, $selected ?: $this->generated_ids($widget));
+        if (!$this->registry->available($widget)) return [];
+
+        $known = array_column($this->registry->controls($widget), 'id');
+        $selected = $selected ? array_intersect($selected, $known) : $this->generated_ids($widget);
+        if (!$selected) return [];
+
+        $compiled = $this->compile($widget, false, $selected);
         $values = $this->settings()->read($widget, 'divi4', $saved);
         $rules = [];
         foreach ($compiled['sections']['style'] as $entry)
@@ -523,9 +530,11 @@ class LSD_Controls_Adapter_Divi4 extends LSD_Controls_Adapter
                 if (!$item || ($item['presence'] !== 'explicit' && !$default) || $item['value'] === '') continue;
                 if ($control['type'] === 'switch' && $item['value'] === false) continue;
                 $native_value = $item['value'];
-                if ($control['type'] === 'spacing'
+
+                // Settings already decode saved four-sided values for the CSS recipe.
+                if (!is_array($native_value) && ($control['type'] === 'spacing'
                     || ($control['type'] === 'dimension' && isset($control['valueShape'])
-                        && ($control['nativeFormat']['divi4']['type'] ?? '') === 'custom_padding'))
+                        && ($control['nativeFormat']['divi4']['type'] ?? '') === 'custom_padding')))
                 {
                     if (($control['nativeFormat']['divi4']['codec'] ?? '') === 'radius_uniform')
                         $native_value = array_fill_keys(['top', 'right', 'bottom', 'left'],

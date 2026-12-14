@@ -533,6 +533,9 @@ class LSD_Controls_Generator_Gutenberg implements LSD_Controls_Registration
                     {
                         $item = $value[$device][$state] ?? null;
                         if ($item === null || $item === '' || (($entry['component'] ?? '') === 'ToggleControl' && $item === false)) continue;
+                        // Saved Listing Image heights may already include the pixel unit used by the recipe.
+                        if ($id === 'lsd_uwcs_image_image_height' && is_string($item))
+                            $item = preg_replace('/^([0-9]*\.?[0-9]+)px$/i', '$1', trim($item));
                         $rule = LSD_Controls_Style_Recipe::render($recipe, $item, $wrapper, $state);
                         if ($device === 'desktop') $css .= $rule;
                         else

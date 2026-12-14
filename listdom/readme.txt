@@ -4,8 +4,8 @@ Donate link: https://listdom.net
 Tags: business directory, listings, classifieds, local business directory, classifieds ads
 Requires at least: 5.0
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 6.6.1
+Tested up to: 7.2
+Stable tag: 6.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,9 +13,9 @@ Fill your WordPress directory with real businesses. Search by category and locat
 
 == Description ==
 
-Listdom is a directory builder for WordPress. Create business directories, local guides, real estate portals, service directories, store locators, and classified listing websites with structured listings, maps, search, and frontend submissions.
+Build a WordPress directory for local businesses, property, services, stores, or classified ads. Give visitors searchable listings, maps, and frontend submissions.
 
-Use Business Data in Listdom Free to fill your directory with real businesses. Pick a category and area, select the results you want, and import them as drafts with available business details. Review the drafts before publishing.
+Use Business Data in Listdom Free to find real businesses by category and area and import selected results as drafts.
 
 = Watch Listdom in Action =
 
@@ -64,12 +64,11 @@ For connected assistants and integrations, Listdom registers **native WordPress 
 * Search listings and read information available to the authorized user.
 * Validate listing details, create drafts, read them back for review, and request publication with the required permissions.
 * Update supported listing fields, manage eligible taxonomy terms, and use scoped settings and diagnostic operations.
+* Find businesses by category and area, estimate search cost, and import selected results as drafts with duplicate checks. Business Data searches require a connected Webilia account and Webilia Credits.
 
 **MCP connections require a separately configured compatible connector and AI client.** Mark's video demonstrates Claude with the third-party Easy MCP plugin. Available operations depend on that connector and the site's active features, add-ons, and user permissions. Native abilities are available independently of a Webilia connection or Webilia Credits. Configure and review the assistant's access before using it to make changes.
 
 = Free Directory Features =
-
-Listdom Free includes the core features needed to launch a searchable directory, classifieds, store locator, service, or local portal. Improvements include richer fields, flexible search forms, frontend workflows, stronger import tools, and structured content.
 
 **Display and Layout Tools**
 
@@ -151,7 +150,8 @@ Listdom Free includes the core features needed to launch a searchable directory,
 *   Advanced price module
 *   Global and per listing currency manager
 *   Define contact information for each listing
-*   Contact form
+*   Listing contact forms with sent and received inquiries in the Frontend Dashboard for signed-in users
+*   A Submissions hub to manage listing inquiries and review reports from enabled features
 *   Report Abuse form
 *   Nice remark module
 *   Categories in unlimited levels
@@ -183,7 +183,7 @@ Listdom Free includes the core features needed to launch a searchable directory,
 *   Create missing custom fields during CSV listing import mapping
 *   Map multiple CSV columns into listing taxonomies and import repeatable FAQ data
 *   Directory Health and Launch Checklist to review setup, search, submission, monetization, and SEO readiness before launch
-*   Powerful notifications manager (Admin and user notification emails)
+*   Configurable admin and user notification emails, with send history showing recipients and the result of each attempt
 *   [Custom CSS styles](https://api.webilia.com/go/listdom-docs/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Custom+CSS+styles)
 *   [Google reCAPTCHA](https://api.webilia.com/go/listdom-docs/?utm_source=listdom+on+wordpress&utm_medium=text&utm_campaign=Wordpress+repository&utm_term=Google+Recaptcha)
 *   Multi-Site compatibility
@@ -259,7 +259,6 @@ Extend your directory with separate add-ons for ownership, engagement, bookings,
 *   Bridge Addon
 *   Pro Addon
 *   Claim Listings
-*   Connect Addon
 *   Topup Listings
 *   Bookmarks and Favorite
 *   Excel Addon
@@ -412,6 +411,17 @@ You can translate Listdom using translation plugins like Loco Translate or by cr
 17. Guided Setup and Directory Health Checklist
 
 == Changelog ==
+
+= 6.6.2 =
+* Improved Template Builder responsiveness when switching between elements.
+* Improved listing search response times by loading map data only when the results view needs it.
+* Updated the Listdom and Listings sidebar icons, admin notices, and dashboard actions for a more consistent appearance.
+* Enhanced security for maps, form notification emails, and frontend content, including built-in contact inquiries.
+* Added translations for Austrian German, Swiss German, Hausa, Marathi, Norwegian Nynorsk, Nigerian Pidgin, Swahili, Telugu, and Urdu. Updated German (Germany).
+* Fixed the height setting for the Listing Image block in the WordPress editor.
+* Fixed builder compatibility so listing elements and widgets can still load in Divi, Elementor, and Bricks when controls are missing.
+* Fixed horizontal overflow in listing carousels, sign-in panels, and map images, and improved how masonry listings reflow when resized.
+* Fixed compatibility with Wordfence Login Security for users who register through Listdom.
 
 = 6.6.1 =
 * Enabled the compact admin menu and the built-in Listdom payment engine by default on new installations.
@@ -751,159 +761,5 @@ You can translate Listdom using translation plugins like Loco Translate or by cr
 * Applied various UI and responsiveness improvements across Listdom views.
 * [PRO] Fixed issues related to Hierarchical Dropdowns.
 * Fixed compatibility issues with PHP 7.4 and lower.
-
-= 3.9.0 =
-* Added a Connected Shortcodes feature in the search builder, allowing multiple shortcodes to update dynamically with a single search widget.
-* Introduced a new style for List, Grid, Masonry, and List + Grid skins.
-* Enabled embedding via URL for the Embed and Featured Video elements.
-* Introduced a new option to control the visibility of search fields.
-* Added the ability to restrict certain user roles from accessing the WordPress backend.
-* Added an Image Fit option to applicable skins.
-* Added an option to adjust the map height across different shortcodes.
-* Added listing excerpts to Listdom fields and frontend dashboard modules.
-* Added a Thumbnail Status feature to the gallery element.
-* Moved the entire Listdom Pro authentication feature to Listdom core.
-* Improved the appearance and usability of search widgets.
-* Enhanced the Listdom settings menu for better navigation.
-* Improved the user interface and responsiveness of various elements.
-* Fixed search-related issues on archive pages.
-* Fixed an issue where multiple search widgets with More Options caused conflicts on the same page.
-* Resolved various AJAX search issues in Table and Masonry skins.
-
-= 3.8.0 =
-* [PRO] Added an option to use Listdom authentication pages instead of WordPress default pages.
-* [PRO] Introduced an advanced permalink system to include categories and locations in listing URLs.
-* [PRO] Added the ability to connect different shortcodes to the Singlemap skin, allowing search results to update dynamically based on the map's position.
-* Introduced the 'Optimize Assets Loading' feature to suppress Listdom CSS/JS file loading on specific WordPress pages.
-* Moved the Frontend Dashboard feature from the Pro add-on to the Listdom core.
-* Added an option to set custom titles for elements on the single listing page.
-* Added left and right map display positions for applicable skins.
-* Introduced the settings export to create JSON backups of Listdom options.
-* Added settings import to restore Listdom settings.
-* Added the ability to customize the placeholder for the address field in both the backend and frontend.
-* Introduced a control option for the phone and name fields in the listing contact and report abuse forms.
-* Added an option to disable the map info-window on the single listing page.
-* Enhanced accessibility across Listdom.
-* Improved backend management for listings and notifications.
-* Refined the structure and organization of the settings menu and setting tabs.
-* Improved the user interface of the search builder.
-* Resolved several responsive UI issues.
-* Fixed an issue with clearing selections in the search widget.
-* Addressed a problem with WordPress Multisite integration.
-* Fixed some icon display issues.
-
-= 3.7.2 =
-* Enhanced the performance of the Cover skin for better speed.
-* Refined the Welcome Wizard and updated button styles for improved usability.
-* Resolved one click handler issue to ensure smoother interactions.
-* Fixed an issue with the include/exclude filter options for better usability.
-* [PRO] Corrected a problem with price components when the price class was globally disabled.
-* [PRO] Fixed some issues in dashboard menus for improved customization.
-
-= 3.7.1 =
-* Refined the user interface of the settings panel for a more intuitive experience.
-* Enhanced the security measures for the search widget.
-
-= 3.7.0 =
-* [PRO] Added a new feature to dynamically add custom menus to the "Frontend Dashboard".
-* [PRO] Introduced the "Exclusion Filter" to exclude listings with specific categories, locations, features, and labels from search results.
-* [PRO] Implemented the "Price Components" feature to enable or disable specific price elements.
-* [PRO] Added the "Custom Fields Filter" to allow filtering of listings based on attributes (custom fields) at the shortcode level.
-* [PRO] Enabled bulk layout changes for specific listings using WordPress quick edit.
-* [PRO] Introduced the ability to reorder "Frontend Dashboard" menus.
-* Added an option to control the description length in applicable skins.
-* Introduced a new element to display listing excerpts.
-* Added an option to customize the dropdown style of search fields.
-* Introduced a revamped interface for selecting different skins in shortcodes.
-* Improved the overall design and usability of the frontend dashboard.
-* Enhanced the structure and visual appeal of the settings menu in the backend.
-* Improved the responsiveness of the "Side by Side" skin.
-* Enhanced the Listdom welcome wizard by adding a theme installation step.
-* Resolved an issue with customizing display options in WordPress Multisite environments.
-* Fixed a display issue where the map appeared incorrectly when set to the bottom position in list and grid skins.
-
-= 3.6.0 =
-* [PRO] Added a shortcode for an independent "Add Listing" form.
-* [PRO] Added responsive view support for the "Side by Side" skin.
-* Introduced support for listing excerpts.
-* Enabled featured image display in style 3 of single listing.
-* Improved the listing contact element.
-* Refined the settings loader style in the Listdom backend.
-* Enhanced the structure of "Masonry" and "Halfmap" skins for better performance and usability.
-* [PRO] Resolved an issue in the Frontend Dashboard.
-* [PRO] Fixed several issues related to listing schema.
-* Corrected various issues within the search module.
-* Addressed UI and responsiveness issues across different views.
-* Fixed certain issues with required attributes in listings editors.
-
-= 3.5.0 =
-* [PRO] Introduced authentication features including login, registration, and password recovery.
-* [PRO] Added the option to customize the single listing layout per category.
-* [PRO] Implemented the ability to restrict image size in the frontend dashboard.
-* Introduced a table builder feature for the table skin.
-* Added numerous configurable display options across different skins.
-* Introduced a welcome setup wizard.
-* Added a new "Listdom Publisher" user role with the capability to publish listings.
-* Introduced an option to add the featured image to the gallery element.
-* [PRO] Added the option to hide attribute titles within the attributes element.
-* Introduced a layout option for the features' element.
-* Added a new option to customize the sort bar layout.
-* [PRO] Enhanced per-listing display options.
-* Streamlined the licensing and activation process.
-* Improved the search and filter form builder.
-* Optimized the dummy data importer.
-* Resolved display option issues in WP Multisite.
-* Addressed issues with pre-made layouts in single listing.
-* Fixed various UI and responsiveness issues.
-
-= 3.4.0 =
-* [ADDON] Released Connect addon!
-* Added a design builder for creating flexible and visually appealing single listing pages.
-* Added Style 3 and Style 4 for single listing pages.
-* Added a slider type for the gallery element.
-* Added a new sort option based on listing visits.
-* Added duplicate listing, duplicate shortcode, duplicate notification, and duplicate search features.
-* Added a dedicated key for the Google Geocoding API.
-* [PRO] Added listing featured video element.
-* [PRO] Improved frontend dashboard configurations.
-* Improved the responsive view of skins, lightbox, and the frontend dashboard.
-* Improved search widget styles.
-* Enhanced the dummy data importer.
-* Fixed various UI issues.
-* Resolved some issues in search and filter widgets.
-
-= 3.3.0 =
-* Added listing author role for ease of user management in frontend submission.
-* [PRO] Added lightbox option to listing link methods.
-* [PRO] Added maximum gallery images to the frontend listing submission.
-* [PRO] Added maximum description length to the frontend listing submission.
-* [PRO] Added maximum number of tags to the frontend listing submission.
-* Improved listdom interfaces in backend and frontend.
-* Improved loading of Google Maps API.
-* Improved listdom settings menu.
-* Fixed some issues in trial and license activation.
-* Fixed a scroll issue in sortbar.
-* Fixed issue of not displaying the success and error messages in listdom dashboard.
-* Fixed an issue when latitude and / or longitude are wrong.
-
-= 3.2.0 =
-* Added an option to disable contact form of owner element.
-* Improved listdom interfaces in WordPress backend.
-* Improved the license activation section.
-* Fixed an issue in single map skin.
-
-= 3.1.0 =
-* [PRO] Added side by side skin.
-* Added sort by price option.
-* Added new icons for listdom and listings menus.
-* Improved listdom dashboard.
-* Improved the block editor integration.
-* Fixed some issues in single listing page.
-* Fixed an issue in assigning guest user to listing.
-* Fixed some issues in image slider mode of listing image.
-
-= 3.0.0 =
-* Rebranded to Webilia.
-* Fixed some PHP issues.
 
 See the [full Listdom changelog](https://docs.webilia.com/listdom/changelog/listdom/) for all releases.

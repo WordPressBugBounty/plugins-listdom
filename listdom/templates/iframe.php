@@ -5,6 +5,7 @@ defined('ABSPATH') || die();
 /** @var string $class */
 /** @var string $body */
 /** @var string $preview_root_id */
+/** @var bool $render_shortcodes */
 
 $root_id = (
     isset($preview_root_id) &&
@@ -30,7 +31,7 @@ $body_class = trim(($class ?? '') . ' lsd-template-editor-iframe-surface');
     <?php wp_body_open(); ?>
 
     <div id="<?php echo esc_attr($root_id); ?>" class="wui">
-        <?php echo LSD_Kses::full(do_shortcode($body)); ?>
+        <?php echo LSD_Kses::full(($render_shortcodes ?? true) ? do_shortcode($body) : $body); ?>
     </div>
 
     <?php wp_footer(); ?>

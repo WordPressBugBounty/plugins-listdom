@@ -2743,7 +2743,7 @@
           "text": "Height"
         },
         "responsive": "devices",
-        "target": "image.image_border",
+        "target": "image.image_dimensions",
         "type": "number",
         "nativeFormat": {
           "lsdtb": {
@@ -2810,7 +2810,7 @@
           "cover": "Cover",
           "fill": "Fill"
         },
-        "target": "image.image_border",
+        "target": "image.image_dimensions",
         "type": "choice",
         "nativeFormat": {
           "lsdtb": {
@@ -6710,6 +6710,26 @@
       ],
       "block": [
         "{{WRAPPER}} > img"
+      ]
+    },
+    "image.image_dimensions": {
+      "lsdtb": [
+        "{{WRAPPER}} .lsdtb-card-image > .lsd-cover-img-wrapper img, {{WRAPPER}} .lsdtb-card-image > img, {{WRAPPER}} .lsdtb-card-image > .lsd-no-image img"
+      ],
+      "elementor": [
+        "{{WRAPPER}} .lsdaddelm-card-image > .lsd-cover-img-wrapper img, {{WRAPPER}} .lsdaddelm-card-image > img, {{WRAPPER}} .lsdaddelm-card-image > .lsd-no-image img"
+      ],
+      "bricks": [
+        "{{WRAPPER}} .lsdaddbrx-card-image > .lsd-cover-img-wrapper img, {{WRAPPER}} .lsdaddbrx-card-image > img, {{WRAPPER}} .lsdaddbrx-card-image > .lsd-no-image img"
+      ],
+      "divi4": [
+        "{{WRAPPER}} .lsdadddiv-card-image > .lsd-cover-img-wrapper img, {{WRAPPER}} .lsdadddiv-card-image > img, {{WRAPPER}} .lsdadddiv-card-image > .lsd-no-image img"
+      ],
+      "divi5": [
+        ".lsdadddiv-card-image > .lsd-cover-img-wrapper img, .lsdadddiv-card-image > img, .lsdadddiv-card-image > .lsd-no-image img"
+      ],
+      "block": [
+        "{{WRAPPER}}.lsd-listing-image > img, {{WRAPPER}}.lsd-listing-image > a img, {{WRAPPER}}.lsd-listing-image > .lsd-no-image img"
       ]
     },
     "image.image_css_filters_hover": {

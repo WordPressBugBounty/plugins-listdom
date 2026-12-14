@@ -45,9 +45,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
 
     /**
      * @param bool $return_listing
-     * @return LSD_Entity_Listing|LSD_PTypes_Listing_Single
+     * @param bool $allow_empty Return null when there is no listing to preview.
+     * @return LSD_Entity_Listing|LSD_PTypes_Listing_Single|null
      */
-    public static function preview(bool $return_listing = false)
+    public static function preview(bool $return_listing = false, bool $allow_empty = false)
     {
         // Current Listing
         if (is_singular(LSD_Base::PTYPE_LISTING)) $listing = get_post();
@@ -62,8 +63,10 @@ class LSD_PTypes_Listing_Single extends LSD_PTypes_Listing
             ]);
 
             // Sample Listing
-            $listing = $listings[0];
+            $listing = $listings[0] ?? null;
         }
+
+        if (!$listing && $allow_empty) return null;
 
         // Return listing only
         if ($return_listing) return new LSD_Entity_Listing($listing);

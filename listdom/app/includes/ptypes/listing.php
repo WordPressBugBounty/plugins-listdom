@@ -85,8 +85,6 @@ class LSD_PTypes_Listing extends LSD_PTypes
     public function register_post_type()
     {
         $supports = apply_filters('lsd_ptype_listing_supports', ['title', 'editor', 'thumbnail', 'author', 'excerpt']);
-        // Let WordPress apply the admin menu color scheme to the SVG.
-        $icon = 'data:image/svg+xml;base64,' . base64_encode(file_get_contents($this->lsd_asset_path('img/listings-icon.svg')));
 
         $args = [
             'labels' => [
@@ -113,7 +111,7 @@ class LSD_PTypes_Listing extends LSD_PTypes
                 'slug' => LSD_Slug::get(),
                 'ep_mask' => LSD_Base::EP_LISTING,
             ],
-            'menu_icon' => $icon,
+            'menu_icon' => 'dashicons-listdom-listings',
             'menu_position' => 27,
         ];
 

@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "hau",
+        "plural-forms": "nplurals=2; plural=n != 1;"
+      },
+      "%d result": [
+        "Sakamako %d",
+        "Sakamako %d"
+      ],
+      "%d credit charged": [
+        "An cire kiredit %d",
+        "An cire kiredit %d"
+      ],
+      "%d credit remaining": [
+        "Kiredit %d ya rage",
+        "Kiredit %d sun rage"
+      ],
+      "%d credit": [
+        "Kiredit %d",
+        "Kiredit %d"
+      ]
+    }
+  }
+}

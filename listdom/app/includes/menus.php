@@ -57,9 +57,6 @@ class LSD_Menus extends LSD_Base
         $listing_capability = get_post_type_object(LSD_Base::PTYPE_LISTING)->cap->edit_posts;
         $menu_capability = $compact && !current_user_can('manage_options') ? $listing_capability : 'manage_options';
 
-        // Let WordPress apply the admin menu color scheme to the SVG.
-        $icon = 'data:image/svg+xml;base64,' . base64_encode(file_get_contents($this->lsd_asset_path('img/listdom-icon.svg')));
-
         $listdom_name = LSD_Branding::name();
         $listdom = esc_html($listdom_name);
         $webilia = esc_html__('Webilia Connect', 'listdom');
@@ -78,7 +75,7 @@ class LSD_Menus extends LSD_Base
             $webilia .= ' <span class="update-plugins count-' . esc_attr($backend_badge) . '"><span class="update-count">' . esc_html($backend_badge) . '</span></span>';
         }
 
-        add_menu_page(esc_html($listdom_name), $listdom, $menu_capability, 'listdom', null, $icon, 26);
+        add_menu_page(esc_html($listdom_name), $listdom, $menu_capability, 'listdom', null, 'dashicons-listdom', 26);
         add_submenu_page('listdom', esc_html__('Home', 'listdom'), esc_html__('Home', 'listdom'), 'manage_options', 'listdom', [$this->dashboard, 'output'], 1);
         add_submenu_page('listdom', esc_html__('Directory Builder', 'listdom'), esc_html__('Directory Builder', 'listdom'), 'manage_options', self::directory_builder_slug(), null, 2);
 

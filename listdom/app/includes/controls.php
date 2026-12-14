@@ -15,10 +15,7 @@ class LSD_Controls
         if (self::$registry === null)
         {
             // Load definitions and register runtime option sources.
-            self::$registry = LSD_Controls_Registry::from_definitions(
-                dirname(__DIR__) . '/includes/controls',
-                self::addon_definition_directories()
-            );
+            self::$registry = self::load_registry();
             LSD_Controls_Options::register(self::$registry);
 
             // Register features that depend on active core or addon services.
@@ -77,16 +74,13 @@ class LSD_Controls
         // Keep addon controls editable while their runtime feature is inactive.
         if (self::$inactive_editor_registry === null)
         {
-            self::$inactive_editor_registry = LSD_Controls_Registry::from_definitions(
-                dirname(__DIR__) . '/includes/controls',
-                self::addon_definition_directories()
-            );
+            self::$inactive_editor_registry = self::load_registry();
             LSD_Controls_Options::register(self::$inactive_editor_registry);
             $features = [];
-            foreach (self::$inactive_editor_registry->widgets() as $definition)
+            foreach (self::$inactive_editor_registry->widgets() as $item)
             {
-                foreach ($definition['requires'] ?? [] as $feature) $features[$feature] = true;
-                foreach ($definition['controls'] as $control)
+                foreach ($item['requires'] ?? [] as $feature) $features[$feature] = true;
+                foreach ($item['controls'] as $control)
                 {
                     foreach ($control['requires'] ?? [] as $feature) $features[$feature] = true;
                     foreach ($control['builderRequires'] ?? [] as $requirements)
@@ -111,6 +105,39 @@ class LSD_Controls
             ]);
 
         return self::$inactive_editor_registry;
+    }
+
+    /** Keep incompatible addon definitions from blocking the shared registry at runtime. */
+    private static function load_registry(): LSD_Controls_Registry
+    {
+        $directory = __DIR__ . '/controls';
+        $addons = self::addon_definition_directories();
+        if (!$addons) return LSD_Controls_Registry::from_definitions($directory);
+
+        try
+        {
+            return LSD_Controls_Registry::from_definitions($directory, $addons);
+        }
+        catch (\Throwable $error)
+        {
+            // Validate each package against core and the addons already accepted.
+            $registry = LSD_Controls_Registry::from_definitions($directory);
+            $accepted = [];
+            foreach ($addons as $addon)
+            {
+                try
+                {
+                    $candidate = array_merge($accepted, [$addon]);
+                    $registry = LSD_Controls_Registry::from_definitions($directory, $candidate);
+                    $accepted = $candidate;
+                }
+                catch (\Throwable $addon_error)
+                {
+                    error_log('Listdom controls for ' . self::definition_package($addon) . ': ' . $addon_error->getMessage());
+                }
+            }
+            return $registry;
+        }
     }
 
     /**

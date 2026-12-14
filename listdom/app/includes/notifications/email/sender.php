@@ -88,7 +88,7 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
         return 'text/html';
     }
 
-    public function render($listing_id = null)
+    public function render($listing_id = null, array $placeholders = [])
     {
         // Listing ID
         $this->listing_id = $listing_id;
@@ -144,6 +144,9 @@ class LSD_Notifications_Email_Sender extends LSD_Notifications
                 $this->{$item} = str_replace('#listing_link#', '<a href="' . get_permalink($this->listing_id) . '">' . get_the_title($this->listing_id) . '</a>', $this->{$item});
                 $this->{$item} = str_replace('#admin_link#', '<a href="' . $this->get_edit_post_link($this->listing_id) . '">' . get_the_title($this->listing_id) . '</a>', $this->{$item});
             }
+
+            // Insert form values only after shortcode and template rendering.
+            if (!empty($placeholders[$item])) $this->{$item} = strtr($this->{$item}, $placeholders[$item]);
         }
 
         // Apply Filters

@@ -60,7 +60,7 @@ class LSD_Statuses extends LSD_Base
                 $label = '';
                 $label_text = '';
                 $action = $params['args']['label'] ?? '';
-                $applied = $params['applied'] ?? '';
+                $applied = esc_html($params['applied'] ?? '');
 
                 if ($post->post_status === $key)
                 {
@@ -69,15 +69,16 @@ class LSD_Statuses extends LSD_Base
                     $label_text = $applied . ' ';
                 }
 
+                $option = '<option value="' . esc_attr($key) . '"' . $selected . '>' . esc_html($action) . '</option>';
                 echo "<script>
                 jQuery(document).ready(function($)
                 {
-                    const display = $('#post-status-display'); 
-                    $('select#post_status').append('<option value=\"$key\"$selected>$action</option>');
-                    
+                    const display = $('#post-status-display');
+                    $('select#post_status').append(" . wp_json_encode($option, JSON_HEX_TAG) . ");
+
                     " . (!$selected ? "" : "
-                    if(display.length) display.html('$label_text');
-                    else $('.misc-pub-section .edit-post-status').before('$label');
+                    if(display.length) display.html(" . wp_json_encode($label_text, JSON_HEX_TAG) . ");
+                    else $('.misc-pub-section .edit-post-status').before(" . wp_json_encode($label, JSON_HEX_TAG) . ");
                     ") . "
                 });
                 </script>";
@@ -96,10 +97,11 @@ class LSD_Statuses extends LSD_Base
 
                 $action = $params['args']['label'] ?? '';
 
+                $option = '<option value="' . esc_attr($key) . '">' . esc_html($action) . '</option>';
                 echo "<script>
                 jQuery(document).ready(function($)
                 {
-                    $('.inline-edit-status select').append('<option value=\"$key\">$action</option>');
+                    $('.inline-edit-status select').append(" . wp_json_encode($option, JSON_HEX_TAG) . ");
                 });
                 </script>";
             }

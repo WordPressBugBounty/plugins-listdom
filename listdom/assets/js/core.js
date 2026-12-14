@@ -4340,6 +4340,7 @@ function listdom_notify(message, type, options = {})
 
         const gutter = 12;
         const viewport = document.documentElement;
+        panel.style.setProperty("--lsd-auth-panel-max-width", Math.max(0, viewport.clientWidth - gutter * 2) + "px");
         panel.style.removeProperty("--lsd-auth-panel-offset");
         const rect = panel.getBoundingClientRect();
         const offset = Math.max(gutter - rect.left, Math.min(0, viewport.clientWidth - gutter - rect.right));

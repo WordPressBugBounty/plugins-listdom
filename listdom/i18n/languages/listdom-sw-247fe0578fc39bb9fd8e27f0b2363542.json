@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "sw",
+        "plural-forms": "nplurals=2; plural=n != 1;"
+      },
+      "%d result": [
+        "Tokeo %d",
+        "Matokeo %d"
+      ],
+      "%d credit charged": [
+        "Krediti %d imekatwa",
+        "Krediti %d zimekatwa"
+      ],
+      "%d credit remaining": [
+        "Krediti %d imebaki",
+        "Krediti %d zimebaki"
+      ],
+      "%d credit": [
+        "Krediti %d",
+        "Krediti %d"
+      ]
+    }
+  }
+}

@@ -362,9 +362,9 @@
             'dev_requirement' => false,
         ),
         'webilia/ui' => array(
-            'pretty_version' => 'v1.5.4',
-            'version' => '1.5.4.0',
-            'reference' => 'ad98d43ebb037e30383fe39a489e7b80305fe1e0',
+            'pretty_version' => 'v1.5.5',
+            'version' => '1.5.5.0',
+            'reference' => 'ad2837860095a19cb66c428f3cafed920f5cd66f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../webilia/ui',
             'aliases' => array(),

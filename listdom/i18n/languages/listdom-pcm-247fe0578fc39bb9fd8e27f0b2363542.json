@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "pcm",
+        "plural-forms": "nplurals=2; plural=n != 1;"
+      },
+      "%d result": [
+        "%d result",
+        "%d results"
+      ],
+      "%d credit charged": [
+        "We don deduct %d credit",
+        "We don deduct %d credits"
+      ],
+      "%d credit remaining": [
+        "%d credit remain",
+        "%d credits remain"
+      ],
+      "%d credit": [
+        "%d credit",
+        "%d credits"
+      ]
+    }
+  }
+}

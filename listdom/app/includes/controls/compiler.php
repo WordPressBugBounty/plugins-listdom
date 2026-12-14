@@ -35,6 +35,8 @@ class LSD_Controls_Compiler
             $expected = basename($file, '.json');
             if ($id !== $expected || isset($widgets[$id])) throw new InvalidArgumentException('Invalid or duplicate canonical widget file: ' . $file);
             if (isset($widget['controls'])) throw new InvalidArgumentException('Widget controls belong in sections: ' . $file);
+            foreach (['ui', 'uiAssignments'] as $key)
+                if (isset($widget[$key])) self::template_builder_key($widget[$key]);
             self::expand_ui($widget, $common_ui_groups);
             $inline_compatibility = $widget['compatibility'] ?? [];
             if (!is_array($inline_compatibility)) throw new InvalidArgumentException('Invalid inline compatibility mappings: ' . $file);
@@ -46,6 +48,11 @@ class LSD_Controls_Compiler
             if (!is_array($sections) || array_diff(array_keys($sections), ['content', 'style', 'advanced']))
                 throw new InvalidArgumentException('Invalid canonical widget sections: ' . $file);
             unset($widget['sections']);
+
+            foreach ($inline_compatibility as &$mapping) self::template_builder_key($mapping);
+            unset($mapping);
+            foreach ($widget_targets as &$selectors) self::template_builder_key($selectors);
+            unset($selectors);
 
             $widget['controls'] = self::expand_controls($sections, $common_sections, $presets, $common_conditions, $file);
             $shared_visibility_ids = self::add_visibility($widget, $visibility_controls);
@@ -98,6 +105,14 @@ class LSD_Controls_Compiler
             'targets' => $targets,
             'compatibility' => $compatibility,
         ];
+    }
+
+    /** Support add-on definitions from before the Template Builder key was renamed. */
+    private static function template_builder_key(&$builders): void
+    {
+        if (!is_array($builders) || !array_key_exists('template', $builders)) return;
+        if (!array_key_exists('lsdtb', $builders)) $builders['lsdtb'] = $builders['template'];
+        unset($builders['template']);
     }
 
     /**
@@ -217,6 +232,8 @@ class LSD_Controls_Compiler
             {
                 if (!isset($entry['controls']))
                 {
+                    foreach (['nativeFormat', 'nativeUi'] as $field)
+                        if (isset($entry[$field])) self::template_builder_key($entry[$field]);
                     $declarations[] = $entry;
                     continue;
                 }
@@ -231,7 +248,9 @@ class LSD_Controls_Compiler
                     $defaults = $entry['defaults'];
                     foreach (['nativeFormat', 'nativeUi'] as $field)
                     {
+                        if (isset($member[$field])) self::template_builder_key($member[$field]);
                         if (!isset($defaults[$field])) continue;
+                        self::template_builder_key($defaults[$field]);
                         foreach ($defaults[$field] as $builder => $format)
                             if (!isset($member[$field][$builder])) unset($defaults[$field][$builder]);
                         if (!$defaults[$field]) unset($defaults[$field]);

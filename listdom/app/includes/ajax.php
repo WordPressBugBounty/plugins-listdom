@@ -69,19 +69,49 @@ class LSD_Ajax extends LSD_Base
         // Apply Search
         $SKO->apply_search($post, 'map');
 
-        // Get Map Objects
-        $archive = new LSD_PTypes_Listing_Archive();
-        $objects = $archive->render_map_objects(
-            $SKO->search(),
-            [
-                'sidebar' => class_exists(LSDPACAM\Base::class),
-                'onclick' => $args['onclick'] ?? 'infowindow',
-                'listing_link_method' => $args['listing_link_method'] ?? $SKO->get_map_listing_link_method(),
-            ]
-        );
+        // Older clients keep the full response; current clients can omit unused map output.
+        $map = !in_array($post['map_objects'] ?? null, [0, '0'], true);
+
+        /**
+         * Allow custom response consumers to require map objects without a frontend map.
+         *
+         * @param bool $map
+         * @param LSD_Skins $SKO
+         * @param array $post
+         */
+        $map = apply_filters('lsd_ajax_map_objects_required', $map, $SKO, $post);
+
+        $objects = [];
+        if ($map)
+        {
+            $sidebar = class_exists(LSDPACAM\Base::class) && !in_array($post['map_sidebar'] ?? null, [0, '0'], true);
+
+            /**
+             * Allow custom response consumers to require sidebar cards independently.
+             *
+             * @param bool $sidebar
+             * @param LSD_Skins $SKO
+             * @param array $post
+             */
+            $sidebar = apply_filters('lsd_ajax_map_sidebar_required', $sidebar, $SKO, $post);
+
+            // Get Map Objects
+            $archive = new LSD_PTypes_Listing_Archive();
+            $objects = $archive->render_map_objects(
+                $SKO->search(),
+                [
+                    'sidebar' => $sidebar,
+                    'onclick' => $args['onclick'] ?? 'infowindow',
+                    'listing_link_method' => $args['listing_link_method'] ?? $SKO->get_map_listing_link_method(),
+                ]
+            );
+        }
 
         // Change the limit
         $SKO->setLimit();
+
+        // The map query consumes custom sort clauses; restore them for the listing query.
+        $SKO->args = $SKO->query_sort($SKO->args, $SKO->orderby, $SKO->order);
 
         // Get Listings
         $IDs = $SKO->search();

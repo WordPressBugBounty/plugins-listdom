@@ -1055,19 +1055,28 @@ jQuery(document).ready(function ($)
         let opened = false;
         if ($(this).hasClass('lsd-accordion-active')) opened = true;
 
+        // Settings tabs keep their accordion state independent of other tabs.
+        const $group = $(this).closest('[data-lsd-accordion-group]');
+        const $titles = $group.length ? $group.find('.lsd-accordion-title') : $('.lsd-accordion-title').not('[data-lsd-accordion-group] .lsd-accordion-title');
+        const $panels = $group.length ? $group.find('.lsd-accordion-panel') : $('.lsd-accordion-panel').not('[data-lsd-accordion-group] .lsd-accordion-panel');
+
         // Close All other accordions except parents
-        $('.lsd-accordion-title').not($(this).parents('.lsd-accordion-panel').prev('.lsd-accordion-title')).removeClass('lsd-accordion-active');
-        $('.lsd-accordion-panel').not($(this).parents('.lsd-accordion-panel')).removeClass('lsd-accordion-open');
+        $titles.not($(this).parents('.lsd-accordion-panel').prev('.lsd-accordion-title')).removeClass('lsd-accordion-active');
+        $panels.not($(this).parents('.lsd-accordion-panel')).removeClass('lsd-accordion-open');
+        $group.find('.lsd-accordion-title').attr('aria-expanded', 'false');
+        $group.find('.lsd-accordion-panel').prop('hidden', true);
 
         // Don't open it again
         if (opened) return;
 
         // Active Class
         $(this).toggleClass('lsd-accordion-active');
+        if ($group.length) $(this).attr('aria-expanded', 'true');
 
         // Panel
         const $panel = $(this).next();
         $panel.toggleClass('lsd-accordion-open');
+        if ($group.length) $panel.prop('hidden', false);
 
         // Stop bubbling to parent accordions
         event.stopPropagation();
@@ -2226,6 +2235,7 @@ jQuery(document).ready(function ($)
             $toggle.attr('aria-pressed', 'true');
             $item.removeClass('lsd-dashboard-menu-item-disabled');
         }
+        $status.trigger('change');
     });
 
     $(document).on('click', '.lsd-custom-menu-list .fa-trash', function ()
@@ -2954,7 +2964,7 @@ jQuery(function ($)
         };
 
         $(document).ready(refreshBorders);
-        $(document).on('ajaxComplete', refreshBorders);
+        $(document).on('ajaxComplete lsd-template-editor-settings-loaded', refreshBorders);
     })(jQuery);
 
     // Iconset controls (shared backend UI)
@@ -2999,7 +3009,7 @@ jQuery(function ($)
         });
 
         $(document).ready(() => refreshIconset());
-        $(document).on('ajaxComplete', () => refreshIconset());
+        $(document).on('ajaxComplete lsd-template-editor-settings-loaded', () => refreshIconset());
     })(jQuery);
 
 });

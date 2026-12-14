@@ -55,28 +55,28 @@ if (!$force_to_show && (!count($objects) || (count($objects) === 1 && $objects[0
 $assets->footerOrPreview('<script>
 jQuery(document).ready(function()
 {
-    const lsdMap = jQuery("#lsd_map'.$id.'").listdomLeaflet(
+    const lsdMap = jQuery('.wp_json_encode('#lsd_map'.$id).').listdomLeaflet(
     {
-        latitude: "'.$latitude.'",
-        longitude: "'.$longitude.'",
-        id: '.$id.',
+        latitude: '.wp_json_encode((string) $latitude).',
+        longitude: '.wp_json_encode((string) $longitude).',
+        id: '.wp_json_encode($id).',
         ajax_url: "'.admin_url('admin-ajax.php', null).'",
-        zoom: '.$zoomlevel.',
+        zoom: '.wp_json_encode($zoomlevel).',
         objects: '.wp_json_encode($objects, JSON_NUMERIC_CHECK).',
         args: "'.http_build_query(['args'=>$args], '', '&').'",
         richmarker: "",
         infobox: "",
         clustering: '.(isset($args['clustering']) && $args['clustering'] ? 'true' : 'false').',
-        clustering_images: "'.(isset($args['clustering_images']) && strpos($args['clustering_images'], 'cluster-color') === 0 ? esc_js($args['clustering_images']) : $assets->lsd_asset_url(isset($args['clustering_images']) && trim($args['clustering_images']) ? $args['clustering_images'] : 'img/cluster1/m')).'",
+        clustering_images: '.wp_json_encode($assets->get_map_clustering_image($args['clustering_images'] ?? null)).',
         clustering_color: "'.esc_js($args['clustering_color'] ?? '#3f51b5').'",
         clustering_text_color: "'.esc_js(sanitize_hex_color($args['clustering_text_color'] ?? '') ?: '').'",
         styles: "",
         mapcontrols: "",
-        fill_color: "'.$settings['map_shape_fill_color'].'",
-        fill_opacity: '.$settings['map_shape_fill_opacity'].',
-        stroke_color: "'.$settings['map_shape_stroke_color'].'",
-        stroke_opacity: '.$settings['map_shape_stroke_opacity'].',
-        stroke_weight: '.$settings['map_shape_stroke_weight'].',
+        fill_color: '.wp_json_encode((string) $settings['map_shape_fill_color']).',
+        fill_opacity: '.(wp_json_encode((float) $settings['map_shape_fill_opacity']) ?: '0').',
+        stroke_color: '.wp_json_encode((string) $settings['map_shape_stroke_color']).',
+        stroke_opacity: '.(wp_json_encode((float) $settings['map_shape_stroke_opacity']) ?: '0').',
+        stroke_weight: '.(wp_json_encode((float) $settings['map_shape_stroke_weight']) ?: '0').',
         atts: "'.http_build_query(['atts'=>$atts], '', '&').'",
         mapsearch: '.($mapsearch ? 'true' : 'false').',
         autoGPS: '.($autoGPS ? 'true' : 'false').',
@@ -87,10 +87,10 @@ jQuery(document).ready(function()
         connected_shortcodes: '.wp_json_encode($connected_shortcodes, JSON_NUMERIC_CHECK).',
         max_bounds: '.wp_json_encode($max_bounds, JSON_NUMERIC_CHECK).',
         gps_zoom: {
-            zl: '.$gps_zl.',
-            current: '.$gps_zl_current.'
+            zl: '.(int) $gps_zl.',
+            current: '.(int) $gps_zl_current.'
         },
-        access_token: "'.$access_token.'",
+        access_token: '.wp_json_encode($access_token).',
         tileserver: '.apply_filters('lsd_leaflet_tileserver', '""').',
         layers: '.wp_json_encode(apply_filters('lsd_map_layers', [], LSD_MP_LEAFLET), JSON_NUMERIC_CHECK).',
     });

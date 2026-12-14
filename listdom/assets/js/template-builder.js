@@ -111,17 +111,21 @@
     };
 
     const initIconPickers = ($scope) => {
-        if (typeof $.fn.fontIconPicker === 'undefined') return;
+        if (typeof $.fn.fontIconPicker === 'undefined') return false;
         const $icons = ($scope && $scope.length) ? $scope.find('select.lsd-iconpicker') : $('select.lsd-iconpicker');
+        let initialized = false;
 
         $icons.each(function () {
             const $select = $(this);
             if ($select.closest('[data-lsd-repeater-template]').length) return;
             if ($select.data('fontIconPicker') || $select.data('fontIconPickerInitialized')) return;
+            if ($select.closest('.lsd-element-editor-options').length && !$select.is(':visible')) return;
 
             $select.fontIconPicker(iconPickerOptions);
             $select.data('fontIconPickerInitialized', true);
+            initialized = true;
         });
+        return initialized;
     };
 
     const updateRepeaterIndices = ($repeater) => {
@@ -197,12 +201,17 @@
                 if (!$template.length || !$items.length) return;
 
                 const $newItem = $template.clone();
+                $template.find('select, textarea').each(function (index) {
+                    $newItem.find('select, textarea').eq(index).val($(this).val());
+                });
                 teardownIconPickers($newItem);
                 $newItem.find('[data-lsd-repeater-template]').remove();
                 $items.append($newItem);
 
                 updateRepeaterIndices($repeater);
                 initIconPickers($newItem);
+                $repeater.trigger('lsd-repeater-added', [$newItem]);
+                $repeater.trigger('lsd-repeater-change');
 
                 $newItem.find(':input').first().trigger('focus');
             })
@@ -213,8 +222,11 @@
                 const $item = $(this).closest('[data-lsd-repeater-item]');
                 if (!$item.length) return;
 
+                teardownIconPickers($item);
+                window.LsdTemplateControls.destroy($item);
                 $item.remove();
                 updateRepeaterIndices($repeater);
+                $repeater.trigger('lsd-repeater-change');
             });
     };
 
@@ -1302,6 +1314,10 @@
                 return normalized;
             }
 
+            Object.keys(settings).forEach((key) => {
+                if (!['content', 'style', 'advanced'].includes(key)) normalized[key] = settings[key];
+            });
+
             if (settings.content && typeof settings.content === 'object' && !Array.isArray(settings.content)) {
                 normalized.content = settings.content;
             }
@@ -1359,7 +1375,6 @@
                 : null;
 
             this.$selectedElement = $();
-            this.settingsRequest = null;
 
             // Local strings, updated when an element settings form is first loaded
             this.settingsStrings = {
@@ -1404,7 +1419,8 @@
         }
 
         initFieldControls($target) {
-            if (!$target || !$target.length) return;
+            if (!$target || !$target.length) return false;
+            let initialized = false;
 
             if (typeof $.fn.wpColorPicker !== 'undefined') {
                 const colorPickerOptions = {
@@ -1514,6 +1530,7 @@
 
                     const bindDockEvents = () => {
                         const ns = '.lsdColorPickerDock-' + pickerId;
+                        $container.data('lsdPickerNamespace', ns);
                         $(window).off('resize' + ns);
                         $(document).off('mousedown' + ns);
 
@@ -1583,16 +1600,16 @@
                     attachColorPickerDock($input);
                 };
 
-                $target.find('.lsd-colorpicker').each(function () {
+                $target.find('.lsd-colorpicker').not('.wp-color-picker').filter(':visible').each(function () {
                     const $input = $(this);
                     ensureColorPicker($input);
+                    initialized = true;
                 });
             }
 
             if (typeof $.fn.select2 !== 'undefined') {
-                $target.find('select.lsd-template-editor-select2, select[multiple]').each(function () {
+                $target.find('select.lsd-template-editor-select2, select[multiple]').not('.select2-hidden-accessible').filter(':visible').each(function () {
                     const $select = $(this);
-                    if ($select.hasClass('select2-hidden-accessible')) return;
 
                     $select.select2({
                         allowClear: !!$select.attr('multiple'),
@@ -1601,10 +1618,11 @@
                         minimumResultsForSearch: 0,
                         shouldFocusInput: () => false,
                     });
+                    initialized = true;
                 });
             }
 
-            initIconPickers($target);
+            return initIconPickers($target) || initialized;
         }
 
         // ------------------ Rendering ------------------
@@ -1613,9 +1631,6 @@
             if (!this.$contentPanel.length) return;
 
             const state        = options.state || 'default';
-            const contentHtml  = options.contentHtml || '';
-            const styleHtml    = options.styleHtml || '';
-            const advancedHtml    = options.advancedHtml || '';
             const message      = options.message || '';
             const elementTitle = elementData ? (elementData.label || elementData.type || '') : '';
 
@@ -1626,6 +1641,12 @@
 
                 $scope.find('.lsd-colorpicker').each(function () {
                     const $input = $(this);
+                    const namespace = $input.closest('.wp-picker-container').data('lsdPickerNamespace');
+                    if (namespace) {
+                        $(window).off(namespace);
+                        $(document).off(namespace);
+                        $('iframe, .lsd-template-editor-sidebar').off(namespace);
+                    }
                     const hasInstance = !!$input.data('wpWpColorPicker');
                     const hasIris = !!$input.data('a8cIris');
 
@@ -1650,38 +1671,14 @@
                 $scope.find('.iris-picker, .iris-border, .wp-picker-holder, .wp-picker-container').remove();
             };
 
-            const ensureOptionsWrapper = (html, elementKey) => {
-                const $tmp = $('<div>').html(html || '');
-                const hasWrapper = $tmp.find('.lsd-element-editor-options').length > 0
-                    || $tmp.children('.lsd-element-editor-options').length > 0;
-
-                if (hasWrapper) {
-                    if (elementKey) {
-                        $tmp.find('.lsd-element-editor-options').each(function () {
-                            const $wrapper = $(this);
-                            if (!$wrapper.data('lsd-element-key')) {
-                                $wrapper.attr('data-lsd-element-key', elementKey);
-                            }
-                        });
-                    }
-                    return $tmp.html();
-                }
-
-                const $wrapper = $('<div>', {
-                    class: 'lsd-element-editor-options',
-                    'data-lsd-element-key': elementKey || ''
-                });
-
-                $wrapper.append($tmp.contents());
-                return $('<div>').append($wrapper).html();
-            };
-
-            const buildPanel = ($target, html) => {
+            const buildPanel = ($target, $options) => {
                 if (!$target || !$target.length) return;
 
                 const $settingsPanel = $target.find('.lsd-template-editor-settings-panel').first();
                 const $placeholder   = $target.find('.lsd-template-editor-sidebar__placeholder').first();
+                window.LsdTemplateControls.destroy($target);
                 teardownColorPickers($target);
+                $target.find('select.select2-hidden-accessible').each(function () { $(this).select2('destroy'); });
                 teardownIconPickers($target);
 
                 // Make sure we have a panel to work with
@@ -1738,7 +1735,7 @@
 
                 };
 
-                const showOptions = (wrappedHtml) => {
+                const showOptions = ($options) => {
                     // not empty anymore
                     $settingsPanel.removeClass('lsd-template-editor-settings-panel--empty');
 
@@ -1748,9 +1745,11 @@
                     }
 
                     // inject options
-                    $body.html(wrappedHtml);
+                    $body.empty().append($options);
+                    $(document).trigger('lsd-template-responsive-settings-refresh', [$body]);
                     this.initFieldControls($body);
-                    $(document).trigger('lsd-template-responsive-settings-refresh');
+                    window.LsdTemplateControls.initialize($body);
+                    $(document).trigger('lsd-template-editor-settings-loaded', [$body]);
 
                     // After options are injected, update strings from data-* on .lsd-element-editor-options
                     const $optionsWrapper = $body.find('.lsd-element-editor-options').first();
@@ -1792,9 +1791,8 @@
                 }
 
                 // Normal state with element selected
-                if (html) {
-                    const wrappedHtml = ensureOptionsWrapper(html, elementData ? elementData.type : '');
-                    showOptions(wrappedHtml);
+                if ($options && $options.length) {
+                    showOptions($options);
                 } else {
                     // No HTML for this element - show placeholder with empty-settings text
                     showPlaceholder(getEmptyText());
@@ -1820,9 +1818,9 @@
             };
 
             closeFloatingColorPickers();
-            buildPanel(this.$contentPanel, contentHtml);
-            buildPanel(this.$stylePanel, styleHtml);
-            buildPanel(this.$advancedPanel, advancedHtml);
+            buildPanel(this.$contentPanel, options.content);
+            buildPanel(this.$stylePanel, options.style);
+            buildPanel(this.$advancedPanel, options.advanced);
         }
 
         getTemplateTypeValue() {
@@ -1898,33 +1896,30 @@
                 return isExplicit || isTouched;
             };
 
-            $scope.find(':input[name^="lsd[elements]"]').each((index, field) => {
-                const $field = $(field);
-                if ($field.closest('[data-lsd-repeater-template]').length) return;
-                const name = $field.attr('name');
-                const path = this.parseSettingsPath(name, elementKey);
-
-                if (!path || !path.length) return;
-                if (!shouldCollectResponsiveValue($field)) return;
-
-                const value = this.readFieldValue($field);
-                if (value === null || typeof value === 'undefined') return;
-
-                this.state.setNestedValue(settings, path, value);
+            // Seed repeaters from their original rows so extension-owned keys survive edits.
+            $scope.find('[data-lsd-repeater]').each((index, node) => {
+                const $repeater = $(node);
+                if ($repeater.closest('[data-lsd-repeater-template]').length) return;
+                const path = this.parseSettingsPath($repeater.attr('data-lsd-repeater-name'), elementKey);
+                if (!path) return;
+                const rows = $repeater.children('.lsd-template-editor-repeater__items').children('[data-lsd-repeater-item]').map(function () {
+                    return JSON.parse($(this).attr('data-lsd-repeater-value') || '{}');
+                }).get();
+                this.state.setNestedValue(settings, path, rows);
             });
 
-            $scope.find(':input[name^="lsd[template_elements]"]').each((index, field) => {
+            $scope.find('[name^="lsd[elements]"], [name^="lsd[template_elements]"]').filter(':input').each((index, field) => {
                 const $field = $(field);
-                if ($field.closest('[data-lsd-repeater-template]').length) return;
+                if ($field.closest('[data-lsd-repeater-template]').length || !shouldCollectResponsiveValue($field)) return;
                 const name = $field.attr('name');
                 const path = this.parseSettingsPath(name, elementKey);
-
                 if (!path || !path.length) return;
-                if (!shouldCollectResponsiveValue($field)) return;
 
-                const value = this.readFieldValue($field);
+                let value = this.readFieldValue($field);
+                if ($field.is(':checkbox') && name.endsWith('[]')) {
+                    value = $scope.find('input[type="checkbox"]:checked').filter(function () { return this.name === name; }).map(function () { return this.value; }).get();
+                }
                 if (value === null || typeof value === 'undefined') return;
-
                 this.state.setNestedValue(settings, path, value);
             });
 
@@ -2051,41 +2046,45 @@
                 const device = ($deviceWrapper.data('lsd-responsive') || '').toString().trim();
                 if (!device || device === 'desktop') return;
 
-                $deviceWrapper.attr('data-lsd-responsive-touched', '1');
+                $deviceWrapper.attr('data-lsd-responsive-touched', '1').data('lsd-responsive-touched', true);
             };
 
-            const syncSettings = (reason = 'input', previewOnly = false) => {
-                debugTemplateBuilder('syncSettings', reason, {
-                    elementId: elementData.id,
-                    elementType: elementData.type
-                });
-
-                applyToggleTriggers();
+            const collect = () => {
                 const settings = { content: {}, style: {}, advanced: {} };
-
-                $options.each((i, el) => {
-                    const $scope = $(el);
-                    const scopeKey = getScopeForOptions($scope);
-                    const partial = this.collectElementSettings($scope, elementData);
-
-                    if (!settings[scopeKey] || typeof settings[scopeKey] !== 'object') {
-                        settings[scopeKey] = {};
-                    }
-
-                    this.state.deepMerge(settings[scopeKey], partial);
+                $options.each((index, node) => {
+                    const $scope = $(node);
+                    this.state.deepMerge(settings[getScopeForOptions($scope)], this.collectElementSettings($scope, elementData));
                 });
+                return settings;
+            };
+            let displayed = collect();
 
-                const nextSettings = this.state.normalizeSettingsShape(settings);
-                const previousSettings = this.state.normalizeSettingsShape(elementState.settings || {});
+            // Initialize revealed native widgets without saving their display defaults.
+            const refreshControls = () => {
+                if (this.state.currentElementId !== elementData.id) return;
+                const suspended = this.suspendSyncSettings;
+                this.suspendSyncSettings = true;
+                try {
+                    if (this.initFieldControls($panels)) displayed = collect();
+                } finally {
+                    this.suspendSyncSettings = suspended;
+                }
+            };
+            const scheduleControls = () => window.requestAnimationFrame(refreshControls);
+            $panels.closest('.lsd-template-editor-workspace').off('.lsdEditorControls').on('click.lsdEditorControls input.lsdEditorControls change.lsdEditorControls', '.lsd-tab-switcher li, .lsd-accordion-title, .lsd-element-editor-options :input', scheduleControls);
+            $(document).off('lsd-template-responsive-mode.lsdEditorControls').on('lsd-template-responsive-mode.lsdEditorControls', scheduleControls);
+
+            const syncSettings = (reason = 'input') => {
+                if (this.state.currentElementId !== elementData.id) return;
+                applyToggleTriggers();
+                const current = this.state.getElement(elementData.id);
+                if (!current) return;
+                const previousSettings = this.state.normalizeSettingsShape(current.settings || {});
+                const collected = collect();
+                const nextSettings = window.LsdTemplateControls.changes(JSON.parse(JSON.stringify(previousSettings)), displayed, collected);
+                displayed = collected;
                 const previousSerialized = JSON.stringify(previousSettings);
                 const nextSerialized = JSON.stringify(nextSettings);
-
-                if (previewOnly) {
-                    if (previousSerialized !== nextSerialized) {
-                        this.applyPreviewFromState(elementData.id, reason, nextSettings);
-                    }
-                    return;
-                }
 
                 if (previousSerialized === nextSerialized) {
                     return;
@@ -2114,22 +2113,22 @@
 
             $options
             .off('.lsdEditorSettings')
+                .on('lsd-repeater-added.lsdEditorSettings', (event, $item) => {
+                    this.initFieldControls($item);
+                    window.LsdTemplateControls.initialize($item);
+                    $(document).trigger('lsd-template-editor-settings-loaded', [$item]);
+                })
+                .on('lsd-repeater-change.lsdEditorSettings', () => syncSettings('repeater-change'))
             .on('change.lsdEditorSettings input.lsdEditorSettings', ':input', (event) => {
                 if (this.suspendSyncSettings) return;
                 markResponsiveTouched($(event.currentTarget));
                 syncSettings(event.type);
             });
 
-            // Apply displayed defaults to the first preview without saving them.
-            syncSettings('initial-preview', true);
-
-            this.suspendSyncSettings = true;
-            window.setTimeout(() => {
-                this.suspendSyncSettings = false;
-            }, 50);
+            this.suspendSyncSettings = false;
         }
 
-        // ------------------ Load settings via AJAX ------------------
+        // ------------------ Local settings ------------------
 
         loadSettings(elementData) {
             if (!elementData || !elementData.type) {
@@ -2137,80 +2136,20 @@
                 return;
             }
 
-            const elementState = this.state.ensureElement(elementData);
-            const settingsPayload = (elementState && elementState.settings) ? elementState.settings : {};
-
-            if (this.settingsRequest && typeof this.settingsRequest.abort === 'function') {
-                this.settingsRequest.abort();
-                this.settingsRequest = null;
+            const element = this.state.getElement(elementData.id);
+            try {
+                const panels = window.LsdTemplateControls.panels(elementData.type, elementData.id, element?.settings || {});
+                this.render(elementData, panels);
+                this.bindForm(elementData);
+            } catch (error) {
+                console.error('Listdom settings:', error);
+                this.render(elementData, { state: 'error', message: this.settingsErrorMessage });
             }
-
-            const ajaxUrl = AjaxHelpers.getAjaxUrl();
-
-            const $nonceField = $('input[name="lsd-template-element-settings"]').first();
-            const nonce = AjaxHelpers.getNonce($nonceField);
-
-            this.render(elementData, {
-                state: 'loading',
-                message: this.getString('loading', 'Loading settings...')
-            });
-
-            if (!ajaxUrl || !nonce) {
-                this.render(elementData, {
-                    state: 'error',
-                    message: this.settingsErrorMessage
-                });
-                return;
-            }
-
-            this.settingsRequest = $.ajax({
-                url: ajaxUrl,
-                method: 'POST',
-                dataType: 'json',
-                data: {
-                    action: 'lsd_get_element_settings',
-                    element_type: elementData.type,
-                    element_id: elementData.id,
-                    settings: JSON.stringify(settingsPayload),
-                    _wpnonce: nonce
-                }
-            })
-            .done((response) => {
-                const currentId = this.$selectedElement.length ? this.$selectedElement.data('lsd-element-id') : '';
-                if (!currentId || currentId !== elementData.id) return;
-
-                if (response && response.success && typeof response.content === 'string') {
-                    const contentHtml = typeof response.content === 'string' ? response.content : '';
-                    const styleHtml = typeof response.style === 'string' ? response.style : '';
-                    const advancedHtml = typeof response.advanced === 'string' ? response.advanced : '';
-                    this.render(elementData, { contentHtml, styleHtml, advancedHtml });
-                    this.bindForm(elementData);
-                } else {
-                    const message = (response && response.message) ? response.message : this.settingsErrorMessage;
-                    this.render(elementData, { state: 'error', message });
-                }
-            })
-            .fail(() => {
-                const currentId = this.$selectedElement.length ? this.$selectedElement.data('lsd-element-id') : '';
-                if (!currentId || currentId !== elementData.id) return;
-                this.render(elementData, {
-                    state: 'error',
-                    message: this.settingsErrorMessage
-                });
-            })
-            .always(() => {
-                this.settingsRequest = null;
-            });
         }
 
         // ------------------ Selection API ------------------
 
         clearSelection() {
-            if (this.settingsRequest && typeof this.settingsRequest.abort === 'function') {
-                this.settingsRequest.abort();
-                this.settingsRequest = null;
-            }
-
             if (this.$selectedElement.length) {
                 // Remove visual selection from inner visual nodes
                 this.$selectedElement
@@ -2324,7 +2263,7 @@
                 $element.addClass('is-selected');
             }
 
-            // Load settings for this element as before
+            // Definitions are shared; values always come from the selected instance.
             this.loadSettings(elementData);
         }
 
@@ -8381,6 +8320,7 @@
 
         // If accordions are injected via AJAX / preview renders
         $(document).ajaxComplete(lsdInitAccordions);
+        $(document).on('lsd-template-editor-settings-loaded', lsdInitAccordions);
         $(document).ajaxComplete(function () {
             initRepeaters($(document));
             initIconPickers($(document));
@@ -8690,8 +8630,8 @@
         'lsd-template-builder-settings-loaded ' +
         'lsd-template-responsive-settings-refresh ' +
         'lsd-template-settings-saved',
-        function () {
-            scheduleTemplateBuilderConditions($('.lsd-element-editor-options'));
+        function (event, $scope) {
+            scheduleTemplateBuilderConditions($scope && $scope.length ? $scope : $('.lsd-element-editor-options'));
         }
     );
 

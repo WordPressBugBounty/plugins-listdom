@@ -1569,7 +1569,7 @@ class LSD_Shortcodes_Dashboard extends LSD_Shortcodes
         if ($status == 'publish') $message = sprintf(
             /* translators: %s: Link to view the published listing. */
             esc_html__('The listing has been published. %s', 'listdom'),
-            '<a href="' . get_permalink($id) . '" target="_blank">' . esc_html__('View Listing', 'listdom') . '</a>'
+            '<a href="' . esc_url(get_permalink($id)) . '" target="_blank">' . esc_html__('View Listing', 'listdom') . '</a>'
         );
         else $message = esc_html__('The listing has been submitted. It will be reviewed as soon as possible.', 'listdom');
 

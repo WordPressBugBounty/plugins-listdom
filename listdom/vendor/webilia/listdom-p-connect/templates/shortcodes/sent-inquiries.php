@@ -57,14 +57,14 @@ $query = new WP_Query([
                                 <div class="lsd-row">
                                     <div class="lsd-col-12">
                                         <h3>
-                                            <a href="<?php echo get_permalink($listing); ?>" target="_blank"><?php echo esc_html($listing->post_title); ?></a>
+                                            <a href="<?php echo esc_url(get_permalink($listing)); ?>" target="_blank"><?php echo esc_html($listing->post_title); ?></a>
                                             <span class="lsdaddcon-sub-heading"><?php echo sprintf(esc_html__('Inquiry Date: %s'), $listdom->datetime($inquiry->post_date)); ?></span>
                                         </h3>
                                     </div>
                                 </div>
                                 <div class="lsd-row">
                                     <div class="lsd-col-12">
-                                        <div class="lsdaddcon-message lsd-mt-4"><?php echo wpautop($message); ?></div>
+                                        <div class="lsdaddcon-message lsd-mt-4"><?php echo wpautop(esc_html($message)); ?></div>
                                     </div>
                                 </div>
                             </div>

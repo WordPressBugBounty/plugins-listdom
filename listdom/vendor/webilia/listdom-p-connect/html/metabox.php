@@ -31,10 +31,10 @@ $receiver = $receiver_id ? get_userdata($receiver_id) : null;
                 <span>N/A</span>
             <?php endif; ?>
         </li>
-        <li><strong><?php esc_html_e('Source', 'listdom-connect'); ?>:</strong> <span><?php echo ucfirst($source); ?></span></li>
+        <li><strong><?php esc_html_e('Source', 'listdom-connect'); ?>:</strong> <span><?php echo esc_html(ucfirst($source)); ?></span></li>
 
         <?php if ($source === 'listing'): ?>
-        <li><strong><?php esc_html_e('Listing', 'listdom-connect'); ?>:</strong> <span><?php echo $listing ? '<a href="'.get_permalink($listing).'" target="_blank">'.get_the_title($listing).'</a>' : 'N/A'; ?></span></li>
+        <li><strong><?php esc_html_e('Listing', 'listdom-connect'); ?>:</strong> <span><?php echo $listing ? '<a href="' . esc_url(get_permalink($listing)) . '" target="_blank">' . esc_html(get_the_title($listing)) . '</a>' : 'N/A'; ?></span></li>
         <?php endif; ?>
 
         <?php if ($sender): ?>
@@ -42,9 +42,9 @@ $receiver = $receiver_id ? get_userdata($receiver_id) : null;
         <?php endif; ?>
 
         <?php if ($receiver): ?>
-        <li><strong><?php esc_html_e('Receiver', 'listdom-connect'); ?>:</strong> <span><?php echo trim($receiver->first_name.' '.$receiver->last_name) ? esc_html($receiver->first_name.' '.$receiver->last_name) : ($receiver->user_login ?? 'N/A'); ?> - <a href="mailto:<?php echo esc_attr($receiver->user_email); ?>"><?php echo esc_html($receiver->user_email); ?></a></span></li>
+        <li><strong><?php esc_html_e('Receiver', 'listdom-connect'); ?>:</strong> <span><?php echo trim($receiver->first_name.' '.$receiver->last_name) ? esc_html($receiver->first_name.' '.$receiver->last_name) : esc_html($receiver->user_login ?? 'N/A'); ?> - <a href="mailto:<?php echo esc_attr($receiver->user_email); ?>"><?php echo esc_html($receiver->user_email); ?></a></span></li>
         <?php endif; ?>
     </ul>
-    <div class="lsdaddcon-message"><?php echo wpautop($message); ?></div>
+    <div class="lsdaddcon-message"><?php echo wpautop(esc_html($message)); ?></div>
     <?php /* Security Nonce */ LSD_Form::nonce('lsdaddcon_inquiry_cpt', '_lsdnonce'); ?>
 </div>

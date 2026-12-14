@@ -324,10 +324,8 @@ msgstr ""
 
 #: app/html/menus/connect/status.php:15 app/includes/menus.php:41
 #: app/includes/menus.php:75
-#, fuzzy
-#| msgid "Webilia Support"
 msgid "Webilia Connect"
-msgstr "Webilia Unterstützung"
+msgstr "Webilia Connect"
 
 #: app/html/menus/connect/status.php:23
 msgid "All installed products included in your Webilia plans are active now."
@@ -402,10 +400,8 @@ msgid "Added an interactive setup wizard to help launch a directory site."
 msgstr "Ein interaktiver Einrichtungsassistent hilft beim Start einer Verzeichnis-Website."
 
 #: app/html/menus/dashboard/tabs/changelog.php:21
-#, fuzzy
-#| msgid "[PRO] Added pagination to frontend dashboard."
 msgid "Added Comparison and Frontend Dashboard widgets for Elementor."
-msgstr "[PRO] Paginierung zum Frontend-Dashboard hinzugefügt."
+msgstr "Widgets für den Eintragsvergleich und das Frontend-Dashboard in Elementor hinzugefügt."
 
 #: app/html/menus/dashboard/tabs/changelog.php:22
 #, fuzzy
@@ -659,10 +655,8 @@ msgid ""
 msgstr "Doppelte Benachrichtigungen und die Behandlung von Benutzerrollen bei der Frontend-Anmeldung wurden korrigiert. Eintragsdaten werden sicherer verarbeitet."
 
 #: app/html/menus/dashboard/tabs/changelog.php:86
-#, fuzzy
-#| msgid "Added new icons for listdom and listings menus."
 msgid "Updated Italian translations for Listdom and its addons."
-msgstr "Neue Icons für die Menüs Listdom und Listings hinzugefügt."
+msgstr "Italienische Übersetzungen für Listdom und seine Add-ons aktualisiert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:87
 msgid ""
@@ -683,10 +677,8 @@ msgid ""
 msgstr "Beim Import von Einträgen werden bessere Standardwerte für Öffnungszeiten verwendet und Eintragsstatus zuverlässiger verarbeitet."
 
 #: app/html/menus/dashboard/tabs/changelog.php:90
-#, fuzzy
-#| msgid "Refined the settings loader style in the Listdom backend."
 msgid "Enhanced the Licenses menus in the Listdom backend."
-msgstr "Der Stil des Einstellungs-Loaders im Listdom-Backend wurde verbessert."
+msgstr "Lizenzmenüs im Adminbereich von Listdom verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:91
 msgid ""
@@ -1043,10 +1035,8 @@ msgstr ""
 "aufzulisten."
 
 #: app/html/menus/dashboard/tabs/changelog.php:161
-#, fuzzy
-#| msgid "[PRO] Added side by side skin."
 msgid "[PRO] Improved the Timeline skin."
-msgstr "[PRO] Nebeneinander liegendes Skin hinzugefügt."
+msgstr "[PRO] Das Zeitachsenlayout wurde verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:162
 msgid ""
@@ -1083,12 +1073,10 @@ msgid "Fixed an issue with listing editing in the \"Frontend Dashboard\"."
 msgstr "Verschiedene UI-Probleme im Tabellen-Skin wurden behoben."
 
 #: app/html/menus/dashboard/tabs/changelog.php:167
-#, fuzzy
-#| msgid "[PRO] Resolved an issue in the Frontend Dashboard."
 msgid ""
 "Resolved an issue with allowing HTML content in \"Frontend Dashboard\" "
 "custom menus."
-msgstr "[PRO] Ein Problem im Frontend Dashboard wurde behoben."
+msgstr "Ein Problem bei der Verwendung von HTML in individuellen Menüs des Frontend-Dashboards wurde behoben."
 
 #: app/html/menus/dashboard/tabs/changelog.php:168
 #, fuzzy
@@ -1227,10 +1215,8 @@ msgid "Added comprehensive GDPR compliance."
 msgstr "Umfassende DSGVO-Konformität hinzugefügt."
 
 #: app/html/menus/dashboard/tabs/changelog.php:212
-#, fuzzy
-#| msgid "Improved listdom interfaces in WordPress backend."
 msgid "Improved various parts of the plugin based on WordPress team feedback."
-msgstr "Verbesserte Listdom-Schnittstellen im WordPress-Backend."
+msgstr "Mehrere Bereiche des Plugins wurden anhand der Rückmeldungen des WordPress-Teams verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:215
 #, fuzzy
@@ -1239,16 +1225,12 @@ msgid "Fixed an issue with the standalone add listing form."
 msgstr "Ein Problem im Verfügbarkeitsformular wurde behoben."
 
 #: app/html/menus/dashboard/tabs/changelog.php:218
-#, fuzzy
-#| msgid "Improved listdom interfaces in backend and frontend."
 msgid "Fixed several interface issues in the Listdom backend and frontend."
-msgstr "Verbesserte Listenoberflächen im Backend und Frontend."
+msgstr "Mehrere Probleme in der Benutzeroberfläche von Listdom wurden im Adminbereich und auf der Website behoben."
 
 #: app/html/menus/dashboard/tabs/changelog.php:224
-#, fuzzy
-#| msgid "Improved listdom interfaces in backend and frontend."
 msgid "Fixed some interface issues in the Listdom backend and frontend."
-msgstr "Verbesserte Listenoberflächen im Backend und Frontend."
+msgstr "Einige Probleme in der Benutzeroberfläche von Listdom wurden im Adminbereich und auf der Website behoben."
 
 #: app/html/menus/dashboard/tabs/changelog.php:230
 #, fuzzy
@@ -1286,12 +1268,10 @@ msgstr ""
 "deaktivieren."
 
 #: app/html/menus/dashboard/tabs/changelog.php:245
-#, fuzzy
-#| msgid "Refined the settings loader style in the Listdom backend."
 msgid ""
 "Rebuilt the Import/Export, Add-ons, and Licenses menus in the Listdom "
 "backend."
-msgstr "Der Stil des Einstellungs-Loaders im Listdom-Backend wurde verbessert."
+msgstr "Die Menüs für Import und Export, Add-ons und Lizenzen im Adminbereich von Listdom wurden neu gestaltet."
 
 #: app/html/menus/dashboard/tabs/changelog.php:248
 #, fuzzy
@@ -1312,10 +1292,8 @@ msgstr ""
 "des Themas erweitert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:254
-#, fuzzy
-#| msgid "Fixed an issue in listing link."
 msgid "Fixed a login issue in the Listdom login shortcode."
-msgstr "Ein Problem im Link zur Auflistung wurde behoben."
+msgstr "Ein Anmeldeproblem beim Listdom-Shortcode für die Anmeldung wurde behoben."
 
 #: app/html/menus/dashboard/tabs/changelog.php:257
 msgid "Fixed several minor UI display issues throughout the plugin."
@@ -1358,10 +1336,8 @@ msgstr ""
 "hinzugefügt."
 
 #: app/html/menus/dashboard/tabs/changelog.php:281
-#, fuzzy
-#| msgid "Improved listdom interfaces in backend and frontend."
 msgid "Improved the Listdom frontend bar and backend header."
-msgstr "Verbesserte Listenoberflächen im Backend und Frontend."
+msgstr "Die Leiste auf der Website und die Kopfzeile im Adminbereich von Listdom wurden verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:284
 msgid "Enhanced the look and feel of Listdom skins."
@@ -1473,14 +1449,8 @@ msgstr ""
 "Einführung einer KI-gestützten Feldzuordnung für CSV- und Excel-Importe."
 
 #: app/html/menus/dashboard/tabs/changelog.php:347
-#, fuzzy
-#| msgid ""
-#| "Refined the Welcome Wizard and updated button styles for improved "
-#| "usability."
 msgid "Redesigned the Listdom admin page for improved usability."
-msgstr ""
-"Der Willkommensassistent wurde verbessert und die Schaltflächen wurden "
-"aktualisiert, um die Benutzerfreundlichkeit zu erhöhen."
+msgstr "Die Adminseite von Listdom wurde für eine einfachere Bedienung neu gestaltet."
 
 #: app/html/menus/dashboard/tabs/changelog.php:350
 msgid "Introduced radio and checkbox input types to Listdom custom fields."
@@ -2528,20 +2498,16 @@ msgstr ""
 "Frontend wurde hinzugefügt."
 
 #: app/html/menus/dashboard/tabs/changelog.php:922
-#, fuzzy
-#| msgid "Improved listdom interfaces in backend and frontend."
 msgid "Improved Listdom interfaces in backend and frontend."
-msgstr "Verbesserte Listenoberflächen im Backend und Frontend."
+msgstr "Die Benutzeroberfläche von Listdom wurde im Adminbereich und auf der Website verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:925
 msgid "Improved loading of Google Maps API."
 msgstr "Verbessertes Laden der Google Maps API."
 
 #: app/html/menus/dashboard/tabs/changelog.php:928
-#, fuzzy
-#| msgid "Improved listdom settings menu."
 msgid "Improved Listdom settings menu."
-msgstr "Das Menü für die Listdom-Einstellungen wurde verbessert."
+msgstr "Das Einstellungsmenü von Listdom wurde verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:931
 msgid "Fixed some issues in trial and license activation."
@@ -2574,10 +2540,8 @@ msgstr ""
 "Eigentümerelements zu deaktivieren."
 
 #: app/html/menus/dashboard/tabs/changelog.php:949
-#, fuzzy
-#| msgid "Improved listdom interfaces in WordPress backend."
 msgid "Improved Listdom interfaces in WordPress backend."
-msgstr "Verbesserte Listdom-Schnittstellen im WordPress-Backend."
+msgstr "Die Benutzeroberfläche von Listdom im Adminbereich von WordPress wurde verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:952
 msgid "Improved the license activation section."
@@ -3061,10 +3025,8 @@ msgstr ""
 "wird."
 
 #: app/html/menus/dashboard/tabs/changelog.php:1380
-#, fuzzy
-#| msgid "Improved the listdom icons."
 msgid "Improved the Listdom icons."
-msgstr "Die Listensymbole wurden verbessert."
+msgstr "Die Symbole von Listdom wurden verbessert."
 
 #: app/html/menus/dashboard/tabs/changelog.php:1390
 msgid "Fixed some UI issues related to icons."
@@ -3776,15 +3738,9 @@ msgid "Working with Elementor?"
 msgstr "Arbeiten Sie mit Elementor?"
 
 #: app/html/menus/dashboard/tabs/dashboard.php:232
-#, fuzzy
-#| msgid ""
-#| "Try using the Vertex addons for Elementor. A new plugin developed be "
-#| "Webilia."
 msgid ""
 "Try using the Vertex addons for Elementor. A new plugin developed by Webilia."
-msgstr ""
-"Versuchen Sie es mit den Vertex-Addons für Elementor. Ein neu entwickeltes "
-"Plugin ist Webilia."
+msgstr "Probiere Vertex Addons für Elementor aus, ein neues Plugin von Webilia."
 
 #: app/html/menus/dashboard/tabs/dashboard.php:236
 msgid "Install Vertex Addons for Elementor"
@@ -3918,10 +3874,8 @@ msgstr "Kontaktformular"
 
 #: app/html/menus/ix/tabs/business-data.php:9
 #: app/includes/menus/ix/business/data.php:474
-#, fuzzy
-#| msgid "Webilia Support"
 msgid "Webilia Business Data"
-msgstr "Webilia Unterstützung"
+msgstr "Webilia Business Data"
 
 #: app/html/menus/ix/tabs/business-data.php:12
 #, fuzzy
@@ -3967,10 +3921,8 @@ msgid ""
 msgstr "Ihr Webilia-Konto hat kein Guthaben für eine neue Suche in den Geschäftsdaten. Kaufen Sie ein Guthabenpaket, um fortzufahren. Sie können kürzliche Suchen erneut öffnen und ihre gespeicherten Ergebnisse unten ohne weitere Kosten importieren."
 
 #: app/html/menus/ix/tabs/business-data.php:33
-#, fuzzy
-#| msgid "Webilia Support"
 msgid "Buy Webilia Credits"
-msgstr "Webilia Unterstützung"
+msgstr "Webilia Credits kaufen"
 
 #: app/html/menus/ix/tabs/business-data.php:34
 msgid "Check balance again"
@@ -4258,12 +4210,8 @@ msgid "Clear history"
 msgstr "Clear-Button"
 
 #: app/html/menus/ix/tabs/csv.php:24
-#, fuzzy
-#| msgid ""
-#| "Please select the %s for which you want to load the CSS and JS files."
 msgid "Please select the data you want to import and upload the CSV file."
-msgstr ""
-"Bitte wählen Sie die %s, für die Sie die CSS- und JS-Dateien laden möchten."
+msgstr "Wähle die Daten für den Import aus und lade die CSV-Datei hoch."
 
 #: app/html/menus/ix/tabs/csv.php:46 app/html/menus/ix/tabs/json.php:48
 #: app/html/menus/settings/tabs/advanced.php:532
@@ -5026,12 +4974,8 @@ msgid "JSON Import / Export"
 msgstr "JSON Import / Export"
 
 #: app/html/menus/ix/tabs/json.php:30
-#, fuzzy
-#| msgid ""
-#| "Please select the %s for which you want to load the CSS and JS files."
 msgid "Please select the data you want to import and upload the JSON file."
-msgstr ""
-"Bitte wählen Sie die %s, für die Sie die CSS- und JS-Dateien laden möchten."
+msgstr "Wähle die Daten für den Import aus und lade die JSON-Datei hoch."
 
 #: app/html/menus/ix/tabs/json.php:67
 #, fuzzy
@@ -5255,10 +5199,8 @@ msgstr "Gesamt"
 #: app/includes/dashboard/payments.php:1279
 #: app/includes/dashboard/payments.php:1298
 #: app/includes/payments/statuses.php:36 app/includes/payments/statuses.php:38
-#, fuzzy
-#| msgid "Compare Rate"
 msgid "Completed"
-msgstr "Vergleichspreis"
+msgstr "Abgeschlossen"
 
 #: app/html/menus/launch-checklist/tpl.php:283
 msgid "Needs attention"
@@ -6220,14 +6162,9 @@ msgid "Forgot Password Page"
 msgstr "Seite „Passwort vergessen“"
 
 #: app/html/menus/settings/tabs/auth.php:326
-#, fuzzy, php-format
-#| msgid ""
-#| "Redirect users to the WordPress login page instead of displaying the "
-#| "default login forms."
+#, php-format
 msgid "Insert the %s shortcode into any page to display a login form."
-msgstr ""
-"Leiten Sie Benutzer auf die WordPress-Anmeldeseite um, anstatt die Standard-"
-"Anmeldeformulare anzuzeigen."
+msgstr "Füge den Shortcode %s auf einer beliebigen Seite ein, um ein Anmeldeformular anzuzeigen."
 
 #: app/html/menus/settings/tabs/auth.php:330
 msgid ""
@@ -6718,21 +6655,13 @@ msgid "Social"
 msgstr "Soziale Medien"
 
 #: app/html/menus/settings/tabs/auth.php:1191
-#, fuzzy, php-format
-#| msgid ""
-#| "To use the user directory, you can place the %s shortcode on any page. "
-#| "The shortcode supports both List and Grid styles. Feel free to use one of "
-#| "the following shortcodes:"
+#, php-format
 msgid ""
 "Insert the %s shortcode on any page to display a user directory. It displays "
 "the users with the following roles: Administrator, Listdom Author, and "
 "Listdom Publisher. The shortcode supports both List and Grid styles. Feel "
 "free to use one of the following shortcodes:"
-msgstr ""
-"Um das Benutzerverzeichnis zu verwenden, können Sie den Shortcode %s auf "
-"einer beliebigen Seite platzieren. Der Shortcode unterstützt sowohl den "
-"Listen- als auch den Rasterstil. Sie können auch einen der folgenden "
-"Shortcodes verwenden:"
+msgstr "Füge den Shortcode %s auf einer beliebigen Seite ein, um ein Benutzerverzeichnis anzuzeigen. Es enthält Benutzer mit den Rollen Administrator, Listdom Author und Listdom Publisher. Die Darstellung ist als Liste oder Raster möglich. Verwende dazu einen der folgenden Shortcodes:"
 
 #: app/html/menus/settings/tabs/auth.php:1210
 msgid "Redirect After Logout Page"
@@ -6820,10 +6749,9 @@ msgid "Reset Customizer"
 msgstr "Anpassen"
 
 #: app/html/menus/settings/tabs/frontend-dashboard.php:42
-#, fuzzy, php-format
-#| msgid "More Options"
+#, php-format
 msgid "Some options of %s"
-msgstr "Weitere Optionen"
+msgstr "Einige Optionen für %s"
 
 #: app/html/menus/settings/tabs/frontend-dashboard.php:148
 #: app/html/menus/settings/tabs/frontend-dashboard.php:211
@@ -7068,10 +6996,8 @@ msgstr "Veröffentlicht"
 #: app/includes/dashboard/payments.php:2064
 #: app/includes/payments/statuses.php:16 app/includes/payments/statuses.php:18
 #: templates/dashboard/payments/orders.php:47
-#, fuzzy
-#| msgid "Ascending"
 msgid "Pending"
-msgstr "Aufsteigend"
+msgstr "Ausstehend"
 
 #: app/html/menus/settings/tabs/frontend-dashboard.php:507
 #, fuzzy
@@ -7787,10 +7713,8 @@ msgid "Geocoding API"
 msgstr "Google Geo-Coding API-Schlüssel"
 
 #: app/html/menus/settings/tabs/general.php:524
-#, fuzzy
-#| msgid "Get Directions"
 msgid "Directions API"
-msgstr "Route anzeigen"
+msgstr "Directions API"
 
 #: app/html/menus/settings/tabs/general.php:535
 msgid "Mapbox Access Token"
@@ -8199,10 +8123,8 @@ msgstr ""
 "Sie eine leichte Alternative ohne WooCommerce bevorzugen."
 
 #: app/html/menus/settings/tabs/payments.php:65
-#, fuzzy
-#| msgid "Profile Page"
 msgid "Listdom Payment Engine"
-msgstr "Profilseite"
+msgstr "Listdom Payment Engine"
 
 #: app/html/menus/settings/tabs/payments.php:67
 msgid ""
@@ -11672,19 +11594,12 @@ msgstr "Limit"
 #: app/html/metaboxes/shortcode/display-options/layout/halfmap.php:69
 #: app/html/metaboxes/shortcode/display-options/layout/listgrid.php:69
 #: app/html/metaboxes/shortcode/display-options/layout/masonry.php:67
-#, fuzzy, php-format
-#| msgid ""
-#| "Number of the Listings per page. It should be a multiple of the %s "
-#| "option. For example if the %s is set to 3, then you should set the limit "
-#| "to 3, 6, 9, 12, 30, etc."
+#, php-format
 msgid ""
 "Number of the Listings per page. It should be a multiple of the %1$s option. "
 "For example if the %2$s is set to 3, then you should set the limit to 3, 6, "
 "9, 12, 30, etc."
-msgstr ""
-"Anzahl der Einträge pro Seite. Es sollte ein Vielfaches der %s-Option sein. "
-"Wenn z.B. %s auf 3 gesetzt ist, dann sollten Sie das Limit auf 3, 6, 9, 12, "
-"30, etc. setzen."
+msgstr "Anzahl der Einträge pro Seite. Sie sollte ein Vielfaches der Einstellung %1$s sein. Steht %2$s beispielsweise auf 3, verwende 3, 6, 9, 12, 30 usw. als Grenze."
 
 #: app/html/metaboxes/shortcode/display-options/layout/accordion.php:32
 #: app/html/metaboxes/shortcode/display-options/layout/accordion.php:33
@@ -13714,10 +13629,9 @@ msgid "Reset"
 msgstr "Zurücksetzen"
 
 #: app/html/template-builder/screen.php:101
-#, fuzzy, php-format
-#| msgid "Reviews"
+#, php-format
 msgid "Preview of %s"
-msgstr "Bewertungen"
+msgstr "Vorschau von %s"
 
 #: app/html/template-builder/screen.php:116
 #, fuzzy
@@ -14302,22 +14216,16 @@ msgid "Listdom Dashboard Page"
 msgstr "Dashboard-Seite"
 
 #: app/includes/admin.php:442
-#, fuzzy
-#| msgid "Add Listing Page"
 msgid "Listdom Add Listing Page"
-msgstr "Seite zum Hinzufügen eines Eintrags"
+msgstr "Listdom-Seite für neue Einträge"
 
 #: app/includes/admin.php:443
-#, fuzzy
-#| msgid "Login Page"
 msgid "Listdom Login Page"
-msgstr "Login-Seite"
+msgstr "Listdom-Anmeldeseite"
 
 #: app/includes/admin.php:444
-#, fuzzy
-#| msgid "Register Page"
 msgid "Listdom Register Page"
-msgstr "Registrierungsseite"
+msgstr "Listdom-Registrierungsseite"
 
 #: app/includes/admin.php:445
 #, fuzzy
@@ -14332,16 +14240,12 @@ msgid "Listdom Profile Page"
 msgstr "Profilseite"
 
 #: app/includes/admin.php:447
-#, fuzzy
-#| msgid "After Login Redirect Page"
 msgid "Listdom Login Redirect Page"
-msgstr "Weiterleitungsseite nach dem Login"
+msgstr "Listdom-Zielseite nach der Anmeldung"
 
 #: app/includes/admin.php:448
-#, fuzzy
-#| msgid "After Register Redirect Page"
 msgid "Listdom Register Redirect Page"
-msgstr "Weiterleitungsseite nach der Registrierung"
+msgstr "Listdom-Zielseite nach der Registrierung"
 
 #: app/includes/admin.php:449
 #, fuzzy
@@ -14350,16 +14254,12 @@ msgid "Listdom Forgot Password Redirect Page"
 msgstr "Seite „Passwort vergessen“"
 
 #: app/includes/admin.php:450
-#, fuzzy
-#| msgid "After Login Redirect Page"
 msgid "Listdom Logout Redirect Page"
-msgstr "Weiterleitungsseite nach dem Login"
+msgstr "Listdom-Zielseite nach der Abmeldung"
 
 #: app/includes/admin.php:451
-#, fuzzy
-#| msgid "After Login Redirect Page"
 msgid "Listdom Account Redirect Page"
-msgstr "Weiterleitungsseite nach dem Login"
+msgstr "Listdom-Zielseite für die Kontoweiterleitung"
 
 #: app/includes/admin.php:452
 #, fuzzy
@@ -14543,16 +14443,12 @@ msgstr ""
 "Standorten."
 
 #: app/includes/ai/visibility/discovery.php:223
-#, fuzzy
-#| msgid "Listdom Pro"
 msgid "Listdom llms.txt"
-msgstr "Listdom Pro"
+msgstr "Listdom llms.txt"
 
 #: app/includes/ai/visibility/discovery.php:248
-#, fuzzy
-#| msgid "(Listdom) All Listings"
 msgid "Listdom Public Listing"
-msgstr "(Listdom) Alle Einträge"
+msgstr "Öffentlicher Listdom-Eintrag"
 
 #: app/includes/ai/visibility/discovery.php:258
 #, fuzzy
@@ -14561,10 +14457,8 @@ msgid "Listdom Category Listings Feed"
 msgstr "(Listdom) Alle Einträge"
 
 #: app/includes/ai/visibility/discovery.php:268
-#, fuzzy
-#| msgid "(Listdom) All Listings"
 msgid "Listdom Location Listings Feed"
-msgstr "(Listdom) Alle Einträge"
+msgstr "Feed für Listdom-Einträge nach Standort"
 
 #: app/includes/ai/visibility/discovery.php:282
 #: app/includes/ai/visibility/discovery.php:298
@@ -15185,16 +15079,11 @@ msgid "Upgrade"
 msgstr "Upgrade"
 
 #: app/includes/base.php:773
-#, fuzzy, php-format
-#| msgid ""
-#| "You're using %s of listdom. You should upgrade to the %s to enjoy all "
-#| "features of listdom!"
+#, php-format
 msgid ""
 "You're using %1$s of listdom. You should upgrade to the %2$s to enjoy all "
 "features of listdom!"
-msgstr ""
-"Sie verwenden %s von Listdom. Sie sollten auf %s upgraden, um alle "
-"Funktionen von Listdom zu nutzen!"
+msgstr "Du verwendest %1$s von Listdom. Wechsle zu %2$s, um alle Funktionen zu nutzen."
 
 #: app/includes/base.php:787
 msgid "These features"
@@ -15205,28 +15094,18 @@ msgid "This feature"
 msgstr "Diese Funktion"
 
 #: app/includes/base.php:795
-#, fuzzy, php-format
-#| msgid ""
-#| "%s are included in the pro add-on. You should activate the %s now to "
-#| "enjoy all its features!"
+#, php-format
 msgid ""
 "%1$s are included in the pro add-on. You should activate the %2$s now to "
 "enjoy all its features!"
-msgstr ""
-"%s sind im Pro-Add-on enthalten. Sie sollten die %s jetzt aktivieren, um "
-"alle Funktionen zu nutzen!"
+msgstr "%1$s sind im Pro-Add-on enthalten. Aktiviere %2$s, um alle Funktionen zu nutzen."
 
 #: app/includes/base.php:801
-#, fuzzy, php-format
-#| msgid ""
-#| "%s is included in the pro add-on. You should activate the %s now to enjoy "
-#| "all its features!"
+#, php-format
 msgid ""
 "%1$s is included in the pro add-on. You should activate the %2$s now to "
 "enjoy all its features!"
-msgstr ""
-"Die %s ist im Pro-Add-on enthalten. Sie sollten die %s jetzt aktivieren, um "
-"alle Funktionen zu nutzen!"
+msgstr "%1$s ist im Pro-Add-on enthalten. Aktiviere %2$s, um alle Funktionen zu nutzen."
 
 #: app/includes/base.php:810
 #, fuzzy, php-format
@@ -15253,10 +15132,9 @@ msgstr ""
 "alle Funktionen von Listdom zu nutzen!"
 
 #: app/includes/base.php:827
-#, fuzzy, php-format
-#| msgid "Activate the %s add-on to use the %s feature."
+#, php-format
 msgid "Activate the %1$s add-on to use the %2$s feature."
-msgstr "Aktivieren Sie das %s-Add-on, um die %s-Funktion zu nutzen."
+msgstr "Aktiviere das Add-on %1$s, um die Funktion %2$s zu nutzen."
 
 #: app/includes/base.php:843 app/includes/base.php:844
 #: app/includes/base.php:866
@@ -15999,10 +15877,8 @@ msgid "Checkout and payment gateways should be ready before you charge users."
 msgstr "Richten Sie die Zahlungsseite und die Zahlungsanbieter ein, bevor Sie Zahlungen annehmen."
 
 #: app/includes/checklist/provider/monetization.php:37
-#, fuzzy
-#| msgid "Listdomer theme is already installed and activated."
 msgid "Listdom Engine Payments are disabled on this site."
-msgstr "Das Listdomer-Theme ist bereits installiert und aktiviert."
+msgstr "Zahlungen über die Listdom Payment Engine sind auf dieser Website deaktiviert."
 
 #: app/includes/checklist/provider/monetization.php:40
 msgid ""
@@ -16092,14 +15968,9 @@ msgid ""
 msgstr "Wenn Ihr Verzeichnis Karten verwendet, sollte der aktive Anbieter für die Anzeige auf der Website eingerichtet sein."
 
 #: app/includes/checklist/provider/search.php:59
-#, fuzzy, php-format
-#| msgid ""
-#| "Improved responsiveness of search forms and range slider fields on the "
-#| "frontend."
+#, php-format
 msgid "%d published search form(s) are available on the frontend."
-msgstr ""
-"Die Reaktionsfähigkeit von Suchformularen und Bereichs-Schieberegler-Feldern "
-"im Frontend wurde verbessert."
+msgstr "Veröffentlichte Suchformulare auf der Website: %d."
 
 #: app/includes/checklist/provider/search.php:61
 msgid ""
@@ -16334,10 +16205,8 @@ msgid ""
 msgstr "Die Dashboard-Seite ist zugewiesen und veröffentlicht und enthält den Dashboard-Shortcode."
 
 #: app/includes/checklist/provider/submission.php:61
-#, fuzzy
-#| msgid "Fixed an issue in listing link."
 msgid "Assign a published page containing the Listdom dashboard shortcode."
-msgstr "Ein Problem im Link zur Auflistung wurde behoben."
+msgstr "Wähle eine veröffentlichte Seite aus, die den Shortcode für das Listdom-Dashboard enthält."
 
 #: app/includes/checklist/provider/submission.php:79
 #, fuzzy
@@ -17183,10 +17052,9 @@ msgid "Unlimited"
 msgstr "Unbegrenzt"
 
 #: app/includes/dashboard/payments.php:415
-#, fuzzy, php-format
-#| msgid "%s Listings"
+#, php-format
 msgid "%d listings left"
-msgstr "%s Einträge"
+msgstr "Noch %d Einträge"
 
 #: app/includes/dashboard/payments.php:439
 #, fuzzy
@@ -17368,10 +17236,9 @@ msgstr "N / A"
 
 #: app/includes/dashboard/payments.php:1153
 #: app/includes/dashboard/payments.php:1898
-#, fuzzy, php-format
-#| msgid "Claim"
+#, php-format
 msgid "Claim: %s"
-msgstr "Beanspruchen"
+msgstr "Übernahmeantrag: %s"
 
 #: app/includes/dashboard/payments.php:1202
 #: app/includes/dashboard/payments.php:1225
@@ -17387,10 +17254,9 @@ msgid "Labels: %1$s (%2$s)"
 msgstr "Ergebnisse %s %s"
 
 #: app/includes/dashboard/payments.php:1262
-#, fuzzy, php-format
-#| msgid "Labels"
+#, php-format
 msgid "Labels: %s"
-msgstr "Beschriftungen"
+msgstr "Labels: %s"
 
 #: app/includes/dashboard/payments.php:1451 app/includes/payments/tier.php:96
 #, php-format
@@ -17439,10 +17305,8 @@ msgstr "Steuer- oder Umsatzsteuer-ID"
 #: app/includes/payments/taxonomy.php:61 app/includes/payments/taxonomy.php:121
 #: templates/dashboard/payments/billing.php:90
 #: templates/payments/summary.php:46
-#, fuzzy
-#| msgid "Count"
 msgid "Country"
-msgstr "Anzahl"
+msgstr "Land"
 
 #: app/includes/dashboard/payments.php:1605
 #: app/includes/payments/taxonomy.php:71 app/includes/payments/taxonomy.php:135
@@ -17458,10 +17322,8 @@ msgstr "Ort"
 
 #: app/includes/dashboard/payments.php:1609
 #: templates/dashboard/payments/billing.php:138
-#, fuzzy
-#| msgid "Custom Field"
 msgid "Postal Code"
-msgstr "Benutzerdefiniertes Feld"
+msgstr "Postleitzahl"
 
 #: app/includes/dashboard/payments.php:1663
 msgid ""
@@ -17517,19 +17379,15 @@ msgstr "Anmeldung erfolgreich."
 #: app/includes/dashboard/payments.php:2062
 #: app/includes/payments/statuses.php:56 app/includes/payments/statuses.php:58
 #: templates/dashboard/payments/orders.php:52
-#, fuzzy
-#| msgid "Details"
 msgid "Failed"
-msgstr "Details"
+msgstr "Fehlgeschlagen"
 
 #: app/includes/dashboard/payments.php:2315
 #: app/includes/payments/recurring/statuses.php:36
 #: app/includes/payments/recurring/statuses.php:38
 #: app/includes/payments/statuses.php:76 app/includes/payments/statuses.php:78
-#, fuzzy
-#| msgid "Recommended"
 msgid "Refunded"
-msgstr "Empfohlen"
+msgstr "Erstattet"
 
 #: app/includes/dashboard/payments.php:2317 app/includes/licensing.php:610
 #: templates/dashboard/payments/subscriptions.php:53
@@ -18281,10 +18139,9 @@ msgid "File"
 msgstr "Datei"
 
 #: app/includes/feed.php:96
-#, fuzzy, php-format
-#| msgid "%s Listings"
+#, php-format
 msgid "%s Listings Feed"
-msgstr "%s Einträge"
+msgstr "Feed für Einträge: %s"
 
 #: app/includes/fields.php:86
 msgid "Favorite"
@@ -18379,10 +18236,9 @@ msgid "Hour"
 msgstr "Stunde"
 
 #: app/includes/form.php:870 app/includes/form.php:875
-#, fuzzy, php-format
-#| msgid "%d AM"
+#, php-format
 msgid "%1$d AM"
-msgstr "%d Uhr vormittags"
+msgstr "%1$d AM"
 
 #: app/includes/form.php:880 app/includes/form.php:885
 #, fuzzy, php-format
@@ -19087,10 +18943,9 @@ msgid "Wizard"
 msgstr "Assistent"
 
 #: app/includes/menus.php:348
-#, fuzzy, php-format
-#| msgid "Go Pro"
+#, php-format
 msgid "%s Pro"
-msgstr "Gehen Sie zum Profi"
+msgstr "%s Pro"
 
 #: app/includes/menus/addons.php:70
 #, fuzzy
@@ -19146,10 +19001,8 @@ msgid "Not Installed"
 msgstr "Listdom Add-ons"
 
 #: app/includes/menus/addons.php:133
-#, fuzzy
-#| msgid "You are not allowed to upload files!"
 msgid "You are not allowed to activate Listdom products."
-msgstr "Sie dürfen keine Dateien hochladen!"
+msgstr "Du hast keine Berechtigung, Listdom-Produkte zu aktivieren."
 
 #: app/includes/menus/addons.php:138
 msgid ""
@@ -19188,11 +19041,8 @@ msgid ""
 msgstr "WordPress benötigt zum Installieren dieses Produkts Zugriff auf das Dateisystem. Bitte installiere es über die Plugin-Seite."
 
 #: app/includes/menus/addons.php:195
-#, fuzzy
-#| msgid "We could not verify your payment. Please try again."
 msgid "WordPress could not install this product. Please try again."
-msgstr ""
-"Wir konnten Ihre Zahlung nicht verifizieren. Bitte versuchen Sie es erneut."
+msgstr "WordPress konnte dieses Produkt nicht installieren. Versuche es erneut."
 
 #: app/includes/menus/addons.php:201
 msgid "The downloaded package did not contain the expected Listdom product."
@@ -19247,10 +19097,9 @@ msgstr ""
 "ist."
 
 #: app/includes/menus/ix.php:215
-#, fuzzy, php-format
-#| msgid "Listings imported successfully!"
+#, php-format
 msgid "%s imported successfully!"
-msgstr "Einträge erfolgreich importiert!"
+msgstr "%s wurde importiert."
 
 #: app/includes/menus/ix/business/data.php:65
 msgid "Searching Webilia Business Data…"
@@ -19492,10 +19341,9 @@ msgid "Search settings could not be saved."
 msgstr "Der Eintrag wurde veröffentlicht."
 
 #: app/includes/menus/ix/business/data.php:110
-#, fuzzy, php-format
-#| msgid "Created at: %s"
+#, php-format
 msgid "Create Drafts (%d)"
-msgstr "Erstellt am: %s"
+msgstr "Entwürfe erstellen (%d)"
 
 #: app/includes/menus/ix/business/data.php:111
 #, fuzzy, php-format
@@ -20360,10 +20208,9 @@ msgid "Google recaptcha is invalid."
 msgstr "Google reCAPTCHA ist ungültig."
 
 #: app/includes/notifications/email/prepare.php:163
-#, fuzzy, php-format
-#| msgid "Enter your email address"
+#, php-format
 msgid "[%s] Confirm your email address"
-msgstr "Geben Sie Ihre E-Mail-Adresse ein"
+msgstr "[%s] Bestätige deine E-Mail-Adresse"
 
 #: app/includes/notifications/email/prepare.php:165
 #, php-format
@@ -20522,10 +20369,8 @@ msgstr "Das Stripe-Webhook-Signaturgeheimnis ist nicht konfiguriert."
 
 #: app/includes/payments/gateways/stripe.php:299
 #: app/includes/payments/gateways/stripe.php:328
-#, fuzzy
-#| msgid "Unable to determine subscription amount."
 msgid "Unable to find the Stripe subscription for this recurring payment."
-msgstr "Der Abonnementbetrag kann nicht ermittelt werden."
+msgstr "Das Stripe-Abonnement für diese wiederkehrende Zahlung wurde nicht gefunden."
 
 #: app/includes/payments/gateways/stripe.php:840
 #, fuzzy
@@ -20548,10 +20393,8 @@ msgid "Recurring payments cannot be combined with one-time fees."
 msgstr "Wiederkehrende Zahlungen lassen sich nicht mit einmaligen Gebühren kombinieren."
 
 #: app/includes/payments/gateways/stripe.php:987
-#, fuzzy
-#| msgid "Unable to prepare Stripe subscription items."
 msgid "Unable to prepare a Stripe subscription price."
-msgstr "Stripe-Abonnementartikel können nicht vorbereitet werden."
+msgstr "Der Preis für das Stripe-Abonnement konnte nicht vorbereitet werden."
 
 #: app/includes/payments/gateways/stripe.php:1027
 #, fuzzy, php-format
@@ -20587,10 +20430,9 @@ msgid "Get paid via direct bank transfer."
 msgstr "Lassen Sie sich per Direktüberweisung bezahlen."
 
 #: app/includes/payments/helper.php:48
-#, fuzzy, php-format
-#| msgid "Enter at least 3 characters of the author's name ..."
+#, php-format
 msgid "Type at least 3 characters of the %s name ..."
-msgstr "Geben Sie mindestens 3 Zeichen des Autornamens ein ..."
+msgstr "Gib mindestens 3 Zeichen des Namens für %s ein …"
 
 #: app/includes/payments/helper.php:60
 msgid "Product"
@@ -21063,10 +20905,8 @@ msgstr ""
 "Add-on zu aktualisieren."
 
 #: app/includes/privacy.php:71
-#, fuzzy
-#| msgid "Register Page"
 msgid "Listdom User Data"
-msgstr "Registrierungsseite"
+msgstr "Listdom-Benutzerdaten"
 
 #: app/includes/privacy.php:78
 #, fuzzy
@@ -22464,13 +22304,10 @@ msgid "%s field is required!"
 msgstr "Das Feld %s ist erforderlich!"
 
 #: app/includes/shortcodes/dashboard.php:1108
-#, fuzzy, php-format
-#| msgid ""
-#| "You can only upload a maximum of %s gallery images. You've uploaded %s."
+#, php-format
 msgid ""
 "You can only upload a maximum of %1$s gallery images. You've uploaded %2$s."
-msgstr ""
-"Sie können maximal %s Galeriebilder hochladen. Sie haben %s hochgeladen."
+msgstr "Du kannst höchstens %1$s Galeriebilder hochladen. Du hast bereits %2$s hochgeladen."
 
 #: app/includes/shortcodes/dashboard.php:1136
 #: app/includes/shortcodes/dashboard.php:1890
@@ -22498,35 +22335,23 @@ msgstr ""
 "Bildgröße beträgt %s KB."
 
 #: app/includes/shortcodes/dashboard.php:1212
-#, fuzzy, php-format
-#| msgid ""
-#| "The image '%s' exceeds the maximum allowed size of %s KB. The image size "
-#| "is %s KB."
+#, php-format
 msgid ""
 "The image selected for \"%1$s\" (%2$s) exceeds the maximum allowed size of "
 "%3$s KB. The image size is %4$s KB."
-msgstr ""
-"Das Bild '%s' überschreitet die maximal zulässige Größe von %s KB. Die "
-"Bildgröße beträgt %s KB."
+msgstr "Das für „%1$s“ ausgewählte Bild (%2$s) ist größer als die erlaubten %3$s KB. Die Bilddatei ist %4$s KB groß."
 
 #: app/includes/shortcodes/dashboard.php:1275
-#, fuzzy, php-format
-#| msgid ""
-#| "The maximum length for listing content is %s characters. You've written "
-#| "%s characters."
+#, php-format
 msgid ""
 "The maximum length for listing content is %1$s characters. You've written "
 "%2$s characters."
-msgstr ""
-"Die maximale Länge für den Inhalt des Eintrags beträgt %s Zeichen. Sie haben "
-"%s Zeichen geschrieben."
+msgstr "Der Eintragsinhalt darf höchstens %1$s Zeichen lang sein. Du hast %2$s Zeichen eingegeben."
 
 #: app/includes/shortcodes/dashboard.php:1290
-#, fuzzy, php-format
-#| msgid "The maximum allowed tags is %s tags. You've added %s tags."
+#, php-format
 msgid "The maximum allowed tags is %1$s tags. You've added %2$s tags."
-msgstr ""
-"Die maximal erlaubte Anzahl von Tags ist %s. Sie haben %s Tags hinzugefügt."
+msgstr "Du kannst höchstens %1$s Schlagwörter hinzufügen. Du hast %2$s hinzugefügt."
 
 #: app/includes/shortcodes/dashboard.php:1452
 #, php-format

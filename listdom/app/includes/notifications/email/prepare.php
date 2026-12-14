@@ -232,6 +232,27 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
         $subscribe = $args['subscribe'] ?? '';
         $profile_link = LSD_User::profile_link($owner_id);
 
+        $subject_placeholders = [
+            '#name#' => $name,
+            '#email#' => $email,
+            '#phone#' => $phone,
+            '#message#' => str_replace(["\r\n", "\r", "\n"], ' ', $message),
+            '#profile_link#' => $profile_link,
+        ];
+        $content_placeholders = [
+            '#name#' => htmlspecialchars($name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+            '#email#' => htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+            '#phone#' => htmlspecialchars($phone, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+            '#message#' => '<i>' . nl2br(htmlspecialchars($message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), false) . '</i>',
+            '#profile_link#' => esc_url($profile_link),
+        ];
+
+        // Preserve literal backslashes and subject entities through the sender's decoding.
+        $placeholders = wp_slash([
+            'subject' => str_replace('&', '&amp;', $subject_placeholders),
+            'content' => $content_placeholders,
+        ]);
+
         // Results
         $mails = [];
 
@@ -256,16 +277,6 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
             $cc = trim(get_post_meta($notification->ID, 'lsd_cc', true), ', ');
             $bcc = trim(get_post_meta($notification->ID, 'lsd_bcc', true), ', ');
 
-            // Specific Placeholders
-            foreach (['content', 'subject'] as $item)
-            {
-                $$item = str_replace('#name#', $name, $$item);
-                $$item = str_replace('#email#', $email, $$item);
-                $$item = str_replace('#phone#', $phone, $$item);
-                $$item = str_replace('#message#', '<i>' . nl2br($message) . '</i>', $$item);
-                $$item = str_replace('#profile_link#', $profile_link, $$item);
-            }
-
             $sender = new LSD_Notifications_Email_Sender();
             $mails[] = $sender->boot($notification->ID)
                 ->to($to)
@@ -273,7 +284,7 @@ class LSD_Notifications_Email_Prepare extends LSD_Notifications
                 ->bcc($bcc)
                 ->subject($subject)
                 ->content($content)
-                ->render($listing_id)
+                ->render($listing_id, $placeholders)
                 ->send();
 
             // Trigger Action

@@ -33,6 +33,7 @@ class LSD_PTypes_Listing_Archive extends LSD_PTypes_Listing
         {
             // Listing
             $entity = new LSD_Entity_Listing($post_id);
+            if (post_password_required($entity->post) && !current_user_can('edit_post', $post_id)) continue;
 
             // Set Current Post
             LSD_LifeCycle::post($post_id);

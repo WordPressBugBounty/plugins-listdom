@@ -172,6 +172,8 @@ class LSD_Assets extends LSD_Base
 
     public function admin()
     {
+        wp_enqueue_style('lsd-wp-backend', $this->lsd_asset_url('css/wp-backend.min.css'), [], $this->version());
+
         $screen = get_current_screen();
         $block_editor = $screen && method_exists($screen, 'is_block_editor') && $screen->is_block_editor();
         $include_backend = $this->should_include('backend');
@@ -181,9 +183,6 @@ class LSD_Assets extends LSD_Base
 
         // Native Listdom blocks provide their own editor assets on unrelated post types.
         if ($block_editor && !$include_backend) return;
-
-        // Include Listdom backend CSS file for WordPress
-        wp_enqueue_style('lsd-wp-backend', $this->lsd_asset_url('css/wp-backend.min.css'), [], $this->version());
 
         // Check to see if we should include the assets or not
         if (!$include_backend) return;
@@ -309,7 +308,8 @@ class LSD_Assets extends LSD_Base
         $this->iconpicker();
 
         wp_enqueue_script('lsd-nicescroll', $this->lsd_asset_url('packages/nicescroll/jquery.nicescroll.min.js'), ['jquery'], $this->version(), true);
-        wp_enqueue_script('lsd-template', $this->lsd_asset_url('js/template-builder.js'), ['jquery', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable', 'lsd-backend', 'lsd-nicescroll'], $template_builder_version, true);
+        wp_enqueue_script('lsd-template-controls', $this->lsd_asset_url('js/template-builder-controls.js'), ['jquery', 'lsd-backend'], @filemtime($this->lsd_asset_path('js/template-builder-controls.js')) ?: $this->version(), true);
+        wp_enqueue_script('lsd-template', $this->lsd_asset_url('js/template-builder.js'), ['jquery', 'jquery-ui-draggable', 'jquery-ui-droppable', 'jquery-ui-sortable', 'lsd-backend', 'lsd-nicescroll', 'lsd-template-controls'], $template_builder_version, true);
     }
 
     public function CSS()
@@ -695,14 +695,29 @@ class LSD_Assets extends LSD_Base
 
     public function get_googlemap_style($style)
     {
-        // Get Style Path
-        $path = $this->lsd_asset_path('map-styles/' . $style . '.json');
+        $default = "''";
+        if (!is_string($style) || trim($style) === '') return $default;
 
-        // File Does Not Exist
-        if (!LSD_File::exists($path)) return apply_filters('lsd_mapstyles_json', "''", $style);
+        $json = null;
+        if (preg_match('/^[a-zA-Z0-9_-]+$/D', $style))
+        {
+            $path = $this->lsd_asset_path('map-styles/' . $style . '.json');
+            if (is_file($path)) $json = LSD_File::read($path);
+        }
 
-        // Return the Style
-        return LSD_File::read($path);
+        if ($json === null) $json = apply_filters('lsd_mapstyles_json', $default, $style);
+
+        $styles = is_string($json) ? json_decode($json) : null;
+        return is_array($styles) ? (wp_json_encode($styles, JSON_HEX_TAG) ?: $default) : $default;
+    }
+
+    public function get_map_clustering_image($image): string
+    {
+        if (!is_string($image) || !preg_match('/^[a-zA-Z0-9_.\/-]+$/D', $image)) $image = 'img/cluster1/m';
+
+        if (strpos($image, 'cluster-color') === 0) return $image;
+
+        return $this->lsd_asset_url($image);
     }
 
     public static function footer($string)

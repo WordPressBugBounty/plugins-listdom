@@ -2281,23 +2281,23 @@
         },
         {
             "name": "webilia/ui",
-            "version": "v1.5.4",
-            "version_normalized": "1.5.4.0",
+            "version": "v1.5.5",
+            "version_normalized": "1.5.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/webilia-ui.git",
-                "reference": "ad98d43ebb037e30383fe39a489e7b80305fe1e0"
+                "reference": "ad2837860095a19cb66c428f3cafed920f5cd66f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/webilia-ui/zipball/ad98d43ebb037e30383fe39a489e7b80305fe1e0",
-                "reference": "ad98d43ebb037e30383fe39a489e7b80305fe1e0",
+                "url": "https://api.github.com/repos/webilia/webilia-ui/zipball/ad2837860095a19cb66c428f3cafed920f5cd66f",
+                "reference": "ad2837860095a19cb66c428f3cafed920f5cd66f",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.4"
             },
-            "time": "2026-11-06T17:05:49+00:00",
+            "time": "2026-12-09T17:20:51+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2310,7 +2310,7 @@
             ],
             "description": "Modular UI components for Webilia PHP projects.",
             "support": {
-                "source": "https://github.com/webilia/webilia-ui/tree/v1.5.4",
+                "source": "https://github.com/webilia/webilia-ui/tree/v1.5.5",
                 "issues": "https://github.com/webilia/webilia-ui/issues"
             },
             "install-path": "../webilia/ui"

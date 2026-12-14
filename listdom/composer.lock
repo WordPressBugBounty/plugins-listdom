@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5f4c3f1786a7dacb4ea1293e4f8f6ce1",
+    "content-hash": "1dbf8ba0181ce1456b2dd394c7e7ec38",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2179,16 +2179,16 @@
         },
         {
             "name": "webilia/ui",
-            "version": "v1.5.4",
+            "version": "v1.5.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webilia/webilia-ui.git",
-                "reference": "ad98d43ebb037e30383fe39a489e7b80305fe1e0"
+                "reference": "ad2837860095a19cb66c428f3cafed920f5cd66f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webilia/webilia-ui/zipball/ad98d43ebb037e30383fe39a489e7b80305fe1e0",
-                "reference": "ad98d43ebb037e30383fe39a489e7b80305fe1e0",
+                "url": "https://api.github.com/repos/webilia/webilia-ui/zipball/ad2837860095a19cb66c428f3cafed920f5cd66f",
+                "reference": "ad2837860095a19cb66c428f3cafed920f5cd66f",
                 "shasum": ""
             },
             "require": {
@@ -2205,10 +2205,10 @@
             ],
             "description": "Modular UI components for Webilia PHP projects.",
             "support": {
-                "source": "https://github.com/webilia/webilia-ui/tree/v1.5.4",
+                "source": "https://github.com/webilia/webilia-ui/tree/v1.5.5",
                 "issues": "https://github.com/webilia/webilia-ui/issues"
             },
-            "time": "2026-11-06T17:05:49+00:00"
+            "time": "2026-12-09T17:20:51+00:00"
         },
         {
             "name": "webilia/wp",

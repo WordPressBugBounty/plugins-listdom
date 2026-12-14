@@ -28,7 +28,8 @@ class LSD_Controls_Settings
     public function read(string $widget, string $builder, array $saved): array
     {
         $values = [];
-        foreach ($this->registry->get($widget)['controls'] as $control)
+        $controls = $this->registry->controls($widget);
+        foreach ($controls as $control)
         {
             $id = $control['id'];
             $mapping = $this->mapping($widget, $control, $builder);
@@ -205,7 +206,7 @@ class LSD_Controls_Settings
         }
 
         // A native editor shared by two canonical names has one saved value.
-        foreach ($this->registry->get($widget)['controls'] as $control)
+        foreach ($controls as $control)
         {
             $alias = $control['nativeEquivalents'][$builder] ?? null;
             if (($alias['group'] ?? '') !== 'control' || !isset($alias['control'], $values[$alias['control']])) continue;
@@ -323,7 +324,7 @@ class LSD_Controls_Settings
     {
         $read = $this->read($widget, $builder, $saved);
         $values = [];
-        foreach ($this->registry->get($widget)['controls'] as $control)
+        foreach ($this->registry->controls($widget) as $control)
         {
             $id = $control['id'];
             if ($control['scope'] !== 'content' || ($prefix !== '' && strpos($id, $prefix) !== 0)

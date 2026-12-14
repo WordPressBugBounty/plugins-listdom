@@ -17727,6 +17727,7 @@ div.lsd-listing-category span.lsd-single-term::before {
 .lsd-listing-googlemap .lsd-map-canvas {
   isolation: isolate;
   height: 500px;
+  overflow: hidden;
 }
 .lsd-listing-googlemap .lsd-marker-square-container {
   box-shadow: 0 3px 16px #00000040;
@@ -27518,7 +27519,7 @@ ul.lsd-labels-list.lsd-labels-list-chips li.lsd-labels-list-item a:hover::before
 }
 
 .lsd-carousel-view-wrapper {
-  margin: 0 -15px 15px;
+  margin: 0 0 15px;
   direction: ltr;
   /**
     Size <= 375
@@ -27529,12 +27530,6 @@ ul.lsd-labels-list.lsd-labels-list-chips li.lsd-labels-list-item a:hover::before
   /**
     Size <= 480
   **/
-}
-@media (max-width: 767px) {
-  .lsd-carousel-view-wrapper {
-    margin-right: 0;
-    margin-left: 0;
-  }
 }
 .lsd-carousel-view-wrapper .lsd-listing {
   padding: 0 15px;
@@ -52332,27 +52327,27 @@ form.fed_form_post .form-group .lsd-membership-active-package-tab-panels .lsd-da
   line-height: 1;
 }
 .lsd-auth-dropdown .lsd-auth-dropdown-panel {
+  --lsd-auth-panel-width: min(420px, 90vw, var(--lsd-auth-panel-max-width, calc(100vw - 24px)));
   position: absolute;
   top: calc(100% + 12px);
-  left: 0;
+  left: var(--lsd-auth-panel-offset, 0px);
   right: auto;
   background: #fff;
   border: 1px solid #e5e7eb;
   box-shadow: 0 28px 70px rgba(24, 39, 75, 0.16);
   border-radius: 10px;
   padding: 16px;
-  width: min(420px, 90vw);
-  max-width: calc(100vw - 24px);
+  width: var(--lsd-auth-panel-width);
   box-sizing: border-box;
   max-height: var(--lsd-auth-panel-height, none);
   overflow: auto;
   overflow-wrap: anywhere;
-  translate: var(--lsd-auth-panel-offset, 0px) 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(12px);
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
-  display: flex;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease, display 0.18s allow-discrete;
+  display: none;
   flex-direction: column;
   gap: var(--lsd-fe-gap, 8px);
   z-index: 999999;
@@ -52363,25 +52358,22 @@ form.fed_form_post .form-group .lsd-membership-active-package-tab-panels .lsd-da
   transform-origin: center;
 }
 .lsd-auth-dropdown.lsd-open .lsd-auth-dropdown-panel {
+  display: flex;
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
   z-index: 999999;
+  animation: lsd-auth-dropdown-enter 0.18s ease;
 }
 .lsd-auth-dropdown.lsd-open .lsd-auth-dropdown-caret i {
   transform: rotate(180deg);
 }
 .lsd-auth-dropdown.lsd-auth-dropdown-align-left .lsd-auth-dropdown-panel {
-  right: 0;
+  right: calc(0px - var(--lsd-auth-panel-offset, 0px));
   left: auto;
 }
 .lsd-auth-dropdown.lsd-auth-dropdown-align-center .lsd-auth-dropdown-panel {
-  left: 50%;
-  right: auto;
-  transform: translate(-50%, 12px);
-}
-.lsd-auth-dropdown.lsd-auth-dropdown-align-center.lsd-open .lsd-auth-dropdown-panel {
-  transform: translate(-50%, 0);
+  left: calc(50% - var(--lsd-auth-panel-width) / 2 + var(--lsd-auth-panel-offset, 0px));
 }
 .lsd-auth-dropdown .lsd-auth-dropdown-logged-in {
   display: flex;
@@ -52419,10 +52411,16 @@ form.fed_form_post .form-group .lsd-membership-active-package-tab-panels .lsd-da
     width: 100%;
   }
   .lsd-auth-dropdown .lsd-auth-dropdown-panel {
-    width: min(420px, calc(100vw - 24px));
+    --lsd-auth-panel-width: min(420px, var(--lsd-auth-panel-max-width, calc(100vw - 24px)));
   }
 }
 
+@keyframes lsd-auth-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
 .lsd-auth-inline {
   display: flex;
   flex-direction: column;

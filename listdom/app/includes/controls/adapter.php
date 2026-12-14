@@ -337,7 +337,7 @@ abstract class LSD_Controls_Adapter implements LSD_Controls_Registration
     public static function eligible_ids(LSD_Controls_Registry $registry, string $widget, string $builder, callable $supports, bool $include_native = false): array
     {
         $ids = [];
-        foreach ($registry->get($widget)['controls'] as $control)
+        foreach ($registry->controls($widget) as $control)
         {
             if (!$registry->control_available($widget, $control['id'], $builder)) continue;
             if (!$include_native && isset($control['nativeEquivalents'][$builder])) continue;
@@ -410,7 +410,8 @@ abstract class LSD_Controls_Adapter implements LSD_Controls_Registration
      */
     public function registration_ids(string $widget, array $selected = []): array
     {
-        $known = array_column($this->registry->get($widget)['controls'], 'id');
+        if (!$this->registry->available($widget)) return [];
+        $known = array_column($this->registry->controls($widget), 'id');
         if (array_diff($selected, $known)) throw new InvalidArgumentException('Unknown selected control for ' . $widget . '.');
         // Legacy selection hints are validated but no longer restrict canonical registration.
         return $this->generated_ids($widget);
@@ -434,7 +435,7 @@ abstract class LSD_Controls_Adapter implements LSD_Controls_Registration
         // Match eligible Content controls without an existing saved-setting owner.
         $ids = [];
         $generated = array_flip($generated);
-        foreach ($registry->get($widget)['controls'] as $control)
+        foreach ($registry->controls($widget) as $control)
         {
             if ($control['scope'] !== 'content' || strpos($control['id'], $prefix) !== 0
                 || !isset($generated[$control['id']])
@@ -465,7 +466,7 @@ abstract class LSD_Controls_Adapter implements LSD_Controls_Registration
         }));
 
         // Include native fields whose historical CSS must be retained.
-        foreach ($this->registry->get($widget)['controls'] as $control)
+        foreach ($this->registry->controls($widget) as $control)
         {
             if (empty($control['nativeEquivalents'][$this->builder()]['preserveCss'])) continue;
             if (!$this->registry->control_available($widget, $control['id'], $this->builder())) continue;

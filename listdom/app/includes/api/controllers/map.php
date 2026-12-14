@@ -7,16 +7,16 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
 
     public function single(WP_REST_Request $request)
     {
-        $id = $request->get_param('id');
+        $id = (int) $request->get_param('id');
 
         // Listing
-        $listing = get_post($id);
+        $listing = $id > 0 ? get_post($id) : null;
 
-        // Guard: stop early if the listing post can't be loaded.
-        if (!($listing instanceof WP_Post) || $listing->post_type !== LSD_Base::PTYPE_LISTING) return $this->response([
-            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
-            'status' => 404,
-        ]);
+        if (!($listing instanceof WP_Post) || $listing->post_type !== LSD_Base::PTYPE_LISTING) return $this->listing_not_found();
+
+        $status = get_post_status_object($listing->post_status);
+        if (empty($status->public) && !current_user_can('read_post', $listing->ID)) return $this->listing_not_found();
+        if (post_password_required($listing) && !current_user_can('edit_post', $listing->ID)) return $this->listing_not_found();
 
         // Single Listing options
         $details_page_options = LSD_Options::details_page();
@@ -44,22 +44,19 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
 
         // Response
         header('Content-Type: text/html');
-        echo trim($this->iframe($map));
+        echo trim($this->render_iframe($map, 'lsd-iframe-page', false));
         exit;
     }
 
     public function upsert(WP_REST_Request $request)
     {
-        $id = $request->get_param('id');
+        $id = (int) $request->get_param('id');
 
         // Listing
-        $listing = get_post($id);
+        $listing = $id > 0 ? get_post($id) : null;
 
-        // Guard: stop early if the listing post can't be loaded.
-        if ($id && (!($listing instanceof WP_Post) || $listing->post_type !== LSD_Base::PTYPE_LISTING)) return $this->response([
-            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
-            'status' => 404,
-        ]);
+        if ($id && (!($listing instanceof WP_Post) || $listing->post_type !== LSD_Base::PTYPE_LISTING
+            || !current_user_can('edit_post', $listing->ID))) return $this->listing_not_found();
 
         // Include Map Assets
         LSD_Assets::map(true);
@@ -77,7 +74,7 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
 
         // Response
         header('Content-Type: text/html');
-        echo trim($this->iframe($map));
+        echo trim($this->render_iframe($map, 'lsd-iframe-page', false));
         exit;
     }
 
@@ -85,6 +82,9 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
     {
         // All Params
         $vars = $request->get_params();
+
+        // Marker and popup HTML must come from the listings returned by the server.
+        unset($vars['objects']);
 
         // Set Params
         foreach ($vars as $key => $value) $_GET[$key] = $value;
@@ -124,8 +124,16 @@ class LSD_API_Controllers_Map extends LSD_API_Controller
 
         // Response
         header('Content-Type: text/html');
-        echo trim($this->iframe($map));
+        echo trim($this->render_iframe($map, 'lsd-iframe-page', false));
         exit;
+    }
+
+    private function listing_not_found(): WP_REST_Response
+    {
+        return $this->response([
+            'data' => new WP_Error('404', esc_html__('Listing not found!', 'listdom')),
+            'status' => 404,
+        ]);
     }
 
     public function permission(WP_REST_Request $request)

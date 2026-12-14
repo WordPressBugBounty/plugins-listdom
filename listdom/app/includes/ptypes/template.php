@@ -28,7 +28,6 @@ class LSD_PTypes_Template extends LSD_PTypes
         // Template Editor hooks
         add_action('wp_ajax_lsd_render_template_element', [$this, 'ajax_render_element']);
         add_action('wp_ajax_lsd_render_template_preview', [$this, 'ajax_render_preview']);
-        add_action('wp_ajax_lsd_get_element_settings', [$this, 'ajax_get_element_settings']);
         add_action('wp_ajax_lsd_save_template_settings', [$this, 'ajax_save_template_settings']);
         add_action('wp_ajax_lsd_template_elements_list', [$this, 'ajax_template_elements_list']);
 
@@ -259,12 +258,12 @@ class LSD_PTypes_Template extends LSD_PTypes
         return $capability !== '' && current_user_can($capability);
     }
 
-    protected function current_user_can_publish_templates(): bool
+    public function current_user_can_publish_templates(): bool
     {
         return $this->current_user_can_template_capability('publish_posts', 'manage_options');
     }
 
-    protected function is_publish_like_status(string $status): bool
+    public function is_publish_like_status(string $status): bool
     {
         return in_array(sanitize_key($status), ['publish', 'future', 'private'], true);
     }
@@ -528,7 +527,7 @@ class LSD_PTypes_Template extends LSD_PTypes
      *
      * @return array
      */
-    protected function sidebar_menus(): array
+    public function sidebar_menus(): array
     {
         return [
             'elements' => [
@@ -542,7 +541,7 @@ class LSD_PTypes_Template extends LSD_PTypes
         ];
     }
 
-    protected function last_saved_text(WP_Post $post): string
+    public function last_saved_text(WP_Post $post): string
     {
         $default = esc_html__('Last Saved', 'listdom');
 
@@ -568,7 +567,7 @@ class LSD_PTypes_Template extends LSD_PTypes
         return sprintf(esc_html($label), $time['count']);
     }
 
-    protected function autosave_enabled(int $post_id = 0): bool
+    public function autosave_enabled(int $post_id = 0): bool
     {
         $post_id = $post_id > 0 ? $post_id : $this->current_template_post_id();
 
@@ -873,78 +872,6 @@ class LSD_PTypes_Template extends LSD_PTypes
         ]);
     }
 
-    public function ajax_get_element_settings()
-    {
-        $nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : '';
-
-        if (!$nonce || !wp_verify_nonce($nonce, 'lsd-template-element-settings')) $this->response(['success' => 0, 'message' => esc_html__('Security check failed.', 'listdom')]);
-
-        if (!$this->current_user_can_template_capability('edit_posts', 'manage_options')) $this->response(['success' => 0, 'message' => esc_html__('You are not allowed to perform this action.', 'listdom')]);
-
-        $element_type  = isset($_POST['element_type']) ? sanitize_key(wp_unslash($_POST['element_type'])) : '';
-        $template_type = isset($_POST['template_type']) ? sanitize_key(wp_unslash($_POST['template_type'])) : '';
-        $element_id    = isset($_POST['element_id']) ? sanitize_key(wp_unslash($_POST['element_id'])) : '';
-
-        if ($element_type === '') $this->response(['success' => 0, 'message' => esc_html__('Unknown element type.', 'listdom')]);
-
-        $element_key = $element_type;
-
-        $settings = $this->sanitize_element_settings($this->parse_element_settings_request(), $element_type);
-        $element  = LSD_Template::instance($element_key, $settings);
-
-        if (!$element) $this->response(['success' => 0, 'message' => esc_html__('Unable to load the requested element.', 'listdom')]);
-
-        // Show historical content and style values in their current editor fields.
-        $registry = LSD_Controls::registry();
-        if (isset($registry->widgets()[$element_key]))
-        {
-            $codec = new LSD_Controls_Settings($registry, [LSD_Controls_Mapping::class, 'for_control']);
-            $values = $codec->read($element_key, 'lsdtb', ['settings' => $settings]);
-            $changes = [];
-            foreach ($registry->get($element_key)['controls'] as $control)
-            {
-                $id = $control['id'];
-                $entry = $values[$id] ?? [];
-                $mapping = $registry->mapping($element_key, $id, 'lsdtb');
-                if (!in_array($control['scope'], ['content', 'style'], true)
-                    || !in_array($entry['origin'] ?? '', ['legacy', 'legacy-components'], true)
-                    || ($entry['presence'] ?? '') !== 'explicit' || !isset($mapping['path'][2])) continue;
-
-                if ($control['scope'] === 'style')
-                {
-                    if ($mapping['path'][0] !== 'settings' || $mapping['path'][1] !== 'style') continue;
-
-                    $value = $entry['value'];
-                    $responsive = [];
-                    foreach ($entry['devices'] ?? [] as $device => $device_entry)
-                    {
-                        if (!in_array($device_entry['presence'], ['explicit', 'empty'], true)) continue;
-                        if (!$responsive) $responsive = ['desktop' => $value];
-                        $responsive[$device === 'phone' ? 'mobile' : $device] = $device_entry['value'];
-                    }
-                    $settings['style'][$mapping['path'][2]] = $responsive ?: $value;
-                    continue;
-                }
-
-                if (strpos($mapping['path'][2], 'lsd_uwcs_') !== 0) continue;
-                $changes[$id] = ['presence' => 'explicit', 'value' => $entry['value']];
-            }
-            if ($changes) $settings = $codec->write($element_key, 'lsdtb', ['settings' => $settings], $changes)['settings'];
-        }
-
-        $settings = $element->resolve_settings($settings);
-
-        $this->response([
-            'success'      => 1,
-            'content'      => LSD_Kses::form($element->element_settings($settings['content'] ?? [])),
-            'style'        => LSD_Kses::form($element->style_settings($settings['style'] ?? [])),
-            'advanced'     => LSD_Kses::form($element->advanced_settings($settings['advanced'] ?? [])),
-            'element_id'   => $element_id,
-            'element_type' => $element_type,
-            'element_key'  => $element_key,
-        ]);
-    }
-
     public function ajax_template_elements_list()
     {
         $nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : '';
@@ -1186,7 +1113,7 @@ class LSD_PTypes_Template extends LSD_PTypes
         return $sanitized;
     }
 
-    protected function get_preview_listing_id(int $template_id = 0): int
+    public function get_preview_listing_id(int $template_id = 0): int
     {
         static $preview_listing_ids = [];
 
@@ -1396,7 +1323,7 @@ class LSD_PTypes_Template extends LSD_PTypes
         ));
     }
 
-    protected function get_editor_template_layout_data(int $post_id): string
+    public function get_editor_template_layout_data(int $post_id): string
     {
         $raw_state = get_post_meta($post_id, '_lsd_template_layout', true);
         $raw_state = is_string($raw_state) ? $raw_state : '';
@@ -1593,7 +1520,7 @@ class LSD_PTypes_Template extends LSD_PTypes
     # Helpers
     --------------------------------------------------------------*/
 
-    protected function template_types(): array
+    public function template_types(): array
     {
         return [
             'single_listing' => ['label' => __('Single Listing', 'listdom'), 'icon' => 'wui-icon--file', 'description' => __('Full page layout for individual listings', 'listdom')],
@@ -1614,7 +1541,7 @@ class LSD_PTypes_Template extends LSD_PTypes
         ];
     }
 
-    protected function status_label($status)
+    public function status_label($status)
     {
         $obj = get_post_status_object($status);
         return $obj ? $obj->label : ucwords(str_replace('_', ' ', $status));
@@ -1648,7 +1575,7 @@ class LSD_PTypes_Template extends LSD_PTypes
         return $status_options;
     }
 
-    protected function default_template_type()
+    public function default_template_type()
     {
         $keys = array_keys($this->template_types());
         return (count($keys)) ? $keys[0] : '';

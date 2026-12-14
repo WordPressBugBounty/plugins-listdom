@@ -1,0 +1,28 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "te",
+        "plural-forms": "nplurals=2; plural=n != 1;"
+      },
+      "%d result": [
+        "%d ఫలితం",
+        "%d ఫలితాలు"
+      ],
+      "%d credit charged": [
+        "%d క్రెడిట్ తీసివేశాము",
+        "%d క్రెడిట్‌లు తీసివేశాము"
+      ],
+      "%d credit remaining": [
+        "%d క్రెడిట్ మిగిలింది",
+        "%d క్రెడిట్‌లు మిగిలాయి"
+      ],
+      "%d credit": [
+        "%d క్రెడిట్",
+        "%d క్రెడిట్‌లు"
+      ]
+    }
+  }
+}

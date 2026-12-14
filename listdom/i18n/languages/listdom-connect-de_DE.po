@@ -165,10 +165,9 @@ msgstr "Empfänger"
 #: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
 #: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16
 #: vendor/webilia/listdom-p-connect/templates/shortcodes/sent-inquiries.php:16
-#, fuzzy, php-format
-#| msgid "You should %s first."
+#, php-format
 msgid "Please %s first."
-msgstr "Sie sollten sich zuerst %s."
+msgstr "Bitte zuerst %s."
 
 #: vendor/webilia/listdom-p-connect/templates/manage-inquiries.php:16
 #: vendor/webilia/listdom-p-connect/templates/shortcodes/received-inquiries.php:16

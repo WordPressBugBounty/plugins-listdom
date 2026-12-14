@@ -1656,6 +1656,11 @@ class LSD_Base
 
     public function iframe($body, string $class = 'lsd-iframe-page')
     {
+        return $this->render_iframe($body, $class, true);
+    }
+
+    protected function render_iframe($body, string $class, bool $render_shortcodes)
+    {
         // Generate output
         ob_start();
         include lsd_template('iframe.php');

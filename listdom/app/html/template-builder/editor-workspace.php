@@ -25,6 +25,7 @@ $display_title = $raw_title !== '' ? $raw_title : $placeholder;
 $post_status = $post->post_status;
 $post_status_label   = $this->status_label($post->post_status);
 $template_layout_data = $this->get_editor_template_layout_data((int) $post->ID);
+$editor_controls = LSD_Template_Editor::configuration(json_decode($template_layout_data, true) ?: []);
 $status_options    = $this->get_status_options($post->post_status, $post_status_label);
 $can_publish_templates = $this->current_user_can_publish_templates();
 $is_publish_like_status = $this->is_publish_like_status($post->post_status);
@@ -45,6 +46,9 @@ $preview_listing_id = (int) get_post_meta($post->ID, '_lsd_template_preview_list
 if (!$preview_listing_id) $preview_listing_id = $this->get_preview_listing_id($post->ID);
 $preview_iframe_url = $this->get_preview_iframe_url((int) $post->ID, $preview_listing_id);
 ?>
+
+<script type="application/json" id="lsd-template-controls"><?php echo wp_json_encode($editor_controls, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+<?php include lsd_template('template-builder/editor.php'); ?>
 
 <div class="lsd-template-editor-workspace wui" data-lsd-template-id="<?php echo esc_attr($post->ID); ?>"
      data-lsd-can-publish="<?php echo esc_attr($can_publish_templates ? '1' : '0'); ?>"

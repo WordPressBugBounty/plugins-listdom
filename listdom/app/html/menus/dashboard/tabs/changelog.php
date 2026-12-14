@@ -3,6 +3,18 @@
 defined('ABSPATH') || die();
 ?>
 <div class="lsd-changelog-wrap">
+    <h2>v6.6.2 <span>December 13th, 2026</span></h2>
+    <ul class="lsd-changelog">
+        <li><?php esc_html_e('Improved Template Builder responsiveness when switching between elements.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Improved listing search response times by loading map data only when the results view needs it.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Updated the Listdom and Listings sidebar icons, admin notices, and dashboard actions for a more consistent appearance.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Enhanced security for maps, form notification emails, and frontend content, including built-in contact inquiries.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Added translations for Austrian German, Swiss German, Hausa, Marathi, Norwegian Nynorsk, Nigerian Pidgin, Swahili, Telugu, and Urdu. Updated German (Germany).', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed the height setting for the Listing Image block in the WordPress editor.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed builder compatibility so listing elements and widgets can still load in Divi, Elementor, and Bricks when controls are missing.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed horizontal overflow in listing carousels, sign-in panels, and map images, and improved how masonry listings reflow when resized.', 'listdom'); ?></li>
+        <li><?php esc_html_e('Fixed compatibility with Wordfence Login Security for users who register through Listdom.', 'listdom'); ?></li>
+    </ul>
     <h2>v6.6.1 <span>December 6th, 2026</span></h2>
     <ul class="lsd-changelog">
         <li><?php esc_html_e('Enabled the compact admin menu and the built-in Listdom payment engine by default on new installations.', 'listdom'); ?></li>
